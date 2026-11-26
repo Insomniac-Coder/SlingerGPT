@@ -1,0 +1,1048 @@
+"""Training-speed tests (22 Nov, owner-approved plan): loopslot4.py (the winner candidates) plus two speed options.
+
+    fast_muon=True   the research speed agent's batched Muon (research/redesign/round3/reference/fast.py): all matrices of
+                     one shape orthogonalised in one batched step; the same maths as torch.optim.Muon, fewer GPU jobs
+    round_from=r     train with the precise (unrounded) weights for the first r of the run, then round as usual
+                     (slot modes and the plain 4-bit control alike); the last scores always use the rounded weights
+
+Everything else is loopslot4.py unchanged (copied below).
+"""
+
+"""Loop-slot tests, round 3 follow-up (22 Nov): the turned-round slot with the owner-approved suggestions, one at a time.
+A copy of loopslot3.py (which the round 3 tests use unchanged) with three new options for mode "slot":
+
+    cut=0.025       suggestion 1: each refit sets the private step so that only this share of the leftovers falls
+                    beyond the last level (in the round 3 turned-round run 19% of all private codes sat at the two end
+                    levels). Replaces the least-squares refit for that run.
+    per_row=True    suggestion 2: one private step per matrix ROW and loop step, instead of one per matrix and loop step
+    levels=[...]    suggestion 3: the private levels in step units, instead of evenly spaced; e.g.
+                    [-5, -3, -1.75, -1, -0.5, 0, 0.5, 1, 1.75, 3, 5]: same reach, finer near zero
+    suggestion 4 needs no new code: shared=2, private=13 (2 x 13^4 = 57,122 codes).
+
+Original description of loopslot3.py follows.
+
+Loop-slot tests, round 3 (research/redesign/round3/judge.md, laptop tests 1-8). Built on loopslot.py; the code is the
+research judge's CPU-checked reference (research/redesign/round3/reference/loopslot_r3.py) with the speed agent's FastSnap
+(reference/fast.py) for the slot's rounding. The optimiser is left as the lab's torch Muon, so scores stay comparable with
+the 22 Nov morning runs.
+
+    mode="own",  bits=4            Q4: the 8 middle layers keep their own weights, rounded to 16 even steps per row while
+                                   training (straight-through). Same stored bits as the loop versions: the normal way.
+    mode="slot", shared=L, private=K [, sized=True] [, start=h] [, clamp=False]
+                                   one 16-bit slot per stored weight = one shared value of L levels + per loop step one private
+                                   code of K levels (L * K^4 <= 65,536):
+                                       (256, 4) = the owner's 8-bit weight + four 2-bit modifiers
+                                       (16, 8)  = 4-bit weight + four 3-bit shifts (the morning's shift slot, better rounding)
+                                       (4, 11)  = turned round: 4 shared values + four 11-level private digits (58,564 codes)
+                                   weight used by step p = shared value + step_p * private code. All rounding is done once per
+                                   update in before_step and cached in a buffer, so the compiled forward pass only adds it.
+    mode="pulled", like=r, d_rate=k   variant 3 with the differences trained at k x the rate
+
+    CUDA_VISIBLE_DEVICES=-1 python -P research/nls/mech/loopslot3.py      CPU checks
+"""
+import math
+import sys
+from pathlib import Path
+
+import torch
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import base  # noqa: E402
+import loopslot  # noqa: E402
+from base import arch  # noqa: E402
+from loopslot import NAMES, round_rows, run_block  # noqa: E402
+
+SHARED_STEP = {2: 1.596, 4: 0.996}   # best even spacing for 2 / 4 levels on a bell-shaped row, in row sizes (RMS)
+START = {4: 0.25, 8: 0.17, 11: 0.12, 13: 0.10, 16: 0.08}   # first private step in row sizes; re-measured from then on
+
+
+def nearest_level(x, lev):
+    """Each number of x rounded to the nearest value of the sorted 1-D tensor lev."""
+    return lev[torch.bucketize(x, (lev[1:] + lev[:-1]) / 2)]
+
+
+@torch.no_grad()
+def lloyd(levels, values):
+    """One Lloyd (1-D k-means) step, in place: levels (P, L) sorted; values (P, ...). Each level moves to the average of
+    the values that round to it, so levels crowd together where values are dense. A level nobody uses stays put."""
+    for p in range(levels.shape[0]):
+        lv, x = levels[p], values[p].flatten().to(levels.dtype)
+        idx = torch.bucketize(x, (lv[1:] + lv[:-1]) / 2)
+        cnt = torch.bincount(idx, minlength=lv.numel()).to(lv.dtype)
+        tot = torch.zeros_like(lv).index_add_(0, idx, x)
+        new = torch.where(cnt > 0, tot / cnt.clamp_min(1), lv)
+        levels[p] = torch.sort(new).values
+
+
+def snap(m, ds, alpha, lb, lm, sized=False, levels=None, slev=None, plev=None):
+    """m (rows, cols): shared shadow weight; ds: the 4 shadow differences; alpha (4,) or (4, rows): private step of each
+    loop step (per matrix or per row) in row sizes; levels: private levels in step units (None = evenly spaced).
+    Returns the 4 stored weights q (4, rows, cols), the shared value, the private codes (in step units), the size, the
+    row size. slev (lb,): shared levels in row sizes; plev (4, lm): each loop's private levels in step units (density
+    spacing, learned); both override the even spacing when given."""
+    T = torch.stack([m + d for d in ds])
+    rms = T.mean(0).pow(2).mean(1, keepdim=True).sqrt().clamp_min(1e-12)
+    unit = alpha.view(4, -1, 1) * rms
+    half = (lm - 1) / 2
+    lev = None if levels is None else torch.tensor(levels, dtype=T.dtype, device=T.device)
+
+    def private(shared, size=1.0):   # leftover-first: each code rounds what the shared value left over
+        if plev is not None:   # each loop rounds to its own learned levels
+            x = (T - shared) / (unit * size)
+            code = torch.stack([nearest_level(x[p], plev[p]) for p in range(x.shape[0])])
+        elif lev is None:
+            code = torch.clamp(torch.round((T - shared) / (unit * size) + half), 0, lm - 1) - half
+        else:
+            code = nearest_level((T - shared) / (unit * size), lev)
+        return shared + code * unit * size, code
+
+    if lb <= 4:      # a small shared part: try every shared value, keep the one with the smallest total error
+        if slev is not None:
+            cands = [(slev[k] * rms).expand_as(m) for k in range(lb)]
+        else:
+            cands = [((k - (lb - 1) / 2) * SHARED_STEP[lb] * rms).expand_as(m) for k in range(lb)]
+        sizes = [1.0]
+    else:            # the shared value is the rounded shared shadow, as loopslot.round_rows does it
+        cands = [round_rows(m, lb)]
+        sizes = [1.0, 2.0, 4.0, 8.0] if sized else [1.0]
+    best = None
+    for c in cands:
+        for z in sizes:
+            q, code = private(c, z)
+            err = (T - q).pow(2).sum(0)
+            if best is None:
+                best = [err, q, code, c.clone(), torch.full_like(m, z)]
+            else:
+                better = err < best[0]
+                best[0] = torch.where(better, err, best[0])
+                best[1] = torch.where(better, q, best[1])
+                best[2] = torch.where(better, code, best[2])
+                best[3] = torch.where(better, c, best[3])
+                best[4] = torch.where(better, torch.full_like(m, z), best[4])
+    return best[1], best[3], best[2], best[4], rms
+
+
+class FastSnap:
+    """The speed agent's FastSnap: the same rounding as Model.snap_all for every stored matrix at once (matrices with the
+    same column count stacked by rows, the shared candidates tried in one broadcast, no GPU waits). The step refit reuses
+    this update's codes and takes effect from the next update. Not for sized=True."""
+
+    def __init__(self, model):
+        self.m = model
+        groups = {}
+        for k in model.loop_m.keys():
+            groups.setdefault(model.loop_m[k].shape[1], []).append(k)
+        self.groups = []
+        for cols, ks in groups.items():
+            rows = [model.loop_m[k].shape[0] for k in ks]
+            dev = model.loop_m[ks[0]].device
+            row_key = torch.cat([torch.full((r,), i, dtype=torch.long, device=dev) for i, r in enumerate(rows)])
+            if model.per_row:   # (4, all rows of the group)
+                alpha = torch.cat([getattr(model, f"alpha_{k}") for k in ks], 1).clone()
+            else:               # (4, n_keys)
+                alpha = torch.stack([getattr(model, f"alpha_{k}") for k in ks], 1).clone()
+            self.groups.append(dict(keys=ks, rows=rows, row_key=row_key, alpha=alpha))
+
+    def row_alpha(self, gr):   # (4, R): the private step of every row
+        return gr["alpha"] if self.m.per_row else gr["alpha"][:, gr["row_key"]]
+
+    @torch.no_grad()
+    def __call__(self, fit, clamp=True):
+        m, P, lb, lm = self.m, self.m.passes, self.m.lb, self.m.lm
+        half = (lm - 1) / 2
+        lev = None if m.levels is None else torch.tensor(m.levels, dtype=torch.float32, device=m.loop_m[next(iter(m.loop_m))].device)
+
+        def private(x):   # x: leftover in step units -> private code in step units
+            if lev is None:
+                return torch.clamp(torch.round(x + half), 0, lm - 1) - half
+            return nearest_level(x, lev)
+
+        for gr in self.groups:
+            ks = gr["keys"]
+            M = torch.cat([m.loop_m[k].data for k in ks])                                      # (R, C)
+            D = torch.cat([m.loop_d[f"{k}_{p}"].data for p in range(P) for k in ks]).view(P, *M.shape)
+            T = M + D                                                                           # (4, R, C)
+            rms = T.mean(0).pow(2).mean(1, keepdim=True).sqrt().clamp_min(1e-12)                # (R, 1)
+            unit = self.row_alpha(gr).unsqueeze(-1) * rms                                       # (4, R, 1)
+            if lb <= 4:   # every shared value at once: (L, 4, R, C)
+                sv = (torch.arange(lb, dtype=T.dtype, device=T.device) - (lb - 1) / 2).view(lb, 1, 1, 1)
+                cand = sv * (SHARED_STEP[lb] * rms)                                              # (L, 1, R, 1)
+                code = private((T - cand) / unit)
+                err = (T - (cand + code * unit)).pow(2).sum(1)                                   # (L, R, C)
+                best, k = err[0], torch.zeros_like(err[0], dtype=torch.long)
+                for i in range(1, lb):
+                    better = err[i] < best
+                    best, k = torch.where(better, err[i], best), torch.where(better, i, k)
+                code = code.gather(0, k.expand(1, P, *k.shape)).squeeze(0)
+                shared = (k - (lb - 1) / 2) * (SHARED_STEP[lb] * rms)
+            else:
+                shared = round_rows(M, lb)
+                code = private((T - shared) / unit)
+            q = shared + code * unit
+            if fit:   # least-squares step for the codes just chosen (x reach), half old / half new; used from the next update
+                r_num, r_den = ((T - shared) / rms * code).sum(2), code.pow(2).sum(2)                # (4, R)
+                if m.per_row:
+                    num, den = r_num, r_den
+                else:
+                    num = torch.zeros_like(gr["alpha"]).index_add_(1, gr["row_key"], r_num)
+                    den = torch.zeros_like(gr["alpha"]).index_add_(1, gr["row_key"], r_den)
+                new = torch.where(den > 0, num / den.clamp_min(1e-12), gr["alpha"])   # a row with all codes 0 keeps its step
+                if m.cut:   # suggestion 1: per matrix, the step at which only `cut` of the leftovers lies beyond the last level
+                    lr_ = ((T - shared) / rms).abs()
+                    new = torch.stack([torch.quantile(part.flatten(1), 1 - m.cut, dim=1) for part in lr_.split(gr["rows"], 1)], 1) / m.top_level
+                gr["alpha"].mul_(0.5).add_(0.5 * new)
+            if clamp:
+                reach = m.reach_units * unit
+                T = torch.minimum(torch.maximum(T, shared - reach), shared + reach)
+                Dn = (T - M).view(P * M.shape[0], -1)
+                torch._foreach_copy_([m.loop_d[f"{k}_{p}"].data for p in range(P) for k in ks], list(Dn.split(gr["rows"] * P)))
+            fix = q - T
+            for k, part in zip(ks, fix.split(gr["rows"], 1)):
+                getattr(m, f"fix_{k}").copy_(part)
+
+    def sync_alphas(self):   # copy the step table back into the model's buffers
+        for gr in self.groups:
+            if self.m.per_row:
+                for k, part in zip(gr["keys"], gr["alpha"].split(gr["rows"], 1)):
+                    getattr(self.m, f"alpha_{k}").copy_(part)
+            else:
+                for i, k in enumerate(gr["keys"]):
+                    getattr(self.m, f"alpha_{k}").copy_(gr["alpha"][:, i])
+
+    def load_alphas(self):   # the reverse: model buffers -> step table (after a slow refit)
+        for gr in self.groups:
+            if self.m.per_row:
+                gr["alpha"].copy_(torch.cat([getattr(self.m, f"alpha_{k}") for k in gr["keys"]], 1))
+            else:
+                gr["alpha"].copy_(torch.stack([getattr(self.m, f"alpha_{k}") for k in gr["keys"]], 1))
+
+
+def _round_group(ms, ds, Ls, rk, P: int, fit: bool, clamp: bool):
+    """FastWSnap's maths for one group of matrices, as one function so torch.compile can merge its passes (24 Nov:
+    the rounding was 105 ms of a 601 ms update, about 30 separate passes over every weight). ms: the n shared
+    shadows (R_i, C); ds: the P * n loop differences (loop-major); Ls (n, P, S, K). Returns the refit value lists,
+    the shadows before and after the reach clamp (P, R, C), the rounded weights q, and x / lo / hi for exact copies."""
+    M = torch.cat(ms)                                                                       # (R, C)
+    T = torch.cat(ds).view(P, *M.shape) + M
+    rms = T.mean(0).pow(2).mean(1, keepdim=True).sqrt().clamp_min(1e-12)                   # (R, 1)
+    x = T / rms
+    n, _, S, K = Ls.shape
+    s, code, val = FastWSnap.assign(x, Ls, rk)
+    if fit:   # one Lloyd step, as _wsnap, with counts by index_add (no GPU wait, unlike bincount)
+        pk = torch.arange(P, device=x.device).view(P, 1, 1)
+        flat = (((rk.view(1, -1, 1) * P + pk) * S + s) * K + code).flatten()
+        N = n * P * S * K
+        tot = torch.zeros(N, dtype=x.dtype, device=x.device).index_add(0, flat, x.flatten())
+        cnt = torch.zeros(N, dtype=x.dtype, device=x.device).index_add(0, flat, torch.ones_like(x).flatten())
+        Ls = torch.where(cnt > 0, tot / cnt.clamp_min(1), Ls.flatten()).view(n, P, S, K).sort(-1).values
+        s, code, val = FastWSnap.assign(x, Ls, rk)
+    q = val * rms
+    lo = (Ls[..., 0] - (Ls[..., 1] - Ls[..., 0]) / 2)[rk].permute(1, 0, 2)                 # (P, R, S)
+    hi = (Ls[..., -1] + (Ls[..., -1] - Ls[..., -2]) / 2)[rk].permute(1, 0, 2)
+    idx = s.unsqueeze(0).expand(P, *s.shape)
+    lo, hi = lo.gather(2, idx), hi.gather(2, idx)                                            # (P, R, C)
+    Tc = torch.minimum(torch.maximum(x, lo), hi) * rms if clamp else T
+    return Ls, M, T, Tc, q, x, lo, hi
+
+
+_ROUND_COMPILED = None
+
+
+class FastWSnap:
+    """Speed-ups 1-3 for wdensity (23 Nov): the same rounding as Model._wsnap, but every stored matrix with the same
+    column count in one batch (as FastSnap), the nearest allowed value by binary search instead of measuring all 11, and
+    no statistics, so the GPU never waits during training (the slow path keeps the statistics for probe/eval).
+    24 Nov: on the GPU the maths runs compiled (_round_group); ROUND_EAGER = True runs it uncompiled (checks)."""
+    ROUND_EAGER = False
+
+    def __init__(self, model):
+        self.m = model
+        groups = {}
+        for k in model.loop_m.keys():
+            groups.setdefault(model.loop_m[k].shape[1], []).append(k)
+        self.groups = []
+        for cols, ks in groups.items():
+            rows = [model.loop_m[k].shape[0] for k in ks]
+            dev = model.loop_m[ks[0]].device
+            row_key = torch.cat([torch.full((r,), i, dtype=torch.long, device=dev) for i, r in enumerate(rows)])
+            self.groups.append(dict(keys=ks, rows=rows, row_key=row_key))
+
+    @staticmethod
+    def assign(x, Ls, rk):
+        """x (P, R, C) in row sizes; Ls (n, P, S, K) sorted values per matrix; rk (R,) the matrix of each row.
+        Returns each weight's shared group s (R, C), each loop's code and value (P, R, C)."""
+        Lr = Ls[rk].permute(1, 2, 0, 3)                                                     # (P, S, R, K)
+        best = s = code = val = None
+        for g in range(Lr.shape[1]):
+            lv = Lr[:, g].contiguous()                                                      # (P, R, K)
+            c = torch.searchsorted((lv[..., 1:] + lv[..., :-1]) / 2, x)                     # nearest value: (P, R, C)
+            v = lv.gather(2, c)
+            err = (x - v).pow(2).sum(0)                                                     # (R, C)
+            if best is None:
+                best, s, code, val = err, torch.zeros_like(err, dtype=torch.long), c, v
+            else:
+                b = err < best
+                best, s = torch.where(b, err, best), torch.where(b, g, s)
+                code, val = torch.where(b, c, code), torch.where(b, v, val)
+        return s, code, val
+
+    @torch.no_grad()
+    def __call__(self, fit, clamp=True):
+        global _ROUND_COMPILED
+        m = self.m
+        P = m.loops_on if (m.round_on_only and m.grow) else m.passes   # loops rounded this step
+        fn = _round_group
+        if not self.ROUND_EAGER and next(iter(m.loop_m.values())).is_cuda:
+            if _ROUND_COMPILED is None:
+                _ROUND_COMPILED = torch.compile(_round_group, dynamic=False)
+            fn = _ROUND_COMPILED
+        for gr in self.groups:
+            ks, rk = gr["keys"], gr["row_key"]
+            Ls = torch.stack([getattr(m, f"wlev_{k}")[:P] for k in ks])                             # (n, P, S, K)
+            Ls, M, T, Tc, q, x, lo, hi = fn([m.loop_m[k].data for k in ks],
+                                            [m.loop_d[f"{k}_{p}"].data for p in range(P) for k in ks], Ls, rk, P, fit, clamp)
+            if fit:
+                for i, k in enumerate(ks):
+                    getattr(m, f"wlev_{k}")[:P].copy_(Ls[i])
+            exc = None
+            if m.exact_share:   # test 4 (24 Nov): the slots that most want to grow past their reach are kept exact
+                over = torch.maximum(x - hi, lo - x).clamp_min(0).amax(0)                            # (R, C)
+                exc = torch.zeros_like(over, dtype=torch.bool)
+                r0 = 0
+                for k, r in zip(ks, gr["rows"]):
+                    o = over[r0:r0 + r]
+                    th = o.flatten().topk(max(1, round(m.exact_share * o.numel()))).values[-1]
+                    e = (o >= th) & (o > 0)
+                    exc[r0:r0 + r] = e
+                    getattr(m, f"exc_{k}").copy_(e)
+                    r0 += r
+            if clamp:   # a shadow may not drift beyond its group's last value + half a gap
+                T = Tc if exc is None else torch.where(exc, T, Tc)   # exact copies are not held back
+                Dn = (T - M).view(P * M.shape[0], -1)
+                torch._foreach_copy_([m.loop_d[f"{k}_{p}"].data for p in range(P) for k in ks], list(Dn.split(gr["rows"] * P)))
+            fix = q - T
+            if exc is not None:   # an exact copy's used weight is its shadow weight itself
+                fix = torch.where(exc, torch.zeros_like(fix), fix)
+            for k, part in zip(ks, fix.split(gr["rows"], 1)):
+                getattr(m, f"fix_{k}")[:P].copy_(part)
+
+
+class Model(loopslot.Model):
+    def __init__(self, c, mode="own", bits=None, shared=16, private=8, sized=False, start=1.0, every=10, clamp=True,
+                 d_rate=None, fast=True, cut=None, per_row=False, levels=None, fast_muon=False, round_from=0.0,
+                 density=False, density_every=1, wdensity=False, grow=None, fade=0.05, d_wd=None, grow_copy="cycle", round_on_only=False, loop_sched=False, out_cap=None, engram_loops=False, exact_share=0.0, **kw):
+        slot = mode == "slot"
+        if slot:
+            assert shared * private ** 4 * (4 if sized else 1) <= 65536, "does not fit one 16-bit slot"
+            kw.setdefault("like", 0.5)   # unused: only lets the parent build loop_m / loop_d as in mode 'pulled'
+        super().__init__(c, mode="pulled" if slot else mode, **kw)
+        self.bits, self.lb, self.lm, self.sized, self.every, self.d_rate, self.clamp = bits, shared, private, sized, every, d_rate, clamp
+        # d_wd (owner, 23 Nov): the modifiers' own weight decay, so a faster modifier rate does not also shrink them harder
+        # (shrink per step = rate x decay). Kept as set even when the harness's `wd` changes every other group.
+        self.d_wd = d_wd
+        assert d_wd is None or d_rate, "d_wd needs d_rate (the modifiers' own optimiser group)"
+        self.use_fast, self._fast = fast and not sized, None
+        assert levels is None or (len(levels) == private and list(levels) == sorted(levels) and not sized)
+        assert (cut is None or 0 < cut < 0.5) and not (per_row and sized) and not (per_row and cut)
+        self.cut, self.per_row = cut, per_row
+        self.fast_muon, self.round_from = fast_muon, round_from
+        self.density, self.density_every = density, density_every
+        assert not (density and (sized or levels is not None or cut or per_row or (mode == 'slot' and shared > 4)))
+        # wdensity: the owner's density spacing applied to the FINISHED weights (22 Nov fix). Each loop step p and shared
+        # choice s get their own 11 learned weight values wlev[p, s, :] (in row sizes); a weight's shared choice picks the
+        # group, its loop's code picks the value inside it. Lloyd moves every value to the average of the weights rounded
+        # to it, so the values crowd where the finished weights crowd (near zero). Same 16-bit slot (4 x 11^4 codes).
+        self.wdensity, self._wfast = wdensity, None
+        # grow (owner, 23 Nov): loop growing. Two points [a, b]: 1 loop until a, 2 loops until b, then all 4. Three points
+        # [a, b, c] (owner, 23 Nov: one loop at a time): loop 2 switches on at a, loop 3 at b, loop 4 at c.
+        # Loops not on yet are kept as exact copies of the ones that are (shadows, value tables, layer norms), so a loop
+        # switches on as a copy, and its output is faded in from 0 to 1 over `fade` of the run (no jolt at the switch).
+        self.grow, self.fade_len, self.loops_on = (tuple(grow) if grow else None), fade, None
+        # grow_copy (owner, 23 Nov): which loop a loop not on yet copies. "cycle": loop p copies loop p % on (the first
+        # runs); "last": the most recent loop that is on, so a new loop starts from the loop just before it.
+        # round_on_only (owner, 23 Nov): round only the loops that are on (the batched path); loops not on are copies
+        # and unused, so this only saves time. The shared base choice is then picked from the loops that are on alone.
+        self.grow_copy, self.round_on_only = grow_copy, round_on_only
+        # loop_sched (owner, 23 Nov, option 2): the modifiers of each loop that switches on late (loops 2-4) get their
+        # own learning-rate schedule: 0 until the loop switches on, up to the full rate over the fade-in, then a cosine
+        # down to 0 at the end, as the normal schedule squeezed into the loop's own time. Loop 1, the base values and
+        # everything else keep the normal schedule. (The harness asks group_lr_factor for every group's factor.)
+        self.loop_sched, self._share = loop_sched, 0.0
+        # out_cap (owner, 24 Nov): output scores squashed to at most +-out_cap (cap x tanh(score / cap)), as Gemma 2 and
+        # Inkling (30). Applied in head(), so training, scoring and the facts quiz all see the capped scores.
+        self.out_cap = out_cap
+        # engram_loops (owner, 24 Nov, test 3): the Engram (c.engram = (1,), in front of layer 2 = block A's first loop)
+        # also runs in front of block A in every later loop that is on: the same lookup table, read again by each loop.
+        self.engram_loops = engram_loops
+        # exact_share (owner, 24 Nov, test 4): this share of each stored matrix's slots (0.0007) is kept as exact copies:
+        # each step, the slots whose shadow weights lie furthest beyond their slot's reach skip the reach clamp and are
+        # used unrounded (the file would keep them in a separate list). 0: every slot rounded and clamped, as before.
+        self.exact_share = exact_share
+        assert not exact_share or (wdensity and 0 < exact_share < 0.01)
+        assert not c.engram or (tuple(c.engram) == (1,) and grow), "Engram: in front of layer 2, with loop growing"
+        assert not engram_loops or c.engram
+        assert not (loop_sched and not grow)
+        assert grow_copy in ("cycle", "last") and not ((grow_copy != "cycle" or round_on_only) and not grow)
+        assert not grow or (slot and wdensity and len(grow) in (2, 3) and self.passes == 4
+                            and 0 < grow[0] and all(x < y for x, y in zip(grow, grow[1:])) and grow[-1] < 1)
+        assert not (wdensity and (not slot or shared > 4 or density or sized or levels is not None or cut or per_row))
+        if density or wdensity:
+            self.use_fast = False   # learned levels are per loop step: the slow (per matrix) rounding path
+        self.rounding = round_from <= 0   # False: precise weights while training (until round_from of the run)
+        self.levels = None if levels is None else [float(v) for v in levels]
+        # how far a shadow may drift, in step units: half a step beyond the last level
+        self.reach_units = private / 2 if levels is None else self.levels[-1] + (self.levels[-1] - self.levels[-2]) / 2
+        self.top_level = (private - 1) / 2 if levels is None else self.levels[-1]
+        if mode == "own" and bits and density:   # plain 4-bit with learned levels per matrix, in row sizes (RMS)
+            for i in self.slot:
+                for n in NAMES:
+                    self.register_buffer(f"qlev_{i}_{n}", torch.zeros(2 ** bits))   # in units of each row's largest weight
+            self._qlev_ready = False
+        if not slot:
+            return
+        self.mode = "slot"
+        for key, m in self.loop_m.items():
+            self.register_buffer(f"fix_{key}", torch.zeros(self.passes, *m.shape))     # stored weight minus shadow weight
+            if exact_share:   # which slots are exact copies (set by the rounding each step; used when scoring)
+                self.register_buffer(f"exc_{key}", torch.zeros(m.shape, dtype=torch.bool))
+            shape = (self.passes, m.shape[0]) if per_row else (self.passes,)
+            self.register_buffer(f"alpha_{key}", torch.full(shape, START[private]))
+            if density:   # learned level positions: start as the even spacing, then follow where the values are
+                self.register_buffer(f"slev_{key}", (torch.arange(shared) - (shared - 1) / 2) * SHARED_STEP[shared])
+                self.register_buffer(f"plev_{key}", (torch.arange(private) - (private - 1) / 2).repeat(self.passes, 1).float())
+            if wdensity:  # start exactly at the even turned-round values: shared value + (code - 5) x first step
+                sv = (torch.arange(shared) - (shared - 1) / 2).float() * SHARED_STEP[shared]
+                pv = (torch.arange(private) - (private - 1) / 2).float() * START[private]
+                self.register_buffer(f"wlev_{key}", (sv.view(-1, 1) + pv.view(1, -1)).repeat(self.passes, 1, 1))
+            if start < 1.0:   # half-alike start: every loop step = sqrt(h) x shared start + sqrt(1 - h) x a start of its own
+                size = m.detach().std()
+                m.data *= math.sqrt(start)
+                for p in range(self.passes):
+                    self.loop_d[f"{key}_{p}"].data = torch.randn_like(m) * size * math.sqrt(1 - start)
+        if self.grow:
+            self.register_buffer("grow_fade", torch.ones(self.passes))
+            self.loops_on = self.passes
+        if c.experts:   # (24 Nov) FastMuon orthogonalises each expert's piece of the feed-forward matrices on its own
+            assert fast_muon, "experts need FastMuon (per-expert orthogonalisation)"
+            for key in self.loop_m:
+                n = key.split("_", 1)[1]
+                if n in ("up", "down"):
+                    self.loop_m[key]._experts = (n, c.experts)
+                    for p in range(self.passes):
+                        self.loop_d[f"{key}_{p}"]._experts = (n, c.experts)
+            for i, blk in enumerate(self.blocks):
+                if i not in self.slot:
+                    blk.up.weight._experts, blk.down.weight._experts = ("up", c.experts), ("down", c.experts)
+        self.snap_all(fit=False, clamp=False)
+
+    # ---- the slot: all rounding once per update, outside the compiled forward pass ----
+    @torch.no_grad()
+    def snap_all(self, fit, clamp=True):
+        if self._fast is not None:
+            self._fast.sync_alphas()
+        stats = {"err": 0.0, "energy": 0.0, "edge": 0, "n": 0}
+        for key, m in self.loop_m.items():
+            ds = [self.loop_d[f"{key}_{p}"] for p in range(self.passes)]
+            if self.wdensity:
+                self._wsnap(key, m, ds, fit, clamp, stats)
+                continue
+            alpha = getattr(self, f"alpha_{key}")
+            dl = dict(slev=getattr(self, f"slev_{key}"), plev=getattr(self, f"plev_{key}")) if self.density else {}
+            q, shared, code, size, rms = snap(m.data, [d.data for d in ds], alpha, self.lb, self.lm, self.sized, self.levels, **dl)
+            T = torch.stack([m.data + d.data for d in ds])
+            if fit and self.density:   # one Lloyd step: every level moves to the average of the values rounded to it
+                lloyd(getattr(self, f"plev_{key}"), (T - shared) / (alpha.view(self.passes, -1, 1) * rms))
+                unit = alpha.view(self.passes, -1, 1) * rms
+                lloyd(getattr(self, f"slev_{key}").view(1, -1), ((T - code * unit).mean(0) / rms).unsqueeze(0))   # the shared value each weight would want, given its loops' codes
+                q, shared, code, size, rms = snap(m.data, [d.data for d in ds], alpha, self.lb, self.lm, self.sized, self.levels, **dl)
+            elif fit:   # least-squares step for the codes in use (x reach), blended half and half with the old one
+                r, u = (T - shared) / rms, code * size
+                if self.per_row:
+                    num, den = (r * u).sum(2), u.pow(2).sum(2)
+                else:
+                    num, den = (r * u).flatten(1).sum(1), u.pow(2).flatten(1).sum(1)
+                new = torch.where(den > 0, num / den.clamp_min(1e-12), alpha)
+                if self.cut:   # suggestion 1: the step at which only `cut` of the leftovers lies beyond the last level
+                    new = torch.quantile(r.abs().flatten(1), 1 - self.cut, dim=1) / self.top_level
+                alpha.copy_(0.5 * alpha + 0.5 * new)
+                q, shared, code, size, rms = snap(m.data, [d.data for d in ds], alpha, self.lb, self.lm, self.sized, self.levels, **dl)
+            if clamp:  # reach clamp: a shadow weight may not drift beyond the last private level (+ half a step)
+                if self.density:
+                    pl = getattr(self, f"plev_{key}")
+                    hi_ = (pl[:, -1] + (pl[:, -1] - pl[:, -2]) / 2).view(-1, 1, 1) * alpha.view(self.passes, -1, 1) * rms
+                    lo_ = (pl[:, 0] - (pl[:, 1] - pl[:, 0]) / 2).view(-1, 1, 1) * alpha.view(self.passes, -1, 1) * rms
+                    for p, d in enumerate(ds):
+                        d.data.copy_(torch.minimum(torch.maximum(T[p], shared + lo_[p]), shared + hi_[p]) - m.data)
+                else:
+                    reach = self.reach_units * alpha.view(self.passes, -1, 1) * rms * (8.0 if self.sized else 1.0)
+                    for p, d in enumerate(ds):
+                        d.data.copy_(torch.minimum(torch.maximum(T[p], shared - reach[p]), shared + reach[p]) - m.data)
+                T = torch.stack([m.data + d.data for d in ds])
+            getattr(self, f"fix_{key}").copy_(q - T)
+            stats["err"] += float((q - T).pow(2).sum())
+            stats["energy"] += float(T.pow(2).sum())
+            if self.density:
+                pl = getattr(self, f"plev_{key}").view(self.passes, 1, 1, -1)
+                stats["edge"] += int(((code.unsqueeze(-1) == pl[..., [0, -1]]).any(-1)).sum())
+            else:
+                top = (self.lm - 1) / 2 if self.levels is None else self.levels[-1]
+                stats["edge"] += int((code.abs() >= top - 1e-6).sum())
+            stats["n"] += code.numel()
+        if self._fast is not None and fit:   # keep the fast path's step table in step with a slow refit
+            self._fast.load_alphas()
+        return stats
+
+    @torch.no_grad()
+    def _wsnap(self, key, m, ds, fit, clamp, stats):
+        """wdensity rounding of one stored matrix: pick each weight's shared group and each loop's value by the smallest
+        total error; on fit, one Lloyd step on the finished weights; then the reach clamp per group."""
+        L = getattr(self, f"wlev_{key}")                                              # (P, S, K), row sizes
+        P, S, K = L.shape
+        T = torch.stack([m.data + d.data for d in ds])                                # (P, R, C)
+        rms = T.mean(0).pow(2).mean(1, keepdim=True).sqrt().clamp_min(1e-12)          # (R, 1)
+        pidx = torch.arange(P, device=T.device).view(P, 1, 1)
+
+        def assign():   # one shared group at a time, so the 10M body's big matrices stay small in GPU memory
+            x = T / rms
+            best = s = code = None
+            for g in range(S):
+                dist, c = (x.unsqueeze(-1) - L[:, g].view(P, 1, 1, K)).abs().min(-1)           # (P, R, C)
+                err = dist.pow(2).sum(0)                                                         # (R, C)
+                if best is None:
+                    best, s, code = err, torch.zeros_like(err, dtype=torch.long), c
+                else:
+                    better = err < best
+                    best, s, code = torch.where(better, err, best), torch.where(better, g, s), torch.where(better, c, code)
+            return x, s, code, (pidx * S + s) * K + code
+
+        x, s, code, flat = assign()
+        if fit:   # Lloyd: every value moves to the average of the finished weights rounded to it (unused values stay)
+            n = P * S * K
+            tot = torch.zeros(n, dtype=x.dtype, device=x.device).index_add_(0, flat.flatten(), x.flatten())
+            cnt = torch.bincount(flat.flatten(), minlength=n).to(x.dtype)
+            L.copy_(torch.where(cnt > 0, tot / cnt.clamp_min(1), L.flatten()).view(P, S, K).sort(-1).values)
+            x, s, code, flat = assign()
+        q = L.flatten()[flat] * rms
+        if clamp:  # a shadow may not drift beyond its group's last value + half a gap
+            lo = L[..., 0] - (L[..., 1] - L[..., 0]) / 2                                  # (P, S)
+            hi = L[..., -1] + (L[..., -1] - L[..., -2]) / 2
+            Tc = torch.minimum(torch.maximum(x, lo[:, s]), hi[:, s]) * rms
+            if self.exact_share:   # exact copies are not held back
+                Tc = torch.where(getattr(self, f"exc_{key}"), T, Tc)
+            for p, d in enumerate(ds):
+                d.data.copy_(Tc[p] - m.data)
+            T = Tc
+        fix = q - T
+        if self.exact_share:   # exact copies (test 4): the slots the training rounding marked are used unrounded
+            fix = torch.where(getattr(self, f"exc_{key}"), torch.zeros_like(fix), fix)
+        getattr(self, f"fix_{key}").copy_(fix)
+        stats["err"] += float(fix.pow(2).sum())
+        stats["energy"] += float(T.pow(2).sum())
+        stats["edge"] += int(((code == 0) | (code == K - 1)).sum())
+        stats["n"] += code.numel()
+
+    def weight(self, g, n, p):
+        if self.mode != "slot":
+            return super().weight(g, n, p)
+        return self.loop_m[f"{g}_{n}"] + self.loop_d[f"{g}_{n}_{p}"] + getattr(self, f"fix_{g}_{n}")[p]   # = the stored weight
+
+    @torch.no_grad()
+    def q4_density_refit(self, init=False):
+        for i in self.slot:
+            for n in NAMES:
+                w = getattr(self.blocks[i], n).weight
+                y = w / w.abs().amax(1, keepdim=True).clamp_min(1e-12)   # each row scaled by its largest weight, as plain 4-bit does
+                lev = getattr(self, f"qlev_{i}_{n}")
+                if init:   # start exactly at plain 4-bit's even levels: (k + 0.5) / 8 of the row's largest weight
+                    half = lev.numel() // 2
+                    lev.copy_((torch.arange(lev.numel(), dtype=lev.dtype, device=lev.device) - half + 0.5) / half)
+                else:
+                    lloyd(lev.view(1, -1), y.unsqueeze(0))
+
+    def before_step(self, idx, step, share):
+        self.rounding = share >= self.round_from
+        if self.mode == "own" and self.bits and self.density:
+            if not self._qlev_ready:
+                self.q4_density_refit(init=True)
+                self._qlev_ready = True
+            elif self.rounding and step % self.density_every == 0 and share < 0.9:
+                self.q4_density_refit()
+            return super().before_step(idx, step, share)
+        if self.mode != "slot":
+            return super().before_step(idx, step, share)
+        self._share = share
+        if self.c.experts:   # picker balance (DeepSeek-V3): each layer's busy experts' bias down, idle ones' up
+            for blk in self.blocks:
+                load = blk.expert_load
+                if load.sum() > 0:
+                    blk.expert_bias += EXPERT_BIAS_STEP * torch.sign(load.mean() - load)
+                    load.zero_()
+        if self.grow:   # round_on_only: copy after rounding, so the copies equal the rounded loops (as rounding all 4)
+            self._grow_to(share, copy=not self.round_on_only)
+        if not self.rounding:   # precise phase: the loops use the shadow weights themselves
+            for key in self.loop_m:
+                getattr(self, f"fix_{key}").zero_()
+            return
+        fit = step > 0 and step % self.every == 0 and share < 0.9   # no refit on the harness's warm-up passes at step 0
+        if self.use_fast:
+            if self._fast is None:
+                self._fast = FastSnap(self)
+            self._fast(fit=fit, clamp=self.clamp)
+        elif self.wdensity:   # speed-ups 1-3: batched, binary search, no statistics while training
+            if self._wfast is None:
+                self._wfast = FastWSnap(self)
+            self._wfast(fit=fit, clamp=self.clamp)
+        else:
+            self.snap_all(fit=fit, clamp=self.clamp)
+        if self.grow and self.round_on_only:
+            self._grow_copy()
+
+    def train(self, mode=True):   # scoring (eval) always sees exactly the stored weights of the current shadows
+        super().train(mode)
+        if not mode and getattr(self, "mode", None) == "slot":
+            self.snap_all(fit=False, clamp=False)
+        return self
+
+    def head(self, h):
+        s = super().head(h)
+        return s if not self.out_cap else self.out_cap * torch.tanh(s.float() / self.out_cap)
+
+    def _grow_starts(self):   # the share of the run at which loops 1-4 switch on
+        g = self.grow
+        return (0.0, g[0], g[1], g[1]) if len(g) == 2 else (0.0, *g)
+
+    def group_lr_factor(self, g, factor):
+        """The schedule factor for one optimiser group: the harness's `factor`, except for a late loop's modifiers
+        (loop_sched): a warm-up over the fade-in from the switch-on, then a cosine down to 0 over the loop's own time."""
+        s0 = g.get("loop_start")
+        if s0 is None or factor == 0:   # factor 0: the harness's untimed warm-up passes
+            return factor
+        if self._share < s0:
+            return 0.0
+        u = (self._share - s0) / (1 - s0)
+        return min(1.0, (self._share - s0) / self.fade_len) * 0.5 * (1 + math.cos(math.pi * u))
+
+    @torch.no_grad()
+    def _grow_to(self, share, copy=True):
+        g = self.grow
+        starts = (g[0], g[1], g[1]) if len(g) == 2 else g   # the share of the run at which loops 2, 3 and 4 switch on
+        on = 1 + sum(share >= s for s in starts)
+        self.loops_on = on
+        self.grow_fade.copy_(torch.tensor([1.0] + [min(1.0, max(0.0, (share - s) / self.fade_len)) for s in starts]))
+        if copy:
+            self._grow_copy()
+
+    @torch.no_grad()
+    def _grow_copy(self):
+        on = self.loops_on
+        for p in range(on, self.passes):   # loops not on yet: copies (2 loops on: loop 3 = loop 1, loop 4 = loop 2)
+            src = p % on if self.grow_copy == "cycle" else on - 1
+            for g in range(self.stored):
+                for n in NAMES:
+                    self.loop_d[f"{g}_{n}_{p}"].copy_(self.loop_d[f"{g}_{n}_{src}"])
+                    lev = getattr(self, f"wlev_{g}_{n}")
+                    lev[p].copy_(lev[src])
+                dst, srcb = self.blocks[1 + p * self.stored + g], self.blocks[1 + src * self.stored + g]
+                for x, y in zip(dst.parameters(), srcb.parameters()):
+                    x.copy_(y)
+                if self.c.experts:   # the picker is a parameter (copied above); its balance bias is a buffer
+                    dst.expert_bias.copy_(srcb.expert_bias)
+
+    def _grow_features(self, idx):   # loopslot.Model.features, skipping loops not on yet and fading new ones in
+        b, t = idx.shape
+        with torch.autocast("cuda", dtype=torch.bfloat16):
+            x = self.tokens(idx)
+            if self.places is not None:
+                x = x + self.places(torch.arange(t, device=idx.device))
+            cos, sin = self.cos[:t].to(x.dtype), self.sin[:t].to(x.dtype)
+            masks = {}   # local layers / sink (24 Nov): one block mask per look-back, built once per pass
+            if self.c.local_window or self.c.attn_sink:
+                masks = {blk.window: arch.block_mask(t, blk.window, idx.device) for blk in self.blocks if blk.window or self.c.attn_sink}
+            for i, blk in enumerate(self.blocks):
+                if i not in self.slot:
+                    x = blk(x, cos, sin, mask=masks.get(blk.window))
+                    continue
+                g, p = self.slot[i]
+                if p >= self.loops_on:
+                    continue
+                if g == 0 and self.c.engram and (p == 0 or self.engram_loops):   # Engram in front of block A
+                    if p == 0:
+                        x = self.engram["1"](x, idx)
+                        xin = x
+                    else:   # later loops: inside the faded part, so it fades in with its loop
+                        xin = self.engram["1"](x, idx)
+                else:
+                    xin = x
+                y = run_block(blk, self.c, xin, cos, sin, {n: self.weight(g, n, p) for n in NAMES}, mask=masks.get(blk.window))
+                x = y if p == 0 else x + self.grow_fade[p].to(x.dtype) * (y - x)
+            return self.norm(x).to(torch.bfloat16)
+
+    def features(self, idx, patch=1):
+        if self.grow and self.mode == "slot":
+            return self._grow_features(idx)
+        if self.mode != "own" or not self.bits or (self.training and not self.rounding):
+            return super().features(idx, patch)   # (scoring always uses the rounded weights)
+        b, t = idx.shape   # Q4: own layers, the 8 middle ones rounded to 2^bits even steps per row
+        with torch.autocast("cuda", dtype=torch.bfloat16):
+            x = self.tokens(idx)
+            cos, sin = self.cos[:t].to(x.dtype), self.sin[:t].to(x.dtype)
+            for i, blk in enumerate(self.blocks):
+                if i in self.slot:
+                    if self.density:   # learned levels per matrix, in row sizes, straight-through
+                        W = {}
+                        for n in NAMES:
+                            w = getattr(blk, n).weight
+                            r = w.detach().abs().amax(1, keepdim=True).clamp_min(1e-12)
+                            qw = nearest_level(w.detach() / r, getattr(self, f"qlev_{i}_{n}")) * r
+                            W[n] = w + (qw - w).detach()
+                        x = run_block(blk, self.c, x, cos, sin, W)
+                    else:
+                        x = run_block(blk, self.c, x, cos, sin, {n: round_rows(getattr(blk, n).weight, 2 ** self.bits) for n in NAMES})
+                else:
+                    x = blk(x, cos, sin)
+            return self.norm(x).to(torch.bfloat16)
+
+    def make_optimizers(self, kind, lr):
+        opts = self._make_optimizers(kind, lr)
+        if self.fast_muon and kind == "muon":   # same groups, rates and decay; batched orthogonalisation
+            muon = opts[0]
+            assert isinstance(muon, torch.optim.Muon)
+            fm = FastMuon([{"params": g["params"], "lr": g["lr"], "weight_decay": g["weight_decay"]} for g in muon.param_groups])
+            for g, old in zip(fm.param_groups, muon.param_groups):
+                g["base_lr"] = old["base_lr"]
+                if old.get("fixed_wd"):
+                    g["fixed_wd"] = True
+                if "loop_start" in old:
+                    g["loop_start"] = old["loop_start"]
+            opts[0] = fm
+        return opts
+
+    def _make_optimizers(self, kind, lr):
+        opts = super().make_optimizers(kind, lr)
+        if (self.d_rate or self.loop_sched) and kind == "muon":   # the differences get their own rate under the same Muon rule
+            muon = opts[0]
+            ds = list(self.loop_d.values())
+            ids = {id(p) for p in ds}
+            muon.param_groups[0]["params"] = [p for p in muon.param_groups[0]["params"] if id(p) not in ids]
+            extra = {} if self.d_wd is None else {"weight_decay": self.d_wd, "fixed_wd": True}
+            rate = self.d_rate or 1.0
+            if not self.loop_sched:
+                muon.add_param_group({"params": ds, "lr": lr * rate, **extra})
+                muon.param_groups[-1]["base_lr"] = lr * rate
+            else:   # one group per loop; loops 2-4 carry the share of the run at which they switch on
+                starts = self._grow_starts()
+                for p in range(self.passes):
+                    g = {"params": [self.loop_d[f"{k}_{p}"] for k in self.loop_m], "lr": lr * rate, **extra}
+                    if p > 0:
+                        g["loop_start"] = starts[p]
+                    muon.add_param_group(g)
+                    muon.param_groups[-1]["base_lr"] = lr * rate
+        return opts
+
+    def probe(self):
+        if self.mode != "slot":
+            return super().probe()
+        s = self.snap_all(fit=False, clamp=False)
+        mats = [[self.weight(g, n, p).detach() for p in range(self.passes)] for g in range(self.stored) for n in NAMES]
+        out = {"likeness": round(sum(loopslot.likeness(m) * m[0].numel() for m in mats) / sum(m[0].numel() for m in mats), 4)}
+        out["rounding_error"] = round(s["err"] / s["energy"], 5)          # of the used weights, share of their energy
+        out["codes_at_end_levels"] = round(s["edge"] / s["n"], 4)
+        out["step_in_row_sizes"] = round(float(torch.cat([getattr(self, f"alpha_{k}").flatten() for k in self.loop_m]).mean()), 4)
+        return out
+
+
+def pack(shared_idx, codes, size_idx, lb, lm, sized):
+    """One whole number per slot (mixed radix): shared digit, then the 4 private digits, then the size."""
+    n = torch.zeros_like(shared_idx)
+    for digit, radix in [(size_idx, 4 if sized else 1)] + [(codes[p], lm) for p in (3, 2, 1, 0)] + [(shared_idx, lb)]:
+        n = n * radix + digit
+    return n
+
+
+
+
+def _ns_batched(G, steps=5, eps=1e-7, coeffs=(3.4445, -4.7750, 2.0315)):
+    """torch.optim._muon._zeropower_via_newtonschulz for a stack (n, rows, cols) of same-shape matrices."""
+    a, b, c = coeffs
+    X = G.bfloat16()
+    tall = G.size(-2) > G.size(-1)
+    if tall:
+        X = X.mT
+    X = X / torch.linalg.vector_norm(X, dim=(-2, -1), keepdim=True).clamp(min=eps)
+    for _ in range(steps):
+        A = X @ X.mT
+        B = torch.baddbmm(A, A, A, beta=b, alpha=c)
+        X = torch.baddbmm(X, B, X, beta=a)
+    return X.mT if tall else X
+
+
+EXPERT_BIAS_STEP = 1e-3   # DeepSeek-V3's bias update speed
+
+
+def _expert_ns(U, kind, E):
+    """Newton-Schulz per expert for a stack U (n, rows, cols) of SwiGLU up (2*ffn, w) or down (w, ffn) matrices:
+    expert e owns rows e*f:(e+1)*f of each up half / columns e*f:(e+1)*f of down. Returns the stack in its original
+    layout and the shape of one expert's matrix (for the update size)."""
+    n, R, Cc = U.shape
+    if kind == "up":
+        f = R // 2 // E
+        X = U.view(n, 2, E, f, Cc).transpose(1, 2).reshape(n * E, 2 * f, Cc)
+        X = _ns_batched(X).float().view(n, E, 2, f, Cc).transpose(1, 2).reshape(n, R, Cc)
+        return X.contiguous(), 2 * f, Cc
+    f = Cc // E
+    X = U.view(n, R, E, f).permute(0, 2, 1, 3).reshape(n * E, R, f)
+    X = _ns_batched(X).float().view(n, E, R, f).permute(0, 2, 1, 3).reshape(n, R, Cc)
+    return X.contiguous(), R, f
+
+
+class FastMuon(torch.optim.Optimizer):
+    def __init__(self, params, lr=1e-3, weight_decay=0.1, momentum=0.95, nesterov=True, adjust_lr_fn="match_rms_adamw"):
+        super().__init__(params, dict(lr=lr, weight_decay=weight_decay, momentum=momentum, nesterov=nesterov, adjust_lr_fn=adjust_lr_fn))
+        self.stacks = {}
+
+    @torch.no_grad()
+    def step(self, closure=None):
+        # One batch per group and shape. (24 Nov: a version batching across groups was slower (1,692 s against
+        # 1,577-1,620 s) and was switched back at the owner's word.)
+        for group in self.param_groups:
+            lr, wd, mom = group["lr"], group["weight_decay"], group["momentum"]
+            shapes = {}
+            for p in group["params"]:
+                if p.grad is not None:
+                    shapes.setdefault((tuple(p.shape), getattr(p, "_experts", None)), []).append(p)
+            for (shape, split), ps in shapes.items():
+                key = tuple(id(p) for p in ps)
+                G = torch.stack([p.grad for p in ps])
+                buf = self.stacks.get(key)
+                if buf is None:
+                    buf = self.stacks[key] = torch.zeros_like(G)
+                    for old in [k for k in self.stacks if k != key and set(k) & set(key)]:   # set changed: carry momentum over
+                        ob = self.stacks.pop(old)
+                        for i, pid in enumerate(key):
+                            if pid in old:
+                                buf[i].copy_(ob[old.index(pid)])
+                buf.lerp_(G, 1 - mom)
+                U = G.lerp_(buf, mom) if group["nesterov"] else buf
+                if split:   # experts (24 Nov): orthogonalise each expert's piece on its own, as an MoE's own matrices
+                    U, A, B = _expert_ns(U, *split)
+                else:
+                    U = _ns_batched(U).to(torch.float32, memory_format=torch.contiguous_format)
+                    A, B = shape
+                adj = lr * (0.2 * math.sqrt(max(A, B)) if group["adjust_lr_fn"] == "match_rms_adamw" else math.sqrt(max(1, A / B)))
+                torch._foreach_mul_(ps, 1 - lr * wd)
+                torch._foreach_add_(ps, list(U.unbind(0)), alpha=-adj)
+
+
+
+
+def _check_wdensity():
+    """CPU check of wdensity against the FAIR bar: the even turned-round slot with its step refit on (the 22 Nov density
+    run's quick check compared against a frozen step, which made it look 4x better than it was)."""
+    torch.set_num_threads(4)
+    kw = dict(vocab=512, rope=True, qknorm=True, swiglu=True, layers=10, modern=False)
+    x = torch.randint(0, 512, (4, 65))
+    errs, models = {}, {}
+    for name, extra in (("even", {}), ("wdensity", {"wdensity": True})):
+        torch.manual_seed(1)
+        mdl = base.make(Model, "1m", device="cpu", mode="slot", shared=4, private=11, start=0.5, every=1, **extra, **kw)
+        with torch.no_grad():
+            torch.manual_seed(2)
+            for dd in mdl.loop_d.values():
+                dd.normal_(0, 0.02)
+            e0 = mdl.snap_all(fit=False, clamp=False)
+            for _ in range(25):
+                mdl.snap_all(fit=True, clamp=False)
+            e1 = mdl.snap_all(fit=False, clamp=False)
+        errs[name] = (e0["err"] / e0["energy"], e1["err"] / e1["energy"])
+        models[name] = mdl
+    print(f"rounding error, start -> after 25 refits: even {errs['even'][0]:.5f} -> {errs['even'][1]:.5f}; "
+          f"wdensity {errs['wdensity'][0]:.5f} -> {errs['wdensity'][1]:.5f}")
+    assert abs(errs["even"][0] - errs["wdensity"][0]) < 1e-6 * max(1.0, errs["even"][0]) + 1e-9   # same start
+    assert errs["wdensity"][1] < errs["even"][1]                                                  # beats the fair bar
+    d = models["wdensity"]
+    v = d.wlev_0_up[0].flatten().sort().values                       # loop 1: all 44 possible weights, row sizes
+    g, mid = v[1:] - v[:-1], (v[1:] + v[:-1]) / 2
+    near, far = float(g[mid.abs() < 0.5].mean()), float(g[mid.abs() > 1.0].mean())
+    print(f"loop 1 possible weights: average gap near zero {near:.3f}, beyond 1 row size {far:.3f} (row sizes)")
+    assert near < far                                                 # packed where the weights crowd
+    opts = d.make_optimizers("muon", 8e-3)
+    first = None
+    for step in range(6):
+        with torch.no_grad():
+            d.before_step(x, step + 1, (step + 1) / 8)
+        loss, _ = d.loss(x[:, :-1], x[:, 1:])
+        loss.backward()
+        for o in opts:
+            o.step()
+            o.zero_grad(set_to_none=True)
+        first = first or loss.item()
+    assert loss.item() < first
+    d.eval()
+    L, rms = d.wlev_1_o, torch.stack([d.loop_m["1_o"] + d.loop_d[f"1_o_{p}"] for p in range(4)]).mean(0).pow(2).mean(1, keepdim=True).sqrt()
+    W = torch.stack([d.weight(1, "o", p) for p in range(4)]).detach()
+    vals = (L.view(4, 1, 1, -1) * rms.view(1, -1, 1, 1))              # every allowed value per loop and row
+    assert float((W.unsqueeze(-1) - vals).abs().min(-1).values.max()) < 1e-5   # scoring uses only allowed values
+    print(f"wdensity trains: loss {first:.3f} -> {loss.item():.3f}; probe {d.probe()}")
+    print("wdensity OK")
+
+
+def _check_wfast(layers=26, stored=6, refits=10, double=False):
+    """FastWSnap = the slow _wsnap path: same values, codes, clamped shadows and fixes after several Lloyd refits.
+    double=True removes float32 summation-order noise (index_add over a stacked batch adds in a different order, which
+    can flip a near-tie code and then drift a little over refits), so any remaining difference would be a logic error."""
+    import time
+    torch.set_num_threads(8)
+    kw = dict(vocab=512, rope=True, qknorm=True, swiglu=True, layers=layers, modern=False)
+    a = dict(mode="slot", shared=4, private=11, start=0.5, every=1, wdensity=True, stored=stored, passes=4)
+    torch.manual_seed(1)
+    slow = base.make(Model, "1m", device="cpu", **a, **kw)
+    with torch.no_grad():
+        torch.manual_seed(2)
+        for dd in slow.loop_d.values():
+            dd.normal_(0, 0.02)
+    fast = base.make(Model, "1m", device="cpu", **a, **kw)
+    if double:
+        slow, fast = slow.double(), fast.double()
+    fast.load_state_dict(slow.state_dict())
+    fw = FastWSnap(fast)
+    t_slow = t_fast = 0.0
+    with torch.no_grad():
+        for _ in range(refits):
+            t0 = time.time(); slow.snap_all(fit=True, clamp=True); t_slow += time.time() - t0
+            t0 = time.time(); fw(fit=True, clamp=True); t_fast += time.time() - t0
+    worst = {}
+    for k in slow.loop_m:
+        for name in (f"wlev_{k}", f"fix_{k}"):
+            worst[name.split("_")[0]] = max(worst.get(name.split("_")[0], 0.0), float((getattr(slow, name) - getattr(fast, name)).abs().max()))
+        for p in range(4):
+            worst["shadow"] = max(worst.get("shadow", 0.0), float((slow.loop_d[f"{k}_{p}"] - fast.loop_d[f"{k}_{p}"]).abs().max()))
+    used = {k: max(float(v.abs().max()) for v in (getattr(slow, f"{k}_{key}") for key in slow.loop_m)) for k in ("wlev", "fix")}
+    print(f"fast vs slow after {refits} refits: largest difference in values {worst['wlev']:.1e} (values up to {used['wlev']:.2f}), "
+          f"in fixes {worst['fix']:.1e}, in shadows {worst['shadow']:.1e}; time per refit {t_slow / refits * 1000:.0f} -> {t_fast / refits * 1000:.0f} ms (CPU)")
+    tol = 1e-9 if double else 1e-2   # float32: near-tie codes may flip; a logic error shows up in double
+    assert worst["wlev"] < tol and worst["fix"] < tol and worst["shadow"] < tol, worst
+    print("wfast OK")
+
+
+if __name__ == "__main__":   # CPU checks for the two speed options
+    import time
+    torch.set_num_threads(4)
+    kw = dict(vocab=512, rope=True, qknorm=True, swiglu=True, layers=10, modern=False)
+    x = torch.randint(0, 512, (4, 65))
+    T411 = dict(mode="slot", shared=4, private=11, start=0.5, every=1)
+    Q4 = dict(mode="own", bits=4)
+    # 1. batched Muon = torch Muon on identical gradients (the optimiser alone; a training comparison would also flip
+    #    rounded codes from tiny differences)
+    for name, a in (("T411", T411), ("Q4", Q4)):
+        torch.manual_seed(1)
+        m0 = base.make(Model, "1m", device="cpu", **a, **kw)
+        torch.manual_seed(1)
+        m1 = base.make(Model, "1m", device="cpu", fast_muon=True, **a, **kw)
+        m1.load_state_dict(m0.state_dict())
+        o0, o1 = m0.make_optimizers("muon", 8e-3), m1.make_optimizers("muon", 8e-3)
+        assert isinstance(o1[0], FastMuon) and not isinstance(o0[0], FastMuon)
+        assert sum(len(g["params"]) for o in o1 for g in o.param_groups) == sum(1 for _ in m1.parameters())
+        g = torch.Generator().manual_seed(5)
+        t_slow = t_fast = 0.0
+        for step in range(3):
+            for p0, p1 in zip(m0.parameters(), m1.parameters()):
+                p0.grad = torch.randn(p0.shape, generator=g) * 0.01
+                p1.grad = p0.grad.clone()
+            t0 = time.time(); o0[0].step(); t_slow += time.time() - t0
+            t0 = time.time(); o1[0].step(); t_fast += time.time() - t0
+        mats = o0[0].param_groups[0]["params"]
+        ids = {id(q) for q in mats}
+        diff = max(float((p0 - p1).detach().abs().max()) for p0, p1 in zip(m0.parameters(), m1.parameters()) if id(p0) in ids)
+        moved = max(float((p0 - q0).detach().abs().max()) for p0, q0 in zip(m0.parameters(), base.make(Model, "1m", device="cpu", **a, **kw).parameters()) if id(p0) in ids)
+        print(f"{name}: batched Muon vs torch Muon on the same gradients: largest difference {diff:.1e} after 3 updates "
+              f"(the updates moved weights by up to {moved:.1e}); optimiser time on CPU {t_slow * 1000:.0f} -> {t_fast * 1000:.0f} ms")
+        assert diff < 0.02 * moved, (name, diff, moved)
+    # 2. late rounding: precise weights before round_from, rounded after; scoring always rounded
+    torch.manual_seed(1)
+    m = base.make(Model, "1m", device="cpu", round_from=0.5, **T411, **kw)
+    with torch.no_grad():
+        for d in m.loop_d.values():
+            d.normal_(0, 0.01)
+        m.before_step(x, 5, 0.2)
+        assert all(float(getattr(m, f"fix_{k}").abs().max()) == 0 for k in m.loop_m)
+        w = m.weight(0, "up", 1)
+        assert torch.equal(w, m.loop_m["0_up"] + m.loop_d["0_up_1"])      # precise
+        m.before_step(x, 6, 0.6)
+        assert any(float(getattr(m, f"fix_{k}").abs().max()) > 0 for k in m.loop_m)   # rounded
+    torch.manual_seed(1)
+    q = base.make(Model, "1m", device="cpu", round_from=0.5, **Q4, **kw)
+    torch.manual_seed(1)
+    plain = base.make(Model, "1m", device="cpu", mode="own", **kw)
+    q.load_state_dict(plain.state_dict(), strict=False)
+    with torch.no_grad():
+        q.train(); plain.train()
+        q.before_step(x, 5, 0.2)
+        assert torch.allclose(q.features(x[:, :-1]).float(), plain.features(x[:, :-1]).float())   # precise while training early
+        q.eval()
+        r = q.features(x[:, :-1]).float()
+        assert not torch.allclose(r, plain.eval().features(x[:, :-1]).float())                   # scoring is rounded
+        q.train()
+        q.before_step(x, 6, 0.6)
+        assert torch.allclose(q.features(x[:, :-1]).float(), r)                                   # rounded from then on
+    # 3. density spacing: levels move to where the values are, which lowers the rounding error, and the runs train
+    torch.manual_seed(1)
+    d = base.make(Model, "1m", device="cpu", mode="slot", shared=4, private=11, start=1.0, every=1, density=True, **kw)
+    assert d.probe()["likeness"] > 0.9999   # identical loops at the start
+    with torch.no_grad():
+        for dd in d.loop_d.values():
+            dd.normal_(0, 0.004)
+        e0 = d.snap_all(fit=False, clamp=False)
+        for _ in range(25):
+            d.snap_all(fit=True, clamp=False)
+        e1 = d.snap_all(fit=False, clamp=False)
+    pl = d.plev_0_up[0]
+    gaps = pl[1:] - pl[:-1]
+    print(f"slot density: rounding error {e0['err'] / e0['energy']:.5f} -> {e1['err'] / e1['energy']:.5f} after 25 refits; "
+          f"loop 1 levels {[round(float(v), 2) for v in pl]} (gap near zero {float(gaps[4:6].mean()):.2f}, at the ends {float(gaps[[0, -1]].mean()):.2f})")
+    assert e1["err"] < e0["err"] and float(gaps[4:6].mean()) < float(gaps[[0, -1]].mean())
+    opts = d.make_optimizers("muon", 8e-3)
+    first = None
+    for step in range(6):
+        with torch.no_grad():
+            d.before_step(x, step + 1, (step + 1) / 8)
+        loss, _ = d.loss(x[:, :-1], x[:, 1:])
+        loss.backward()
+        for o in opts:
+            o.step()
+            o.zero_grad(set_to_none=True)
+        first = first or loss.item()
+    assert loss.item() < first
+    d.eval()
+    st = snap(d.loop_m["1_o"].data, [d.loop_d[f"1_o_{p}"].data for p in range(4)], d.alpha_1_o, d.lb, d.lm, False, None,
+              slev=d.slev_1_o, plev=d.plev_1_o)[0]
+    assert torch.allclose(torch.stack([d.weight(1, "o", p) for p in range(4)]), st, atol=1e-6)   # scoring = stored weights
+    print(f"slot density trains: loss {first:.3f} -> {loss.item():.3f}; probe {d.probe()}")
+    # Q4 with learned levels: 16 levels per matrix, closer near zero after refits, lower error than even 4-bit
+    torch.manual_seed(1)
+    qd = base.make(Model, "1m", device="cpu", mode="own", bits=4, density=True, **kw)
+    with torch.no_grad():
+        qd.before_step(x, 0, 0.0)
+        for _ in range(25):
+            qd.q4_density_refit()
+    w = qd.blocks[3].up.weight
+    r = w.abs().amax(1, keepdim=True)
+    err_even = float((round_rows(w, 16) - w).pow(2).mean())
+    err_dens = float((nearest_level(w / r, qd.qlev_3_up) * r - w).pow(2).mean())
+    lv = qd.qlev_3_up
+    g = lv[1:] - lv[:-1]
+    print(f"Q4 density: rounding error {err_even:.2e} (even) -> {err_dens:.2e} (learned); gap near zero {float(g[7]):.2f}, at the ends {float(g[[0, -1]].mean()):.2f}")
+    assert err_dens <= err_even * 1.0001 and float(g[7]) < float(g[[0, -1]].mean())
+    opts = qd.make_optimizers("muon", 8e-3)
+    first = None
+    for step in range(6):
+        with torch.no_grad():
+            qd.before_step(x, step + 1, (step + 1) / 8)
+        loss, _ = qd.loss(x[:, :-1], x[:, 1:])
+        loss.backward()
+        for o in opts:
+            o.step()
+            o.zero_grad(set_to_none=True)
+        first = first or loss.item()
+    assert loss.item() < first
+    print(f"Q4 density trains: loss {first:.3f} -> {loss.item():.3f}")
+    print("loopslot5 OK")

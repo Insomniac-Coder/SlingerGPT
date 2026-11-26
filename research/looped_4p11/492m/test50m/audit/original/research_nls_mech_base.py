@@ -1,0 +1,145 @@
+"""The model interface every NLS mechanism implements (research/nls/invent/shortlist.md).
+
+A mechanism is a file research/nls/mech/<name>.py with a class `Model(base.Model)`. The harness
+(research/nls/nls_lab.py) only ever calls:
+
+    model.loss(idx, y)              -> (mean loss to train on, per-position loss (b, t) float or None)
+                                       (call self.feats(idx), not self.features(idx): it is compiled in training)
+    model.aux_loss(idx, y, per)     -> extra training loss (tensor) or 0.0
+    model.token_logprobs(idx, mask) -> (n, vocab) float log-probabilities at the n positions where mask (b, t) is True
+    model.before_step(idx, step, share)   once per training batch, before the forward pass (no grad); e.g. memory writes
+    model.probe()                   -> dict of numbers logged at each progress mark (optional)
+    model.table_params()            -> parameter names trained as lookup tables (Adam, 5x rate, no weight decay)
+    model.make_optimizers(kind, lr) -> OPTIONAL: a list of torch optimisers replacing base.optimizers (for mechanisms
+                                       that change the update rule); every group needs "base_lr" (the harness scales
+                                       group["lr"] = group["base_lr"] * schedule each step) and every parameter a group
+
+The base class is the plain model (the recipe or normal practice, by cfg): arch.GPT unchanged. Everything here
+must work on the CPU too, so mechanisms can be checked without the GPU. Run CPU checks with the GPU hidden:
+    CUDA_VISIBLE_DEVICES=-1 python -P research/nls/mech/<name>.py
+(autocast("cuda") is then disabled, so math runs in float32; arch.features still returns bfloat16, which is why
+scores go through self.head(h), which casts on the CPU).
+"""
+import math
+import sys
+from pathlib import Path
+
+import torch
+import torch.nn as nn
+import torch.nn.functional as F
+
+RESEARCH = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(RESEARCH))
+import arch  # noqa: E402
+from fused_ce import fused_linear_ce  # noqa: E402
+
+
+class Model(arch.GPT):
+    compile_ok = True   # False if torch.compile cannot handle the mechanism's features()
+
+    def __init__(self, c, **args):
+        super().__init__(c)
+        self.args = args
+        self.compiled_features = None   # the harness may set a torch.compile'd features() for training
+
+    def feats(self, idx):
+        """features(), compiled while training when the harness compiled it. Use this in loss()."""
+        if self.training and self.compiled_features is not None:
+            return self.compiled_features(idx)
+        return self.features(idx)
+
+    def head(self, h):
+        """Output scores for hidden states h (..., width). On the CPU there is no autocast, so h goes in as float."""
+        with torch.autocast("cuda", dtype=torch.bfloat16):
+            return self.out(h if h.is_cuda else h.float())
+
+    # ---- training ----
+    def loss(self, idx, y):
+        h = self.feats(idx)
+        if self.c.vocab > 8192 and h.is_cuda:   # GPT-2's 50k pieces: the sliced loss, no (positions x vocab) table
+            return fused_linear_ce(h.flatten(0, 1), self.out.weight, y.flatten(), self.out.bias), None
+        per = F.cross_entropy(self.head(h).float().flatten(0, 1), y.flatten(), reduction="none").view_as(y)
+        return per.mean(), per
+
+    def aux_loss(self, idx, y, per):
+        return 0.0
+
+    def before_step(self, idx, step, share):
+        pass
+
+    def probe(self):
+        return {}
+
+    def table_params(self):
+        return {n for n, _ in self.named_parameters() if n.endswith("table.weight")}
+
+    # ---- scoring ----
+    def token_logprobs(self, idx, mask):
+        h = self.features(idx)[mask]
+        out = []
+        for at in range(0, len(h), 2048):   # a 50k vocabulary for every position at once would not fit
+            out.append(F.log_softmax(self.head(h[at:at + 2048]).float(), -1))
+        return torch.cat(out) if out else h.new_zeros(0, self.c.vocab, dtype=torch.float32)
+
+
+def make(cls, size, device="cuda", **kw):
+    """Like arch.build, for any Model class: size preset + overrides, the same feed-forward sizing rules."""
+    known = set(arch.Cfg.__dataclass_fields__)
+    args = {k: v for k, v in kw.items() if k not in known}
+    c = arch.Cfg(**{**arch.CONFIGS[size], **{k: v for k, v in kw.items() if k in known}})
+    if not c.swiglu or c.relu2:
+        c.ffn = 4 * c.width
+    c.ffn = int(c.ffn * c.ffn_scale)
+    return cls(c, **args).to(device)
+
+
+def optimizers(model, kind, lr, weight_decay=0.1):
+    """arch.optimizers' rules, extended to any new parameters: 2-D matrices in the body (blocks, engram, mech*)
+    go to Muon (or AdamW with weight decay), lookup tables to Adam at 5x the rate without weight decay,
+    embeddings to AdamW with weight decay, everything else to AdamW without."""
+    tables = model.table_params()
+    embed, matrices, table, flat = [], [], [], []
+    for n, p in model.named_parameters():
+        if n in tables:
+            table.append(p)
+        elif n in ("tokens.weight", "out.weight", "places.weight"):
+            embed.append(p)
+        elif p.dim() == 2 and not n.startswith(("norm", "out")) and not n.endswith("router.weight"):   # pickers: AdamW
+            matrices.append(p)
+        else:
+            flat.append(p)
+    groups = [{"params": embed, "weight_decay": weight_decay}, {"params": flat, "weight_decay": 0.0}]
+    if table:
+        groups.append({"params": table, "weight_decay": 0.0, "lr": 5 * lr})
+    opts = []
+    if kind == "muon" and matrices:
+        opts.append(torch.optim.Muon(matrices, lr=lr, weight_decay=weight_decay, adjust_lr_fn="match_rms_adamw"))
+    elif matrices:
+        groups.append({"params": matrices, "weight_decay": weight_decay})
+    fused = next(model.parameters()).is_cuda
+    opts.append(torch.optim.AdamW([{"lr": lr, **g} for g in groups if g["params"]], lr=lr, betas=(0.9, 0.95), fused=fused))
+    n_all = sum(1 for _ in model.parameters())
+    assert sum(len(g["params"]) for o in opts for g in o.param_groups) == n_all, "a parameter has no optimiser"
+    for o in opts:
+        for g in o.param_groups:
+            g["base_lr"] = g["lr"]
+    return opts
+
+
+if __name__ == "__main__":   # CPU check: the plain model trains a few steps and scores positions
+    torch.manual_seed(0)
+    m = make(Model, "1m", device="cpu", vocab=4096, rope=True, qknorm=True, swiglu=True, engram=(1,))
+    opts = optimizers(m, "muon", 2e-3)
+    x = torch.randint(0, 4096, (4, 64))
+    first = None
+    for _ in range(5):
+        loss, per = m.loss(x[:, :-1], x[:, 1:])
+        loss.backward()
+        for o in opts:
+            o.step()
+            o.zero_grad(set_to_none=True)
+        first = first or loss.item()
+    lp = m.token_logprobs(x[:, :-1], torch.ones(4, 63, dtype=torch.bool))
+    assert lp.shape == (4 * 63, 4096) and torch.allclose(lp.exp().sum(-1), torch.ones(4 * 63), atol=1e-3)
+    assert loss.item() < first, (first, loss.item())
+    print(f"base OK: loss {first:.3f} -> {loss.item():.3f}, {sum(p.numel() for p in m.parameters()) / 1e6:.2f}M parameters")

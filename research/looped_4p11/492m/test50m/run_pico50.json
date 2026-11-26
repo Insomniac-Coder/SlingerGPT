@@ -1,0 +1,32 @@
+[
+ {
+  "name": "t50_pico50",
+  "size": "1m-bpe4096-1g",
+  "config": {
+   "layers": 13,
+   "width": 512,
+   "heads": 8,
+   "ffn": 1408,
+   "ctx": 1024,
+   "accum": 2,
+   "lr": 0.002,
+   "muon": true,
+   "qknorm": true,
+   "rope": true,
+   "swiglu": true,
+   "rounds": 8000,
+   "mix": {
+    "facts": 0.1
+   },
+   "save": "t50_pico50",
+   "seed": 2,
+   "engram": [
+    1
+   ],
+   "engram_slots": 8647,
+   "engram_hashes": 4,
+   "engram_dim": 64,
+   "fp8": true
+  }
+ }
+]
