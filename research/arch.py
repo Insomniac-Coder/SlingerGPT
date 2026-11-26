@@ -362,6 +362,30 @@ def set_precision(model, kind, fp4_skip_last=2):
     return model
 
 
+def one_gradient_clamp():
+    """Cheaper 8-bit casts for compiled training. torchao clamps every value it casts and casts each output gradient
+    twice. Here each gradient is cast once, with the clamp, and reused; other casts skip the clamp. Dropping the clamp
+    on the gradient casts as well gives NaN gradients, so it stays there. Call before building the model."""
+    import torchao.float8.float8_linear as linear, torchao.float8.float8_training_tensor as tensor
+    if getattr(linear, "_one_gradient_clamp", False):
+        return
+    linear._one_gradient_clamp = True
+    cast, saturate, clamp, last = linear.hp_tensor_to_float8_dynamic, tensor.to_fp8_saturated, [False], [None, None]
+
+    def dynamic(x, dtype, config, *args, **kw):
+        gradient = kw.get("gemm_input_role") is tensor.GemmInputRole.GRAD_OUTPUT
+        if gradient and last[0] is x:
+            out, last[:] = last[1], [None, None]
+            return out
+        clamp[0] = gradient
+        out = cast(x, dtype, config, *args, **kw)
+        if gradient:
+            last[:] = [x, out]
+        return out
+    linear.hp_tensor_to_float8_dynamic = dynamic
+    tensor.to_fp8_saturated = lambda x, dtype: saturate(x, dtype) if clamp[0] else x.to(dtype)
+
+
 def optimizers(model, kind, lr, weight_decay=0.1):
     """AdamW everywhere, or Muon for the block matrices (DeepSeek-V4 / Moonshot practice) with AdamW for the
     embeddings, norms and biases. Engram tables: Adam at 5x the learning rate, no weight decay (Engram paper)."""

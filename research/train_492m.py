@@ -36,6 +36,8 @@ asked to stop; if so GPU 0 saves and all stop together.
 import argparse, contextlib, hashlib, json, math, os, queue, signal, subprocess, sys, threading, time
 from pathlib import Path
 import numpy as np
+os.environ.setdefault("TORCHINDUCTOR_COMPILE_THREADS", "1")   # the compile helper pool is closed by the time the
+                                                              # masked 16K step compiles ("closed pool" crash)
 import torch
 import torch.distributed as dist
 import torch.nn as nn
@@ -386,6 +388,8 @@ def build_model(args, device, plan, vocab, lr):
         cfg = {**cfg, "size": args.size, "engram_slots": 1021, "engram_hashes": 2, "engram_dim": 16}
     cfg["context"] = max(s["window"] for s in plan.segments)
     torch.manual_seed(args.seed)   # DDP also copies GPU 0's weights to the others
+    if args.fp8 and args.compile and args.one_clamp:
+        arch.one_gradient_clamp()
     model = arch.build(device=device, **cfg)
     count = sum(p.numel() for p in model.parameters())
     if args.size == "492m":
@@ -402,6 +406,9 @@ def build_model(args, device, plan, vocab, lr):
 
 def wrap(model, args, device):
     """The compiled body and the loss in one module, under DistributedDataParallel when there are several GPUs."""
+    # Keep the compiled model in one piece: the default splits it at DDP's gradient buckets, and that split crashes
+    # on the document mask at the 16K step.
+    torch._dynamo.config.optimize_ddp = False
     body = torch.compile(model.features) if args.compile else model.features
     net = Loss(model, body, args.fused_ce).to(device)
     if dist.is_initialized():
@@ -835,6 +842,8 @@ def main():
     p.add_argument("--attention", default="cudnn", choices=["cudnn", "flash", "efficient"])
     p.add_argument("--fp8", action=argparse.BooleanOptionalAction, default=True)
     p.add_argument("--compile", action=argparse.BooleanOptionalAction, default=True)
+    p.add_argument("--one-clamp", action=argparse.BooleanOptionalAction, default=True,
+                   help="cheaper 8-bit casts (arch.one_gradient_clamp); --no-one-clamp restores torchao's own")
     p.add_argument("--fused-ce", action=argparse.BooleanOptionalAction, default=True)
     p.add_argument("--doc-mask-all", action="store_true", help="mask attention at document ends in every phase")
     p.add_argument("--bucket-mb", type=int, default=25)

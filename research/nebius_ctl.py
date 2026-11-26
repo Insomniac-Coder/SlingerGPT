@@ -60,9 +60,13 @@ def credentials():
 
 def sdk():
     from nebius.sdk import SDK
+    extra = {}
+    if sys.platform == "win32":   # on Windows the SDK asks for certifi-win32; certifi's own bundle does the job
+        import certifi, grpc
+        extra["tls_credentials"] = grpc.ssl_channel_credentials(Path(certifi.where()).read_bytes())
     return SDK(service_account_private_key_file_name=str(KEY_FILE),
                service_account_public_key_id=os.environ["NEBIUS_KEY_ID"],
-               service_account_id=os.environ["NEBIUS_SERVICE_ACCOUNT_ID"])
+               service_account_id=os.environ["NEBIUS_SERVICE_ACCOUNT_ID"], **extra)
 
 
 async def find(service, project, name):
@@ -250,9 +254,9 @@ async def create_server(s, project, args):
     from nebius.api.nebius.compute.v1 import (
         InstanceServiceClient, CreateInstanceRequest, InstanceSpec, ResourcesSpec, AttachedDiskSpec, ExistingDisk,
         NetworkInterfaceSpec, IPAddress, PublicIPAddress, PreemptibleSpec, SpotPricingPolicySpec, FollowsSpotPriceSpec,
-        DiskServiceClient, CreateDiskRequest, DiskSpec, SourceImageFamily, )
+        DiskServiceClient, CreateDiskRequest, DiskSpec, InstanceRecoveryPolicy)
     from nebius.api.nebius.vpc.v1 import SubnetServiceClient, ListSubnetsRequest
-    from nebius.api.nebius.billing.v1 import PricingPolicyServiceClient, GetByNameRequest
+    from nebius.api.nebius.billing.v1 import PricingPolicyServiceClient
     from nebius.api.nebius.common.v1 import ResourceMetadata
     inst, disks = InstanceServiceClient(s), DiskServiceClient(s)
     if await find(inst, project, NAME):
@@ -291,6 +295,7 @@ async def create_server(s, project, args):
         network_interfaces=[NetworkInterfaceSpec(subnet_id=subnets.items[0].metadata.id, name="eth0",
                                                  ip_address=IPAddress(), public_ip_address=PublicIPAddress())],
         cloud_init_user_data=CLOUD_INIT.format(key=ssh_key()),
+        recovery_policy=InstanceRecoveryPolicy.FAIL,   # the only policy Nebius allows for a spot server
         preemptible=PreemptibleSpec(on_preemption=PreemptibleSpec.PreemptionPolicy.STOP), **pricing)
     op = await inst.create(CreateInstanceRequest(metadata=ResourceMetadata(parent_id=project, name=NAME), spec=spec))
     await op.wait()
