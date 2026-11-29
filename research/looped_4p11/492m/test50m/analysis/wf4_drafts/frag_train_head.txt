@@ -1,0 +1,16 @@
+Three new files, one check script and four small edits. NOT RUN: no Python was allowed in this job. The same steps were rebuilt in node and run on the real text (see cpu_checks), and the Python was read through line by line and passed a pass for closed strings and brackets. Expect small slips at the first CPU check; fix them there, before any GPU time.
+
+Byte-exact drafts of the files are in the scratch folder (a temporary folder: if it has been cleared, copy from this text):
+C:\Users\<user>\AppData\Local\Temp\claude\a2bdb1c11baea2e6\0ecefb2d-5df4-445b-8c34-94fea002f7da\scratchpad\final\pools.py
+C:\Users\<user>\AppData\Local\Temp\claude\a2bdb1c11baea2e6\0ecefb2d-5df4-445b-8c34-94fea002f7da\scratchpad\final\facts2.py
+C:\Users\<user>\AppData\Local\Temp\claude\a2bdb1c11baea2e6\0ecefb2d-5df4-445b-8c34-94fea002f7da\scratchpad\final\check_facts2_cpu.py
+C:\Users\<user>\AppData\Local\Temp\claude\a2bdb1c11baea2e6\0ecefb2d-5df4-445b-8c34-94fea002f7da\scratchpad\final\evals3.py
+
+=====================================================================
+FILE 1 (new): D:/Code_secondary/llm-demo/research/nls/pools.py
+=====================================================================
+The one shared wording file (training pool, test pool, the leak rule, who is asked about, how a prompt starts). Both halves use it, so its full text is given once, in the top-level field leak_check.
+
+=====================================================================
+FILE 2 (new): D:/Code_secondary/llm-demo/research/nls/mech/facts2.py
+=====================================================================

@@ -187,6 +187,26 @@ class FactSource:
             out[r] = np.concatenate(row)[: self.ctx + 1]
         return out
 
+    def sprinkle(self, chunk, per_row):
+        """facts_inline (28 Nov, owner: "fix the training data"): write whole fact documents INTO rows of ordinary text,
+        per_row a row on average, each at a random place inside its own equal slice of the row, instead of giving facts
+        rows of their own. In real text facts sit inside running text; rows made only of facts taught the model to
+        recall a fact only after other fact text (workflow 3, analysis/wf3_summary.md). Same people, facts, sentences."""
+        for r in range(chunk.shape[0]):
+            n = int(per_row) + int(self.rng.random() < per_row % 1)
+            width = chunk.shape[1] // max(n, 1)
+            for k in range(n):
+                if self.cursor == len(self.docs):
+                    self._deal()
+                i, attrs, t, _ = self.docs[self.cursor]
+                self.cursor += 1
+                t = t[:width]   # a document longer than its slice is cut (never seen: documents are about 47 pieces)
+                at = k * width + int(self.rng.integers(0, width - len(t) + 1))
+                chunk[r, at:at + len(t)] = torch.from_numpy(t)
+                if len(t) == len(self.docs[self.cursor - 1][2]):   # whole document inside the row: its facts are seen
+                    self.seen[i, attrs] += 1
+        return chunk
+
     # ---- scoring ----
     def items(self, per_cell=150, seed=5):
         """Test items: (kind, person, attr, prompt, right, candidates). Same items for every run of a test."""

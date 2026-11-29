@@ -1,0 +1,58 @@
+
+=====================================================================
+EDITS: D:/Code_secondary/llm-demo/research/nls/nls_lab.py, function one()
+=====================================================================
+(a) After line 84 (    seed = cfg.get("seed", 0)) add one line:
+    data_seed = cfg.get("data_seed", seed)   # 28 Nov: what is read and in which order; `seed` alone still sets the starting weights
+
+(b) Lines 113-122 (the sources loop, mix_rng, data) become:
+    sources = {}
+    assert not {"facts", "facts2"} <= set(cfg.get("mix", {})), "the old fact rows or the new fact text, not both"
+    assert not (cfg.get("facts_inline") and "facts2" in cfg.get("mix", {})), "facts_inline belongs to the old fact rows"
+    for src, share in cfg.get("mix", {}).items():
+        if src == "facts":
+            import facts
+            sources[src] = (facts.FactSource(tok, ctx, seed=data_seed), share)
+        elif src == "facts2":   # 28 Nov: fact items between the paragraphs of every ordinary row (mech/facts2.py)
+            sources[src] = (mech_module(src).Source(tok, ctx, seed=data_seed, rows=(cfg.get("rounds", 8000) + 4) * batch,   # + the 4 batches before the clock
+                                                    **cfg.get("facts2", {})), share)
+        else:
+            mod = sys.modules.get(src) or mech_module(src)
+            sources[src] = (mod.Source(tok, ctx, seed=data_seed), share)
+    mix_rng = np.random.default_rng(1000 + data_seed)
+    data = lab.Windows(size, "train", batch, ctx, seed=2024 + data_seed)
+
+(c) The start of batch_now() (lines 126-128) becomes; everything from the line
+    if src_name == "facts" and cfg.get("facts_inline"):
+on is unchanged:
+    def batch_now():
+        if "facts2" in sources:   # every row: ordinary text with fact items written between its paragraphs
+            chunk = torch.from_numpy(sources["facts2"][0].rows(batch, data.data)).pin_memory()
+        else:
+            chunk = data.next_cpu()
+        for src_name, (src, share) in sources.items():
+            if src_name == "facts2":
+                continue
+
+(d) In the docstring at the top, after the mix={"facts": 0.1} lines (line 16), add:
+  mix={"facts2": 1}  the new fact text (28 Nov, research/nls/mech/facts2.py): every row is ordinary text with fact items
+                     written between its paragraphs. Options: facts2={"qa": 0.25, "again": 0.3} (both off by default:
+                     each is the owner's choice). Not together with "facts".
+  data_seed=n        what is read and in which order (default: seed). seed alone sets the starting weights
+
+=====================================================================
+PLAN FILES (new, after the owner's decisions): D:/Code_secondary/llm-demo/research/492m/test50m/
+=====================================================================
+run_sink_engram_once_text2_s1.json, _s2, _s3: copies of run_sink_engram_once_s2.json with these keys changed and nothing else:
+    "name" and "save": "t50_sink_engram_once_text2_s1"   (then _s2, _s3)
+    "seed": 1                                            (then 2, 3)
+    "mix": {"facts2": 1}                                 (was {"facts": 0.1})
+run_sink_engram_once_text2qa_s1.json, _s2, _s3: the same, with "name" and "save" "t50_sink_engram_once_text2qa_s1" and one more key:
+    "facts2": {"qa": 0.25}
+(With restating: "facts2": {"again": 0.3}, or {"qa": 0.25, "again": 0.3}; name them _text2again / _text2qaagain. Only the switches the owner said yes to.)
+run_sink_noengram_text2_s1.json, _s2, _s3 (the partner without an Engram): copies of run_D.json with the same changes.
+No "facts_inline" key anywhere. The model keys are untouched, so the size count stays 48,907,100.
+
+=====================================================================
+FILE 3 (new): D:/Code_secondary/llm-demo/work/scratch/tools/check_facts2_cpu.py
+=====================================================================

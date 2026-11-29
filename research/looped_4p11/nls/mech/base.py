@@ -177,7 +177,7 @@ def make(cls, size, device="cuda", **kw):
 
 def optimizers(model, kind, lr, weight_decay=0.1):
     """arch.optimizers' rules, extended to any new parameters: 2-D matrices in the body (blocks, engram, mech*)
-    go to Muon (or AdamW with weight decay), lookup tables to Adam at 5x the rate without weight decay,
+    go to Muon (or AdamW with weight decay), lookup tables to Adam at c.engram_lr (5) times the rate without weight decay,
     embeddings to AdamW with weight decay, everything else to AdamW without."""
     tables = model.table_params()
     embed, matrices, table, flat = [], [], [], []
@@ -192,7 +192,8 @@ def optimizers(model, kind, lr, weight_decay=0.1):
             flat.append(p)
     groups = [{"params": embed, "weight_decay": weight_decay}, {"params": flat, "weight_decay": 0.0}]
     if table:
-        groups.append({"params": table, "weight_decay": 0.0, "lr": 5 * lr})
+        groups.append({"params": table, "weight_decay": weight_decay if model.c.engram_decay else 0.0,   # 27 Nov: decay optional
+                       "lr": model.c.engram_lr * lr})   # 26 Nov: was 5 * lr (default 5)
     opts = []
     if kind == "muon" and matrices:
         opts.append(torch.optim.Muon(matrices, lr=lr, weight_decay=weight_decay, adjust_lr_fn="match_rms_adamw"))

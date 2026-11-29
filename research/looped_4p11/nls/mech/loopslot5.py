@@ -40,6 +40,7 @@ the 22 Nov morning runs.
 
     CUDA_VISIBLE_DEVICES=-1 python -P research/nls/mech/loopslot3.py      CPU checks
 """
+import copy
 import math
 import types
 import weakref
@@ -47,6 +48,7 @@ import sys
 from pathlib import Path
 
 import torch
+from torch import nn
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import base  # noqa: E402
@@ -249,6 +251,24 @@ def _round_group(ms, ds, Ls, rk, P: int, fit: bool, clamp: bool):
     return Ls, M, T, Tc, q, x, lo, hi
 
 
+# 29 Nov (owner, weight-packing-16bit.md): the owner's 16-bit packing in place of 4+11 (pack16=True). One 16-bit slot
+# holds the 4 loops of one weight (owner: "4 loops of one weight"): a 4-bit base from a fixed list of 16, 0.029 up to
+# 0.39, each about 19% bigger than the one before; the base is the one closest to the biggest of the 4 loop weights
+# (owner: "closest", the doc's text); then per loop 1 sign bit and 2 bits "divide the base by 1, 2, 4 or 8", the
+# nearest of those 8 values. No zero. The values are fixed: no refit. 16 x 8^4 = 65,536 codes.
+PACK16_BASES = [0.029 * (0.39 / 0.029) ** (i / 15) for i in range(16)]
+PACK16_TOP = PACK16_BASES[-1]   # 0.39
+
+
+def pack16(T):
+    """T (P, R, C): the precise weights of P loops of each weight. Returns the stored weights (P, R, C)."""
+    bases = torch.tensor(PACK16_BASES, dtype=T.dtype, device=T.device)
+    k = torch.searchsorted((bases[1:] + bases[:-1]) / 2, T.abs().amax(0))   # the base closest to the biggest |w|
+    b, a = bases[k], T.abs()
+    v = torch.where(a >= 0.75 * b, b, torch.where(a >= 0.375 * b, b / 2, torch.where(a >= 0.1875 * b, b / 4, b / 8)))
+    return torch.where(T < 0, -v, v)
+
+
 class FastWSnap:
     """Speed-ups 1-3 for wdensity (23 Nov): the same rounding as Model._wsnap, but every stored matrix with the same
     column count in one batch (as FastSnap), the nearest allowed value by binary search instead of measuring all 11, and
@@ -295,6 +315,10 @@ class FastWSnap:
         mark=False (scoring): the exact copies stay the ones the last training step marked; none are chosen afresh."""
         m = self.m
         P = m.loops_on if (m.round_on_only and m.grow) else m.passes   # loops rounded this step
+        if m.pack16:   # 29 Nov (owner): the owner's packing; on the GPU its w16 buffers are used by the forward pass
+            for k in m.loop_m:
+                m._pack16(k, P, clamp)
+            return not self.ROUND_EAGER and next(iter(m.loop_m.values())).is_cuda
         if not self.ROUND_EAGER and next(iter(m.loop_m.values())).is_cuda:
             self._on_gpu(P, fit, clamp, mark)
             return True
@@ -380,7 +404,9 @@ class Model(loopslot.Model):
 
     def __init__(self, c, mode="own", bits=None, shared=16, private=8, sized=False, start=1.0, every=10, clamp=True,
                  d_rate=None, fast=True, cut=None, per_row=False, levels=None, fast_muon=False, round_from=0.0,
-                 density=False, density_every=1, wdensity=False, grow=None, fade=0.05, d_wd=None, grow_copy="cycle", round_on_only=False, loop_sched=False, out_cap=None, engram_loops=False, exact_share=0.0, **kw):
+                 density=False, density_every=1, wdensity=False, grow=None, fade=0.05, d_wd=None, grow_copy="cycle", round_on_only=False, loop_sched=False, out_cap=None, engram_loops=False, exact_share=0.0, engram_readers=False,
+                 matrix_rate=None, reader_rate=None, reader_wd=None, loop_rates=None, loop_lr="own", loop_wd_scaled=False,
+                 pack16=False, **kw):
         slot = mode == "slot"
         if slot:
             assert shared * private ** 4 * (4 if sized else 1) <= 65536, "does not fit one 16-bit slot"
@@ -391,6 +417,19 @@ class Model(loopslot.Model):
         # (shrink per step = rate x decay). Kept as set even when the harness's `wd` changes every other group.
         self.d_wd = d_wd
         assert d_wd is None or d_rate, "d_wd needs d_rate (the modifiers' own optimiser group)"
+        # 28 Nov (owner, own rates per group): matrix_rate = the main matrices' rate as a multiple of the plan's lr;
+        # reader_rate / reader_wd = the per-loop Engram readers' rate (multiple of lr) and decay, in groups of their own
+        # (default: as before, in the loops' groups at d_rate and d_wd). None everywhere = the earlier behaviour.
+        self.matrix_rate, self.reader_rate, self.reader_wd = matrix_rate, reader_rate, reader_wd
+        assert reader_rate is None or engram_readers, "reader_rate needs engram_readers"
+        # 28 Nov (owner): loop_rates = one multiplier per loop for that loop's own changes (a later loop has less time
+        # to learn), e.g. [1, 1.2, 1.5, 2]. None = every loop at the same rate, as before.
+        self.loop_rates = list(loop_rates) if loop_rates is not None else None
+        assert loop_rates is None or (len(loop_rates) == kw.get("passes", 4) and loop_sched), "loop_rates: one per loop, with loop_sched"
+        # 29 Nov (owner): loop_wd_scaled = each loop's decay is d_wd / its loop_rates multiplier, so the shrink per step
+        # (rate x decay) is the same in every loop: the push makes a late loop learn faster, not shrink faster.
+        self.loop_wd_scaled = bool(loop_wd_scaled)
+        assert not loop_wd_scaled or (loop_rates is not None and d_wd is not None), "loop_wd_scaled needs loop_rates and d_wd"
         self.use_fast, self._fast = fast and not sized, None
         assert levels is None or (len(levels) == private and list(levels) == sorted(levels) and not sized)
         assert (cut is None or 0 < cut < 0.5) and not (per_row and sized) and not (per_row and cut)
@@ -423,17 +462,46 @@ class Model(loopslot.Model):
         # down to 0 at the end, as the normal schedule squeezed into the loop's own time. Loop 1, the base values and
         # everything else keep the normal schedule. (The harness asks group_lr_factor for every group's factor.)
         self.loop_sched, self._share = loop_sched, 0.0
+        # 28 Nov (owner, as UpLoop): loop_lr "continue" = a late loop's own groups (its changes, its Engram reader) learn
+        # at 0 until the loop switches on, then join the main rate where it is (the harness's schedule), no climb of
+        # their own. "own" = the climb and own cosine above. fade 0 (owner, same day): a loop is used fully at once.
+        assert loop_lr in ("own", "continue") and fade >= 0
+        self.loop_lr = loop_lr
         # out_cap (owner, 24 Nov): output scores squashed to at most +-out_cap (cap x tanh(score / cap)), as Gemma 2 and
         # Inkling (30). Applied in head(), so training, scoring and the facts quiz all see the capped scores.
         self.out_cap = out_cap
         # engram_loops (owner, 24 Nov, test 3): the Engram (c.engram = (1,), in front of layer 2 = block A's first loop)
         # also runs in front of block A in every later loop that is on: the same lookup table, read again by each loop.
         self.engram_loops = engram_loops
+        # 26 Nov (owner, tweak 2): engram_loops may also be a number n, the Engram is then read in the first n loops only
+        # (2: loops 1 and 2). True: every loop (4), False: loop 1 only, as before.
+        self.engram_reads = 1 if not engram_loops else (self.passes if engram_loops is True else int(engram_loops))
+        assert 1 <= self.engram_reads <= self.passes
+        # engram_readers (owner, 27 Nov): the Engram's table stays one shared memory, but every loop reads it through a
+        # reader of its own (the two joining matrices k and v and the gate's two scales), and each loop's reader learns
+        # like that loop's own weights: at d_rate x the rate with decay d_wd, on that loop's schedule (loops 2-4 start
+        # when they switch on). Loop 1 keeps the Engram's own reader (moved to loop 1's group); loops 2-4 get copies,
+        # refreshed from the loop before them until they switch on, as the loops' blocks are. The size count goes up
+        # by 3 readers (owner: "allow the size to go up a bit").
+        self.engram_readers = bool(engram_readers)
+        if self.engram_readers:
+            assert c.engram and self.engram_reads == self.passes and loop_sched and d_rate, "readers: every loop, loop_sched, d_rate"
+            e = self.engram["1"]
+            self.eng_read = nn.ModuleList()
+            for _ in range(1, self.passes):
+                r = nn.Module()
+                r.k, r.v, r.qn, r.kn = (copy.deepcopy(m) for m in (e.k, e.v, e.qn, e.kn))
+                self.eng_read.append(r)
         # exact_share (owner, 24 Nov, test 4): this share of each stored matrix's slots (0.0007) is kept as exact copies:
         # each step, the slots whose shadow weights lie furthest beyond their slot's reach skip the reach clamp and are
         # used unrounded (the file would keep them in a separate list). 0: every slot rounded and clamped, as before.
         self.exact_share = exact_share
         assert not exact_share or (wdensity and 0 < exact_share < 0.01)
+        # pack16 (owner, 29 Nov): the stored loop weights use the owner's 16-bit packing (pack16 above) instead of 4+11;
+        # while training, a precise weight may not pass +-0.39, the top of the list (owner: "just cap it"), as 4+11's
+        # reach clamp holds its own. Everything else (shadows, loops, rates) is unchanged; the value tables go unused.
+        self.pack16 = bool(pack16)
+        assert not pack16 or (slot and wdensity and not exact_share), "pack16 replaces the wdensity 4+11 slot"
         # doc_end (24 Nov, the 500M's long-document phase): set to the number of the end-of-document piece, attention
         # stays inside each document (arch.document_mask) in every layer. None: windows are one text, as before.
         self.doc_end = None
@@ -556,6 +624,13 @@ class Model(loopslot.Model):
     def _wsnap(self, key, m, ds, fit, clamp, stats):
         """wdensity rounding of one stored matrix: pick each weight's shared group and each loop's value by the smallest
         total error; on fit, one Lloyd step on the finished weights; then the reach clamp per group."""
+        if self.pack16:   # the owner's packing; "end levels" here = stored at the list's top (0.39) or its smallest (0.029 / 8)
+            T, q = self._pack16(key, len(ds), clamp)
+            stats["err"] += float((q - T).pow(2).sum())
+            stats["energy"] += float(T.pow(2).sum())
+            stats["edge"] += int(((q.abs() >= PACK16_TOP * 0.999) | (q.abs() <= PACK16_BASES[0] / 8 * 1.001)).sum())
+            stats["n"] += q.numel()
+            return
         L = getattr(self, f"wlev_{key}")[:len(ds)]                                    # (P, S, K), row sizes
         P, S, K = L.shape
         T = torch.stack([m.data + d.data for d in ds])                                # (P, R, C)
@@ -602,6 +677,24 @@ class Model(loopslot.Model):
         stats["energy"] += float(T.pow(2).sum())
         stats["edge"] += int(((code == 0) | (code == K - 1)).sum())
         stats["n"] += code.numel()
+
+    @torch.no_grad()
+    def _pack16(self, key, P, clamp):
+        """pack16 for one stored matrix's first P loops: the cap at +-0.39 (clamp), then fix = stored - precise, and the
+        16-bit weights the forward pass uses (w16 = m + d + fix, as weight() adds them). Returns (precise, stored)."""
+        m = self.loop_m[key].data
+        ds = [self.loop_d[f"{key}_{p}"].data for p in range(P)]
+        T = torch.stack([m + d for d in ds])                                            # (P, R, C)
+        if clamp:   # only the precise weights beyond +-0.39 are rewritten; the others keep their difference bit for bit
+            held = T.abs() > PACK16_TOP
+            for p, d in enumerate(ds):
+                d.copy_(torch.where(held[p], T[p].clamp(-PACK16_TOP, PACK16_TOP) - m, d))
+            T = torch.stack([m + d for d in ds])
+        q = pack16(T)
+        fix = q - T
+        getattr(self, f"fix_{key}")[:P].copy_(fix)
+        getattr(self, f"w16_{key}")[:P].copy_(T + fix)
+        return T, q
 
     def weight(self, g, n, p):
         if self.mode != "slot":
@@ -761,15 +854,20 @@ class Model(loopslot.Model):
             return factor
         if self._share < s0:
             return 0.0
+        if self.loop_lr == "continue":
+            return factor
         u = (self._share - s0) / (1 - s0)
-        return min(1.0, (self._share - s0) / self.fade_len) * 0.5 * (1 + math.cos(math.pi * u))
+        return self._ramp(self._share - s0) * 0.5 * (1 + math.cos(math.pi * u))
+
+    def _ramp(self, d):   # 0 -> 1 over the fade-in, d = share of the run since the switch-on; fade 0: 1 at once
+        return (1.0 if d >= 0 else 0.0) if not self.fade_len else min(1.0, max(0.0, d / self.fade_len))
 
     @torch.no_grad()
     def _grow_to(self, share, copy=True):
         g = self.grow
         starts = (g[0], g[1], g[1]) if len(g) == 2 else g   # the share of the run at which loops 2, 3 and 4 switch on
         self.loops_on = 1 + sum(share >= s for s in starts)
-        fade = [1.0] + [min(1.0, max(0.0, (share - s) / self.fade_len)) for s in starts]
+        fade = [1.0] + [self._ramp(share - s) for s in starts]
         for p, f in enumerate(fade):   # filled number by number: a copy from the processor's memory waits for the GPU
             self.grow_fade[p].fill_(f)
         if copy:
@@ -792,8 +890,34 @@ class Model(loopslot.Model):
                 if self.c.experts:   # the picker is a parameter (copied above); its balance bias is a buffer
                     new.append(a.expert_bias)
                     old.append(b.expert_bias)
+            if self.engram_readers:   # 27 Nov: a loop not on yet reads the Engram through a copy of its source loop's reader
+                new += self._reader(p).parameters()
+                old += self._reader(src).parameters()
         if new:   # one call for all of them (they are read from loops that are on, so their order does not matter)
             torch._foreach_copy_(new, old)
+
+    def _reader(self, p):
+        """Loop p's Engram reader (27 Nov): loop 1 (p = 0) uses the Engram's own k, v, qn, kn; loops 2-4 their copies."""
+        e = self.engram["1"]
+        if p == 0:
+            r = nn.Module()   # a view of the Engram's own reader, in the same order as the copies
+            r.k, r.v, r.qn, r.kn = e.k, e.v, e.qn, e.kn
+            return r
+        return self.eng_read[p - 1]
+
+    def _engram_read(self, x, idx, p):
+        """The Engram in front of block A in loop p: arch.Engram.forward with loop p's reader (the table and the short
+        convolution are shared by all loops)."""
+        e = self.engram["1"]
+        if not self.engram_readers or p == 0:
+            return e(x, idx)
+        r = self.eng_read[p - 1]
+        rows = e.table(e.rows(idx)).flatten(2)
+        k, v = r.k(rows), r.v(rows)
+        gate = torch.sigmoid((r.qn(x) * r.kn(k)).sum(-1, keepdim=True) / math.sqrt(x.shape[-1]))
+        out = gate * v
+        out = out + e.conv(out.transpose(1, 2))[..., : x.shape[1]].transpose(1, 2)
+        return x + out
 
     def _grow_features(self, idx):   # loopslot.Model.features, skipping loops not on yet and fading new ones in
         b, t = idx.shape
@@ -810,12 +934,12 @@ class Model(loopslot.Model):
                 g, p = self.slot[i]
                 if p >= self.loops_on:
                     continue
-                if g == 0 and self.c.engram and (p == 0 or self.engram_loops):   # Engram in front of block A
+                if g == 0 and self.c.engram and p < self.engram_reads:   # Engram in front of block A (26 Nov: first n loops)
                     if p == 0:
-                        x = self.engram["1"](x, idx)
+                        x = self._engram_read(x, idx, 0)
                         xin = x
                     else:   # later loops: inside the faded part, so it fades in with its loop
-                        xin = self.engram["1"](x, idx)
+                        xin = self._engram_read(x, idx, p)   # 27 Nov: with loop p's own reader if engram_readers
                 else:
                     xin = x
                 y = run_block(blk, self.c, xin, cos, sin, {n: self.weight(g, n, p) for n in NAMES}, mask=masks.get(blk.window))
@@ -874,6 +998,8 @@ class Model(loopslot.Model):
 
     def _make_optimizers(self, kind, lr):
         opts = super().make_optimizers(kind, lr)
+        if self.matrix_rate is not None and kind == "muon":   # 28 Nov: the main matrices at their own multiple of the rate
+            opts[0].param_groups[0]["lr"] = opts[0].param_groups[0]["base_lr"] = lr * self.matrix_rate
         if (self.d_rate or self.loop_sched) and kind == "muon":   # the differences get their own rate under the same Muon rule
             muon = opts[0]
             ds = list(self.loop_d.values())
@@ -886,12 +1012,51 @@ class Model(loopslot.Model):
                 muon.param_groups[-1]["base_lr"] = lr * rate
             else:   # one group per loop; loops 2-4 carry the share of the run at which they switch on
                 starts = self._grow_starts()
+                # 27 Nov (engram_readers): each loop's Engram reader learns with that loop: its k and v in the loop's
+                # Muon group, its two gate scales in an AdamW group of its own at the same rate and schedule (no decay)
+                mats = [[self._reader(p).k.weight, self._reader(p).v.weight] for p in range(self.passes)] if self.engram_readers else None
+                if mats:
+                    mid = {id(q) for m in mats for q in m}
+                    muon.param_groups[0]["params"] = [q for q in muon.param_groups[0]["params"] if id(q) not in mid]
+                own_readers = mats is not None and self.reader_rate is not None   # 28 Nov: readers in groups of their own
                 for p in range(self.passes):
-                    g = {"params": [self.loop_d[f"{k}_{p}"] for k in self.loop_m], "lr": lr * rate, **extra}
+                    lp = lr * rate * (self.loop_rates[p] if self.loop_rates else 1.0)   # 28 Nov: loop p's own multiplier
+                    g = {"params": [self.loop_d[f"{k}_{p}"] for k in self.loop_m] + (mats[p] if mats and not own_readers else []), "lr": lp, **extra}
+                    if self.loop_wd_scaled:   # 29 Nov: the same shrink per step in every loop
+                        g["weight_decay"] = self.d_wd / self.loop_rates[p]
                     if p > 0:
                         g["loop_start"] = starts[p]
                     muon.add_param_group(g)
-                    muon.param_groups[-1]["base_lr"] = lr * rate
+                    muon.param_groups[-1]["base_lr"] = lp
+                    if own_readers:   # loop p's reader: its own rate and decay, on loop p's schedule
+                        rg = {"params": mats[p], "lr": lr * self.reader_rate, "fixed_wd": True,
+                              "weight_decay": self.reader_wd if self.reader_wd is not None else extra.get("weight_decay", 0.0)}
+                        if p > 0:
+                            rg["loop_start"] = starts[p]
+                        muon.add_param_group(rg)
+                        muon.param_groups[-1]["base_lr"] = lr * self.reader_rate
+                if mats:
+                    adam = opts[-1]
+                    # the shared table learns like the loops too (owner, 27 Nov: "loop matched"): its rate is the plan's
+                    # engram_lr x the rate (2 -> 0.022) and its decay the loops' d_wd (0.075), kept by fixed_wd
+                    tid = {id(q) for n, q in self.named_parameters() if n in self.table_params()}
+                    # 28 Nov (owner): "engram_decay": false now means no decay on the table here too (as in Pico);
+                    # with it true (every earlier loop-matched plan) the table keeps the loops' d_wd as before
+                    for g in adam.param_groups:
+                        if any(id(q) in tid for q in g["params"]):
+                            keep = (self.d_wd if self.d_wd is not None else g["weight_decay"]) if self.c.engram_decay else 0.0
+                            g["weight_decay"], g["fixed_wd"] = keep, True
+                    norms = [[self._reader(p).qn.weight, self._reader(p).kn.weight] for p in range(self.passes)]
+                    nid = {id(q) for m in norms for q in m}
+                    for g in adam.param_groups:
+                        g["params"] = [q for q in g["params"] if id(q) not in nid]
+                    nrate = self.reader_rate if self.reader_rate is not None else rate   # 28 Nov: the readers' own rate
+                    for p in range(self.passes):
+                        g = {"params": norms[p], "lr": lr * nrate, "weight_decay": 0.0}
+                        if p > 0:
+                            g["loop_start"] = starts[p]
+                        adam.add_param_group(g)
+                        adam.param_groups[-1]["base_lr"] = lr * nrate
         return opts
 
     def probe(self):

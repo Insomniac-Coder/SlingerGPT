@@ -1,0 +1,70 @@
+[
+ {
+  "name": "t50_sink512_engram_share98",
+  "size": "1m-bpe4096-1g",
+  "config": {
+   "layers": 26,
+   "width": 384,
+   "heads": 6,
+   "ffn": 1024,
+   "kv_heads": 3,
+   "attn_gate": true,
+   "ctx": 1024,
+   "accum": 4,
+   "lr": 0.011,
+   "muon": true,
+   "qknorm": true,
+   "rope": true,
+   "swiglu": true,
+   "rounds": 8000,
+   "mix": {
+    "facts": 0.1
+   },
+   "mech": "loopslot5",
+   "args": {
+    "mode": "slot",
+    "shared": 4,
+    "private": 11,
+    "start": 0.5,
+    "every": 1,
+    "stored": 6,
+    "passes": 4,
+    "wdensity": true,
+    "fast_muon": true,
+    "grow": [
+     0.25,
+     0.5,
+     0.75
+    ],
+    "fade": 0.05,
+    "grow_copy": "last",
+    "round_on_only": true,
+    "loop_sched": true,
+    "d_rate": 2.0,
+    "d_wd": 0.075,
+    "out_cap": 30.0,
+    "engram_loops": true
+   },
+   "save": "t50_sink512_engram_share98",
+   "seed": 1,
+   "wd": 0.15,
+   "experts": 16,
+   "expert_k": 4,
+   "local_window": 512,
+   "global_layers": [
+    6,
+    12,
+    18,
+    24,
+    25
+   ],
+   "attn_sink": true,
+   "engram": [
+    1
+   ],
+   "engram_slots": 8599,
+   "engram_hashes": 4,
+   "engram_dim": 64
+  }
+ }
+]

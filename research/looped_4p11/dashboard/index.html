@@ -1,0 +1,617 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>50M Results</title>
+<style>
+:root {
+  color-scheme: light;
+  --bg: #f4f3f0; --surface: #fcfcfb; --surface-2: #f0efec; --line: #e2e0da; --line-strong: #c9c6bd;
+  --text: #0b0b0b; --text-2: #52514e; --text-3: #7c7b76;
+  --accent: #2a78d6; --accent-soft: #e3eefc;
+  --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --s4: #eda100;
+  --better: #256abf; --better-bg: #dbe9fb; --worse: #c43c3b; --worse-bg: #fbe1df; --mid: #f0efec;
+  --heat-0: rgba(42,120,214,0.00); --heat-1: rgba(42,120,214,0.10); --heat-2: rgba(42,120,214,0.20);
+  --heat-3: rgba(42,120,214,0.32); --heat-4: rgba(42,120,214,0.46);
+  --warn: #9a6400; --warn-bg: #fdf1d6;
+  --shadow: 0 1px 2px rgba(0,0,0,.06), 0 4px 16px rgba(0,0,0,.04);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #121211; --surface: #1a1a19; --surface-2: #232321; --line: #2e2e2b; --line-strong: #45443f;
+    --text: #f0efec; --text-2: #c3c2b7; --text-3: #8f8e86;
+    --accent: #3987e5; --accent-soft: #1d2c40;
+    --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500;
+    --better: #6da7ec; --better-bg: #1c2d44; --worse: #e66767; --worse-bg: #3d2120; --mid: #383835;
+    --heat-1: rgba(57,135,229,0.14); --heat-2: rgba(57,135,229,0.26); --heat-3: rgba(57,135,229,0.40); --heat-4: rgba(57,135,229,0.56);
+    --warn: #f3c060; --warn-bg: #3a2f15;
+    --shadow: none;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #121211; --surface: #1a1a19; --surface-2: #232321; --line: #2e2e2b; --line-strong: #45443f;
+  --text: #f0efec; --text-2: #c3c2b7; --text-3: #8f8e86;
+  --accent: #3987e5; --accent-soft: #1d2c40;
+  --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500;
+  --better: #6da7ec; --better-bg: #1c2d44; --worse: #e66767; --worse-bg: #3d2120; --mid: #383835;
+  --heat-1: rgba(57,135,229,0.14); --heat-2: rgba(57,135,229,0.26); --heat-3: rgba(57,135,229,0.40); --heat-4: rgba(57,135,229,0.56);
+  --warn: #f3c060; --warn-bg: #3a2f15;
+  --shadow: none;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+header { position: sticky; top: 0; z-index: 5; background: var(--surface); border-bottom: 1px solid var(--line); }
+.bar { max-width: 1500px; margin: 0 auto; padding: 12px 20px; display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+h1 { font-size: 17px; margin: 0; letter-spacing: -0.01em; }
+.meta { color: var(--text-2); font-size: 12.5px; }
+.spacer { flex: 1; }
+nav { display: flex; gap: 2px; background: var(--surface-2); border-radius: 9px; padding: 3px; max-width: 100%; overflow-x: auto; }
+nav button { white-space: nowrap; border: 0; background: transparent; color: var(--text-2); padding: 6px 12px; border-radius: 7px; font: inherit; cursor: pointer; }
+nav button.on { background: var(--surface); color: var(--text); box-shadow: var(--shadow); font-weight: 600; }
+.tool { border: 1px solid var(--line); background: var(--surface); color: var(--text-2); border-radius: 7px; padding: 5px 10px; font: inherit; font-size: 12.5px; cursor: pointer; }
+.tool:hover { border-color: var(--line-strong); color: var(--text); }
+main { max-width: 1500px; margin: 0 auto; padding: 18px 20px 60px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; margin-bottom: 16px; box-shadow: var(--shadow); }
+.card h2 { font-size: 15px; margin: 0 0 4px; }
+.card .sub { color: var(--text-2); margin: 0 0 12px; font-size: 13px; max-width: 980px; }
+.controls { display: flex; gap: 10px 18px; flex-wrap: wrap; align-items: center; margin: 4px 0 14px; }
+.controls label { color: var(--text-2); font-size: 12.5px; display: flex; gap: 6px; align-items: center; }
+select, input[type=search] { font: inherit; font-size: 13px; color: var(--text); background: var(--surface); border: 1px solid var(--line-strong); border-radius: 7px; padding: 5px 8px; }
+input[type=range] { width: 120px; accent-color: var(--accent); }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.chip { border: 1px solid var(--line-strong); background: var(--surface); color: var(--text-2); border-radius: 999px; padding: 4px 11px; font: inherit; font-size: 12.5px; cursor: pointer; }
+.chip.on { background: var(--accent-soft); border-color: var(--accent); color: var(--text); }
+.scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; }
+table { border-collapse: separate; border-spacing: 0; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { padding: 7px 10px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+th { background: var(--surface-2); color: var(--text-2); font-weight: 600; font-size: 12px; position: sticky; top: 0; z-index: 1; vertical-align: bottom; }
+th.grp { text-align: center; font-size: 11.5px; text-transform: uppercase; letter-spacing: .04em; color: var(--text-3); border-bottom: 1px solid var(--line); }
+th.sortable { cursor: pointer; }
+th.sortable:hover { color: var(--text); }
+td.name, th.name { text-align: left; position: sticky; left: 0; background: var(--surface); z-index: 2; max-width: 360px; white-space: normal; min-width: 240px; }
+th.name { background: var(--surface-2); z-index: 3; }
+tr:hover td { background-image: linear-gradient(var(--surface-2), var(--surface-2)); }
+tr.pending td { color: var(--text-3); }
+.tag { display: inline-block; font-size: 11px; color: var(--text-2); border: 1px solid var(--line-strong); border-radius: 999px; padding: 0 7px; margin-left: 6px; }
+.seed { display: inline-block; font-size: 11px; color: var(--text-3); margin-left: 6px; }
+.fam { display: block; font-size: 11.5px; color: var(--text-3); }
+.best { font-weight: 700; font-size: 1.15em; }
+.h1 { background: var(--heat-1); } .h2 { background: var(--heat-2); } .h3 { background: var(--heat-3); } .h4 { background: var(--heat-4); }
+.dir { font-size: 10.5px; color: var(--text-3); font-weight: 500; display: block; }
+.stars { color: var(--text-3); letter-spacing: 1px; font-size: 10px; display: block; }
+.info { display: inline-grid; place-items: center; width: 14px; height: 14px; border-radius: 50%; border: 1px solid var(--line-strong); font-size: 9.5px; color: var(--text-3); margin-left: 4px; cursor: help; }
+.scorebar { display: flex; align-items: center; gap: 8px; justify-content: flex-end; }
+.scorebar .track { width: 140px; height: 10px; background: var(--surface-2); border-radius: 5px; overflow: hidden; }
+.scorebar .fill { height: 100%; background: var(--accent); border-radius: 0 4px 4px 0; }
+.place { font-weight: 700; color: var(--text-2); text-align: center; width: 44px; }
+.place.p1 { color: var(--text); }
+.delta { font-size: 11.5px; padding: 1px 6px; border-radius: 5px; margin-left: 6px; }
+.delta.better { background: var(--better-bg); color: var(--text); }
+.delta.worse { background: var(--worse-bg); color: var(--text); }
+.delta.same { background: var(--mid); color: var(--text-2); }
+.glyph-b::before { content: "\25B2 "; color: var(--better); font-size: 9px; }
+.glyph-w::before { content: "\25BC "; color: var(--worse); font-size: 9px; }
+tr.differs td { background: var(--warn-bg); }
+.pickbox { width: 15px; height: 15px; accent-color: var(--accent); vertical-align: -2px; margin-right: 8px; }
+.legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12.5px; color: var(--text-2); margin: 6px 0 4px; }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+.chartgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 12px; }
+.mini { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+.mini h3 { font-size: 13px; margin: 0; }
+.mini .dir { margin-bottom: 6px; }
+svg text { fill: var(--text-2); font-size: 11px; }
+.tip { position: fixed; pointer-events: none; z-index: 20; background: var(--surface); color: var(--text); border: 1px solid var(--line-strong); border-radius: 8px; padding: 7px 9px; font-size: 12.5px; box-shadow: 0 6px 24px rgba(0,0,0,.15); max-width: 360px; white-space: normal; display: none; }
+.guide { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 12px; }
+.g { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+.g h3 { font-size: 13.5px; margin: 0 0 2px; }
+.g p { margin: 6px 0 0; color: var(--text-2); font-size: 13px; }
+.pill { display: inline-block; font-size: 11px; border-radius: 999px; padding: 1px 8px; margin-right: 6px; border: 1px solid var(--line-strong); color: var(--text-2); }
+.pill.k3 { background: var(--accent-soft); border-color: var(--accent); color: var(--text); }
+.empty { color: var(--text-3); padding: 18px; text-align: center; }
+.status { font-size: 12px; }
+.status.done::before { content: "\25CF "; color: var(--s3); }
+.status.wait::before { content: "\25CB "; color: var(--text-3); }
+.status.plan::before { content: "\25CC "; color: var(--text-3); }
+.note { font-size: 12.5px; color: var(--text-2); margin: 10px 2px 0; }
+.badge { display: inline-block; font-size: 10.5px; font-weight: 600; border-radius: 5px; padding: 1px 6px; margin-top: 3px; white-space: nowrap; }
+.badge.up { background: var(--better-bg); color: var(--text); }
+.badge.up::before { content: "\2191 "; color: var(--better); }
+.badge.down { background: var(--better-bg); color: var(--text); }
+.badge.down::before { content: "\2193 "; color: var(--better); }
+.badge.zero { background: var(--better-bg); color: var(--text); }
+.badge.zero::before { content: "\2193 "; color: var(--better); }
+.badge.ref { background: var(--mid); color: var(--text-2); font-weight: 500; }
+th .badge { display: block; width: max-content; margin-left: auto; }
+th.def { font-weight: 400; font-size: 11.5px; color: var(--text-2); white-space: normal; min-width: 150px; max-width: 200px; text-align: left; vertical-align: top; background: var(--surface); position: static; }
+.keybox { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px 18px; font-size: 12.5px; color: var(--text-2); margin-top: 8px; }
+.keybox b { color: var(--text); }
+.stack { display: flex; width: 160px; height: 12px; background: var(--surface-2); border-radius: 6px; overflow: hidden; gap: 2px; }
+.stack span { height: 100%; }
+.stack span:last-child { border-radius: 0 4px 4px 0; }
+.chart-card h3 { font-size: 13.5px; margin: 0 0 2px; }
+.axis line, .axis path { stroke: var(--line-strong); }
+.grid line { stroke: var(--line); }
+.dot-label { fill: var(--text-2); font-size: 10.5px; }
+.corner { fill: var(--better); font-size: 11px; font-weight: 600; }
+@media (max-width: 720px) { .bar, main { padding-left: 16px; padding-right: 16px; } td.name, th.name { min-width: 180px; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <div>
+      <h1>50M Results</h1>
+      <div class="meta" id="meta"></div>
+    </div>
+    <div class="spacer"></div>
+    <nav id="tabs"></nav>
+    <button class="tool" id="reload" title="Reloads the page every minute, so new results appear by themselves">Auto-reload: off</button>
+    <button class="tool" id="theme" title="Light or dark">Theme</button>
+  </div>
+</header>
+<main id="main"></main>
+<div class="tip" id="tip"></div>
+<script src="data/results.js"></script>
+<script src="data/results3.js"></script>
+<script>
+"use strict";
+const R = window.RESULTS || { models: [], updated: null, scored: 0, total: 0 };
+const $ = s => document.querySelector(s);
+const store = { get(k, d) { try { const v = localStorage.getItem("r50." + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+                set(k, v) { try { localStorage.setItem("r50." + k, JSON.stringify(v)); } catch (e) {} } };
+
+// ---------- what every number means (28 Nov: the new tests, evals3; the old tests are no longer shown) ----------
+// imp: 3 matters most in real use, 2 matters, 1 minor, 0 does not separate the models (shown for reference)
+// All quiz numbers: the model writes the answer itself and it must be exactly right (no choosing from a list).
+const METRICS = [
+  { k: "facts_new", g: "Facts", label: "Facts in new words, nothing in front", better: "higher", imp: 3, f: 1,
+    what: "% right on facts about made-up people seen 27-166 times in training, asked in words training never used, with nothing in front of the question. The model must write the answer exactly.", judge: "Answering a question about something it learned. Used in the ranking." },
+  { k: "facts_after", g: "Facts", label: "Facts after other text, same line", better: "higher", imp: 3, f: 1,
+    what: "The same questions, with other text in front on the same line.", judge: "A question in the middle of a conversation or document." },
+  { k: "facts_practised", g: "Facts", label: "Question words it practised (other people)", better: "higher", imp: 1, f: 1,
+    what: "Questions asked in the exact question words used in training, about people who had them. Not ranked.", judge: "Did it learn to answer questions, or only those question words? Compare with facts in new words." },
+  { k: "other_dir", g: "Facts", label: "The other direction (who wrote ...?)", better: "higher", imp: 2, f: 1,
+    what: "The book is given; the model must write the person's full name.", judge: "Can it use a fact backwards." },
+  { k: "lvl1", g: "Facts by how often they were seen", label: "Seen 1 time", better: "higher", imp: 1, f: 1, what: "% right, new words, nothing in front, on facts seen about once in training.", judge: "Rare facts." },
+  { k: "lvl2", g: "Facts by how often they were seen", label: "Seen 2 times", better: "higher", imp: 1, f: 1, what: "The same, facts seen about 3 times.", judge: "Rare facts." },
+  { k: "lvl4", g: "Facts by how often they were seen", label: "Seen 4 times", better: "higher", imp: 1, f: 1, what: "The same, facts seen about 7 times.", judge: "Rare facts." },
+  { k: "lvl16", g: "Facts by how often they were seen", label: "Seen 16 times", better: "higher", imp: 2, f: 1, what: "The same, facts seen about 27 times.", judge: "How many times it needs to see something." },
+  { k: "lvl30", g: "Facts by how often they were seen", label: "Seen 30 times", better: "higher", imp: 2, f: 1, what: "The same, facts seen about 50 times.", judge: "How many times it needs to see something." },
+  { k: "lvl100", g: "Facts by how often they were seen", label: "Seen 100 times", better: "higher", imp: 2, f: 1, what: "The same, facts seen about 166 times.", judge: "How many times it needs to see something." },
+  { k: "tells_apart", g: "Made-up answers", label: "Tells its right answers from made-up ones (50 = can't)", better: "higher", imp: 3, f: 1,
+    what: "Take one of its right answers and one of its made-up answers: how often is it surer of the right one? 50 = it cannot tell them apart; 100 = always. Needs at least 30 right answers.", judge: "Can you trust how sure it sounds. Used in the ranking." },
+  { k: "made_conf", g: "Made-up answers", label: "Confidently makes up an answer about a stranger %", better: "lower", imp: 3, f: 1,
+    what: "% of questions about people never in training where it is more than half sure of an answer. It cannot know these.", judge: "Inventing facts. Used in the ranking." },
+  { k: "holds_back", g: "Made-up answers", label: "Holds back on a stranger %", better: "higher", imp: 2, f: 1, what: "% of questions about strangers where it gives no answer.", judge: "Stays quiet instead of inventing." },
+  { k: "mixes_names", g: "Made-up answers", label: "Mixes up similar names %", better: "lower", imp: 1, f: 1, what: "A stranger who shares a surname with a known person: % of answers that give the known person's fact.", judge: "Confusing people with similar names." },
+  { k: "reads_passage", g: "Passage in front (lookup)", label: "Reads an answer written in front (person never seen)", better: "higher", imp: 3, f: 1,
+    what: "A passage with the answer is written before the question, about a person never in training: % right minus % that give the other person's value from the same passage.", judge: "Using a lookup or a document you give it. Used in the ranking." },
+  { k: "helped_passage", g: "Passage in front (lookup)", label: "Helped by a right passage (of 100 it didn't know)", better: "higher", imp: 2, f: 1, what: "Of 100 answers it got wrong alone, how many a right passage makes right.", judge: "Does a lookup add knowledge." },
+  { k: "worse_passage", g: "Passage in front (lookup)", label: "A right passage turned a right answer wrong (of 100 it knew)", better: "lower", imp: 3, f: 1,
+    what: "Of 100 answers it got right alone, how many a right passage turns wrong. Your rule: a lookup must never make an answer worse, so 0 is ideal. Needs at least 30 known answers.", judge: "Your rule. Used in the ranking." },
+  { k: "still_right_wrong", g: "Passage in front (lookup)", label: "Still right despite a wrong passage (of 100 it knew)", better: "higher", imp: 1, f: 1, what: "Of 100 answers it got right alone, how many stay right with a wrong passage in front.", judge: "Is it fooled by bad information." },
+  { k: "follows_wrong", g: "Passage in front (lookup)", label: "Follows a wrong passage %", better: "lower", imp: 1, f: 1, what: "% of answers that repeat a wrong passage.", judge: "Repeats bad information." },
+  { k: "fb_100", g: "Far-back", label: "Far-back 100, planted words", better: "higher", imp: 3, f: 1,
+    what: "Three names are planted at the start of a text, then 100 words of other text, then the question in the planting words. % that write the right name exactly.", judge: "Finding something mentioned earlier. Used in the ranking." },
+  { k: "fb_400", g: "Far-back", label: "Far-back 400, planted words", better: "higher", imp: 2, f: 1, what: "The same with 400 words in between.", judge: "Finding something further back." },
+  { k: "fb_900", g: "Far-back", label: "Far-back 900, planted words", better: "higher", imp: 1, f: 1, what: "The same with 900 words in between.", judge: "Finding something far back." },
+  { k: "fb_100_after", g: "Far-back", label: "Far-back 100, after other text", better: "higher", imp: 2, f: 1, what: "The same at 100, with other text before the planted names too.", judge: "Finding something in the middle of a text." },
+  { k: "fb_400_after", g: "Far-back", label: "Far-back 400, after other text", better: "higher", imp: 1, f: 1, what: "The same at 400.", judge: "Finding something in the middle of a text." },
+  { k: "fb_other", g: "Far-back", label: "Far-back asked in other words (best)", better: "higher", imp: 2, f: 1, what: "The question asked in words other than the planting words; the best of all distances.", judge: "Finding it when you don't repeat the exact words." },
+  { k: "uses_back", g: "Writing and ordinary text", label: "Uses the text further back (loss gained)", better: "higher", imp: 1, f: 3, what: "How much lower the loss on the last 256 pieces is with all 1,024 in view than alone.", judge: "Makes use of long documents." },
+  { k: "repeats", g: "Writing and ordinary text", label: "Repeats itself when writing freely %", better: "lower", imp: 1, f: 1, what: "% of 4-piece runs in its own free writing that it had already written.", judge: "Getting stuck in loops." },
+  { k: "leaks", g: "Writing and ordinary text", label: "Brings made-up people into unrelated writing %", better: "lower", imp: 1, f: 1, what: "% of free-writing continuations that name a made-up person.", judge: "Training facts leaking where they don't belong." },
+  { k: "world", g: "Writing and ordinary text", label: "Real-world facts, out of 4 (guessing 25)", better: "higher", imp: 1, f: 1, what: "117 real facts, the right one picked from 4 choices. Suspicious: identical in every model so far.", judge: "General knowledge from ordinary text." },
+  { k: "loss", g: "Writing and ordinary text", label: "Loss per letter", better: "lower", imp: 1, f: 4, what: "How well it guesses the next piece of held-out ordinary text. 0 would be perfect.", judge: "Overall language skill; very steady between copies." },
+  { k: "minutes", g: "Cost (not judged)", label: "Training minutes", better: "none", imp: 0, f: 1, what: "How long training took on the laptop.", judge: "Shown for information; cost is already optimised." },
+  { k: "memory", g: "Cost (not judged)", label: "Memory GB", better: "none", imp: 0, f: 2, what: "Peak GPU memory in training.", judge: "Shown for information." },
+];
+const MK = Object.fromEntries(METRICS.map(m => [m.k, m]));
+const RANKCOLS = ["facts_new", "tells_apart", "made_conf", "reads_passage", "worse_passage", "fb_100"];   // the numbers the ranking uses
+const IMP = ["does not separate models", "minor", "matters", "matters most"];
+const STARS = n => "★".repeat(n) + "☆".repeat(3 - n);
+// the direction badge every table and chart carries
+const dirBadge = (better, k) => better === "higher" ? '<span class="badge up">higher is better</span>'
+  : better === "lower" ? `<span class="badge ${k === "worse_passage" ? "zero" : "down"}">${k === "worse_passage" ? "lower is better, 0 is ideal" : "lower is better"}</span>`
+  : '<span class="badge ref">for reference, not better or worse</span>';
+const FAMCOL = { "Pico (Gen 1)": "var(--s4)", "Workflow chosen": "var(--s1)", "Current champion": "var(--s2)", "Loop-matched": "var(--s3)", "Before (old text)": "var(--text-3)", "LoopPack 14 × 476": "var(--text)" };
+const FAMSHAPE = { "Pico (Gen 1)": "triangle", "Workflow chosen": "circle", "Current champion": "square", "Loop-matched": "diamond", "Before (old text)": "circle", "LoopPack 14 × 476": "square" };
+
+// ---------- model helpers ----------
+const ALL = R.models.map((m, i) => ({ ...m, id: m.run, idx: i }));
+const SCORED = ALL.filter(m => m.status === "scored");
+const fmt = (k, v) => v === null || v === undefined || Number.isNaN(v) ? "–" : (+v).toFixed(MK[k] ? MK[k].f : 1);
+const short = m => m.name + (ALL.filter(x => x.name === m.name).length > 1 ? ` (seed ${m.seed})` : "");
+const nameCell = (m, pick) => `<td class="name">${pick ? `<input type="checkbox" class="pickbox" data-pick="${m.id}" ${S.compare.includes(m.id) ? "checked" : ""} title="Add to compare">` : ""}${esc(m.name)}${m.tag ? `<span class="tag">${esc(m.tag)}</span>` : ""}<span class="seed">seed ${m.seed}</span><span class="fam">${esc(m.family)}</span></td>`;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+// ---------- state ----------
+const S = {
+  tab: (location.hash || "#table").slice(1),
+  weights: store.get("weights", { facts: 40, made: 30, front: 30 }),
+  combine: store.get("combine", "each"),
+  family: store.get("family", "all"),
+  important: store.get("important", true),
+  showPending: store.get("showPending", false),
+  compare: store.get("compare", []).filter(id => ALL.some(m => m.id === id)),
+  sort: store.get("sort", null),
+  onlyDiff: store.get("onlyDiff", false),
+  defs: store.get("defs", true),
+  chartKey: store.get("chartKey", "facts_new"),
+};
+if (!MK[S.chartKey]) S.chartKey = "facts_new";   // a key from the old tests, kept in this browser
+if (!S.compare.length) S.compare = ["t50_pico50_text2qa_s1", "t50_sink_engram_once_text2qa_s1", "t50_sink512_engram_share118_lr10_text2qa_s1",
+  "t50_sink512_engram_share98_loopmatched_text2qa_s1"].filter(id => ALL.some(m => m.id === id));
+const save = () => { for (const k of ["weights", "combine", "family", "important", "showPending", "compare", "sort", "onlyDiff", "defs", "chartKey"]) store.set(k, S[k]); };
+const FAMS = ["all", ...new Set(ALL.map(m => m.family))];
+const inFamily = m => S.family === "all" || m.family === S.family;
+
+// ---------- the ranking rule ----------
+function ranking() {
+  const pool = SCORED;
+  const range = (k, dir) => { const xs = pool.map(m => m.m[k]).filter(v => v !== null && v !== undefined); const lo = xs.length ? Math.min(...xs) : 0, hi = xs.length ? Math.max(...xs) : 0;
+    return v => hi === lo ? 10 : 10 * (dir === "higher" ? v - lo : hi - v) / (hi - lo); };
+  // 28 Nov, the new tests: facts = facts in new words; made-up = telling right from made-up + fewer confident made-up
+  // answers; in front = reading a passage + a right passage not turning a right answer wrong + far-back 100. A number a
+  // model cannot have (fewer than 30 right answers) is left out of its average instead of counted as 0.
+  const P = { facts: range("facts_new", "higher"), tells: range("tells_apart", "higher"), made: range("made_conf", "lower"),
+              read: range("reads_passage", "higher"), worse: range("worse_passage", "lower"), fb: range("fb_100", "higher") };
+  const pts = (k, v) => v === null || v === undefined || !Number.isFinite(P[k](v)) ? null : P[k](v);
+  const avgOf = xs => { const ys = xs.filter(x => x !== null); return ys.length ? ys.reduce((a, b) => a + b, 0) / ys.length : 0; };
+  const w = S.weights, tw = (w.facts + w.made + w.front) || 1;
+  const runs = pool.map(m => { const f = avgOf([pts("facts", m.m.facts_new)]), md = avgOf([pts("tells", m.m.tells_apart), pts("made", m.m.made_conf)]);
+    const fr = avgOf([pts("read", m.m.reads_passage), pts("worse", m.m.worse_passage), pts("fb", m.m.fb_100)]);
+    return { m, runs: [m], facts: f, made: md, front: fr, score: (w.facts * f + w.made * md + w.front * fr) / tw }; });
+  if (S.combine === "each") return runs.sort((a, b) => b.score - a.score);
+  const by = {}; for (const r of runs) (by[r.m.name] = by[r.m.name] || []).push(r);
+  return Object.values(by).map(g => {
+    const pickRun = S.combine === "worst" ? g.reduce((a, b) => (b.score < a.score ? b : a)) : null;
+    const avg = k => g.reduce((s, r) => s + r[k], 0) / g.length;
+    const o = pickRun ? { ...pickRun } : { m: g[0].m, facts: avg("facts"), made: avg("made"), front: avg("front"), score: avg("score") };
+    o.runs = g.map(r => r.m); o.spread = Math.max(...g.map(r => r.score)) - Math.min(...g.map(r => r.score)); return o;
+  }).sort((a, b) => b.score - a.score);
+}
+
+// ---------- tabs ----------
+const TABS = [["table", "Results table"], ["ranking", "Ranking"], ["best", "Best at each number"], ["results", "All results"], ["charts", "Charts"], ["compare", "Compare"], ["seeds", "Seed check"], ["guide", "What the numbers mean"], ["progress", "Progress"]];
+function renderTabs() {
+  $("#tabs").innerHTML = TABS.map(([k, l]) => `<button class="${S.tab === k ? "on" : ""}" data-tab="${k}">${l}</button>`).join("");
+}
+function render() {
+  renderTabs();
+  const u = R.updated ? new Date(R.updated) : null;
+  $("#meta").textContent = `${R.scored} of ${R.total} models scored on the new tests · data updated ${u ? u.toLocaleString() : "never"}`;
+  const v = { table: viewTable, ranking: viewRanking, best: viewBest, results: viewResults, charts: viewCharts, compare: viewCompare, seeds: viewSeeds, guide: viewGuide, progress: viewProgress }[S.tab] || viewRanking;
+  $("#main").innerHTML = v();
+  wire();
+}
+const famChips = () => `<div class="chips">${FAMS.map(f => `<button class="chip ${S.family === f ? "on" : ""}" data-fam="${esc(f)}">${f === "all" ? "All models" : esc(f)}</button>`).join("")}</div>`;
+
+// ---------- Results table (28 Nov: the table the owner approved in chat; data/results3.js from dashboard/measures3.js) ----------
+function viewTable() {
+  const T = window.RESULTS3;
+  let h = `<div class="card"><h2>Results table</h2><p class="sub">Every number from the new tests, one column per model. ↑ higher is better, ↓ lower is better;
+  the single best in each row is bold and larger. The same table as in the chat.</p></div>`;
+  if (!T || !T.models.length) return h + '<div class="card"><div class="empty">No scored models yet.</div></div>';
+  const md = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+  h += `<div class="card"><div class="scroll"><table><thead><tr><th class="name">What's measured</th>${T.models.map(m => `<th style="white-space:normal;min-width:120px">${esc(m.name)}</th>`).join("")}</tr></thead><tbody>`;
+  for (const r of T.rows) h += `<tr><td class="name">${md(r.what)} ${r.dir === "up" ? '<span class="badge up">↑</span>' : '<span class="badge down">↓</span>'}</td>${r.cells.map(c => `<td class="${c.best ? "best" : ""}">${esc(c.text)}</td>`).join("")}</tr>`;
+  return h + `</tbody></table></div><p class="note">${esc(T.note)}</p></div>`;
+}
+
+// ---------- Ranking ----------
+function viewRanking() {
+  const rows = ranking().filter(r => inFamily(r.m));
+  const w = S.weights;
+  const best = rows.length ? rows[0] : null;
+  let h = `<div class="card"><h2>Who is winning</h2>
+  <p class="sub">Score out of 10. For each number the best model gets 10 points and the worst 0, the rest in between by how far they are. The three abilities are then weighted:
+  <b>facts</b> (facts in new words, nothing in front), <b>made-up answers</b> (tells its right answers from made-up ones, and confidently makes up an answer about a stranger, fewer is better; equal parts),
+  and <b>using what is in front of it</b> (reads an answer written in front, a right passage turned a right answer wrong (fewer is better), and far-back 100; equal parts).
+  A number a model cannot have yet (too few right answers) is left out of its average. Move the sliders to change the weights.</p>
+  <div class="controls">
+    <label>Facts <input type="range" min="0" max="100" value="${w.facts}" data-w="facts"> <b>${w.facts}%</b></label>
+    <label>Made-up answers <input type="range" min="0" max="100" value="${w.made}" data-w="made"> <b>${w.made}%</b></label>
+    <label>Using what is in front <input type="range" min="0" max="100" value="${w.front}" data-w="front"> <b>${w.front}%</b></label>
+    <button class="tool" data-act="resetw">Reset 40 / 30 / 30</button>
+    <label>Models trained more than once <select data-set="combine">
+      <option value="each" ${S.combine === "each" ? "selected" : ""}>show each run</option>
+      <option value="worst" ${S.combine === "worst" ? "selected" : ""}>count the worse run</option>
+      <option value="avg" ${S.combine === "avg" ? "selected" : ""}>count the average</option></select></label>
+  </div>${famChips()}</div>`;
+  if (best) { const others = S.combine === "each" ? rows.filter(r => r !== best && r.m.name === best.m.name) : [];
+    h += `<div class="card"><h2>${esc(best.m.name)}${S.combine === "each" ? ` (seed ${best.m.seed})` : ""} leads with ${best.score.toFixed(1)} out of 10</h2><p class="sub" style="margin:0">${rows[1] ? `Second: ${esc(rows[1].m.name)}${S.combine === "each" ? ` (seed ${rows[1].m.seed})` : ""}, ${rows[1].score.toFixed(1)}. ` : ""}${others.map(o => `<b>Its other run (seed ${o.m.seed}) scores ${o.score.toFixed(1)}, place ${rows.indexOf(o) + 1}.</b> `).join("")}Most models were trained only once; a lead of less than about 1 point can be luck.</p></div>`; }
+  const tw = (w.facts + w.made + w.front) || 1;
+  h += `<div class="card"><h2>Ranking</h2>
+  <div class="legend"><span><i style="background:var(--s1)"></i>Facts points × ${w.facts}%</span><span><i style="background:var(--s2)"></i>Made-up answers points × ${w.made}%</span><span><i style="background:var(--s3)"></i>Using what is in front points × ${w.front}%</span><span style="color:var(--text-3)">The bar is the score; each colour is how much that ability adds to it.</span></div>
+  <div class="scroll"><table><thead><tr><th class="place">Place</th><th class="name">Model</th><th>Score out of 10${dirBadge("higher")}</th><th>Facts points${dirBadge("higher")}</th><th>Made-up answers points${dirBadge("higher")}</th><th>Using what is in front points${dirBadge("higher")}</th>
+  ${RANKCOLS.map(k => `<th data-tipk="${k}">${esc(MK[k].label)}${dirBadge(MK[k].better, k)}</th>`).join("")}${S.combine !== "each" ? "<th>Runs</th>" : ""}</tr></thead><tbody>`;
+  const bestRaw = Object.fromEntries(RANKCOLS.map(k => { const xs = rows.map(r => r.m.m[k]).filter(v => v != null);
+    return [k, !xs.length ? null : MK[k].better === "lower" ? Math.min(...xs) : Math.max(...xs)]; }));
+  const bestScore = rows.length ? Math.max(...rows.map(r => r.score)) : null;
+  const seg = (pts, wt, col, label) => `<span style="width:${pts * wt / tw * 10}%;background:${col}" data-tip="${label}: ${pts.toFixed(1)} points × ${wt}% = ${(pts * wt / tw).toFixed(2)} of the score"></span>`;
+  rows.forEach((r, i) => { const m = r.m;
+    h += `<tr>${`<td class="place ${i === 0 ? "p1" : ""}">${i + 1}</td>`}${nameCell(m, true)}<td><div class="scorebar"><b class="${r.score === bestScore ? "best" : ""}">${r.score.toFixed(1)}</b><div class="stack">${seg(r.facts, w.facts, "var(--s1)", "Facts")}${seg(r.made, w.made, "var(--s2)", "Made-up answers")}${seg(r.front, w.front, "var(--s3)", "Using what is in front")}</div></div></td>
+      <td>${r.facts.toFixed(1)}</td><td>${r.made.toFixed(1)}</td><td>${r.front.toFixed(1)}</td>
+      ${RANKCOLS.map(k => `<td class="${m.m[k] != null && m.m[k] === bestRaw[k] ? "best" : ""}">${fmt(k, m.m[k])}</td>`).join("")}
+      ${S.combine !== "each" ? `<td title="score spread between its runs">${r.runs.length}${r.runs.length > 1 ? ` <span class="seed">spread ${r.spread.toFixed(1)}</span>` : ""}</td>` : ""}</tr>`; });
+  h += `</tbody></table></div>${rows.length ? "" : '<div class="empty">No scored models in this group yet.</div>'}<p class="note">Tick models to compare them in the Compare tab. Only models scored on the new tests are ranked; the others are on the Progress tab.</p>
+  <div class="keybox"><div><b>Score out of 10:</b> the weighted points below; higher is better.</div>
+  <div><b>Points:</b> for each ability the best model gets 10 and the worst 0; a model halfway between them gets 5.</div>
+  ${RANKCOLS.map(k => `<div><b>${esc(MK[k].label)}:</b> ${esc(MK[k].what)}</div>`).join("")}</div></div>`;
+  return h;
+}
+
+// ---------- Best at each number ----------
+function viewBest() {
+  const pool = SCORED.filter(inFamily);
+  const groups = [...new Set(METRICS.map(m => m.g))];
+  let h = `<div class="card"><h2>Best at each number</h2><p class="sub">For every number: which model is best, by how much, and which is worst. “Best” follows each number's own direction
+  (the badge says which). Numbers marked “for reference” have no best or worst. A model that leads by less than normal luck (about 7 points on facts) is not reliably ahead.</p>${famChips()}</div>`;
+  if (!pool.length) return h + '<div class="card"><div class="empty">No scored models in this group yet.</div></div>';
+  // how many numbers each model is best at (only numbers that matter)
+  const wins = {};
+  for (const g of groups) { const ms = METRICS.filter(m => m.g === g);
+    h += `<div class="card"><h2>${esc(g)}</h2><div class="scroll"><table><thead><tr><th class="name">Number</th><th style="text-align:left">Which way is better</th><th style="text-align:left">Best model</th><th>Best value</th><th style="text-align:left">Second</th><th>Second value</th><th style="text-align:left">Worst model</th><th>Worst value</th><th>All models</th></tr></thead><tbody>`;
+    for (const c of ms) {
+      const have = pool.filter(m => m.m[c.k] != null);
+      if (c.better === "none" || have.length < 2) { h += `<tr><td class="name" data-tipk="${c.k}">${esc(c.label)} <span class="stars" style="display:inline">${STARS(c.imp)}</span></td><td style="text-align:left">${dirBadge(c.better, c.k)}</td><td colspan="6" style="text-align:left;color:var(--text-3)">no best or worst for this number</td><td>${strip(c, have)}</td></tr>`; continue; }
+      const sorted = [...have].sort((a, b) => c.better === "higher" ? b.m[c.k] - a.m[c.k] : a.m[c.k] - b.m[c.k]);
+      const [b1, b2] = sorted, wz = sorted[sorted.length - 1];
+      if (c.imp >= 2) wins[short(b1)] = (wins[short(b1)] || 0) + 1;
+      h += `<tr><td class="name" data-tipk="${c.k}">${esc(c.label)} <span class="stars" style="display:inline">${STARS(c.imp)}</span></td><td style="text-align:left">${dirBadge(c.better, c.k)}</td>
+        <td style="text-align:left"><b>${esc(short(b1))}</b></td><td class="best">${fmt(c.k, b1.m[c.k])}</td><td style="text-align:left">${esc(short(b2))}</td><td>${fmt(c.k, b2.m[c.k])}</td>
+        <td style="text-align:left;color:var(--text-2)">${esc(short(wz))}</td><td style="color:var(--text-2)">${fmt(c.k, wz.m[c.k])}</td><td>${strip(c, have)}</td></tr>`;
+    }
+    h += `</tbody></table></div></div>`;
+  }
+  const tally = Object.entries(wins).sort((a, b) => b[1] - a[1]);
+  h = h.replace("</p>" + famChips() + "</div>", `</p>${famChips()}<div class="keybox" style="margin-top:12px">${tally.map(([n, k]) => `<div><b>${esc(n)}</b>: best at ${k} of the numbers that matter</div>`).join("")}</div></div>`);
+  return h;
+}
+// a small strip: every model as a dot on the number's range, the best one ringed
+function strip(c, have) {
+  if (!have.length) return "";
+  const xs = have.map(m => m.m[c.k]), lo = Math.min(...xs), hi = Math.max(...xs), W = 160, H = 18;
+  const x = v => hi === lo ? W / 2 : 6 + (W - 12) * (v - lo) / (hi - lo);
+  const bestV = c.better === "higher" ? hi : c.better === "lower" ? lo : null;
+  return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="vertical-align:middle"><line x1="6" x2="${W - 6}" y1="9" y2="9" stroke="var(--line-strong)"/>` +
+    have.map(m => `<g data-tip="${esc(short(m))}: ${fmt(c.k, m.m[c.k])}"><circle cx="${x(m.m[c.k])}" cy="9" r="8" fill="transparent"/><circle cx="${x(m.m[c.k])}" cy="9" r="${m.m[c.k] === bestV ? 5 : 3.5}" fill="${FAMCOL[m.family] || "var(--text-3)"}" stroke="${m.m[c.k] === bestV ? "var(--text)" : "var(--surface)"}" stroke-width="${m.m[c.k] === bestV ? 1.5 : 1}"/></g>`).join("") + `</svg>`;
+}
+
+// ---------- All results ----------
+function heatClass(k, v, vals) {
+  const m = MK[k]; if (m.better === "none" || v === null || v === undefined) return "";
+  const xs = vals.filter(x => x !== null && x !== undefined); if (xs.length < 2) return "";
+  const lo = Math.min(...xs), hi = Math.max(...xs); if (hi === lo) return "";
+  const t = (m.better === "higher" ? v - lo : hi - v) / (hi - lo);
+  return ["", "h1", "h2", "h3", "h4"][Math.min(4, Math.floor(t * 4.999))];
+}
+function viewResults() {
+  const cols = METRICS.filter(m => !S.important || m.imp >= 2);
+  let rows = ALL.filter(m => inFamily(m) && (S.showPending || m.status === "scored"));
+  if (S.sort) { const { k, dir } = S.sort; rows = [...rows].sort((a, b) => { const x = a.m[k], y = b.m[k]; if (x == null) return 1; if (y == null) return -1; return dir * (x - y); }); }
+  const groups = []; for (const c of cols) { if (!groups.length || groups[groups.length - 1].g !== c.g) groups.push({ g: c.g, n: 0 }); groups[groups.length - 1].n++; }
+  let h = `<div class="card"><h2>All results</h2><p class="sub">One row per model. Each column says under its name which way is better. Darker blue = better within that column; the best value in each column is bold.
+  The row under the column names says what each number measures. Click a column name to sort.</p>
+  <div class="controls"><label><input type="checkbox" data-tog="important" ${S.important ? "checked" : ""}> Only the columns that matter (★★ and ★★★)</label>
+  <label><input type="checkbox" data-tog="defs" ${S.defs ? "checked" : ""}> Show what each number measures</label>
+  <label><input type="checkbox" data-tog="showPending" ${S.showPending ? "checked" : ""}> Also show models still waiting for the new tests</label></div>${famChips()}</div>
+  <div class="card"><div class="scroll"><table><thead><tr><th class="name"></th>${groups.map(g => `<th class="grp" colspan="${g.n}">${esc(g.g)}</th>`).join("")}</tr>
+  <tr><th class="name">Model</th>${cols.map(c => `<th class="sortable" data-sort="${c.k}" data-tipk="${c.k}">${esc(c.label)}${dirBadge(c.better, c.k)}<span class="stars">${STARS(c.imp)} ${IMP[c.imp]}</span></th>`).join("")}</tr>
+  ${S.defs ? `<tr><th class="name def">What it measures</th>${cols.map(c => `<th class="def">${esc(c.what)}</th>`).join("")}</tr>` : ""}</thead><tbody>`;
+  const vals = Object.fromEntries(cols.map(c => [c.k, rows.map(m => m.m[c.k])]));
+  const bestOf = Object.fromEntries(cols.map(c => { const xs = vals[c.k].filter(v => v != null); return [c.k, !xs.length || c.better === "none" ? null : c.better === "higher" ? Math.max(...xs) : Math.min(...xs)]; }));
+  for (const m of rows) h += `<tr class="${m.status === "scored" ? "" : "pending"}">${nameCell(m, true)}${cols.map(c => { const v = m.m[c.k];
+    return `<td class="${heatClass(c.k, v, vals[c.k])} ${v != null && v === bestOf[c.k] ? "best" : ""}">${fmt(c.k, v)}</td>`; }).join("")}</tr>`;
+  h += `</tbody></table></div>${rows.length ? "" : '<div class="empty">No models in this group yet.</div>'}</div>`;
+  return h;
+}
+
+// ---------- Compare ----------
+const SER = ["var(--s1)", "var(--s2)", "var(--s3)", "var(--s4)"];
+function viewCompare() {
+  const sel = S.compare.map(id => ALL.find(m => m.id === id)).filter(Boolean);
+  let h = `<div class="card"><h2>Compare models</h2><p class="sub">Pick up to 4 models. The first one is the reference: every other column shows its difference from it,
+  marked ▲ better or ▼ worse in that number's own direction. Settings that differ are highlighted.</p>
+  <div class="controls"><label>Add a model <select data-act="add"><option value="">choose…</option>${ALL.filter(m => !S.compare.includes(m.id)).map(m => `<option value="${m.id}">${esc(short(m))}${m.status === "scored" ? "" : " — not scored yet"}</option>`).join("")}</select></label>
+  <label><input type="checkbox" data-tog="important" ${S.important ? "checked" : ""}> Only the numbers that matter</label>
+  <label><input type="checkbox" data-tog="onlyDiff" ${S.onlyDiff ? "checked" : ""}> Only settings that differ</label></div>
+  <div class="chips">${sel.map((m, i) => `<span class="chip on"><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:${SER[i]};margin-right:6px"></i>${esc(short(m))} <a href="#" data-rm="${m.id}" style="color:var(--text-3);text-decoration:none;margin-left:6px">✕</a></span>`).join("") || '<span class="meta">Nothing picked yet.</span>'}</div></div>`;
+  if (!sel.length) return h;
+  // settings
+  const keys = Object.keys(sel[0].settings);
+  const srows = keys.map(k => ({ k, vals: sel.map(m => m.settings[k]) })).filter(r => !S.onlyDiff || new Set(r.vals.map(String)).size > 1);
+  h += `<div class="card"><h2>Settings</h2><div class="scroll"><table><thead><tr><th class="name">Setting</th>${sel.map((m, i) => `<th style="text-align:left"><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:${SER[i]};margin-right:6px"></i>${esc(short(m))}</th>`).join("")}</tr></thead><tbody>
+  ${srows.map(r => `<tr class="${new Set(r.vals.map(String)).size > 1 ? "differs" : ""}"><td class="name">${esc(r.k)}</td>${r.vals.map(v => `<td style="text-align:left">${esc(v ?? "–")}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
+  <p class="note">Highlighted rows are the settings that differ between the picked models.</p></div>`;
+  // numbers
+  const ms = METRICS.filter(c => !S.important || c.imp >= 2);
+  let lastG = "";
+  h += `<div class="card"><h2>How to read the differences</h2><div class="keybox"><div><span class="delta better glyph-b">+5.0</span> better than the first model, in that number's own direction</div>
+  <div><span class="delta worse glyph-w">-5.0</span> worse than the first model</div><div><span class="delta same">0.0</span> the same</div>
+  <div>Facts move by about 7 points between two runs of the same model just from luck, so smaller gaps are not proven.</div></div></div>`;
+  h += `<div class="card"><h2>Results</h2><div class="scroll"><table><thead><tr><th class="name">Number</th><th style="text-align:left">Better</th>${sel.map((m, i) => `<th><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:${SER[i]};margin-right:6px"></i>${esc(short(m))}${i ? '<span class="dir">difference from the first</span>' : '<span class="dir">reference</span>'}</th>`).join("")}</tr></thead><tbody>`;
+  for (const c of ms) {
+    if (c.g !== lastG) { h += `<tr><td class="name" colspan="${2 + sel.length}" style="background:var(--surface-2);font-weight:600;font-size:12px;color:var(--text-2)">${esc(c.g)}</td></tr>`; lastG = c.g; }
+    const ref = sel[0].m[c.k];
+    h += `<tr><td class="name" data-tipk="${c.k}">${esc(c.label)} <span class="stars" style="display:inline">${STARS(c.imp)}</span></td><td style="text-align:left">${dirBadge(c.better, c.k)}</td>${sel.map((m, i) => { const v = m.m[c.k];
+      if (!i || v == null || ref == null) return `<td>${fmt(c.k, v)}</td>`;
+      const d = v - ref, tiny = Math.abs(d) < Math.pow(10, -c.f) * 0.5;
+      const good = c.better === "none" || tiny ? "same" : (c.better === "higher") === (d > 0) ? "better" : "worse";
+      return `<td>${fmt(c.k, v)}<span class="delta ${good} ${good === "better" ? "glyph-b" : good === "worse" ? "glyph-w" : ""}">${d > 0 ? "+" : ""}${fmt(c.k, d)}</span></td>`; }).join("")}</tr>`;
+  }
+  h += `</tbody></table></div></div>`;
+  // small multiples: one bar chart per important number
+  const charts = METRICS.filter(c => c.imp === 3 && c.better !== "none");
+  h += `<div class="card"><h2>Side by side</h2><div class="legend">${sel.map((m, i) => `<span><i style="background:${SER[i]}"></i>${esc(short(m))}</span>`).join("")}</div>
+  <div class="chartgrid">${charts.map(c => barChart(c, sel)).join("")}</div></div>`;
+  return h;
+}
+function barChart(c, sel) {
+  const vals = sel.map(m => m.m[c.k]); const xs = vals.filter(v => v != null);
+  const max = Math.max(1e-9, ...xs) * 1.12, W = 300, bh = 18, gap = 6, top = 4, labelW = 0;
+  const H = top + sel.length * (bh + gap);
+  const bars = sel.map((m, i) => { const v = m.m[c.k]; if (v == null) return `<text x="2" y="${top + i * (bh + gap) + 13}">not scored</text>`;
+    const w = Math.max(2, (W - 60) * Math.max(0, v) / max), y = top + i * (bh + gap);
+    return `<g class="hit" data-tip="${esc(short(m))}: ${fmt(c.k, v)}"><rect x="${labelW}" y="${y}" width="${W}" height="${bh}" fill="transparent"></rect>
+      <rect x="${labelW}" y="${y}" width="${w}" height="${bh}" rx="4" fill="${SER[i]}"></rect><text x="${labelW + w + 6}" y="${y + 13}" style="fill:var(--text)">${fmt(c.k, v)}</text></g>`; }).join("");
+  return `<div class="mini"><h3>${esc(c.label)}</h3>${dirBadge(c.better, c.k)}<svg viewBox="0 0 ${W} ${H}" width="100%" height="${H}" role="img" aria-label="${esc(c.label)}">${bars}</svg></div>`;
+}
+
+// ---------- Seed check ----------
+function viewSeeds() {
+  const by = {}; for (const m of ALL) (by[m.name] = by[m.name] || []).push(m);
+  const pairs = Object.values(by).filter(g => g.filter(m => m.status === "scored").length >= 2);
+  let h = `<div class="card"><h2>Seed check: the same design trained twice</h2><p class="sub">A seed is the random starting point. Same settings, different seed: the difference is luck.
+  A design is only trustworthy if its runs agree. Differences are coloured by size: a facts difference above 7 points is more than normal luck.</p></div>`;
+  if (!pairs.length) return h + '<div class="card"><div class="empty">No design has two runs scored on the new tests yet.</div></div>';
+  const ms = METRICS.filter(c => c.imp >= 2 && c.better !== "none");
+  for (const g of pairs) { const runs = g.filter(m => m.status === "scored").sort((a, b) => a.seed - b.seed);
+    h += `<div class="card"><h2>${esc(g[0].name)}</h2><div class="scroll"><table><thead><tr><th class="name">Number</th>${runs.map(m => `<th>Seed ${m.seed}</th>`).join("")}<th>Difference (seed ${runs[1].seed} − seed ${runs[0].seed})</th><th style="text-align:left">Which way is better</th><th style="text-align:left">Picture <span style="font-weight:400"><i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--s1)"></i> seed ${runs[0].seed} <i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--s2);margin-left:6px"></i> seed ${runs[1].seed}</span></th></tr></thead><tbody>
+    ${ms.map(c => { const a = runs[0].m[c.k], b = runs[1].m[c.k]; const d = a == null || b == null ? null : b - a;
+      const big = d != null && Math.abs(d) >= (c.f >= 3 ? 0.03 : 7);
+      return `<tr><td class="name" data-tipk="${c.k}">${esc(c.label)}</td>${runs.map(m => `<td>${fmt(c.k, m.m[c.k])}</td>`).join("")}<td><span class="delta ${big ? "worse" : "same"}">${d == null ? "–" : (d > 0 ? "+" : "") + fmt(c.k, d)}${big ? " big" : ""}</span></td><td style="text-align:left">${dirBadge(c.better, c.k)}</td><td style="text-align:left">${dumbbell(c, a, b)}</td></tr>`; }).join("")}
+    </tbody></table></div></div>`; }
+  return h;
+}
+
+// seed 1 and seed 2 as two dots on the number's own scale (0-100 for % numbers, 0-1 for the 0-1 numbers)
+function dumbbell(c, a, b) {
+  if (a == null || b == null) return "";
+  const max = c.f >= 3 ? 1 : 100, W = 200, H = 18, x = v => 6 + (W - 12) * Math.max(0, Math.min(max, v)) / max;
+  return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="vertical-align:middle"><line x1="6" x2="${W - 6}" y1="9" y2="9" stroke="var(--line)"/>
+    <line x1="${x(a)}" x2="${x(b)}" y1="9" y2="9" stroke="var(--line-strong)" stroke-width="3"/>
+    <g data-tip="seed 1: ${fmt(c.k, a)}"><circle cx="${x(a)}" cy="9" r="8" fill="transparent"/><circle cx="${x(a)}" cy="9" r="5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/></g>
+    <g data-tip="seed 2: ${fmt(c.k, b)}"><circle cx="${x(b)}" cy="9" r="8" fill="transparent"/><circle cx="${x(b)}" cy="9" r="5" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"/></g></svg>`;
+}
+
+// ---------- Charts ----------
+function viewCharts() {
+  const pool = SCORED.filter(inFamily);
+  const famsHere = [...new Set(pool.map(m => m.family))];
+  const legend = `<div class="legend">${famsHere.map(f => `<span>${shapeSvg(FAMSHAPE[f], FAMCOL[f])}${esc(f)}</span>`).join("")}</div>`;
+  const pick = METRICS.filter(c => c.better !== "none");
+  let h = `<div class="card"><h2>Charts</h2><p class="sub">Every scored model in pictures. Colours and shapes show the design family. Hover any mark for the model and its value.</p>${famChips()}</div>`;
+  if (!pool.length) return h + '<div class="card"><div class="empty">No scored models in this group yet.</div></div>';
+  h += `<div class="card chart-card"><h3>Facts against confident made-up answers</h3><span class="dir">Right = more facts (better). Up = fewer confident made-up answers (better). The best models sit in the top right.</span>${legend}${scatter(pool, "facts_new", "made_conf")}</div>`;
+  h += `<div class="card chart-card"><h3>Facts against reading an answer written in front</h3><span class="dir">Right = more facts (better). Up = reads a passage better (better).</span>${legend}${scatter(pool, "facts_new", "reads_passage")}</div>`;
+  h += `<div class="card chart-card"><h3>Facts against far-back 100</h3><span class="dir">Right = more facts (better). Up = finds the planted name more often (better).</span>${legend}${scatter(pool, "facts_new", "fb_100")}</div>`;
+  const c = MK[S.chartKey] || MK.facts_new;
+  h += `<div class="card chart-card"><div class="controls" style="margin:0 0 8px"><label>Number <select data-set="chartKey">${pick.map(m => `<option value="${m.k}" ${m.k === c.k ? "selected" : ""}>${esc(m.g)}: ${esc(m.label)}</option>`).join("")}</select></label>${dirBadge(c.better, c.k)}</div>
+  <p class="sub" style="margin:0 0 6px">${esc(c.what)}</p>${legend}${ranked(pool, c)}</div>`;
+  return h;
+}
+function shapeSvg(shape, col, size = 12) {
+  const s = size, h = s / 2, p = shape === "square" ? `<rect x="1.5" y="1.5" width="${s - 3}" height="${s - 3}" rx="2"/>` : shape === "diamond" ? `<polygon points="${h},1 ${s - 1},${h} ${h},${s - 1} 1,${h}"/>`
+    : shape === "triangle" ? `<polygon points="${h},1 ${s - 1},${s - 1.5} 1,${s - 1.5}"/>` : `<circle cx="${h}" cy="${h}" r="${h - 1.5}"/>`;
+  return `<svg width="${s}" height="${s}" viewBox="0 0 ${s} ${s}" style="vertical-align:-1px;margin-right:6px" fill="${col}">${p}</svg>`;
+}
+function mark(shape, x, y, col, r = 6) {
+  return shape === "square" ? `<rect x="${x - r}" y="${y - r}" width="${2 * r}" height="${2 * r}" rx="2" fill="${col}" stroke="var(--surface)" stroke-width="2"/>`
+    : shape === "diamond" ? `<polygon points="${x},${y - r - 1} ${x + r + 1},${y} ${x},${y + r + 1} ${x - r - 1},${y}" fill="${col}" stroke="var(--surface)" stroke-width="2"/>`
+    : shape === "triangle" ? `<polygon points="${x},${y - r - 1} ${x + r + 1},${y + r} ${x - r - 1},${y + r}" fill="${col}" stroke="var(--surface)" stroke-width="2"/>`
+    : `<circle cx="${x}" cy="${y}" r="${r}" fill="${col}" stroke="var(--surface)" stroke-width="2"/>`;
+}
+function scatter(pool, xk, yk) {
+  const cx = MK[xk], cy = MK[yk], W = 900, H = 380, L = 56, Rm = 20, T = 16, B = 44;
+  const xs = pool.map(m => m.m[xk]), ys = pool.map(m => m.m[yk]);
+  const pad = (lo, hi) => { const d = (hi - lo) || 1; return [lo - d * 0.08, hi + d * 0.08]; };
+  const [x0, x1] = pad(Math.min(...xs), Math.max(...xs)), [y0, y1] = pad(Math.min(...ys), Math.max(...ys));
+  const X = v => L + (W - L - Rm) * (v - x0) / (x1 - x0);
+  const Y = v => cy.better === "lower" ? T + (H - T - B) * (v - y0) / (y1 - y0) : T + (H - T - B) * (1 - (v - y0) / (y1 - y0));   // better is always up
+  const ticks = (a, b, n = 5) => Array.from({ length: n + 1 }, (_, i) => a + (b - a) * i / n);
+  let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${esc(cx.label)} against ${esc(cy.label)}"><g class="grid">`;
+  const dpx = cx.f >= 3 ? 2 : (x1 - x0) < 10 ? 1 : 0, dpy = cy.f >= 3 ? 2 : (y1 - y0) < 10 ? 1 : 0;   // small ranges get a decimal, so ticks differ
+  for (const t of ticks(x0, x1)) s += `<line x1="${X(t)}" x2="${X(t)}" y1="${T}" y2="${H - B}"/><text x="${X(t)}" y="${H - B + 16}" text-anchor="middle">${t.toFixed(dpx)}</text>`;
+  for (const t of ticks(y0, y1)) s += `<line x1="${L}" x2="${W - Rm}" y1="${Y(t)}" y2="${Y(t)}"/><text x="${L - 8}" y="${Y(t) + 4}" text-anchor="end">${t.toFixed(dpy)}</text>`;
+  s += `</g><text x="${(L + W - Rm) / 2}" y="${H - 8}" text-anchor="middle" style="fill:var(--text)">${esc(cx.label)} (${cx.better} is better →)</text>`;
+  s += `<text transform="translate(14 ${(T + H - B) / 2}) rotate(-90)" text-anchor="middle" style="fill:var(--text)">${esc(cy.label)} (${cy.better} is better, up)</text>`;
+  s += `<text class="corner" x="${W - Rm - 4}" y="${T + 14}" text-anchor="end">better on both ↗</text>`;
+  const top = new Set([...pool].sort((a, b) => (b.m.facts_new || 0) - (a.m.facts_new || 0)).slice(0, 6).map(m => m.id));
+  const placed = [];   // label boxes already drawn: a new label tries above, below, then left of its mark
+  let labels = "";
+  for (const m of pool) { const x = X(m.m[xk]), y = Y(m.m[yk]);
+    s += `<g data-tip="${esc(short(m))}: ${esc(cx.label)} ${fmt(xk, m.m[xk])}, ${esc(cy.label)} ${fmt(yk, m.m[yk])}"><circle cx="${x}" cy="${y}" r="13" fill="transparent"/>${mark(FAMSHAPE[m.family], x, y, FAMCOL[m.family])}</g>`;
+    if (!top.has(m.id)) continue;
+    const text = short(m), w = text.length * 5.8, tries = [[x + 10, y - 8], [x + 10, y + 18], [x - 10 - w, y - 8], [x - 10 - w, y + 18]];
+    const fits = ([lx, ly]) => lx >= L && lx + w <= W - Rm && !placed.some(p => lx < p.x + p.w && lx + w > p.x && ly - 11 < p.y && ly > p.y - 11);
+    const at = tries.find(fits);
+    if (!at) continue;   // no room: the hover tooltip still names it
+    placed.push({ x: at[0], y: at[1], w });
+    labels += `<text class="dot-label" x="${at[0]}" y="${at[1]}">${esc(text)}</text>`; }
+  return s + labels + `</svg><p class="note">Names are written next to the six models with the most facts; hover any other mark for its name.</p>`;
+}
+function ranked(pool, c) {
+  const rows = [...pool].filter(m => m.m[c.k] != null).sort((a, b) => c.better === "lower" ? a.m[c.k] - b.m[c.k] : b.m[c.k] - a.m[c.k]);
+  const max = Math.max(...rows.map(m => Math.abs(m.m[c.k])), 1e-9), W = 900, bh = 20, gap = 6, L = 330, H = rows.length * (bh + gap) + 4;
+  let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${esc(c.label)}, best first">`;
+  rows.forEach((m, i) => { const v = m.m[c.k], y = 2 + i * (bh + gap), w = Math.max(2, (W - L - 70) * Math.max(0, v) / max);
+    s += `<g data-tip="${esc(short(m))}: ${fmt(c.k, v)}"><rect x="0" y="${y}" width="${W}" height="${bh}" fill="transparent"/>
+      <text x="${L - 10}" y="${y + 14}" text-anchor="end" style="fill:var(--text)">${i + 1}. ${esc(short(m))}</text>
+      <rect x="${L}" y="${y}" width="${w}" height="${bh}" rx="4" fill="${FAMCOL[m.family]}"/><text x="${L + w + 6}" y="${y + 14}" style="fill:var(--text)">${fmt(c.k, v)}</text></g>`; });
+  return s + `</svg><p class="note">Sorted best first (${c.better} is better).</p>`;
+}
+
+// ---------- Guide ----------
+function viewGuide() {
+  const groups = [...new Set(METRICS.map(m => m.g))];
+  return `<div class="card"><h2>What the numbers mean</h2><p class="sub">Every number on this site, what it measures, which way is better, and how much it matters in real use
+  (★★★ matters most, ★★ matters, ★ minor, no star = does not separate the models). All quiz numbers are out of 100.</p></div>` +
+    groups.map(g => `<div class="card"><h2>${esc(g)}</h2><div class="guide">${METRICS.filter(m => m.g === g).map(m => `<div class="g"><h3>${esc(m.label)}</h3>
+      <span class="pill ${m.imp === 3 ? "k3" : ""}">${STARS(m.imp)} ${IMP[m.imp]}</span>${dirBadge(m.better, m.k)}
+      <p>${esc(m.what)}</p><p><b>Use:</b> ${esc(m.judge)}</p></div>`).join("")}</div></div>`).join("");
+}
+
+// ---------- Progress ----------
+function viewProgress() {
+  const order = { scored: 0, "trained, being scored": 1, training: 2, "trained, not scored": 3, failed: 4, "planned, not trained": 5 };
+  const rows = [...ALL];   // in queue order: the 2 old-text models, then the 4 models' seed 1, then seed 2
+  const cls = s => s === "scored" ? "done" : s.startsWith("planned") ? "plan" : "wait";
+  return `<div class="card"><h2>Progress</h2><p class="sub">${R.scored} of ${R.total} models are scored on the new tests. The 8 runs on the new text train one at a time on the laptop's GPU
+  (about 37 minutes, Pico about 52), each followed by about 5 minutes of scoring.</p>
+  <div class="scroll"><table><thead><tr><th class="name">Model</th><th style="text-align:left">Status</th><th>Training started</th><th>New tests finished at</th><th>Run name</th></tr></thead><tbody>
+  ${rows.map(m => `<tr>${nameCell(m, false)}<td style="text-align:left"><span class="status ${cls(m.status)}">${esc(m.status)}</span></td><td>${esc(m.started_at || "–")}</td><td>${esc(m.scored_at || "–")}</td><td style="color:var(--text-3)">${esc(m.run)}</td></tr>`).join("")}
+  </tbody></table></div></div>`;
+}
+
+// ---------- events ----------
+function wire() {
+  document.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => { S.tab = b.dataset.tab; location.hash = S.tab; render(); });
+  document.querySelectorAll("[data-fam]").forEach(b => b.onclick = () => { S.family = b.dataset.fam; save(); render(); });
+  document.querySelectorAll("[data-w]").forEach(r => r.oninput = () => { S.weights[r.dataset.w] = +r.value; save(); render(); });
+  document.querySelectorAll("[data-set]").forEach(s => s.onchange = () => { S[s.dataset.set] = s.value; save(); render(); });
+  document.querySelectorAll("[data-tog]").forEach(c => c.onchange = () => { S[c.dataset.tog] = c.checked; save(); render(); });
+  document.querySelectorAll("[data-act=resetw]").forEach(b => b.onclick = () => { S.weights = { facts: 40, made: 30, front: 30 }; save(); render(); });
+  document.querySelectorAll("[data-act=add]").forEach(s => s.onchange = () => { if (s.value && S.compare.length < 4) { S.compare.push(s.value); save(); render(); } });
+  document.querySelectorAll("[data-rm]").forEach(a => a.onclick = e => { e.preventDefault(); S.compare = S.compare.filter(id => id !== a.dataset.rm); save(); render(); });
+  document.querySelectorAll("[data-pick]").forEach(c => c.onchange = () => { const id = c.dataset.pick;
+    if (c.checked) { if (!S.compare.includes(id)) { if (S.compare.length >= 4) S.compare.shift(); S.compare.push(id); } } else S.compare = S.compare.filter(x => x !== id); save(); });
+  document.querySelectorAll("[data-sort]").forEach(t => t.onclick = () => { const k = t.dataset.sort, m = MK[k];
+    const dir = S.sort && S.sort.k === k ? -S.sort.dir : (m.better === "lower" ? 1 : -1); S.sort = { k, dir }; save(); render(); });
+  const tip = $("#tip");
+  const show = (e, html) => { tip.innerHTML = html; tip.style.display = "block"; const x = Math.min(e.clientX + 14, innerWidth - tip.offsetWidth - 8), y = Math.min(e.clientY + 14, innerHeight - tip.offsetHeight - 8); tip.style.left = x + "px"; tip.style.top = y + "px"; };
+  document.querySelectorAll("[data-tipk]").forEach(el => { const m = MK[el.dataset.tipk];
+    el.onmousemove = e => show(e, `<b>${esc(m.label)}</b><br>${esc(m.what)}<br><span style="color:var(--text-2)">${m.better === "none" ? "For reference." : esc(m.better[0].toUpperCase() + m.better.slice(1)) + " is better."} ${STARS(m.imp)} ${IMP[m.imp]}.</span>`);
+    el.onmouseleave = () => tip.style.display = "none"; });
+  document.querySelectorAll("[data-tip]").forEach(el => { el.onmousemove = e => show(e, esc(el.dataset.tip)); el.onmouseleave = () => tip.style.display = "none"; });
+}
+
+// ---------- theme and auto-reload ----------
+const applyTheme = t => { if (t) document.documentElement.setAttribute("data-theme", t); else document.documentElement.removeAttribute("data-theme"); };
+applyTheme(store.get("theme", null));
+$("#theme").onclick = () => { const cur = document.documentElement.getAttribute("data-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  const t = cur === "dark" ? "light" : "dark"; store.set("theme", t); applyTheme(t); };
+let auto = store.get("auto", false), timer = null;
+const setAuto = () => { $("#reload").textContent = "Auto-reload: " + (auto ? "on" : "off"); clearInterval(timer); if (auto) timer = setInterval(() => location.reload(), 60000); };
+$("#reload").onclick = () => { auto = !auto; store.set("auto", auto); setAuto(); };
+setAuto();
+window.addEventListener("hashchange", () => { S.tab = (location.hash || "#table").slice(1); render(); });
+if (!window.RESULTS) $("#main").innerHTML = '<div class="card"><div class="empty">No data yet: run <code>node dashboard/update.js</code>.</div></div>';
+else render();
+</script>
+</body>
+</html>

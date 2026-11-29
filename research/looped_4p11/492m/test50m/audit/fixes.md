@@ -1470,3 +1470,94 @@ prof_experts.py, time_fix.py, time_len.py, time_det.py, the chain scripts, logs,
 
 Known gap: `audit/tests/common.py` `build()` still drops a plan's Engram (`engram=()`); the GPU timing of the Engram
 plans went through `work/scratch/tools/harness_build.py`, which builds as nls_lab does.
+
+## 33. 26-27 November, evening and night: changes made by Claude (owner's word for each)
+
+Results: `test50m/results_pico_512_tweaks.md`.
+
+1. **`run_pico50.json` was run** (owner: "perform this test"). The CPU check printed 48,901,504 and 52 8-bit layers,
+   as worked out by hand. Run script: `work/scratch/pico50.sh` (its old wait for test 4 removed, the check's path
+   moved to `work/scratch/tools/`).
+2. **`run_sink512_engram_loops.json`** (owner: "run the 512 + sink + engram every loop test"): `run_sink_engram_loops`
+   with `local_window` 256 -> 512, nothing else. CPU check `work/scratch/tools/check_sink512_cpu.py`: 48,907,100.
+3. **`research/arch.py` and `nls/mech/base.py`: the Engram tables' rate as a setting** (owner: "Engram rate first").
+   New `arch.Cfg` field `engram_lr` (default 5.0); the tables' group in `arch.optimizers` and in the harness's
+   `base.optimizers` is `engram_lr x lr` (was `5 x lr`). Every earlier plan builds the same. Check
+   `work/scratch/tools/check_engram_lr_cpu.py`, built with its optimisers as nls_lab builds them: the 512 plan's tables
+   at 0.055, the new plan's at 0.011, both 48,907,100. Plan `run_sink512_engram_lr1.json` (`"engram_lr": 1.0`).
+   Backup: `work/fixes_backup/before_engram_lr_2341/`.
+4. **`nls/mech/loopslot5.py`: the Engram read in the first n loops** (owner: "try the other variants yourself"):
+   `engram_loops` may also be a number n (new `self.engram_reads`; `True` = all 4 loops, `False` = loop 1 only, as
+   before). Check `work/scratch/tools/check_tweaks_cpu.py` counts the Engram's calls in one pass with all 4 loops on:
+   the 512 plan 4, `run_sink_engram_once` 1, the new plan 2. Plan `run_sink512_engram_reads2.json`
+   (`"engram_loops": 2`). Backup: `work/fixes_backup/before_engram_reads_2355/`.
+5. **`run_sink512_engram_share98.json`** (the same night's word): the 512 plan with experts 67 -> 64 wide (`ffn` 1,072
+   -> 1,024) and 8,599 Engram rows (5,791 before): the Engram 3,360,512 -> 4,798,208 weights, 6.9% -> 9.8% of the count;
+   the count 48,907,100 -> 48,904,604 (2,496 down, not up). Checked by the same CPU check.
+
+Also: on 26 Nov at about 23:58 a one-second CPU-only Python command (is 8,599 prime) ran while the Engram-rate run
+trained, against the one-Python-at-a-time rule. It did not touch the GPU.
+
+## 34. 27-28 November: changes made by Claude (owner's word for each)
+
+Written at the end of 28 Nov, before a context reset, from the code's dated comments and the backups. The 27 Nov items
+are less detailed than the rest; each file's comments marked "27 Nov" / "28 Nov" say what changed. State and results:
+`test50m/HANDOFF.md`.
+
+27 November:
+1. **`nls/mech/base.py`: the Engram table's weight decay optional** (`engram_decay` in the plan). Backup:
+   `work/fixes_backup/before_engram_decay_1718/`.
+2. **`nls/mech/loopslot5.py`: `engram_readers`** ("loop matched"): one shared Engram table, a reader per loop (k, v and
+   the gate's two scales), each learning with its loop (rate, decay, switch-on). Backup: `before_engram_readers_2237/`.
+3. **`test50m/evals2.py`**: the second test set (the Engram-off scoring only when asked for).
+4. **`work/scratch/run_queue.sh`** (the queue: CPU check, mains, train, score, site) and
+   `work/scratch/tools/check_plan_cpu.py` (the generic CPU check).
+5. **`nls/mech/notes.py`** (notes in front of a fact): rejected by the owner, unused.
+
+28 November:
+6. **`nls/facts.py`: `facts_inline`** (fact documents inside ordinary rows). Not used in the final design. Backup:
+   `before_facts_inline_20261128_080940/`.
+7. **The new training text and tests** (workflow 4): `nls/mech/facts2.py`, `nls/pools.py`, `test50m/evals3.py`,
+   `work/scratch/evals3_capped.py`; `nls/nls_lab.py`: the `facts2` source, `data_seed`. Backup:
+   `before_text2_20261128_111545/`. `run_queue.sh`: the leak check for new-text plans, evals3 for new-text plans, the
+   old scores no longer run.
+8. **`nls/nls_lab.py`: a progress line every 200 steps** (owner).
+9. **`work/scratch/tools/harness_build.py`** builds a plan without `mech` as the plain model;
+   **`check_plan_cpu.py`** turns `fp8` off on the CPU (8-bit multiplies are GPU only; the count and groups are the same).
+10. **`nls/mech/loopslot5.py`, `engram_decay: false` now means no decay on the table** in the loop-matched Engram too
+    (it was forced to `d_wd`). Earlier plans set `engram_decay: true` and build as before. Check
+    `check_engram_nodecay_cpu.py`. Backup: `before_engram_nodecay_20261128_204655/`.
+11. **`loopslot5.py`: `matrix_rate`, `reader_rate`, `reader_wd`** (the owner's own rates per weight group). Check
+    `check_own_rates_cpu.py` (all 7 groups). Backup: `before_own_rates_20261128_211854/`.
+12. **`loopslot5.py`: `loop_rates`** (a multiplier per loop for its own changes, e.g. [1, 1.2, 1.5, 2]). Check
+    `check_loop_rates_cpu.py`. Backup: `before_loop_rates_20261128_222021/`.
+13. **`loopslot5.py`: `loop_lr: "continue"` and `fade: 0`** (owner, as UpLoop): a late loop learns at 0 until it
+    switches on, then at the main rate where it is; with fade 0 it is used fully at once. Default (`"own"`, fade 0.05)
+    as before. Check `check_loop_continue_cpu.py`. Backup: `before_loop_continue_20261128_223954/`.
+14. **The results site** (`dashboard/`): `measures3.js` (the owner's table), `update.js` (rewritten for the new
+    tests), `build3.js`, `index.html` (all old features kept, a "Results table" tab added). Old page:
+    `dashboard/old/`.
+15. **Plans** (`test50m/run_*_text2qa_s*.json`): round 1's 4 models, and the 14 x 476 series (`run_loop14x476_*`).
+16. **29 Nov, `dashboard/update.js`: a run's "trained" and "failed" count only after its latest training start**, so
+    a run trained again does not show an earlier attempt's failure (the gentle-multiplier run's 28 Nov attempt).
+    Run on 29 Nov: `run_loop14x476_whole_engloopmatched_dense_ownrates_looprates_text2qa_s1.json` (unchanged plan; CPU
+    check `check_loop_rates_cpu.py` passed again with the 28 Nov `loop_lr` / `fade` code, whose defaults keep it as before).
+17. **29 Nov, `nls/mech/loopslot5.py`: `loop_wd_scaled`** (owner: "give it a shot", tweak 1 after the gentle push):
+    loop p's own changes get decay `d_wd / loop_rates[p]` (0.15 / 0.125 / 0.10 / 0.075), so rate x decay is 0.000825
+    in every loop. Off by default. Check `work/scratch/tools/check_loop_wd_cpu.py`. Backup:
+    `work/fixes_backup/before_loop_wd_scaled_20261129_044550/`. Plan
+    `run_loop14x476_whole_engloopmatched_dense_ownrates_looprates_wdscaled_text2qa_s1.json`. `dashboard/update.js`
+    shows the loops' own rate and decay ("Loops' own changes").
+18. **29 Nov, the medium push** (owner: "remove the last change and suggest me push factor that is between gentle and
+    strong", then "Yes, run it"): plan `run_loop14x476_whole_engloopmatched_dense_ownrates_looprates_mid_text2qa_s1.json`
+    = the gentle-push plan with `loop_rates` [1, 1.25, 1.75, 3] (decay 0.15 on every loop, no `loop_wd_scaled`). No
+    code change. Check `work/scratch/tools/check_loop_mid_cpu.py`.
+19. **29 Nov, a second seed of the gentle push** (owner: "for this do a second seed"): plan
+    `run_loop14x476_whole_engloopmatched_dense_ownrates_looprates_text2qa_s2.json` = the seed-1 plan with `seed` 2, as the
+    earlier seed-2 plans are made (the seed sets both the starting weights and the order of the training text; the
+    tests are the same). No code change.
+20. **29 Nov, experts, look back and sink back on the gentle push** (owner: "just add experts, look back and sink"):
+    plan `run_loop14x476_lb512_engloopmatched_ownrates_looprates_text2qa_s1.json` = the gentle-push plan with test #4's
+    `experts` 16, `expert_k` 4, `local_window` 512, `global_layers` [3, 6, 9, 12, 13], `attn_sink` true. The Engram
+    table keeps no decay (the owner's rates). No code change. Check `work/scratch/tools/check_experts_back_cpu.py`: every
+    weight both plans share learns the same; the new pickers and sinks get 0.011, no decay.

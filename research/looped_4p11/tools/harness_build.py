@@ -13,7 +13,9 @@ def build(cfg, model=None, device="cuda", seed=1):
     kw = dict(context=cfg["ctx"], modern=False, engram=s["engram"] if cfg.get("engram") else (), **s["cfg"])
     kw.update({k: v for k, v in cfg.items() if k in fields})
     torch.manual_seed(seed)
-    return base.make(model or loopslot5.Model, s["body"], device=device, **kw, **cfg.get("args", {}))
+    if model is None:   # 28 Nov: a plan without "mech" is the plain model, as in nls_lab.one (the pico-style design)
+        model = loopslot5.Model if cfg.get("mech") else base.Model
+    return base.make(model, s["body"], device=device, **kw, **cfg.get("args", {}))
 
 
 common.build = build   # time_update.py and the tests then build Engram plans with their Engram

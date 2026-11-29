@@ -1,0 +1,40 @@
+
+=====================================================================
+FILE 5 (new, 7 lines): D:/Code_secondary/llm-demo/work/scratch/evals3_capped.py
+=====================================================================
+(evals2_capped.py with the name changed: the same GPU memory cap)
+
+"""Runs research/492m/test50m/evals3.py with the GPU memory cap evals_capped.py uses (free memory - 0.5 GB)."""
+import runpy
+import sys
+import torch
+_free, _total = torch.cuda.mem_get_info()
+torch.cuda.set_per_process_memory_fraction(max(0.1, (_free - 0.5 * 2**30) / _total))
+sys.argv = ["evals3.py"] + sys.argv[1:]
+runpy.run_path("research/492m/test50m/evals3.py", run_name="__main__")
+
+=====================================================================
+CHANGE 6: D:/Code_secondary/llm-demo/work/scratch/run_queue.sh
+=====================================================================
+(a) Right after the CPU check block (the line that ends with: exit 5; fi) add: plans on the new fact text get the leak check on the very text each would train on.
+
+new=""; for r in "$@"; do grep -q '"facts2"' $T/run_$r.json && new="$new $r"; done
+if [ -n "$new" ]; then
+  EVAL_CPU=1 PYTHONIOENCODING=utf-8 timeout 3600 python -P $T/evals3.py --check $new > $T/evals3_check_$tag.log 2>&1
+  if [ $? -ne 0 ]; then echo "QUEUE STOPPING $tag: leak check failed"; tail -8 $T/evals3_check_$tag.log; exit 6; fi
+fi
+
+(b) Inside the loop, the five lines from   gate "new tests $r"   to the line that ends with   exit 2; fi   become: a plan on the new fact text is scored by evals3, any other plan by evals2 as before.
+
+  if grep -q '"facts2"' $T/run_$r.json; then tests=evals3; else tests=evals2; fi
+  gate "$tests $r"
+  PYTHONIOENCODING=utf-8 timeout 3600 python -P work/scratch/${tests}_capped.py t50_$r > $T/${tests}_t50_$r.log 2>&1
+  rc=$?
+  echo "$tests t50_$r exit $rc at $(date +%H:%M:%S)"
+  if [ $rc -ne 0 ]; then echo "QUEUE STOPPING $tag: $tests failed ($r)"; tail -5 $T/${tests}_t50_$r.log; exit 2; fi
+
+FOR WHOEVER BUILDS THIS (how the two halves fit)
+- People: facts.Facts(6000, 1000) on both sides. pools.half(i) says who may be asked about in training; pools.part(i) says who is open, sealed or kept back. evals3 reads the run's own "facts2" settings from the saved model: with question practice it ranks only people who had none.
+- Layout: evals3 builds every prompt with pools.lay() and cuts the whole string into pieces in one call. A model of the new fact text is asked with nothing in front of the prompt, a model of before 28 Nov with the space its fact documents had.
+- The training pool is read by facts2 only; the test pool by evals3 only. The one place that uses a training list in a test is practice_questions(), which says so and is never ranked.
+- evals2.check_wordings (lines 68-77) and facts.py lines 343-345 stay for the old tests; the new rule is pools.check().

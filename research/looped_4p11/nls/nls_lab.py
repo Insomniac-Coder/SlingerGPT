@@ -14,6 +14,10 @@ A plan is a JSON list of {"name": ..., "size": ..., "config": {...}}. Config key
   ctx=512            window length (sequences per step scaled so a step still reads the size's tokens)
   mix={"facts": 0.1} share of training windows replaced by a source's windows (facts: research/nls/facts.py;
                      any other name: research/nls/mech/<name>.py's Source class)
+  mix={"facts2": 1}  the new fact text (28 Nov, research/nls/mech/facts2.py): every row is ordinary text with fact items
+                     written between its paragraphs. Options: facts2={"qa": 0.25, "again": 0.3} (both off by default:
+                     each is the owner's choice). Not together with "facts".
+  data_seed=n        what is read and in which order (default: seed). seed alone sets the starting weights
   compiled=true      torch.compile features() for training, and scoring too if the Model sets compile_scoring
                      (default true; ignored if the Model says it cannot)
   cuda_graphs=true   the compiled training pass as recorded GPU programs (CUDA graphs; default false). About 3-6%
@@ -82,6 +86,7 @@ def one(name, size, cfg):
     ctx = cfg.get("ctx", s["ctx"])
     batch = s["batch"] * s["ctx"] // ctx
     seed = cfg.get("seed", 0)
+    data_seed = cfg.get("data_seed", seed)   # 28 Nov: what is read and in which order; `seed` alone still sets the starting weights
     torch.manual_seed(seed)
     torch.cuda.reset_peak_memory_stats()
     def mech_module(name):   # by file path, so a research/ file of the same name (e.g. ledger.py) cannot shadow it
@@ -111,21 +116,34 @@ def one(name, size, cfg):
     per_letter = json.loads((ROOT / s["data"] / "manifest.json").read_text())["letters per piece, val"] if "data" in s else 1.0
 
     sources = {}
+    assert not {"facts", "facts2"} <= set(cfg.get("mix", {})), "the old fact rows or the new fact text, not both"
+    assert not (cfg.get("facts_inline") and "facts2" in cfg.get("mix", {})), "facts_inline belongs to the old fact rows"
     for src, share in cfg.get("mix", {}).items():
         if src == "facts":
             import facts
-            sources[src] = (facts.FactSource(tok, ctx, seed=seed), share)
+            sources[src] = (facts.FactSource(tok, ctx, seed=data_seed), share)
+        elif src == "facts2":   # 28 Nov: fact items between the paragraphs of every ordinary row (mech/facts2.py)
+            sources[src] = (mech_module(src).Source(tok, ctx, seed=data_seed, rows=(cfg.get("rounds", 8000) + 4) * batch,   # + the 4 batches before the clock
+                                                    **cfg.get("facts2", {})), share)
         else:
             mod = sys.modules.get(src) or mech_module(src)
-            sources[src] = (mod.Source(tok, ctx, seed=seed), share)
-    mix_rng = np.random.default_rng(1000 + seed)
-    data = lab.Windows(size, "train", batch, ctx, seed=2024 + seed)
+            sources[src] = (mod.Source(tok, ctx, seed=data_seed), share)
+    mix_rng = np.random.default_rng(1000 + data_seed)
+    data = lab.Windows(size, "train", batch, ctx, seed=2024 + data_seed)
     held = lab.Windows(size, "val", batch // 2, ctx, seed=7)
     val = [held.next() for _ in range(s["val_batches"])]
 
     def batch_now():
-        chunk = data.next_cpu()
-        for src, share in sources.values():
+        if "facts2" in sources:   # every row: ordinary text with fact items written between its paragraphs
+            chunk = torch.from_numpy(sources["facts2"][0].rows(batch, data.data)).pin_memory()
+        else:
+            chunk = data.next_cpu()
+        for src_name, (src, share) in sources.items():
+            if src_name == "facts2":
+                continue
+            if src_name == "facts" and cfg.get("facts_inline"):   # 28 Nov: fact documents inside ordinary rows, not rows
+                src.sprinkle(chunk, cfg["facts_inline"])          # of their own (facts.FactSource.sprinkle)
+                continue
             rows = np.flatnonzero(mix_rng.random(batch) < share)
             if len(rows):   # put in before the batch's one copy to the card (24 Nov: a copy of their own afterwards
                 #             made the processor wait for the GPU at every update)
@@ -220,6 +238,12 @@ def one(name, size, cfg):
             if p:
                 probes.append({"step": step, **p})
             began = time.time()
+        if step % 200 == 0 or (not by_clock and step == steps):   # 28 Nov (owner): a progress line every 200 steps
+            took = spent + time.time() - began   # training time only (the held-out checks are not counted)
+            held = f" | held-out loss per letter {curve[-1][1] / per_letter:.4f} at step {curve[-1][0] // (batch * ctx)}" if curve else ""
+            left = f" ({100 * step / steps:.0f}%) | about {took / step * (steps - step) / 60:.0f} min left" if steps else ""
+            print(f"progress: step {step}/{steps or '?'}{left} | training loss per letter {loss.item() / per_letter:.4f}{held}"
+                  f" | {took / 60:.1f} min in | {time.strftime('%H:%M:%S')}", flush=True)
     if not curve or curve[-1][0] != step * batch * ctx:   # the last steps after the last mark
         torch.cuda.synchronize()
         spent += time.time() - began

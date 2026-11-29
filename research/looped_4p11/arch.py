@@ -41,6 +41,8 @@ class Cfg:
     engram_slots: int = 49157   # rows per hash table (a prime); 2 orders x 8 hashes x 2 layers x 49k x 64 = 100M
     engram_hashes: int = 8
     engram_dim: int = 64
+    engram_lr: float = 5.0      # the Engram tables' learning rate as a multiple of the main one (Adam, no decay; 26 Nov, owner)
+    engram_decay: bool = False  # True: the Engram tables get the same weight decay as the rest of the model (27 Nov, owner)
     pad: int = 50256            # token that stands in for "before the window" in the lookup memory (end-of-text)
     zero_init: bool = False     # each block's output matrices start at zero, so a fresh block changes nothing (speed-run)
     skips: bool = False         # every block also sees the raw token embedding and block 0's attention values (speed-run)
@@ -686,7 +688,7 @@ def set_precision(model, kind, fp4_skip_last=2):
 
 def optimizers(model, kind, lr, weight_decay=0.1):
     """AdamW everywhere, or Muon for the block matrices (DeepSeek-V4 / Moonshot practice) with AdamW for the
-    embeddings, norms and biases. Engram tables: Adam at 5x the learning rate, no weight decay (Engram paper)."""
+    embeddings, norms and biases. Engram tables: Adam at c.engram_lr (5) times the learning rate, no weight decay (Engram paper)."""
     named = list(model.named_parameters())
     tables = [p for n, p in named if n.endswith("table.weight")]
     matrices = [p for n, p in named if p.dim() == 2 and n.startswith(("blocks", "engram")) and not n.endswith("table.weight")]
@@ -695,7 +697,7 @@ def optimizers(model, kind, lr, weight_decay=0.1):
     embed = [p for n, p in named if n in ("tokens.weight", "out.weight")]
     groups = [{"params": embed, "weight_decay": weight_decay}, {"params": flat, "weight_decay": 0.0}]
     if tables:
-        groups.append({"params": tables, "weight_decay": 0.0, "lr": 5 * lr})
+        groups.append({"params": tables, "weight_decay": weight_decay if model.c.engram_decay else 0.0, "lr": model.c.engram_lr * lr})
     opts = []
     if kind == "muon":
         opts.append(torch.optim.Muon(matrices, lr=lr, weight_decay=weight_decay, adjust_lr_fn="match_rms_adamw"))
