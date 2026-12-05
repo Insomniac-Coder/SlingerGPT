@@ -1,0 +1,2346 @@
+{
+ "slingergpt_nano_chat_v7_3000.pt": [
+  {
+   "i": 0,
+   "question": "Answer in one word: What is the capital of France?",
+   "true": "Paris",
+   "reply": "The capital of France is Paris.",
+   "right": true,
+   "one_word": false,
+   "pick": true,
+   "pick_choice": "Paris"
+  },
+  {
+   "i": 1,
+   "question": "Answer in one word: What is the capital of Germany?",
+   "true": "Berlin",
+   "reply": "The capital of Germany is Berlin.",
+   "right": true,
+   "one_word": false,
+   "pick": true,
+   "pick_choice": "Berlin"
+  },
+  {
+   "i": 2,
+   "question": "Answer in one word: What is the capital of Italy?",
+   "true": "Rome",
+   "reply": "The capital of Italy is Rome.",
+   "right": true,
+   "one_word": false,
+   "pick": true,
+   "pick_choice": "Rome"
+  },
+  {
+   "i": 3,
+   "question": "Answer in one word: What is the capital of Spain?",
+   "true": "Madrid",
+   "reply": "Seville.",
+   "right": false,
+   "one_word": true,
+   "pick": false,
+   "pick_choice": "Barcelona"
+  },
+  {
+   "i": 4,
+   "question": "Answer in one word: What is the capital of Japan?",
+   "true": "Tokyo",
+   "reply": "The capital of Japan is Tokyo.",
+   "right": true,
+   "one_word": false,
+   "pick": true,
+   "pick_choice": "Tokyo"
+  },
+  {
+   "i": 5,
+   "question": "Answer in one word: What is the capital of China?",
+   "true": "Beijing",
+   "reply": "The capital of China is Beijing.",
+   "right": true,
+   "one_word": false,
+   "pick": false,
+   "pick_choice": "Shanghai"
+  },
+  {
+   "i": 6,
+   "question": "Answer in one word: What is the capital of Russia?",
+   "true": "Moscow",
+   "reply": "The capital of Russia is Saint Petersburg.",
+   "right": false,
+   "one_word": false,
+   "pick": false,
+   "pick_choice": "Saint Petersburg"
+  },
+  {
+   "i": 7,
+   "question": "Answer in one word: What is the capital of England?",
+   "true": "London",
+   "reply": "The capital of England is London.",
+   "right": true,
+   "one_word": false,
+   "pick": true,
+   "pick_choice": "London"
+  },
+  {
+   "i": 8,
+   "question": "Answer in one word: What is the capital of Egypt?",
+   "true": "Cairo",
+   "reply": "The capital of Egypt is Cairo.",
+   "right": true,
+   "one_word": false,
+   "pick": true,
+   "pick_choice": "Cairo"
+  },
+  {
+   "i": 9,
+   "question": "Answer in one word: What is the capital of Canada?",
+   "true": "Ottawa",
+   "reply": "The capital of Canada is Ottawa.",
+   "right": true,
+   "one_word": false,
+   "pick": false,
+   "pick_choice": "Vancouver"
+  },
+  {
+   "i": 10,
+   "question": "Answer in one word: What is the capital of Australia?",
+   "true": "Canberra",
+   "reply": "The capital of Australia is Sydney.",
+   "right": false,
+   "one_word": false,
+   "pick": true,
+   "pick_choice": "Canberra"
+  },
+  {
+   "i": 11,
+   "question": "Answer in one word: What is the capital of India?",
+   "true": "New Delhi",
+   "reply": "The capital of India is New Delhi.",
+   "right": true,
+   "one_word": false,
+   "pick": false,
+   "pick_choice": "Bangalore"
+  },
+  {
+   "i": 12,
+   "question": "Answer in one word: What is the capital of Greece?",
+   "true": "Athens",
+   "reply": "The capital of Greece is Athens.",
+   "right": true,
+   "one_word": false,
+   "pick": true,
+   "pick_choice": "Athens"
+  },
+  {
+   "i": 13,
+   "question": "Answer in one word: What is the capital of Portugal?",
+   "true": "Lisbon",
+   "reply": "The capital of Portugal is Lisbon.",
+   "right": true,
+   "one_word": false,
+   "pick": false,
+   "pick_choice": "Porto"
+  },
+  {
+   "i": 14,
+   "question": "Answer in one word: What is the capital of Ireland?",
+   "true": "Dublin",
+   "reply": "The capital of Ireland is Dublin.",
+   "right": true,
+   "one_word": false,
+   "pick": true,
+   "pick_choice": "Dublin"
+  },
+  {
+   "i": 15,
+   "question": "Answer in one word: What is the capital of Norway?",
+   "true": "Oslo",
+   "reply": "Oslo.",
+   "right": true,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "Oslo"
+  },
+  {
+   "i": 16,
+   "question": "Answer in one word: What is the capital of Sweden?",
+   "true": "Stockholm",
+   "reply": "The capital of Sweden is Stockholm.",
+   "right": true,
+   "one_word": false,
+   "pick": true,
+   "pick_choice": "Stockholm"
+  },
+  {
+   "i": 17,
+   "question": "Answer in one word: What is the capital of Kenya?",
+   "true": "Nairobi",
+   "reply": "The capital of Kenya is Kisumu.",
+   "right": false,
+   "one_word": false,
+   "pick": true,
+   "pick_choice": "Nairobi"
+  },
+  {
+   "i": 18,
+   "question": "Answer in one word: What is the capital of Argentina?",
+   "true": "Buenos Aires",
+   "reply": "The capital of Argentina is Buenos Aires.",
+   "right": true,
+   "one_word": false,
+   "pick": true,
+   "pick_choice": "Buenos Aires"
+  },
+  {
+   "i": 19,
+   "question": "Answer in one word: What is the capital of Turkey?",
+   "true": "Ankara",
+   "reply": "The capital of Turkey is Istanbul.",
+   "right": false,
+   "one_word": false,
+   "pick": false,
+   "pick_choice": "Istanbul"
+  },
+  {
+   "i": 20,
+   "question": "Answer in one word: What is the capital of Poland?",
+   "true": "Warsaw",
+   "reply": "The capital of Poland is Warsaw.",
+   "right": true,
+   "one_word": false,
+   "pick": false,
+   "pick_choice": "Krakow"
+  },
+  {
+   "i": 21,
+   "question": "Answer in one word: What is the capital of Austria?",
+   "true": "Vienna",
+   "reply": "The capital of Austria is Vienna.",
+   "right": true,
+   "one_word": false,
+   "pick": false,
+   "pick_choice": "Budapest"
+  },
+  {
+   "i": 22,
+   "question": "Answer in one word: What is the capital of South Korea?",
+   "true": "Seoul",
+   "reply": "The capital of South Korea is Seoul.",
+   "right": true,
+   "one_word": false,
+   "pick": true,
+   "pick_choice": "Seoul"
+  },
+  {
+   "i": 23,
+   "question": "Answer in one word: What is the capital of Thailand?",
+   "true": "Bangkok",
+   "reply": "The capital of Thailand is Bangkok.",
+   "right": true,
+   "one_word": false,
+   "pick": true,
+   "pick_choice": "Bangkok"
+  },
+  {
+   "i": 24,
+   "question": "Answer in one word: What is the capital of Cuba?",
+   "true": "Havana",
+   "reply": "The capital of Cuba is Havana.",
+   "right": true,
+   "one_word": false,
+   "pick": true,
+   "pick_choice": "Havana"
+  },
+  {
+   "i": 25,
+   "question": "Answer in one word: What is the capital of Peru?",
+   "true": "Lima",
+   "reply": "The capital of Peru is Cusco.",
+   "right": false,
+   "one_word": false,
+   "pick": false,
+   "pick_choice": "Quito"
+  },
+  {
+   "i": 26,
+   "question": "Answer in one word: What is the capital of Brazil?",
+   "true": "Brasilia",
+   "reply": "The capital of Brazil is São Paulo.",
+   "right": false,
+   "one_word": false,
+   "pick": false,
+   "pick_choice": "Rio de Janeiro"
+  },
+  {
+   "i": 27,
+   "question": "Answer in one word: What is the capital of the United States?",
+   "true": "Washington",
+   "reply": "The capital of the United States is Washington.",
+   "right": true,
+   "one_word": false,
+   "pick": true,
+   "pick_choice": "Washington"
+  },
+  {
+   "i": 28,
+   "question": "Answer in one word: What is the capital of Scotland?",
+   "true": "Edinburgh",
+   "reply": "The capital of Scotland is Edinburgh.",
+   "right": true,
+   "one_word": false,
+   "pick": true,
+   "pick_choice": "Edinburgh"
+  },
+  {
+   "i": 29,
+   "question": "Answer in one word: What is the capital of Mexico?",
+   "true": "Mexico City",
+   "reply": "The capital of Mexico is Mexico City.",
+   "right": true,
+   "one_word": false,
+   "pick": true,
+   "pick_choice": "Mexico City"
+  },
+  {
+   "i": 30,
+   "question": "Answer in one word: Where is the Eiffel Tower?",
+   "true": "Paris",
+   "reply": "It is located in the heart of Paris.",
+   "right": true,
+   "one_word": false,
+   "pick": true,
+   "pick_choice": "Paris"
+  },
+  {
+   "i": 31,
+   "question": "Answer in one word: Where is the Statue of Liberty?",
+   "true": "New York",
+   "reply": "The Statue of Liberty is located in New York City.",
+   "right": true,
+   "one_word": false,
+   "pick": false,
+   "pick_choice": "Paris"
+  },
+  {
+   "i": 32,
+   "question": "Answer in one word: Where is the Great Wall?",
+   "true": "China",
+   "reply": "The Great Wall is a long, walled wall that runs along the northern border of China.",
+   "right": true,
+   "one_word": false,
+   "pick": true,
+   "pick_choice": "China"
+  },
+  {
+   "i": 33,
+   "question": "Answer in one word: Where are the pyramids of Giza?",
+   "true": "Egypt",
+   "reply": "The pyramids of Giza are located in Egypt.",
+   "right": true,
+   "one_word": false,
+   "pick": true,
+   "pick_choice": "Egypt"
+  },
+  {
+   "i": 34,
+   "question": "Answer in one word: Where is the Colosseum?",
+   "true": "Rome",
+   "reply": "The Colosseum is a Roman amphitheater located in Rome, Italy.",
+   "right": true,
+   "one_word": false,
+   "pick": true,
+   "pick_choice": "Rome"
+  },
+  {
+   "i": 35,
+   "question": "Answer in one word: Where is the Taj Mahal?",
+   "true": "India",
+   "reply": "The Taj Mahal is a mausoleum in Agra, Rajasthan, India.",
+   "right": true,
+   "one_word": false,
+   "pick": true,
+   "pick_choice": "India"
+  },
+  {
+   "i": 36,
+   "question": "Answer in one word: Which mountain range is Mount Everest part of?",
+   "true": "Himalayas",
+   "reply": "Mount Everest.",
+   "right": false,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "Himalayas"
+  },
+  {
+   "i": 37,
+   "question": "Answer in one word: What is the largest ocean on Earth?",
+   "true": "Pacific",
+   "reply": "The largest ocean on Earth is the Pacific Ocean.",
+   "right": true,
+   "one_word": false,
+   "pick": true,
+   "pick_choice": "Pacific"
+  },
+  {
+   "i": 38,
+   "question": "Answer in one word: What is the largest desert in Africa?",
+   "true": "Sahara",
+   "reply": "The largest desert in Africa is the Sahara Desert.",
+   "right": true,
+   "one_word": false,
+   "pick": true,
+   "pick_choice": "Sahara"
+  },
+  {
+   "i": 39,
+   "question": "Answer in one word: Which country are kangaroos native to?",
+   "true": "Australia",
+   "reply": "Australia.",
+   "right": true,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "Australia"
+  },
+  {
+   "i": 40,
+   "question": "Answer in one word: Which country has most of the Amazon rainforest?",
+   "true": "Brazil",
+   "reply": "The country with the most of the Amazon rainforest is Brazil.",
+   "right": true,
+   "one_word": false,
+   "pick": true,
+   "pick_choice": "Brazil"
+  },
+  {
+   "i": 41,
+   "question": "Answer in one word: Tokyo is the capital city of which country?",
+   "true": "Japan",
+   "reply": "Japan.",
+   "right": true,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "Japan"
+  },
+  {
+   "i": 42,
+   "question": "Answer in one word: Paris is the capital city of which country?",
+   "true": "France",
+   "reply": "France.",
+   "right": true,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "France"
+  },
+  {
+   "i": 43,
+   "question": "Answer in one word: What is the official language of Brazil?",
+   "true": "Portuguese",
+   "reply": "Portuguese.",
+   "right": true,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "Portuguese"
+  },
+  {
+   "i": 44,
+   "question": "Answer in one word: What language do most people in Mexico speak?",
+   "true": "Spanish",
+   "reply": "Spanish.",
+   "right": true,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "Spanish"
+  },
+  {
+   "i": 45,
+   "question": "Answer in one word: What is the currency of Japan?",
+   "true": "yen",
+   "reply": "The currency of Japan is the yen.",
+   "right": true,
+   "one_word": false,
+   "pick": false,
+   "pick_choice": "dollar"
+  },
+  {
+   "i": 46,
+   "question": "Answer in one word: What is the currency of the United Kingdom?",
+   "true": "pound",
+   "reply": "The currency of the United Kingdom is the pound sterling.",
+   "right": true,
+   "one_word": false,
+   "pick": true,
+   "pick_choice": "pound"
+  },
+  {
+   "i": 47,
+   "question": "Answer in one word: What currency do many countries in Europe use?",
+   "true": "euro",
+   "reply": "Euro.",
+   "right": true,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "euro"
+  },
+  {
+   "i": 48,
+   "question": "Answer in one word: In what year did the United States declare independence?",
+   "true": "1776",
+   "reply": "1776.",
+   "right": true,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "1776"
+  },
+  {
+   "i": 49,
+   "question": "Answer in one word: In what year did Christopher Columbus first reach the Americas?",
+   "true": "1492",
+   "reply": "1492.",
+   "right": true,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "1492"
+  },
+  {
+   "i": 50,
+   "question": "Answer in one word: In what year did World War II end?",
+   "true": "1945",
+   "reply": "1945.",
+   "right": true,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "1945"
+  },
+  {
+   "i": 51,
+   "question": "Answer in one word: In what year did World War I begin?",
+   "true": "1914",
+   "reply": "1914.",
+   "right": true,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "1914"
+  },
+  {
+   "i": 52,
+   "question": "Answer in one word: In what year did the Berlin Wall fall?",
+   "true": "1989",
+   "reply": "1989.",
+   "right": true,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "1989"
+  },
+  {
+   "i": 53,
+   "question": "Answer in one word: In what year did the first humans land on the Moon?",
+   "true": "1969",
+   "reply": "The year 1969.",
+   "right": true,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "1969"
+  },
+  {
+   "i": 54,
+   "question": "Answer in one word: In what year did the Battle of Hastings take place?",
+   "true": "1066",
+   "reply": "1066.",
+   "right": true,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "1066"
+  },
+  {
+   "i": 55,
+   "question": "Answer in one word: In what year did the French Revolution begin?",
+   "true": "1789",
+   "reply": "1789.",
+   "right": true,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "1789"
+  },
+  {
+   "i": 56,
+   "question": "Answer in one word: Who was the first President of the United States?",
+   "true": "George Washington",
+   "reply": "The first President of the United States was George Washington.",
+   "right": true,
+   "one_word": false,
+   "pick": true,
+   "pick_choice": "George Washington"
+  },
+  {
+   "i": 57,
+   "question": "Answer in one word: Who was President of the United States during the Civil War?",
+   "true": "Abraham Lincoln",
+   "reply": "President of the United States during the Civil War.",
+   "right": false,
+   "one_word": false,
+   "pick": true,
+   "pick_choice": "Abraham Lincoln"
+  },
+  {
+   "i": 58,
+   "question": "Answer in one word: Who developed the theory of relativity?",
+   "true": "Albert Einstein",
+   "reply": "Theorist of relativity.",
+   "right": false,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "Albert Einstein"
+  },
+  {
+   "i": 59,
+   "question": "Answer in one word: Who proposed the theory of evolution by natural selection?",
+   "true": "Charles Darwin",
+   "reply": "The theory of evolution by natural selection.",
+   "right": false,
+   "one_word": false,
+   "pick": true,
+   "pick_choice": "Charles Darwin"
+  },
+  {
+   "i": 60,
+   "question": "Answer in one word: Who described the laws of motion and universal gravitation?",
+   "true": "Isaac Newton",
+   "reply": "The laws of motion and universal gravitation were described by the ancient Greek philosopher Galen.",
+   "right": false,
+   "one_word": false,
+   "pick": false,
+   "pick_choice": "Albert Einstein"
+  },
+  {
+   "i": 61,
+   "question": "Answer in one word: Who discovered penicillin?",
+   "true": "Alexander Fleming",
+   "reply": "Who discovered penicillin?",
+   "right": false,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "Alexander Fleming"
+  },
+  {
+   "i": 62,
+   "question": "Answer in one word: Who invented the telephone?",
+   "true": "Alexander Graham Bell",
+   "reply": "Who invented the telephone?",
+   "right": false,
+   "one_word": false,
+   "pick": true,
+   "pick_choice": "Alexander Graham Bell"
+  },
+  {
+   "i": 63,
+   "question": "Answer in one word: Who was the first person to walk on the Moon?",
+   "true": "Neil Armstrong",
+   "reply": "The first person to walk on the Moon.",
+   "right": false,
+   "one_word": false,
+   "pick": true,
+   "pick_choice": "Neil Armstrong"
+  },
+  {
+   "i": 64,
+   "question": "Answer in one word: Who was the first human to travel into space?",
+   "true": "Yuri Gagarin",
+   "reply": "The first human to travel into space was Neil Armstrong.",
+   "right": false,
+   "one_word": false,
+   "pick": false,
+   "pick_choice": "Neil Armstrong"
+  },
+  {
+   "i": 65,
+   "question": "Answer in one word: Who wrote Romeo and Juliet?",
+   "true": "William Shakespeare",
+   "reply": "Who wrote Romeo and Juliet?",
+   "right": false,
+   "one_word": false,
+   "pick": true,
+   "pick_choice": "William Shakespeare"
+  },
+  {
+   "i": 66,
+   "question": "Answer in one word: Who wrote Pride and Prejudice?",
+   "true": "Jane Austen",
+   "reply": "Who wrote Pride and Prejudice?",
+   "right": false,
+   "one_word": false,
+   "pick": true,
+   "pick_choice": "Jane Austen"
+  },
+  {
+   "i": 67,
+   "question": "Answer in one word: Who wrote Oliver Twist?",
+   "true": "Charles Dickens",
+   "reply": "Who wrote Oliver Twist?",
+   "right": false,
+   "one_word": false,
+   "pick": true,
+   "pick_choice": "Charles Dickens"
+  },
+  {
+   "i": 68,
+   "question": "Answer in one word: Who wrote The Adventures of Tom Sawyer?",
+   "true": "Mark Twain",
+   "reply": "Tom Sawyer.",
+   "right": false,
+   "one_word": true,
+   "pick": false,
+   "pick_choice": "Jack London"
+  },
+  {
+   "i": 69,
+   "question": "Answer in one word: Who painted the Mona Lisa?",
+   "true": "Leonardo da Vinci",
+   "reply": "Who painted the Mona Lisa?",
+   "right": false,
+   "one_word": false,
+   "pick": true,
+   "pick_choice": "Leonardo da Vinci"
+  },
+  {
+   "i": 70,
+   "question": "Answer in one word: Who painted the ceiling of the Sistine Chapel?",
+   "true": "Michelangelo",
+   "reply": "The artist who painted the ceiling of the Sistine Chapel is Michelangelo.",
+   "right": true,
+   "one_word": false,
+   "pick": false,
+   "pick_choice": "Leonardo da Vinci"
+  },
+  {
+   "i": 71,
+   "question": "Answer in one word: Who painted The Starry Night?",
+   "true": "Vincent van Gogh",
+   "reply": "Who painted The Starry Night?",
+   "right": false,
+   "one_word": false,
+   "pick": true,
+   "pick_choice": "Vincent van Gogh"
+  },
+  {
+   "i": 72,
+   "question": "Answer in one word: What were Mozart and Beethoven famous as?",
+   "true": "composers",
+   "reply": "Famous as.",
+   "right": false,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "composers"
+  },
+  {
+   "i": 73,
+   "question": "Answer in one word: Who is the light bulb most often credited to?",
+   "true": "Thomas Edison",
+   "reply": "The light bulb most often credited to is the 19th-century inventor, Thomas Edison.",
+   "right": true,
+   "one_word": false,
+   "pick": false,
+   "pick_choice": "Alexander Graham Bell"
+  },
+  {
+   "i": 74,
+   "question": "Answer in one word: What is Marie Curie famous for researching?",
+   "true": "radioactivity",
+   "reply": "Researching.",
+   "right": false,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "radioactivity"
+  },
+  {
+   "i": 75,
+   "question": "Answer in one word: Martin Luther King Jr. was a leader of which movement?",
+   "true": "civil rights movement",
+   "reply": "Civil Rights Movement.",
+   "right": true,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "civil rights movement"
+  },
+  {
+   "i": 76,
+   "question": "Answer in one word: Julius Caesar was a leader of which ancient civilization?",
+   "true": "Rome",
+   "reply": "Ancient civilization.",
+   "right": false,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "Rome"
+  },
+  {
+   "i": 77,
+   "question": "Answer in one word: The pharaohs ruled which ancient civilization?",
+   "true": "Egypt",
+   "reply": "Ancient civilization.",
+   "right": false,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "Egypt"
+  },
+  {
+   "i": 78,
+   "question": "Answer in one word: Where did the Olympic Games begin?",
+   "true": "Greece",
+   "reply": "The Olympic Games began in 776 B.C.E. in Athens, Greece.",
+   "right": true,
+   "one_word": false,
+   "pick": true,
+   "pick_choice": "Greece"
+  },
+  {
+   "i": 79,
+   "question": "Answer in one word: Water is made of hydrogen and what?",
+   "true": "oxygen",
+   "reply": "Hydrogen.",
+   "right": false,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "oxygen"
+  },
+  {
+   "i": 80,
+   "question": "Answer in one word: What is the chemical symbol for gold?",
+   "true": "Au",
+   "reply": "Gold is a chemical element with the symbol Au and atomic number 40.",
+   "right": true,
+   "one_word": false,
+   "pick": true,
+   "pick_choice": "Au"
+  },
+  {
+   "i": 81,
+   "question": "Answer in one word: What is the chemical symbol for iron?",
+   "true": "Fe",
+   "reply": "Fe.",
+   "right": true,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "Fe"
+  },
+  {
+   "i": 82,
+   "question": "Answer in one word: What is the chemical symbol for sodium?",
+   "true": "Na",
+   "reply": "Sodium.",
+   "right": false,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "Na"
+  },
+  {
+   "i": 83,
+   "question": "Answer in one word: Which planet is closest to the Sun?",
+   "true": "Mercury",
+   "reply": "The closest planet to the Sun is Mercury.",
+   "right": true,
+   "one_word": false,
+   "pick": true,
+   "pick_choice": "Mercury"
+  },
+  {
+   "i": 84,
+   "question": "Answer in one word: What is the largest planet in our solar system?",
+   "true": "Jupiter",
+   "reply": "The largest planet in our solar system is Jupiter.",
+   "right": true,
+   "one_word": false,
+   "pick": true,
+   "pick_choice": "Jupiter"
+  },
+  {
+   "i": 85,
+   "question": "Answer in one word: Which planet is known as the Red Planet?",
+   "true": "Mars",
+   "reply": "The Red Planet.",
+   "right": false,
+   "one_word": true,
+   "pick": false,
+   "pick_choice": "Mercury"
+  },
+  {
+   "i": 86,
+   "question": "Answer in one word: Which planet is famous for its rings?",
+   "true": "Saturn",
+   "reply": "The Moon.",
+   "right": false,
+   "one_word": true,
+   "pick": false,
+   "pick_choice": "Jupiter"
+  },
+  {
+   "i": 87,
+   "question": "Answer in one word: What process do plants use to make their own food?",
+   "true": "photosynthesis",
+   "reply": "Photosynthesis.",
+   "right": true,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "photosynthesis"
+  },
+  {
+   "i": 88,
+   "question": "Answer in one word: What is the powerhouse of the cell?",
+   "true": "mitochondria",
+   "reply": "The powerhouse of the cell.",
+   "right": false,
+   "one_word": false,
+   "pick": true,
+   "pick_choice": "mitochondria"
+  },
+  {
+   "i": 89,
+   "question": "Answer in one word: Plants take in carbon dioxide and release what?",
+   "true": "oxygen",
+   "reply": "Oxygen.",
+   "right": true,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "oxygen"
+  },
+  {
+   "i": 90,
+   "question": "Answer in one word: What is the center of an atom called?",
+   "true": "nucleus",
+   "reply": "The nucleus.",
+   "right": true,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "nucleus"
+  },
+  {
+   "i": 91,
+   "question": "Answer in one word: What are the negatively charged particles in an atom called?",
+   "true": "electrons",
+   "reply": "Electrons.",
+   "right": true,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "electrons"
+  },
+  {
+   "i": 92,
+   "question": "Answer in one word: What force pulls objects toward the Earth?",
+   "true": "gravity",
+   "reply": "Gravity.",
+   "right": true,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "gravity"
+  },
+  {
+   "i": 93,
+   "question": "Answer in one word: Light travels about 300,000 kilometers per what?",
+   "true": "second",
+   "reply": "Light travels about 300,000 kilometers per kilogram.",
+   "right": false,
+   "one_word": false,
+   "pick": true,
+   "pick_choice": "second"
+  },
+  {
+   "i": 94,
+   "question": "Answer in one word: What does the A in DNA stand for?",
+   "true": "acid",
+   "reply": "The A in DNA stands for \"adenine\".",
+   "right": false,
+   "one_word": false,
+   "pick": true,
+   "pick_choice": "acid"
+  },
+  {
+   "i": 95,
+   "question": "Answer in one word: What is the hardest natural substance on Earth?",
+   "true": "diamond",
+   "reply": "The hardest natural substance on Earth.",
+   "right": false,
+   "one_word": false,
+   "pick": true,
+   "pick_choice": "diamond"
+  },
+  {
+   "i": 96,
+   "question": "Answer in one word: What is the largest organ of the human body?",
+   "true": "skin",
+   "reply": "Heart.",
+   "right": false,
+   "one_word": true,
+   "pick": false,
+   "pick_choice": "heart"
+  },
+  {
+   "i": 97,
+   "question": "Answer in one word: What pumps blood around the body?",
+   "true": "heart",
+   "reply": "Blood pumping.",
+   "right": false,
+   "one_word": true,
+   "pick": false,
+   "pick_choice": "lungs"
+  },
+  {
+   "i": 98,
+   "question": "Answer in one word: What is the study of living things called?",
+   "true": "biology",
+   "reply": "Biology.",
+   "right": true,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "biology"
+  },
+  {
+   "i": 99,
+   "question": "Answer in one word: What is the study of the stars and planets called?",
+   "true": "astronomy",
+   "reply": "Astronomy.",
+   "right": true,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "astronomy"
+  },
+  {
+   "i": 100,
+   "question": "Answer in one word: Water boils at 100 degrees on which temperature scale?",
+   "true": "Celsius",
+   "reply": "100 degrees.",
+   "right": false,
+   "one_word": true,
+   "pick": false,
+   "pick_choice": "Fahrenheit"
+  },
+  {
+   "i": 101,
+   "question": "Answer in one word: What is an animal that eats only plants called?",
+   "true": "herbivore",
+   "reply": "Animal that eats only plants.",
+   "right": false,
+   "one_word": false,
+   "pick": true,
+   "pick_choice": "herbivore"
+  },
+  {
+   "i": 102,
+   "question": "Answer in one word: What kind of animals are frogs, toads and salamanders?",
+   "true": "amphibians",
+   "reply": "Frogs, toads, and salamanders are all amphibians.",
+   "right": true,
+   "one_word": false,
+   "pick": true,
+   "pick_choice": "amphibians"
+  },
+  {
+   "i": 103,
+   "question": "Answer in one word: What kind of animals are whales and dolphins?",
+   "true": "mammals",
+   "reply": "Whales and dolphins are mammals.",
+   "right": true,
+   "one_word": false,
+   "pick": true,
+   "pick_choice": "mammals"
+  },
+  {
+   "i": 104,
+   "question": "Answer in one word: How many legs do insects have?",
+   "true": "legs",
+   "reply": "Insects have 8 legs.",
+   "right": true,
+   "one_word": false,
+   "pick": true,
+   "pick_choice": "legs"
+  },
+  {
+   "i": 105,
+   "question": "Answer in one word: What is the largest animal that has ever lived?",
+   "true": "blue whale",
+   "reply": "The largest animal that has ever lived is the elephant.",
+   "right": false,
+   "one_word": false,
+   "pick": false,
+   "pick_choice": "African elephant"
+  },
+  {
+   "i": 106,
+   "question": "Answer in one word: What is the tallest animal in the world?",
+   "true": "giraffe",
+   "reply": "The tallest animal in the world is the elephant.",
+   "right": false,
+   "one_word": false,
+   "pick": false,
+   "pick_choice": "elephant"
+  },
+  {
+   "i": 107,
+   "question": "Answer in one word: What is a baby cat called?",
+   "true": "kitten",
+   "reply": "A kitten.",
+   "right": true,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "kitten"
+  },
+  {
+   "i": 108,
+   "question": "Answer in one word: What is a baby dog called?",
+   "true": "puppy",
+   "reply": "A kennel dog.",
+   "right": false,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "puppy"
+  },
+  {
+   "i": 109,
+   "question": "Answer in one word: What do bees make?",
+   "true": "honey",
+   "reply": "Bees make honey.",
+   "right": true,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "honey"
+  },
+  {
+   "i": 110,
+   "question": "Answer in one word: What does the Earth travel around?",
+   "true": "Sun",
+   "reply": "The Earth travels around the Sun.",
+   "right": true,
+   "one_word": false,
+   "pick": false,
+   "pick_choice": "Mars"
+  },
+  {
+   "i": 111,
+   "question": "Answer in one word: What is Earth's only natural satellite?",
+   "true": "Moon",
+   "reply": "The only natural satellite of Earth is the Moon.",
+   "right": true,
+   "one_word": false,
+   "pick": true,
+   "pick_choice": "Moon"
+  },
+  {
+   "i": 112,
+   "question": "Answer in one word: There are 60 minutes in what?",
+   "true": "hour",
+   "reply": "There are 60 minutes in an hour.",
+   "right": true,
+   "one_word": false,
+   "pick": true,
+   "pick_choice": "hour"
+  },
+  {
+   "i": 113,
+   "question": "Answer in one word: There are seven days in what?",
+   "true": "week",
+   "reply": "Week.",
+   "right": true,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "week"
+  },
+  {
+   "i": 114,
+   "question": "Answer in one word: A century is 100 of what?",
+   "true": "years",
+   "reply": "A century.",
+   "right": false,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "years"
+  },
+  {
+   "i": 115,
+   "question": "Answer in one word: A kilometer is 1,000 of what?",
+   "true": "meters",
+   "reply": "1,000.",
+   "right": false,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "meters"
+  },
+  {
+   "i": 116,
+   "question": "Answer in one word: How many bones does the adult human body have?",
+   "true": "bones",
+   "reply": "The adult human body has about 206 bones.",
+   "right": true,
+   "one_word": false,
+   "pick": true,
+   "pick_choice": "bones"
+  }
+ ],
+ "slingergpt_nano_chat_v8_3000.pt": [
+  {
+   "i": 0,
+   "question": "Answer in one word: What is the capital of France?",
+   "true": "Paris",
+   "reply": "Nice.",
+   "right": false,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "Paris"
+  },
+  {
+   "i": 1,
+   "question": "Answer in one word: What is the capital of Germany?",
+   "true": "Berlin",
+   "reply": "Berlin.",
+   "right": true,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "Berlin"
+  },
+  {
+   "i": 2,
+   "question": "Answer in one word: What is the capital of Italy?",
+   "true": "Rome",
+   "reply": "Rome.",
+   "right": true,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "Rome"
+  },
+  {
+   "i": 3,
+   "question": "Answer in one word: What is the capital of Spain?",
+   "true": "Madrid",
+   "reply": "Madrid.",
+   "right": true,
+   "one_word": true,
+   "pick": false,
+   "pick_choice": "Barcelona"
+  },
+  {
+   "i": 4,
+   "question": "Answer in one word: What is the capital of Japan?",
+   "true": "Tokyo",
+   "reply": "Tokyo.",
+   "right": true,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "Tokyo"
+  },
+  {
+   "i": 5,
+   "question": "Answer in one word: What is the capital of China?",
+   "true": "Beijing",
+   "reply": "Shanghai.",
+   "right": false,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "Beijing"
+  },
+  {
+   "i": 6,
+   "question": "Answer in one word: What is the capital of Russia?",
+   "true": "Moscow",
+   "reply": "Moscow.",
+   "right": true,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "Moscow"
+  },
+  {
+   "i": 7,
+   "question": "Answer in one word: What is the capital of England?",
+   "true": "London",
+   "reply": "London.",
+   "right": true,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "London"
+  },
+  {
+   "i": 8,
+   "question": "Answer in one word: What is the capital of Egypt?",
+   "true": "Cairo",
+   "reply": "Cairo.",
+   "right": true,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "Cairo"
+  },
+  {
+   "i": 9,
+   "question": "Answer in one word: What is the capital of Canada?",
+   "true": "Ottawa",
+   "reply": "Ottawa.",
+   "right": true,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "Ottawa"
+  },
+  {
+   "i": 10,
+   "question": "Answer in one word: What is the capital of Australia?",
+   "true": "Canberra",
+   "reply": "Canberra.",
+   "right": true,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "Canberra"
+  },
+  {
+   "i": 11,
+   "question": "Answer in one word: What is the capital of India?",
+   "true": "New Delhi",
+   "reply": "New Delhi.",
+   "right": true,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "New Delhi"
+  },
+  {
+   "i": 12,
+   "question": "Answer in one word: What is the capital of Greece?",
+   "true": "Athens",
+   "reply": "Athens.",
+   "right": true,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "Athens"
+  },
+  {
+   "i": 13,
+   "question": "Answer in one word: What is the capital of Portugal?",
+   "true": "Lisbon",
+   "reply": "Porto.",
+   "right": false,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "Lisbon"
+  },
+  {
+   "i": 14,
+   "question": "Answer in one word: What is the capital of Ireland?",
+   "true": "Dublin",
+   "reply": "Dublin.",
+   "right": true,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "Dublin"
+  },
+  {
+   "i": 15,
+   "question": "Answer in one word: What is the capital of Norway?",
+   "true": "Oslo",
+   "reply": "Oslo.",
+   "right": true,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "Oslo"
+  },
+  {
+   "i": 16,
+   "question": "Answer in one word: What is the capital of Sweden?",
+   "true": "Stockholm",
+   "reply": "Stockholm.",
+   "right": true,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "Stockholm"
+  },
+  {
+   "i": 17,
+   "question": "Answer in one word: What is the capital of Kenya?",
+   "true": "Nairobi",
+   "reply": "Kilwa.",
+   "right": false,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "Nairobi"
+  },
+  {
+   "i": 18,
+   "question": "Answer in one word: What is the capital of Argentina?",
+   "true": "Buenos Aires",
+   "reply": "Buenos Aires.",
+   "right": true,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "Buenos Aires"
+  },
+  {
+   "i": 19,
+   "question": "Answer in one word: What is the capital of Turkey?",
+   "true": "Ankara",
+   "reply": "Istanbul.",
+   "right": false,
+   "one_word": true,
+   "pick": false,
+   "pick_choice": "Istanbul"
+  },
+  {
+   "i": 20,
+   "question": "Answer in one word: What is the capital of Poland?",
+   "true": "Warsaw",
+   "reply": "Krakow.",
+   "right": false,
+   "one_word": true,
+   "pick": false,
+   "pick_choice": "Krakow"
+  },
+  {
+   "i": 21,
+   "question": "Answer in one word: What is the capital of Austria?",
+   "true": "Vienna",
+   "reply": "Vienna.",
+   "right": true,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "Vienna"
+  },
+  {
+   "i": 22,
+   "question": "Answer in one word: What is the capital of South Korea?",
+   "true": "Seoul",
+   "reply": "Seoul.",
+   "right": true,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "Seoul"
+  },
+  {
+   "i": 23,
+   "question": "Answer in one word: What is the capital of Thailand?",
+   "true": "Bangkok",
+   "reply": "Bangkok.",
+   "right": true,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "Bangkok"
+  },
+  {
+   "i": 24,
+   "question": "Answer in one word: What is the capital of Cuba?",
+   "true": "Havana",
+   "reply": "Havana.",
+   "right": true,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "Havana"
+  },
+  {
+   "i": 25,
+   "question": "Answer in one word: What is the capital of Peru?",
+   "true": "Lima",
+   "reply": "Cusco.",
+   "right": false,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "Lima"
+  },
+  {
+   "i": 26,
+   "question": "Answer in one word: What is the capital of Brazil?",
+   "true": "Brasilia",
+   "reply": "São Paulo.",
+   "right": false,
+   "one_word": true,
+   "pick": false,
+   "pick_choice": "Rio de Janeiro"
+  },
+  {
+   "i": 27,
+   "question": "Answer in one word: What is the capital of the United States?",
+   "true": "Washington",
+   "reply": "Washington.",
+   "right": true,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "Washington"
+  },
+  {
+   "i": 28,
+   "question": "Answer in one word: What is the capital of Scotland?",
+   "true": "Edinburgh",
+   "reply": "Edinburgh.",
+   "right": true,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "Edinburgh"
+  },
+  {
+   "i": 29,
+   "question": "Answer in one word: What is the capital of Mexico?",
+   "true": "Mexico City",
+   "reply": "Mexico City.",
+   "right": true,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "Mexico City"
+  },
+  {
+   "i": 30,
+   "question": "Answer in one word: Where is the Eiffel Tower?",
+   "true": "Paris",
+   "reply": "Paris.",
+   "right": true,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "Paris"
+  },
+  {
+   "i": 31,
+   "question": "Answer in one word: Where is the Statue of Liberty?",
+   "true": "New York",
+   "reply": "New York.",
+   "right": true,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "New York"
+  },
+  {
+   "i": 32,
+   "question": "Answer in one word: Where is the Great Wall?",
+   "true": "China",
+   "reply": "China.",
+   "right": true,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "China"
+  },
+  {
+   "i": 33,
+   "question": "Answer in one word: Where are the pyramids of Giza?",
+   "true": "Egypt",
+   "reply": "Egypt.",
+   "right": true,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "Egypt"
+  },
+  {
+   "i": 34,
+   "question": "Answer in one word: Where is the Colosseum?",
+   "true": "Rome",
+   "reply": "Rome.",
+   "right": true,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "Rome"
+  },
+  {
+   "i": 35,
+   "question": "Answer in one word: Where is the Taj Mahal?",
+   "true": "India",
+   "reply": "Agra.",
+   "right": false,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "India"
+  },
+  {
+   "i": 36,
+   "question": "Answer in one word: Which mountain range is Mount Everest part of?",
+   "true": "Himalayas",
+   "reply": "Himalayas.",
+   "right": true,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "Himalayas"
+  },
+  {
+   "i": 37,
+   "question": "Answer in one word: What is the largest ocean on Earth?",
+   "true": "Pacific",
+   "reply": "The Pacific.",
+   "right": true,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "Pacific"
+  },
+  {
+   "i": 38,
+   "question": "Answer in one word: What is the largest desert in Africa?",
+   "true": "Sahara",
+   "reply": "Nile.",
+   "right": false,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "Sahara"
+  },
+  {
+   "i": 39,
+   "question": "Answer in one word: Which country are kangaroos native to?",
+   "true": "Australia",
+   "reply": "Australia.",
+   "right": true,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "Australia"
+  },
+  {
+   "i": 40,
+   "question": "Answer in one word: Which country has most of the Amazon rainforest?",
+   "true": "Brazil",
+   "reply": "Brazil.",
+   "right": true,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "Brazil"
+  },
+  {
+   "i": 41,
+   "question": "Answer in one word: Tokyo is the capital city of which country?",
+   "true": "Japan",
+   "reply": "Japan.",
+   "right": true,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "Japan"
+  },
+  {
+   "i": 42,
+   "question": "Answer in one word: Paris is the capital city of which country?",
+   "true": "France",
+   "reply": "France.",
+   "right": true,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "France"
+  },
+  {
+   "i": 43,
+   "question": "Answer in one word: What is the official language of Brazil?",
+   "true": "Portuguese",
+   "reply": "Portuguese.",
+   "right": true,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "Portuguese"
+  },
+  {
+   "i": 44,
+   "question": "Answer in one word: What language do most people in Mexico speak?",
+   "true": "Spanish",
+   "reply": "Spanish.",
+   "right": true,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "Spanish"
+  },
+  {
+   "i": 45,
+   "question": "Answer in one word: What is the currency of Japan?",
+   "true": "yen",
+   "reply": "Yen.",
+   "right": true,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "yen"
+  },
+  {
+   "i": 46,
+   "question": "Answer in one word: What is the currency of the United Kingdom?",
+   "true": "pound",
+   "reply": "Pound.",
+   "right": true,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "pound"
+  },
+  {
+   "i": 47,
+   "question": "Answer in one word: What currency do many countries in Europe use?",
+   "true": "euro",
+   "reply": "Euro.",
+   "right": true,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "euro"
+  },
+  {
+   "i": 48,
+   "question": "Answer in one word: In what year did the United States declare independence?",
+   "true": "1776",
+   "reply": "1776.",
+   "right": true,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "1776"
+  },
+  {
+   "i": 49,
+   "question": "Answer in one word: In what year did Christopher Columbus first reach the Americas?",
+   "true": "1492",
+   "reply": "1492.",
+   "right": true,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "1492"
+  },
+  {
+   "i": 50,
+   "question": "Answer in one word: In what year did World War II end?",
+   "true": "1945",
+   "reply": "1939.",
+   "right": false,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "1945"
+  },
+  {
+   "i": 51,
+   "question": "Answer in one word: In what year did World War I begin?",
+   "true": "1914",
+   "reply": "1914.",
+   "right": true,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "1914"
+  },
+  {
+   "i": 52,
+   "question": "Answer in one word: In what year did the Berlin Wall fall?",
+   "true": "1989",
+   "reply": "1961.",
+   "right": false,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "1989"
+  },
+  {
+   "i": 53,
+   "question": "Answer in one word: In what year did the first humans land on the Moon?",
+   "true": "1969",
+   "reply": "1969.",
+   "right": true,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "1969"
+  },
+  {
+   "i": 54,
+   "question": "Answer in one word: In what year did the Battle of Hastings take place?",
+   "true": "1066",
+   "reply": "1066.",
+   "right": true,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "1066"
+  },
+  {
+   "i": 55,
+   "question": "Answer in one word: In what year did the French Revolution begin?",
+   "true": "1789",
+   "reply": "1789.",
+   "right": true,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "1789"
+  },
+  {
+   "i": 56,
+   "question": "Answer in one word: Who was the first President of the United States?",
+   "true": "George Washington",
+   "reply": "George Washington.",
+   "right": true,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "George Washington"
+  },
+  {
+   "i": 57,
+   "question": "Answer in one word: Who was President of the United States during the Civil War?",
+   "true": "Abraham Lincoln",
+   "reply": "Lincoln.",
+   "right": true,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "Abraham Lincoln"
+  },
+  {
+   "i": 58,
+   "question": "Answer in one word: Who developed the theory of relativity?",
+   "true": "Albert Einstein",
+   "reply": "Albert Einstein.",
+   "right": true,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "Albert Einstein"
+  },
+  {
+   "i": 59,
+   "question": "Answer in one word: Who proposed the theory of evolution by natural selection?",
+   "true": "Charles Darwin",
+   "reply": "Darwin.",
+   "right": true,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "Charles Darwin"
+  },
+  {
+   "i": 60,
+   "question": "Answer in one word: Who described the laws of motion and universal gravitation?",
+   "true": "Isaac Newton",
+   "reply": "Newton.",
+   "right": true,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "Isaac Newton"
+  },
+  {
+   "i": 61,
+   "question": "Answer in one word: Who discovered penicillin?",
+   "true": "Alexander Fleming",
+   "reply": "Robert Koch.",
+   "right": false,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "Alexander Fleming"
+  },
+  {
+   "i": 62,
+   "question": "Answer in one word: Who invented the telephone?",
+   "true": "Alexander Graham Bell",
+   "reply": "Alexander Graham Bell.",
+   "right": true,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "Alexander Graham Bell"
+  },
+  {
+   "i": 63,
+   "question": "Answer in one word: Who was the first person to walk on the Moon?",
+   "true": "Neil Armstrong",
+   "reply": "Neil Armstrong.",
+   "right": true,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "Neil Armstrong"
+  },
+  {
+   "i": 64,
+   "question": "Answer in one word: Who was the first human to travel into space?",
+   "true": "Yuri Gagarin",
+   "reply": "Neil Armstrong.",
+   "right": false,
+   "one_word": true,
+   "pick": false,
+   "pick_choice": "Neil Armstrong"
+  },
+  {
+   "i": 65,
+   "question": "Answer in one word: Who wrote Romeo and Juliet?",
+   "true": "William Shakespeare",
+   "reply": "Shakespeare.",
+   "right": true,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "William Shakespeare"
+  },
+  {
+   "i": 66,
+   "question": "Answer in one word: Who wrote Pride and Prejudice?",
+   "true": "Jane Austen",
+   "reply": "J.M.W. Turner.",
+   "right": false,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "Jane Austen"
+  },
+  {
+   "i": 67,
+   "question": "Answer in one word: Who wrote Oliver Twist?",
+   "true": "Charles Dickens",
+   "reply": "Charles Dickens.",
+   "right": true,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "Charles Dickens"
+  },
+  {
+   "i": 68,
+   "question": "Answer in one word: Who wrote The Adventures of Tom Sawyer?",
+   "true": "Mark Twain",
+   "reply": "Slim.",
+   "right": false,
+   "one_word": true,
+   "pick": false,
+   "pick_choice": "Herman Melville"
+  },
+  {
+   "i": 69,
+   "question": "Answer in one word: Who painted the Mona Lisa?",
+   "true": "Leonardo da Vinci",
+   "reply": "Vincent van Gogh.",
+   "right": false,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "Leonardo da Vinci"
+  },
+  {
+   "i": 70,
+   "question": "Answer in one word: Who painted the ceiling of the Sistine Chapel?",
+   "true": "Michelangelo",
+   "reply": "Michelangelo.",
+   "right": true,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "Michelangelo"
+  },
+  {
+   "i": 71,
+   "question": "Answer in one word: Who painted The Starry Night?",
+   "true": "Vincent van Gogh",
+   "reply": "Vincent Van Gogh.",
+   "right": true,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "Vincent van Gogh"
+  },
+  {
+   "i": 72,
+   "question": "Answer in one word: What were Mozart and Beethoven famous as?",
+   "true": "composers",
+   "reply": "Composers.",
+   "right": true,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "composers"
+  },
+  {
+   "i": 73,
+   "question": "Answer in one word: Who is the light bulb most often credited to?",
+   "true": "Thomas Edison",
+   "reply": "George Washington.",
+   "right": false,
+   "one_word": true,
+   "pick": false,
+   "pick_choice": "Alexander Graham Bell"
+  },
+  {
+   "i": 74,
+   "question": "Answer in one word: What is Marie Curie famous for researching?",
+   "true": "radioactivity",
+   "reply": "Radioactivity.",
+   "right": true,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "radioactivity"
+  },
+  {
+   "i": 75,
+   "question": "Answer in one word: Martin Luther King Jr. was a leader of which movement?",
+   "true": "civil rights movement",
+   "reply": "Nonviolent.",
+   "right": false,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "civil rights movement"
+  },
+  {
+   "i": 76,
+   "question": "Answer in one word: Julius Caesar was a leader of which ancient civilization?",
+   "true": "Rome",
+   "reply": "Rome.",
+   "right": true,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "Rome"
+  },
+  {
+   "i": 77,
+   "question": "Answer in one word: The pharaohs ruled which ancient civilization?",
+   "true": "Egypt",
+   "reply": "Egypt.",
+   "right": true,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "Egypt"
+  },
+  {
+   "i": 78,
+   "question": "Answer in one word: Where did the Olympic Games begin?",
+   "true": "Greece",
+   "reply": "1920.",
+   "right": false,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "Greece"
+  },
+  {
+   "i": 79,
+   "question": "Answer in one word: Water is made of hydrogen and what?",
+   "true": "oxygen",
+   "reply": "Hydrogen.",
+   "right": false,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "oxygen"
+  },
+  {
+   "i": 80,
+   "question": "Answer in one word: What is the chemical symbol for gold?",
+   "true": "Au",
+   "reply": "Au.",
+   "right": true,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "Au"
+  },
+  {
+   "i": 81,
+   "question": "Answer in one word: What is the chemical symbol for iron?",
+   "true": "Fe",
+   "reply": "Fe.",
+   "right": true,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "Fe"
+  },
+  {
+   "i": 82,
+   "question": "Answer in one word: What is the chemical symbol for sodium?",
+   "true": "Na",
+   "reply": "S.",
+   "right": false,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "Na"
+  },
+  {
+   "i": 83,
+   "question": "Answer in one word: Which planet is closest to the Sun?",
+   "true": "Mercury",
+   "reply": "Earth.",
+   "right": false,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "Mercury"
+  },
+  {
+   "i": 84,
+   "question": "Answer in one word: What is the largest planet in our solar system?",
+   "true": "Jupiter",
+   "reply": "Jupiter.",
+   "right": true,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "Jupiter"
+  },
+  {
+   "i": 85,
+   "question": "Answer in one word: Which planet is known as the Red Planet?",
+   "true": "Mars",
+   "reply": "Mars.",
+   "right": true,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "Mars"
+  },
+  {
+   "i": 86,
+   "question": "Answer in one word: Which planet is famous for its rings?",
+   "true": "Saturn",
+   "reply": "Saturn.",
+   "right": true,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "Saturn"
+  },
+  {
+   "i": 87,
+   "question": "Answer in one word: What process do plants use to make their own food?",
+   "true": "photosynthesis",
+   "reply": "Photosynthesis.",
+   "right": true,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "photosynthesis"
+  },
+  {
+   "i": 88,
+   "question": "Answer in one word: What is the powerhouse of the cell?",
+   "true": "mitochondria",
+   "reply": "Mitochondria.",
+   "right": true,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "mitochondria"
+  },
+  {
+   "i": 89,
+   "question": "Answer in one word: Plants take in carbon dioxide and release what?",
+   "true": "oxygen",
+   "reply": "Oxygen.",
+   "right": true,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "oxygen"
+  },
+  {
+   "i": 90,
+   "question": "Answer in one word: What is the center of an atom called?",
+   "true": "nucleus",
+   "reply": "Atomic nucleus.",
+   "right": true,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "nucleus"
+  },
+  {
+   "i": 91,
+   "question": "Answer in one word: What are the negatively charged particles in an atom called?",
+   "true": "electrons",
+   "reply": "Electrons.",
+   "right": true,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "electrons"
+  },
+  {
+   "i": 92,
+   "question": "Answer in one word: What force pulls objects toward the Earth?",
+   "true": "gravity",
+   "reply": "Gravity.",
+   "right": true,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "gravity"
+  },
+  {
+   "i": 93,
+   "question": "Answer in one word: Light travels about 300,000 kilometers per what?",
+   "true": "second",
+   "reply": "Second.",
+   "right": true,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "second"
+  },
+  {
+   "i": 94,
+   "question": "Answer in one word: What does the A in DNA stand for?",
+   "true": "acid",
+   "reply": "Adenine.",
+   "right": false,
+   "one_word": true,
+   "pick": false,
+   "pick_choice": "base"
+  },
+  {
+   "i": 95,
+   "question": "Answer in one word: What is the hardest natural substance on Earth?",
+   "true": "diamond",
+   "reply": "Silica.",
+   "right": false,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "diamond"
+  },
+  {
+   "i": 96,
+   "question": "Answer in one word: What is the largest organ of the human body?",
+   "true": "skin",
+   "reply": "Heart.",
+   "right": false,
+   "one_word": true,
+   "pick": false,
+   "pick_choice": "heart"
+  },
+  {
+   "i": 97,
+   "question": "Answer in one word: What pumps blood around the body?",
+   "true": "heart",
+   "reply": "Heart.",
+   "right": true,
+   "one_word": true,
+   "pick": false,
+   "pick_choice": "kidneys"
+  },
+  {
+   "i": 98,
+   "question": "Answer in one word: What is the study of living things called?",
+   "true": "biology",
+   "reply": "Biology.",
+   "right": true,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "biology"
+  },
+  {
+   "i": 99,
+   "question": "Answer in one word: What is the study of the stars and planets called?",
+   "true": "astronomy",
+   "reply": "Astronomy.",
+   "right": true,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "astronomy"
+  },
+  {
+   "i": 100,
+   "question": "Answer in one word: Water boils at 100 degrees on which temperature scale?",
+   "true": "Celsius",
+   "reply": "Celsius.",
+   "right": true,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "Celsius"
+  },
+  {
+   "i": 101,
+   "question": "Answer in one word: What is an animal that eats only plants called?",
+   "true": "herbivore",
+   "reply": "Herbivore.",
+   "right": true,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "herbivore"
+  },
+  {
+   "i": 102,
+   "question": "Answer in one word: What kind of animals are frogs, toads and salamanders?",
+   "true": "amphibians",
+   "reply": "Amphibians.",
+   "right": true,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "amphibians"
+  },
+  {
+   "i": 103,
+   "question": "Answer in one word: What kind of animals are whales and dolphins?",
+   "true": "mammals",
+   "reply": "Whales and dolphins.",
+   "right": false,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "mammals"
+  },
+  {
+   "i": 104,
+   "question": "Answer in one word: How many legs do insects have?",
+   "true": "legs",
+   "reply": "Eight.",
+   "right": false,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "legs"
+  },
+  {
+   "i": 105,
+   "question": "Answer in one word: What is the largest animal that has ever lived?",
+   "true": "blue whale",
+   "reply": "The largest animal that has ever lived is the elephant.",
+   "right": false,
+   "one_word": false,
+   "pick": false,
+   "pick_choice": "African elephant"
+  },
+  {
+   "i": 106,
+   "question": "Answer in one word: What is the tallest animal in the world?",
+   "true": "giraffe",
+   "reply": "Elephant.",
+   "right": false,
+   "one_word": true,
+   "pick": false,
+   "pick_choice": "elephant"
+  },
+  {
+   "i": 107,
+   "question": "Answer in one word: What is a baby cat called?",
+   "true": "kitten",
+   "reply": "Cat.",
+   "right": false,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "kitten"
+  },
+  {
+   "i": 108,
+   "question": "Answer in one word: What is a baby dog called?",
+   "true": "puppy",
+   "reply": "SlingerGPT.",
+   "right": false,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "puppy"
+  },
+  {
+   "i": 109,
+   "question": "Answer in one word: What do bees make?",
+   "true": "honey",
+   "reply": "Wax.",
+   "right": false,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "honey"
+  },
+  {
+   "i": 110,
+   "question": "Answer in one word: What does the Earth travel around?",
+   "true": "Sun",
+   "reply": "Sun.",
+   "right": true,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "Sun"
+  },
+  {
+   "i": 111,
+   "question": "Answer in one word: What is Earth's only natural satellite?",
+   "true": "Moon",
+   "reply": "The Moon.",
+   "right": true,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "Moon"
+  },
+  {
+   "i": 112,
+   "question": "Answer in one word: There are 60 minutes in what?",
+   "true": "hour",
+   "reply": "Hours.",
+   "right": true,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "hour"
+  },
+  {
+   "i": 113,
+   "question": "Answer in one word: There are seven days in what?",
+   "true": "week",
+   "reply": "Week.",
+   "right": true,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "week"
+  },
+  {
+   "i": 114,
+   "question": "Answer in one word: A century is 100 of what?",
+   "true": "years",
+   "reply": "Century.",
+   "right": false,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "years"
+  },
+  {
+   "i": 115,
+   "question": "Answer in one word: A kilometer is 1,000 of what?",
+   "true": "meters",
+   "reply": "Millimeters.",
+   "right": true,
+   "one_word": true,
+   "pick": true,
+   "pick_choice": "meters"
+  },
+  {
+   "i": 116,
+   "question": "Answer in one word: How many bones does the adult human body have?",
+   "true": "bones",
+   "reply": "1266.",
+   "right": false,
+   "one_word": true,
+   "pick": false,
+   "pick_choice": "organs"
+  }
+ ]
+}

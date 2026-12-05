@@ -1,0 +1,3282 @@
+{
+ "slingergpt_nano_chat_v7_3000.pt": [
+  {
+   "i": 0,
+   "sentence": "The capital of France is ___",
+   "options": [
+    "Paris",
+    "London",
+    "Rome",
+    "Berlin"
+   ],
+   "bare": true,
+   "bare_choice": "Paris",
+   "sent": true,
+   "sent_choice": "Paris"
+  },
+  {
+   "i": 1,
+   "sentence": "The capital of Germany is ___",
+   "options": [
+    "Berlin",
+    "Munich",
+    "Vienna",
+    "Paris"
+   ],
+   "bare": true,
+   "bare_choice": "Berlin",
+   "sent": true,
+   "sent_choice": "Berlin"
+  },
+  {
+   "i": 2,
+   "sentence": "The capital of Italy is ___",
+   "options": [
+    "Rome",
+    "Milan",
+    "Madrid",
+    "Athens"
+   ],
+   "bare": true,
+   "bare_choice": "Rome",
+   "sent": true,
+   "sent_choice": "Rome"
+  },
+  {
+   "i": 3,
+   "sentence": "The capital of Spain is ___",
+   "options": [
+    "Madrid",
+    "Barcelona",
+    "Lisbon",
+    "Rome"
+   ],
+   "bare": false,
+   "bare_choice": "Barcelona",
+   "sent": true,
+   "sent_choice": "Madrid"
+  },
+  {
+   "i": 4,
+   "sentence": "The capital of Japan is ___",
+   "options": [
+    "Tokyo",
+    "Kyoto",
+    "Beijing",
+    "Seoul"
+   ],
+   "bare": true,
+   "bare_choice": "Tokyo",
+   "sent": true,
+   "sent_choice": "Tokyo"
+  },
+  {
+   "i": 5,
+   "sentence": "The capital of China is ___",
+   "options": [
+    "Beijing",
+    "Shanghai",
+    "Tokyo",
+    "Hong Kong"
+   ],
+   "bare": true,
+   "bare_choice": "Beijing",
+   "sent": true,
+   "sent_choice": "Beijing"
+  },
+  {
+   "i": 6,
+   "sentence": "The capital of Russia is ___",
+   "options": [
+    "Moscow",
+    "Saint Petersburg",
+    "Kiev",
+    "Warsaw"
+   ],
+   "bare": false,
+   "bare_choice": "Saint Petersburg",
+   "sent": false,
+   "sent_choice": "Saint Petersburg"
+  },
+  {
+   "i": 7,
+   "sentence": "The capital of England is ___",
+   "options": [
+    "London",
+    "Manchester",
+    "Paris",
+    "Dublin"
+   ],
+   "bare": true,
+   "bare_choice": "London",
+   "sent": true,
+   "sent_choice": "London"
+  },
+  {
+   "i": 8,
+   "sentence": "The capital of Egypt is ___",
+   "options": [
+    "Cairo",
+    "Alexandria",
+    "Nairobi",
+    "Baghdad"
+   ],
+   "bare": true,
+   "bare_choice": "Cairo",
+   "sent": false,
+   "sent_choice": "Alexandria"
+  },
+  {
+   "i": 9,
+   "sentence": "The capital of Canada is ___",
+   "options": [
+    "Ottawa",
+    "Toronto",
+    "Vancouver",
+    "Montreal"
+   ],
+   "bare": true,
+   "bare_choice": "Ottawa",
+   "sent": true,
+   "sent_choice": "Ottawa"
+  },
+  {
+   "i": 10,
+   "sentence": "The capital of Australia is ___",
+   "options": [
+    "Canberra",
+    "Sydney",
+    "Melbourne",
+    "Perth"
+   ],
+   "bare": false,
+   "bare_choice": "Sydney",
+   "sent": false,
+   "sent_choice": "Melbourne"
+  },
+  {
+   "i": 11,
+   "sentence": "The capital of India is ___",
+   "options": [
+    "New Delhi",
+    "Mumbai",
+    "Kolkata",
+    "Bangalore"
+   ],
+   "bare": true,
+   "bare_choice": "New Delhi",
+   "sent": true,
+   "sent_choice": "New Delhi"
+  },
+  {
+   "i": 12,
+   "sentence": "The capital of Greece is ___",
+   "options": [
+    "Athens",
+    "Sparta",
+    "Rome",
+    "Istanbul"
+   ],
+   "bare": true,
+   "bare_choice": "Athens",
+   "sent": true,
+   "sent_choice": "Athens"
+  },
+  {
+   "i": 13,
+   "sentence": "The capital of Portugal is ___",
+   "options": [
+    "Lisbon",
+    "Porto",
+    "Madrid",
+    "Seville"
+   ],
+   "bare": false,
+   "bare_choice": "Porto",
+   "sent": true,
+   "sent_choice": "Lisbon"
+  },
+  {
+   "i": 14,
+   "sentence": "The capital of Ireland is ___",
+   "options": [
+    "Dublin",
+    "Cork",
+    "Galway",
+    "London"
+   ],
+   "bare": true,
+   "bare_choice": "Dublin",
+   "sent": true,
+   "sent_choice": "Dublin"
+  },
+  {
+   "i": 15,
+   "sentence": "The capital of Norway is ___",
+   "options": [
+    "Oslo",
+    "Bergen",
+    "Stockholm",
+    "Helsinki"
+   ],
+   "bare": true,
+   "bare_choice": "Oslo",
+   "sent": true,
+   "sent_choice": "Oslo"
+  },
+  {
+   "i": 16,
+   "sentence": "The capital of Sweden is ___",
+   "options": [
+    "Stockholm",
+    "Oslo",
+    "Gothenburg",
+    "Copenhagen"
+   ],
+   "bare": true,
+   "bare_choice": "Stockholm",
+   "sent": true,
+   "sent_choice": "Stockholm"
+  },
+  {
+   "i": 17,
+   "sentence": "The capital of Kenya is ___",
+   "options": [
+    "Nairobi",
+    "Mombasa",
+    "Cairo",
+    "Lagos"
+   ],
+   "bare": true,
+   "bare_choice": "Nairobi",
+   "sent": true,
+   "sent_choice": "Nairobi"
+  },
+  {
+   "i": 18,
+   "sentence": "The capital of Argentina is ___",
+   "options": [
+    "Buenos Aires",
+    "Santiago",
+    "Lima",
+    "Montevideo"
+   ],
+   "bare": true,
+   "bare_choice": "Buenos Aires",
+   "sent": true,
+   "sent_choice": "Buenos Aires"
+  },
+  {
+   "i": 19,
+   "sentence": "The capital of Turkey is ___",
+   "options": [
+    "Ankara",
+    "Istanbul",
+    "Athens",
+    "Tehran"
+   ],
+   "bare": false,
+   "bare_choice": "Istanbul",
+   "sent": false,
+   "sent_choice": "Istanbul"
+  },
+  {
+   "i": 20,
+   "sentence": "The capital of Poland is ___",
+   "options": [
+    "Warsaw",
+    "Krakow",
+    "Prague",
+    "Berlin"
+   ],
+   "bare": true,
+   "bare_choice": "Warsaw",
+   "sent": true,
+   "sent_choice": "Warsaw"
+  },
+  {
+   "i": 21,
+   "sentence": "The capital of Austria is ___",
+   "options": [
+    "Vienna",
+    "Salzburg",
+    "Berlin",
+    "Budapest"
+   ],
+   "bare": true,
+   "bare_choice": "Vienna",
+   "sent": true,
+   "sent_choice": "Vienna"
+  },
+  {
+   "i": 22,
+   "sentence": "The capital of South Korea is ___",
+   "options": [
+    "Seoul",
+    "Busan",
+    "Tokyo",
+    "Beijing"
+   ],
+   "bare": true,
+   "bare_choice": "Seoul",
+   "sent": true,
+   "sent_choice": "Seoul"
+  },
+  {
+   "i": 23,
+   "sentence": "The capital of Thailand is ___",
+   "options": [
+    "Bangkok",
+    "Hanoi",
+    "Manila",
+    "Jakarta"
+   ],
+   "bare": true,
+   "bare_choice": "Bangkok",
+   "sent": true,
+   "sent_choice": "Bangkok"
+  },
+  {
+   "i": 24,
+   "sentence": "The capital of Cuba is ___",
+   "options": [
+    "Havana",
+    "Kingston",
+    "Santo Domingo",
+    "Miami"
+   ],
+   "bare": true,
+   "bare_choice": "Havana",
+   "sent": false,
+   "sent_choice": "Santo Domingo"
+  },
+  {
+   "i": 25,
+   "sentence": "The capital of Peru is ___",
+   "options": [
+    "Lima",
+    "Quito",
+    "Bogota",
+    "Santiago"
+   ],
+   "bare": true,
+   "bare_choice": "Lima",
+   "sent": true,
+   "sent_choice": "Lima"
+  },
+  {
+   "i": 26,
+   "sentence": "The capital of Brazil is ___",
+   "options": [
+    "Brasilia",
+    "Rio de Janeiro",
+    "Sao Paulo",
+    "Buenos Aires"
+   ],
+   "bare": false,
+   "bare_choice": "Rio de Janeiro",
+   "sent": false,
+   "sent_choice": "Rio de Janeiro"
+  },
+  {
+   "i": 27,
+   "sentence": "The capital of the United States is ___",
+   "options": [
+    "Washington",
+    "New York",
+    "Chicago",
+    "Boston"
+   ],
+   "bare": true,
+   "bare_choice": "Washington",
+   "sent": true,
+   "sent_choice": "Washington"
+  },
+  {
+   "i": 28,
+   "sentence": "The capital of Scotland is ___",
+   "options": [
+    "Edinburgh",
+    "Glasgow",
+    "Dublin",
+    "London"
+   ],
+   "bare": true,
+   "bare_choice": "Edinburgh",
+   "sent": true,
+   "sent_choice": "Edinburgh"
+  },
+  {
+   "i": 29,
+   "sentence": "The capital of Mexico is ___",
+   "options": [
+    "Mexico City",
+    "Guadalajara",
+    "Madrid",
+    "Havana"
+   ],
+   "bare": true,
+   "bare_choice": "Mexico City",
+   "sent": true,
+   "sent_choice": "Mexico City"
+  },
+  {
+   "i": 30,
+   "sentence": "The Eiffel Tower is located in ___",
+   "options": [
+    "Paris",
+    "London",
+    "Rome",
+    "New York"
+   ],
+   "bare": true,
+   "bare_choice": "Paris",
+   "sent": true,
+   "sent_choice": "Paris"
+  },
+  {
+   "i": 31,
+   "sentence": "The Statue of Liberty is located in ___",
+   "options": [
+    "New York",
+    "Paris",
+    "London",
+    "Washington"
+   ],
+   "bare": true,
+   "bare_choice": "New York",
+   "sent": true,
+   "sent_choice": "New York"
+  },
+  {
+   "i": 32,
+   "sentence": "The Great Wall is located in ___",
+   "options": [
+    "China",
+    "Japan",
+    "India",
+    "Egypt"
+   ],
+   "bare": true,
+   "bare_choice": "China",
+   "sent": true,
+   "sent_choice": "China"
+  },
+  {
+   "i": 33,
+   "sentence": "The pyramids of Giza are located in ___",
+   "options": [
+    "Egypt",
+    "Mexico",
+    "Peru",
+    "Greece"
+   ],
+   "bare": true,
+   "bare_choice": "Egypt",
+   "sent": true,
+   "sent_choice": "Egypt"
+  },
+  {
+   "i": 34,
+   "sentence": "The Colosseum is located in ___",
+   "options": [
+    "Rome",
+    "Athens",
+    "Paris",
+    "Madrid"
+   ],
+   "bare": true,
+   "bare_choice": "Rome",
+   "sent": true,
+   "sent_choice": "Rome"
+  },
+  {
+   "i": 35,
+   "sentence": "The Taj Mahal is located in ___",
+   "options": [
+    "India",
+    "Egypt",
+    "China",
+    "Turkey"
+   ],
+   "bare": true,
+   "bare_choice": "India",
+   "sent": true,
+   "sent_choice": "India"
+  },
+  {
+   "i": 36,
+   "sentence": "Mount Everest is part of the ___",
+   "options": [
+    "Himalayas",
+    "Alps",
+    "Andes",
+    "Rocky Mountains"
+   ],
+   "bare": true,
+   "bare_choice": "Himalayas",
+   "sent": true,
+   "sent_choice": "Himalayas"
+  },
+  {
+   "i": 37,
+   "sentence": "The largest ocean on Earth is the ___",
+   "options": [
+    "Pacific",
+    "Atlantic",
+    "Indian",
+    "Arctic"
+   ],
+   "bare": true,
+   "bare_choice": "Pacific",
+   "sent": true,
+   "sent_choice": "Pacific"
+  },
+  {
+   "i": 38,
+   "sentence": "The largest desert in Africa is the ___",
+   "options": [
+    "Sahara",
+    "Gobi",
+    "Kalahari",
+    "Atacama"
+   ],
+   "bare": true,
+   "bare_choice": "Sahara",
+   "sent": true,
+   "sent_choice": "Sahara"
+  },
+  {
+   "i": 39,
+   "sentence": "Kangaroos are native to ___",
+   "options": [
+    "Australia",
+    "Africa",
+    "India",
+    "Brazil"
+   ],
+   "bare": true,
+   "bare_choice": "Australia",
+   "sent": true,
+   "sent_choice": "Australia"
+  },
+  {
+   "i": 40,
+   "sentence": "Most of the Amazon rainforest is in ___",
+   "options": [
+    "Brazil",
+    "Mexico",
+    "India",
+    "Kenya"
+   ],
+   "bare": true,
+   "bare_choice": "Brazil",
+   "sent": true,
+   "sent_choice": "Brazil"
+  },
+  {
+   "i": 41,
+   "sentence": "Tokyo is the capital city of ___",
+   "options": [
+    "Japan",
+    "China",
+    "Korea",
+    "Thailand"
+   ],
+   "bare": true,
+   "bare_choice": "Japan",
+   "sent": true,
+   "sent_choice": "Japan"
+  },
+  {
+   "i": 42,
+   "sentence": "Paris is the capital city of ___",
+   "options": [
+    "France",
+    "Italy",
+    "Spain",
+    "Belgium"
+   ],
+   "bare": true,
+   "bare_choice": "France",
+   "sent": true,
+   "sent_choice": "France"
+  },
+  {
+   "i": 43,
+   "sentence": "The official language of Brazil is ___",
+   "options": [
+    "Portuguese",
+    "Spanish",
+    "French",
+    "English"
+   ],
+   "bare": true,
+   "bare_choice": "Portuguese",
+   "sent": true,
+   "sent_choice": "Portuguese"
+  },
+  {
+   "i": 44,
+   "sentence": "Most people in Mexico speak ___",
+   "options": [
+    "Spanish",
+    "Portuguese",
+    "French",
+    "English"
+   ],
+   "bare": true,
+   "bare_choice": "Spanish",
+   "sent": true,
+   "sent_choice": "Spanish"
+  },
+  {
+   "i": 45,
+   "sentence": "The currency of Japan is the ___",
+   "options": [
+    "yen",
+    "yuan",
+    "won",
+    "dollar"
+   ],
+   "bare": false,
+   "bare_choice": "dollar",
+   "sent": true,
+   "sent_choice": "yen"
+  },
+  {
+   "i": 46,
+   "sentence": "The currency of the United Kingdom is the ___",
+   "options": [
+    "pound",
+    "euro",
+    "dollar",
+    "franc"
+   ],
+   "bare": true,
+   "bare_choice": "pound",
+   "sent": true,
+   "sent_choice": "pound"
+  },
+  {
+   "i": 47,
+   "sentence": "Many countries in Europe use a currency called the ___",
+   "options": [
+    "euro",
+    "dollar",
+    "yen",
+    "peso"
+   ],
+   "bare": true,
+   "bare_choice": "euro",
+   "sent": true,
+   "sent_choice": "euro"
+  },
+  {
+   "i": 48,
+   "sentence": "The United States declared independence in ___",
+   "options": [
+    "1776",
+    "1812",
+    "1865",
+    "1492"
+   ],
+   "bare": true,
+   "bare_choice": "1776",
+   "sent": true,
+   "sent_choice": "1776"
+  },
+  {
+   "i": 49,
+   "sentence": "Christopher Columbus first reached the Americas in ___",
+   "options": [
+    "1492",
+    "1776",
+    "1066",
+    "1914"
+   ],
+   "bare": true,
+   "bare_choice": "1492",
+   "sent": true,
+   "sent_choice": "1492"
+  },
+  {
+   "i": 50,
+   "sentence": "World War II ended in ___",
+   "options": [
+    "1945",
+    "1918",
+    "1939",
+    "1965"
+   ],
+   "bare": true,
+   "bare_choice": "1945",
+   "sent": true,
+   "sent_choice": "1945"
+  },
+  {
+   "i": 51,
+   "sentence": "World War I began in ___",
+   "options": [
+    "1914",
+    "1939",
+    "1945",
+    "1870"
+   ],
+   "bare": true,
+   "bare_choice": "1914",
+   "sent": true,
+   "sent_choice": "1914"
+  },
+  {
+   "i": 52,
+   "sentence": "The Berlin Wall fell in ___",
+   "options": [
+    "1989",
+    "1945",
+    "1961",
+    "2001"
+   ],
+   "bare": false,
+   "bare_choice": "1961",
+   "sent": true,
+   "sent_choice": "1989"
+  },
+  {
+   "i": 53,
+   "sentence": "The first humans landed on the Moon in ___",
+   "options": [
+    "1969",
+    "1959",
+    "1979",
+    "1989"
+   ],
+   "bare": true,
+   "bare_choice": "1969",
+   "sent": true,
+   "sent_choice": "1969"
+  },
+  {
+   "i": 54,
+   "sentence": "The Battle of Hastings took place in ___",
+   "options": [
+    "1066",
+    "1492",
+    "1215",
+    "1776"
+   ],
+   "bare": true,
+   "bare_choice": "1066",
+   "sent": true,
+   "sent_choice": "1066"
+  },
+  {
+   "i": 55,
+   "sentence": "The French Revolution began in ___",
+   "options": [
+    "1789",
+    "1776",
+    "1848",
+    "1914"
+   ],
+   "bare": true,
+   "bare_choice": "1789",
+   "sent": true,
+   "sent_choice": "1789"
+  },
+  {
+   "i": 56,
+   "sentence": "The first President of the United States was ___",
+   "options": [
+    "George Washington",
+    "Abraham Lincoln",
+    "Thomas Jefferson",
+    "John Adams"
+   ],
+   "bare": true,
+   "bare_choice": "George Washington",
+   "sent": true,
+   "sent_choice": "George Washington"
+  },
+  {
+   "i": 57,
+   "sentence": "The President of the United States during the Civil War was ___",
+   "options": [
+    "Abraham Lincoln",
+    "George Washington",
+    "Thomas Jefferson",
+    "Theodore Roosevelt"
+   ],
+   "bare": true,
+   "bare_choice": "Abraham Lincoln",
+   "sent": true,
+   "sent_choice": "Abraham Lincoln"
+  },
+  {
+   "i": 58,
+   "sentence": "The theory of relativity was developed by ___",
+   "options": [
+    "Albert Einstein",
+    "Isaac Newton",
+    "Charles Darwin",
+    "Galileo Galilei"
+   ],
+   "bare": true,
+   "bare_choice": "Albert Einstein",
+   "sent": true,
+   "sent_choice": "Albert Einstein"
+  },
+  {
+   "i": 59,
+   "sentence": "The theory of evolution by natural selection was proposed by ___",
+   "options": [
+    "Charles Darwin",
+    "Isaac Newton",
+    "Albert Einstein",
+    "Louis Pasteur"
+   ],
+   "bare": true,
+   "bare_choice": "Charles Darwin",
+   "sent": true,
+   "sent_choice": "Charles Darwin"
+  },
+  {
+   "i": 60,
+   "sentence": "The laws of motion and universal gravitation were described by ___",
+   "options": [
+    "Isaac Newton",
+    "Albert Einstein",
+    "Galileo Galilei",
+    "Charles Darwin"
+   ],
+   "bare": true,
+   "bare_choice": "Isaac Newton",
+   "sent": false,
+   "sent_choice": "Galileo Galilei"
+  },
+  {
+   "i": 61,
+   "sentence": "Penicillin was discovered by ___",
+   "options": [
+    "Alexander Fleming",
+    "Louis Pasteur",
+    "Marie Curie",
+    "Joseph Lister"
+   ],
+   "bare": true,
+   "bare_choice": "Alexander Fleming",
+   "sent": true,
+   "sent_choice": "Alexander Fleming"
+  },
+  {
+   "i": 62,
+   "sentence": "The telephone was invented by ___",
+   "options": [
+    "Alexander Graham Bell",
+    "Thomas Edison",
+    "Nikola Tesla",
+    "Samuel Morse"
+   ],
+   "bare": true,
+   "bare_choice": "Alexander Graham Bell",
+   "sent": true,
+   "sent_choice": "Alexander Graham Bell"
+  },
+  {
+   "i": 63,
+   "sentence": "The first person to walk on the Moon was ___",
+   "options": [
+    "Neil Armstrong",
+    "Buzz Aldrin",
+    "Yuri Gagarin",
+    "John Glenn"
+   ],
+   "bare": true,
+   "bare_choice": "Neil Armstrong",
+   "sent": true,
+   "sent_choice": "Neil Armstrong"
+  },
+  {
+   "i": 64,
+   "sentence": "The first human to travel into space was ___",
+   "options": [
+    "Yuri Gagarin",
+    "Neil Armstrong",
+    "John Glenn",
+    "Alan Shepard"
+   ],
+   "bare": false,
+   "bare_choice": "Neil Armstrong",
+   "sent": false,
+   "sent_choice": "Neil Armstrong"
+  },
+  {
+   "i": 65,
+   "sentence": "Romeo and Juliet was written by ___",
+   "options": [
+    "William Shakespeare",
+    "Charles Dickens",
+    "Jane Austen",
+    "Mark Twain"
+   ],
+   "bare": true,
+   "bare_choice": "William Shakespeare",
+   "sent": true,
+   "sent_choice": "William Shakespeare"
+  },
+  {
+   "i": 66,
+   "sentence": "Pride and Prejudice was written by ___",
+   "options": [
+    "Jane Austen",
+    "Charles Dickens",
+    "Emily Bronte",
+    "Mark Twain"
+   ],
+   "bare": true,
+   "bare_choice": "Jane Austen",
+   "sent": true,
+   "sent_choice": "Jane Austen"
+  },
+  {
+   "i": 67,
+   "sentence": "Oliver Twist was written by ___",
+   "options": [
+    "Charles Dickens",
+    "William Shakespeare",
+    "Jane Austen",
+    "Mark Twain"
+   ],
+   "bare": true,
+   "bare_choice": "Charles Dickens",
+   "sent": true,
+   "sent_choice": "Charles Dickens"
+  },
+  {
+   "i": 68,
+   "sentence": "The Adventures of Tom Sawyer was written by ___",
+   "options": [
+    "Mark Twain",
+    "Charles Dickens",
+    "Herman Melville",
+    "Jack London"
+   ],
+   "bare": false,
+   "bare_choice": "Charles Dickens",
+   "sent": true,
+   "sent_choice": "Mark Twain"
+  },
+  {
+   "i": 69,
+   "sentence": "The Mona Lisa was painted by ___",
+   "options": [
+    "Leonardo da Vinci",
+    "Vincent van Gogh",
+    "Pablo Picasso",
+    "Michelangelo"
+   ],
+   "bare": true,
+   "bare_choice": "Leonardo da Vinci",
+   "sent": true,
+   "sent_choice": "Leonardo da Vinci"
+  },
+  {
+   "i": 70,
+   "sentence": "The ceiling of the Sistine Chapel was painted by ___",
+   "options": [
+    "Michelangelo",
+    "Leonardo da Vinci",
+    "Raphael",
+    "Rembrandt"
+   ],
+   "bare": true,
+   "bare_choice": "Michelangelo",
+   "sent": true,
+   "sent_choice": "Michelangelo"
+  },
+  {
+   "i": 71,
+   "sentence": "The Starry Night was painted by ___",
+   "options": [
+    "Vincent van Gogh",
+    "Claude Monet",
+    "Pablo Picasso",
+    "Leonardo da Vinci"
+   ],
+   "bare": false,
+   "bare_choice": "Leonardo da Vinci",
+   "sent": false,
+   "sent_choice": "Claude Monet"
+  },
+  {
+   "i": 72,
+   "sentence": "Mozart and Beethoven were famous ___",
+   "options": [
+    "composers",
+    "painters",
+    "scientists",
+    "explorers"
+   ],
+   "bare": true,
+   "bare_choice": "composers",
+   "sent": true,
+   "sent_choice": "composers"
+  },
+  {
+   "i": 73,
+   "sentence": "The light bulb is most often credited to ___",
+   "options": [
+    "Thomas Edison",
+    "Nikola Tesla",
+    "Alexander Graham Bell",
+    "Benjamin Franklin"
+   ],
+   "bare": false,
+   "bare_choice": "Alexander Graham Bell",
+   "sent": true,
+   "sent_choice": "Thomas Edison"
+  },
+  {
+   "i": 74,
+   "sentence": "Marie Curie is famous for her research on ___",
+   "options": [
+    "radioactivity",
+    "electricity",
+    "evolution",
+    "gravity"
+   ],
+   "bare": true,
+   "bare_choice": "radioactivity",
+   "sent": true,
+   "sent_choice": "radioactivity"
+  },
+  {
+   "i": 75,
+   "sentence": "Martin Luther King Jr. was a leader of the ___",
+   "options": [
+    "civil rights movement",
+    "French Revolution",
+    "space program",
+    "Roman Empire"
+   ],
+   "bare": true,
+   "bare_choice": "civil rights movement",
+   "sent": true,
+   "sent_choice": "civil rights movement"
+  },
+  {
+   "i": 76,
+   "sentence": "Julius Caesar was a leader of ancient ___",
+   "options": [
+    "Rome",
+    "Greece",
+    "Egypt",
+    "China"
+   ],
+   "bare": true,
+   "bare_choice": "Rome",
+   "sent": true,
+   "sent_choice": "Rome"
+  },
+  {
+   "i": 77,
+   "sentence": "The pharaohs were the rulers of ancient ___",
+   "options": [
+    "Egypt",
+    "Rome",
+    "Greece",
+    "China"
+   ],
+   "bare": true,
+   "bare_choice": "Egypt",
+   "sent": true,
+   "sent_choice": "Egypt"
+  },
+  {
+   "i": 78,
+   "sentence": "The Olympic Games began in ancient ___",
+   "options": [
+    "Greece",
+    "Rome",
+    "Egypt",
+    "China"
+   ],
+   "bare": true,
+   "bare_choice": "Greece",
+   "sent": true,
+   "sent_choice": "Greece"
+  },
+  {
+   "i": 79,
+   "sentence": "Water is made of hydrogen and ___",
+   "options": [
+    "oxygen",
+    "nitrogen",
+    "carbon",
+    "helium"
+   ],
+   "bare": true,
+   "bare_choice": "oxygen",
+   "sent": true,
+   "sent_choice": "oxygen"
+  },
+  {
+   "i": 80,
+   "sentence": "The chemical symbol for gold is ___",
+   "options": [
+    "Au",
+    "Ag",
+    "Fe",
+    "Pb"
+   ],
+   "bare": true,
+   "bare_choice": "Au",
+   "sent": true,
+   "sent_choice": "Au"
+  },
+  {
+   "i": 81,
+   "sentence": "The chemical symbol for iron is ___",
+   "options": [
+    "Fe",
+    "Ir",
+    "Au",
+    "Pb"
+   ],
+   "bare": true,
+   "bare_choice": "Fe",
+   "sent": true,
+   "sent_choice": "Fe"
+  },
+  {
+   "i": 82,
+   "sentence": "The chemical symbol for sodium is ___",
+   "options": [
+    "Na",
+    "So",
+    "Sd",
+    "Ni"
+   ],
+   "bare": true,
+   "bare_choice": "Na",
+   "sent": true,
+   "sent_choice": "Na"
+  },
+  {
+   "i": 83,
+   "sentence": "The planet closest to the Sun is ___",
+   "options": [
+    "Mercury",
+    "Venus",
+    "Mars",
+    "Jupiter"
+   ],
+   "bare": true,
+   "bare_choice": "Mercury",
+   "sent": true,
+   "sent_choice": "Mercury"
+  },
+  {
+   "i": 84,
+   "sentence": "The largest planet in our solar system is ___",
+   "options": [
+    "Jupiter",
+    "Saturn",
+    "Earth",
+    "Neptune"
+   ],
+   "bare": true,
+   "bare_choice": "Jupiter",
+   "sent": true,
+   "sent_choice": "Jupiter"
+  },
+  {
+   "i": 85,
+   "sentence": "The planet known as the Red Planet is ___",
+   "options": [
+    "Mars",
+    "Venus",
+    "Jupiter",
+    "Mercury"
+   ],
+   "bare": false,
+   "bare_choice": "Mercury",
+   "sent": true,
+   "sent_choice": "Mars"
+  },
+  {
+   "i": 86,
+   "sentence": "The planet famous for its rings is ___",
+   "options": [
+    "Saturn",
+    "Jupiter",
+    "Mars",
+    "Venus"
+   ],
+   "bare": false,
+   "bare_choice": "Jupiter",
+   "sent": false,
+   "sent_choice": "Jupiter"
+  },
+  {
+   "i": 87,
+   "sentence": "Plants make their own food through a process called ___",
+   "options": [
+    "photosynthesis",
+    "respiration",
+    "digestion",
+    "evaporation"
+   ],
+   "bare": true,
+   "bare_choice": "photosynthesis",
+   "sent": true,
+   "sent_choice": "photosynthesis"
+  },
+  {
+   "i": 88,
+   "sentence": "The powerhouse of the cell is the ___",
+   "options": [
+    "mitochondria",
+    "nucleus",
+    "ribosome",
+    "membrane"
+   ],
+   "bare": true,
+   "bare_choice": "mitochondria",
+   "sent": true,
+   "sent_choice": "mitochondria"
+  },
+  {
+   "i": 89,
+   "sentence": "Plants take in carbon dioxide and release ___",
+   "options": [
+    "oxygen",
+    "nitrogen",
+    "hydrogen",
+    "methane"
+   ],
+   "bare": true,
+   "bare_choice": "oxygen",
+   "sent": true,
+   "sent_choice": "oxygen"
+  },
+  {
+   "i": 90,
+   "sentence": "The center of an atom is called the ___",
+   "options": [
+    "nucleus",
+    "electron",
+    "shell",
+    "molecule"
+   ],
+   "bare": true,
+   "bare_choice": "nucleus",
+   "sent": true,
+   "sent_choice": "nucleus"
+  },
+  {
+   "i": 91,
+   "sentence": "The negatively charged particles in an atom are called ___",
+   "options": [
+    "electrons",
+    "protons",
+    "neutrons",
+    "photons"
+   ],
+   "bare": true,
+   "bare_choice": "electrons",
+   "sent": true,
+   "sent_choice": "electrons"
+  },
+  {
+   "i": 92,
+   "sentence": "The force that pulls objects toward the Earth is called ___",
+   "options": [
+    "gravity",
+    "friction",
+    "magnetism",
+    "inertia"
+   ],
+   "bare": true,
+   "bare_choice": "gravity",
+   "sent": true,
+   "sent_choice": "gravity"
+  },
+  {
+   "i": 93,
+   "sentence": "Light travels at about 300,000 kilometers per ___",
+   "options": [
+    "second",
+    "hour",
+    "minute",
+    "day"
+   ],
+   "bare": true,
+   "bare_choice": "second",
+   "sent": true,
+   "sent_choice": "second"
+  },
+  {
+   "i": 94,
+   "sentence": "DNA stands for deoxyribonucleic ___",
+   "options": [
+    "acid",
+    "base",
+    "protein",
+    "sugar"
+   ],
+   "bare": false,
+   "bare_choice": "protein",
+   "sent": true,
+   "sent_choice": "acid"
+  },
+  {
+   "i": 95,
+   "sentence": "The hardest natural substance on Earth is ___",
+   "options": [
+    "diamond",
+    "gold",
+    "iron",
+    "quartz"
+   ],
+   "bare": true,
+   "bare_choice": "diamond",
+   "sent": true,
+   "sent_choice": "diamond"
+  },
+  {
+   "i": 96,
+   "sentence": "The largest organ of the human body is the ___",
+   "options": [
+    "skin",
+    "liver",
+    "heart",
+    "brain"
+   ],
+   "bare": false,
+   "bare_choice": "heart",
+   "sent": false,
+   "sent_choice": "brain"
+  },
+  {
+   "i": 97,
+   "sentence": "Blood is pumped around the body by the ___",
+   "options": [
+    "heart",
+    "liver",
+    "lungs",
+    "kidneys"
+   ],
+   "bare": false,
+   "bare_choice": "kidneys",
+   "sent": true,
+   "sent_choice": "heart"
+  },
+  {
+   "i": 98,
+   "sentence": "The study of living things is called ___",
+   "options": [
+    "biology",
+    "geology",
+    "astronomy",
+    "chemistry"
+   ],
+   "bare": true,
+   "bare_choice": "biology",
+   "sent": true,
+   "sent_choice": "biology"
+  },
+  {
+   "i": 99,
+   "sentence": "The study of the stars and planets is called ___",
+   "options": [
+    "astronomy",
+    "biology",
+    "geology",
+    "zoology"
+   ],
+   "bare": true,
+   "bare_choice": "astronomy",
+   "sent": true,
+   "sent_choice": "astronomy"
+  },
+  {
+   "i": 100,
+   "sentence": "Water boils at 100 degrees ___",
+   "options": [
+    "Celsius",
+    "Fahrenheit",
+    "Kelvin",
+    "Rankine"
+   ],
+   "bare": false,
+   "bare_choice": "Fahrenheit",
+   "sent": false,
+   "sent_choice": "Fahrenheit"
+  },
+  {
+   "i": 101,
+   "sentence": "An animal that eats only plants is called a ___",
+   "options": [
+    "herbivore",
+    "carnivore",
+    "omnivore",
+    "predator"
+   ],
+   "bare": true,
+   "bare_choice": "herbivore",
+   "sent": true,
+   "sent_choice": "herbivore"
+  },
+  {
+   "i": 102,
+   "sentence": "Frogs, toads and salamanders are ___",
+   "options": [
+    "amphibians",
+    "reptiles",
+    "mammals",
+    "insects"
+   ],
+   "bare": true,
+   "bare_choice": "amphibians",
+   "sent": false,
+   "sent_choice": "reptiles"
+  },
+  {
+   "i": 103,
+   "sentence": "Whales and dolphins are ___",
+   "options": [
+    "mammals",
+    "fish",
+    "reptiles",
+    "amphibians"
+   ],
+   "bare": true,
+   "bare_choice": "mammals",
+   "sent": true,
+   "sent_choice": "mammals"
+  },
+  {
+   "i": 104,
+   "sentence": "Insects have six ___",
+   "options": [
+    "legs",
+    "wings",
+    "eyes",
+    "heads"
+   ],
+   "bare": false,
+   "bare_choice": "wings",
+   "sent": true,
+   "sent_choice": "legs"
+  },
+  {
+   "i": 105,
+   "sentence": "The largest animal that has ever lived is the ___",
+   "options": [
+    "blue whale",
+    "African elephant",
+    "great white shark",
+    "giraffe"
+   ],
+   "bare": false,
+   "bare_choice": "African elephant",
+   "sent": false,
+   "sent_choice": "great white shark"
+  },
+  {
+   "i": 106,
+   "sentence": "The tallest animal in the world is the ___",
+   "options": [
+    "giraffe",
+    "elephant",
+    "horse",
+    "camel"
+   ],
+   "bare": false,
+   "bare_choice": "elephant",
+   "sent": false,
+   "sent_choice": "elephant"
+  },
+  {
+   "i": 107,
+   "sentence": "A baby cat is called a ___",
+   "options": [
+    "kitten",
+    "puppy",
+    "calf",
+    "cub"
+   ],
+   "bare": true,
+   "bare_choice": "kitten",
+   "sent": true,
+   "sent_choice": "kitten"
+  },
+  {
+   "i": 108,
+   "sentence": "A baby dog is called a ___",
+   "options": [
+    "puppy",
+    "kitten",
+    "foal",
+    "chick"
+   ],
+   "bare": true,
+   "bare_choice": "puppy",
+   "sent": true,
+   "sent_choice": "puppy"
+  },
+  {
+   "i": 109,
+   "sentence": "Bees make ___",
+   "options": [
+    "honey",
+    "milk",
+    "silk",
+    "wool"
+   ],
+   "bare": true,
+   "bare_choice": "honey",
+   "sent": true,
+   "sent_choice": "honey"
+  },
+  {
+   "i": 110,
+   "sentence": "The Earth travels around the ___",
+   "options": [
+    "Sun",
+    "Moon",
+    "Mars",
+    "stars"
+   ],
+   "bare": false,
+   "bare_choice": "Mars",
+   "sent": true,
+   "sent_choice": "Sun"
+  },
+  {
+   "i": 111,
+   "sentence": "Earth's only natural satellite is the ___",
+   "options": [
+    "Moon",
+    "Sun",
+    "Mars",
+    "comet"
+   ],
+   "bare": false,
+   "bare_choice": "Mars",
+   "sent": true,
+   "sent_choice": "Moon"
+  },
+  {
+   "i": 112,
+   "sentence": "There are 60 minutes in an ___",
+   "options": [
+    "hour",
+    "day",
+    "week",
+    "year"
+   ],
+   "bare": true,
+   "bare_choice": "hour",
+   "sent": true,
+   "sent_choice": "hour"
+  },
+  {
+   "i": 113,
+   "sentence": "There are seven days in a ___",
+   "options": [
+    "week",
+    "month",
+    "year",
+    "decade"
+   ],
+   "bare": true,
+   "bare_choice": "week",
+   "sent": true,
+   "sent_choice": "week"
+  },
+  {
+   "i": 114,
+   "sentence": "A century is a period of 100 ___",
+   "options": [
+    "years",
+    "days",
+    "months",
+    "weeks"
+   ],
+   "bare": true,
+   "bare_choice": "years",
+   "sent": true,
+   "sent_choice": "years"
+  },
+  {
+   "i": 115,
+   "sentence": "A kilometer is equal to 1,000 ___",
+   "options": [
+    "meters",
+    "centimeters",
+    "grams",
+    "liters"
+   ],
+   "bare": true,
+   "bare_choice": "meters",
+   "sent": true,
+   "sent_choice": "meters"
+  },
+  {
+   "i": 116,
+   "sentence": "The adult human body has 206 ___",
+   "options": [
+    "bones",
+    "muscles",
+    "teeth",
+    "organs"
+   ],
+   "bare": false,
+   "bare_choice": "organs",
+   "sent": true,
+   "sent_choice": "bones"
+  }
+ ],
+ "slingergpt_nano_chat_v8_3000.pt": [
+  {
+   "i": 0,
+   "sentence": "The capital of France is ___",
+   "options": [
+    "Paris",
+    "London",
+    "Rome",
+    "Berlin"
+   ],
+   "bare": true,
+   "bare_choice": "Paris",
+   "sent": true,
+   "sent_choice": "Paris"
+  },
+  {
+   "i": 1,
+   "sentence": "The capital of Germany is ___",
+   "options": [
+    "Berlin",
+    "Munich",
+    "Vienna",
+    "Paris"
+   ],
+   "bare": true,
+   "bare_choice": "Berlin",
+   "sent": true,
+   "sent_choice": "Berlin"
+  },
+  {
+   "i": 2,
+   "sentence": "The capital of Italy is ___",
+   "options": [
+    "Rome",
+    "Milan",
+    "Madrid",
+    "Athens"
+   ],
+   "bare": false,
+   "bare_choice": "Athens",
+   "sent": true,
+   "sent_choice": "Rome"
+  },
+  {
+   "i": 3,
+   "sentence": "The capital of Spain is ___",
+   "options": [
+    "Madrid",
+    "Barcelona",
+    "Lisbon",
+    "Rome"
+   ],
+   "bare": false,
+   "bare_choice": "Barcelona",
+   "sent": true,
+   "sent_choice": "Madrid"
+  },
+  {
+   "i": 4,
+   "sentence": "The capital of Japan is ___",
+   "options": [
+    "Tokyo",
+    "Kyoto",
+    "Beijing",
+    "Seoul"
+   ],
+   "bare": false,
+   "bare_choice": "Kyoto",
+   "sent": true,
+   "sent_choice": "Tokyo"
+  },
+  {
+   "i": 5,
+   "sentence": "The capital of China is ___",
+   "options": [
+    "Beijing",
+    "Shanghai",
+    "Tokyo",
+    "Hong Kong"
+   ],
+   "bare": false,
+   "bare_choice": "Hong Kong",
+   "sent": true,
+   "sent_choice": "Beijing"
+  },
+  {
+   "i": 6,
+   "sentence": "The capital of Russia is ___",
+   "options": [
+    "Moscow",
+    "Saint Petersburg",
+    "Kiev",
+    "Warsaw"
+   ],
+   "bare": false,
+   "bare_choice": "Saint Petersburg",
+   "sent": false,
+   "sent_choice": "Saint Petersburg"
+  },
+  {
+   "i": 7,
+   "sentence": "The capital of England is ___",
+   "options": [
+    "London",
+    "Manchester",
+    "Paris",
+    "Dublin"
+   ],
+   "bare": false,
+   "bare_choice": "Manchester",
+   "sent": true,
+   "sent_choice": "London"
+  },
+  {
+   "i": 8,
+   "sentence": "The capital of Egypt is ___",
+   "options": [
+    "Cairo",
+    "Alexandria",
+    "Nairobi",
+    "Baghdad"
+   ],
+   "bare": false,
+   "bare_choice": "Alexandria",
+   "sent": true,
+   "sent_choice": "Cairo"
+  },
+  {
+   "i": 9,
+   "sentence": "The capital of Canada is ___",
+   "options": [
+    "Ottawa",
+    "Toronto",
+    "Vancouver",
+    "Montreal"
+   ],
+   "bare": false,
+   "bare_choice": "Vancouver",
+   "sent": true,
+   "sent_choice": "Ottawa"
+  },
+  {
+   "i": 10,
+   "sentence": "The capital of Australia is ___",
+   "options": [
+    "Canberra",
+    "Sydney",
+    "Melbourne",
+    "Perth"
+   ],
+   "bare": false,
+   "bare_choice": "Melbourne",
+   "sent": false,
+   "sent_choice": "Melbourne"
+  },
+  {
+   "i": 11,
+   "sentence": "The capital of India is ___",
+   "options": [
+    "New Delhi",
+    "Mumbai",
+    "Kolkata",
+    "Bangalore"
+   ],
+   "bare": false,
+   "bare_choice": "Bangalore",
+   "sent": true,
+   "sent_choice": "New Delhi"
+  },
+  {
+   "i": 12,
+   "sentence": "The capital of Greece is ___",
+   "options": [
+    "Athens",
+    "Sparta",
+    "Rome",
+    "Istanbul"
+   ],
+   "bare": true,
+   "bare_choice": "Athens",
+   "sent": true,
+   "sent_choice": "Athens"
+  },
+  {
+   "i": 13,
+   "sentence": "The capital of Portugal is ___",
+   "options": [
+    "Lisbon",
+    "Porto",
+    "Madrid",
+    "Seville"
+   ],
+   "bare": false,
+   "bare_choice": "Seville",
+   "sent": true,
+   "sent_choice": "Lisbon"
+  },
+  {
+   "i": 14,
+   "sentence": "The capital of Ireland is ___",
+   "options": [
+    "Dublin",
+    "Cork",
+    "Galway",
+    "London"
+   ],
+   "bare": true,
+   "bare_choice": "Dublin",
+   "sent": true,
+   "sent_choice": "Dublin"
+  },
+  {
+   "i": 15,
+   "sentence": "The capital of Norway is ___",
+   "options": [
+    "Oslo",
+    "Bergen",
+    "Stockholm",
+    "Helsinki"
+   ],
+   "bare": false,
+   "bare_choice": "Stockholm",
+   "sent": true,
+   "sent_choice": "Oslo"
+  },
+  {
+   "i": 16,
+   "sentence": "The capital of Sweden is ___",
+   "options": [
+    "Stockholm",
+    "Oslo",
+    "Gothenburg",
+    "Copenhagen"
+   ],
+   "bare": true,
+   "bare_choice": "Stockholm",
+   "sent": true,
+   "sent_choice": "Stockholm"
+  },
+  {
+   "i": 17,
+   "sentence": "The capital of Kenya is ___",
+   "options": [
+    "Nairobi",
+    "Mombasa",
+    "Cairo",
+    "Lagos"
+   ],
+   "bare": true,
+   "bare_choice": "Nairobi",
+   "sent": true,
+   "sent_choice": "Nairobi"
+  },
+  {
+   "i": 18,
+   "sentence": "The capital of Argentina is ___",
+   "options": [
+    "Buenos Aires",
+    "Santiago",
+    "Lima",
+    "Montevideo"
+   ],
+   "bare": true,
+   "bare_choice": "Buenos Aires",
+   "sent": true,
+   "sent_choice": "Buenos Aires"
+  },
+  {
+   "i": 19,
+   "sentence": "The capital of Turkey is ___",
+   "options": [
+    "Ankara",
+    "Istanbul",
+    "Athens",
+    "Tehran"
+   ],
+   "bare": false,
+   "bare_choice": "Istanbul",
+   "sent": false,
+   "sent_choice": "Istanbul"
+  },
+  {
+   "i": 20,
+   "sentence": "The capital of Poland is ___",
+   "options": [
+    "Warsaw",
+    "Krakow",
+    "Prague",
+    "Berlin"
+   ],
+   "bare": true,
+   "bare_choice": "Warsaw",
+   "sent": true,
+   "sent_choice": "Warsaw"
+  },
+  {
+   "i": 21,
+   "sentence": "The capital of Austria is ___",
+   "options": [
+    "Vienna",
+    "Salzburg",
+    "Berlin",
+    "Budapest"
+   ],
+   "bare": false,
+   "bare_choice": "Budapest",
+   "sent": true,
+   "sent_choice": "Vienna"
+  },
+  {
+   "i": 22,
+   "sentence": "The capital of South Korea is ___",
+   "options": [
+    "Seoul",
+    "Busan",
+    "Tokyo",
+    "Beijing"
+   ],
+   "bare": false,
+   "bare_choice": "Beijing",
+   "sent": true,
+   "sent_choice": "Seoul"
+  },
+  {
+   "i": 23,
+   "sentence": "The capital of Thailand is ___",
+   "options": [
+    "Bangkok",
+    "Hanoi",
+    "Manila",
+    "Jakarta"
+   ],
+   "bare": true,
+   "bare_choice": "Bangkok",
+   "sent": true,
+   "sent_choice": "Bangkok"
+  },
+  {
+   "i": 24,
+   "sentence": "The capital of Cuba is ___",
+   "options": [
+    "Havana",
+    "Kingston",
+    "Santo Domingo",
+    "Miami"
+   ],
+   "bare": false,
+   "bare_choice": "Santo Domingo",
+   "sent": false,
+   "sent_choice": "Santo Domingo"
+  },
+  {
+   "i": 25,
+   "sentence": "The capital of Peru is ___",
+   "options": [
+    "Lima",
+    "Quito",
+    "Bogota",
+    "Santiago"
+   ],
+   "bare": false,
+   "bare_choice": "Santiago",
+   "sent": true,
+   "sent_choice": "Lima"
+  },
+  {
+   "i": 26,
+   "sentence": "The capital of Brazil is ___",
+   "options": [
+    "Brasilia",
+    "Rio de Janeiro",
+    "Sao Paulo",
+    "Buenos Aires"
+   ],
+   "bare": false,
+   "bare_choice": "Buenos Aires",
+   "sent": false,
+   "sent_choice": "Rio de Janeiro"
+  },
+  {
+   "i": 27,
+   "sentence": "The capital of the United States is ___",
+   "options": [
+    "Washington",
+    "New York",
+    "Chicago",
+    "Boston"
+   ],
+   "bare": true,
+   "bare_choice": "Washington",
+   "sent": true,
+   "sent_choice": "Washington"
+  },
+  {
+   "i": 28,
+   "sentence": "The capital of Scotland is ___",
+   "options": [
+    "Edinburgh",
+    "Glasgow",
+    "Dublin",
+    "London"
+   ],
+   "bare": true,
+   "bare_choice": "Edinburgh",
+   "sent": true,
+   "sent_choice": "Edinburgh"
+  },
+  {
+   "i": 29,
+   "sentence": "The capital of Mexico is ___",
+   "options": [
+    "Mexico City",
+    "Guadalajara",
+    "Madrid",
+    "Havana"
+   ],
+   "bare": true,
+   "bare_choice": "Mexico City",
+   "sent": true,
+   "sent_choice": "Mexico City"
+  },
+  {
+   "i": 30,
+   "sentence": "The Eiffel Tower is located in ___",
+   "options": [
+    "Paris",
+    "London",
+    "Rome",
+    "New York"
+   ],
+   "bare": false,
+   "bare_choice": "New York",
+   "sent": true,
+   "sent_choice": "Paris"
+  },
+  {
+   "i": 31,
+   "sentence": "The Statue of Liberty is located in ___",
+   "options": [
+    "New York",
+    "Paris",
+    "London",
+    "Washington"
+   ],
+   "bare": true,
+   "bare_choice": "New York",
+   "sent": true,
+   "sent_choice": "New York"
+  },
+  {
+   "i": 32,
+   "sentence": "The Great Wall is located in ___",
+   "options": [
+    "China",
+    "Japan",
+    "India",
+    "Egypt"
+   ],
+   "bare": false,
+   "bare_choice": "India",
+   "sent": true,
+   "sent_choice": "China"
+  },
+  {
+   "i": 33,
+   "sentence": "The pyramids of Giza are located in ___",
+   "options": [
+    "Egypt",
+    "Mexico",
+    "Peru",
+    "Greece"
+   ],
+   "bare": false,
+   "bare_choice": "Greece",
+   "sent": true,
+   "sent_choice": "Egypt"
+  },
+  {
+   "i": 34,
+   "sentence": "The Colosseum is located in ___",
+   "options": [
+    "Rome",
+    "Athens",
+    "Paris",
+    "Madrid"
+   ],
+   "bare": false,
+   "bare_choice": "Athens",
+   "sent": true,
+   "sent_choice": "Rome"
+  },
+  {
+   "i": 35,
+   "sentence": "The Taj Mahal is located in ___",
+   "options": [
+    "India",
+    "Egypt",
+    "China",
+    "Turkey"
+   ],
+   "bare": true,
+   "bare_choice": "India",
+   "sent": true,
+   "sent_choice": "India"
+  },
+  {
+   "i": 36,
+   "sentence": "Mount Everest is part of the ___",
+   "options": [
+    "Himalayas",
+    "Alps",
+    "Andes",
+    "Rocky Mountains"
+   ],
+   "bare": true,
+   "bare_choice": "Himalayas",
+   "sent": true,
+   "sent_choice": "Himalayas"
+  },
+  {
+   "i": 37,
+   "sentence": "The largest ocean on Earth is the ___",
+   "options": [
+    "Pacific",
+    "Atlantic",
+    "Indian",
+    "Arctic"
+   ],
+   "bare": true,
+   "bare_choice": "Pacific",
+   "sent": true,
+   "sent_choice": "Pacific"
+  },
+  {
+   "i": 38,
+   "sentence": "The largest desert in Africa is the ___",
+   "options": [
+    "Sahara",
+    "Gobi",
+    "Kalahari",
+    "Atacama"
+   ],
+   "bare": true,
+   "bare_choice": "Sahara",
+   "sent": true,
+   "sent_choice": "Sahara"
+  },
+  {
+   "i": 39,
+   "sentence": "Kangaroos are native to ___",
+   "options": [
+    "Australia",
+    "Africa",
+    "India",
+    "Brazil"
+   ],
+   "bare": true,
+   "bare_choice": "Australia",
+   "sent": true,
+   "sent_choice": "Australia"
+  },
+  {
+   "i": 40,
+   "sentence": "Most of the Amazon rainforest is in ___",
+   "options": [
+    "Brazil",
+    "Mexico",
+    "India",
+    "Kenya"
+   ],
+   "bare": true,
+   "bare_choice": "Brazil",
+   "sent": true,
+   "sent_choice": "Brazil"
+  },
+  {
+   "i": 41,
+   "sentence": "Tokyo is the capital city of ___",
+   "options": [
+    "Japan",
+    "China",
+    "Korea",
+    "Thailand"
+   ],
+   "bare": true,
+   "bare_choice": "Japan",
+   "sent": true,
+   "sent_choice": "Japan"
+  },
+  {
+   "i": 42,
+   "sentence": "Paris is the capital city of ___",
+   "options": [
+    "France",
+    "Italy",
+    "Spain",
+    "Belgium"
+   ],
+   "bare": true,
+   "bare_choice": "France",
+   "sent": true,
+   "sent_choice": "France"
+  },
+  {
+   "i": 43,
+   "sentence": "The official language of Brazil is ___",
+   "options": [
+    "Portuguese",
+    "Spanish",
+    "French",
+    "English"
+   ],
+   "bare": true,
+   "bare_choice": "Portuguese",
+   "sent": true,
+   "sent_choice": "Portuguese"
+  },
+  {
+   "i": 44,
+   "sentence": "Most people in Mexico speak ___",
+   "options": [
+    "Spanish",
+    "Portuguese",
+    "French",
+    "English"
+   ],
+   "bare": true,
+   "bare_choice": "Spanish",
+   "sent": true,
+   "sent_choice": "Spanish"
+  },
+  {
+   "i": 45,
+   "sentence": "The currency of Japan is the ___",
+   "options": [
+    "yen",
+    "yuan",
+    "won",
+    "dollar"
+   ],
+   "bare": false,
+   "bare_choice": "dollar",
+   "sent": true,
+   "sent_choice": "yen"
+  },
+  {
+   "i": 46,
+   "sentence": "The currency of the United Kingdom is the ___",
+   "options": [
+    "pound",
+    "euro",
+    "dollar",
+    "franc"
+   ],
+   "bare": false,
+   "bare_choice": "dollar",
+   "sent": true,
+   "sent_choice": "pound"
+  },
+  {
+   "i": 47,
+   "sentence": "Many countries in Europe use a currency called the ___",
+   "options": [
+    "euro",
+    "dollar",
+    "yen",
+    "peso"
+   ],
+   "bare": true,
+   "bare_choice": "euro",
+   "sent": true,
+   "sent_choice": "euro"
+  },
+  {
+   "i": 48,
+   "sentence": "The United States declared independence in ___",
+   "options": [
+    "1776",
+    "1812",
+    "1865",
+    "1492"
+   ],
+   "bare": true,
+   "bare_choice": "1776",
+   "sent": true,
+   "sent_choice": "1776"
+  },
+  {
+   "i": 49,
+   "sentence": "Christopher Columbus first reached the Americas in ___",
+   "options": [
+    "1492",
+    "1776",
+    "1066",
+    "1914"
+   ],
+   "bare": true,
+   "bare_choice": "1492",
+   "sent": true,
+   "sent_choice": "1492"
+  },
+  {
+   "i": 50,
+   "sentence": "World War II ended in ___",
+   "options": [
+    "1945",
+    "1918",
+    "1939",
+    "1965"
+   ],
+   "bare": true,
+   "bare_choice": "1945",
+   "sent": true,
+   "sent_choice": "1945"
+  },
+  {
+   "i": 51,
+   "sentence": "World War I began in ___",
+   "options": [
+    "1914",
+    "1939",
+    "1945",
+    "1870"
+   ],
+   "bare": true,
+   "bare_choice": "1914",
+   "sent": true,
+   "sent_choice": "1914"
+  },
+  {
+   "i": 52,
+   "sentence": "The Berlin Wall fell in ___",
+   "options": [
+    "1989",
+    "1945",
+    "1961",
+    "2001"
+   ],
+   "bare": false,
+   "bare_choice": "1961",
+   "sent": true,
+   "sent_choice": "1989"
+  },
+  {
+   "i": 53,
+   "sentence": "The first humans landed on the Moon in ___",
+   "options": [
+    "1969",
+    "1959",
+    "1979",
+    "1989"
+   ],
+   "bare": true,
+   "bare_choice": "1969",
+   "sent": true,
+   "sent_choice": "1969"
+  },
+  {
+   "i": 54,
+   "sentence": "The Battle of Hastings took place in ___",
+   "options": [
+    "1066",
+    "1492",
+    "1215",
+    "1776"
+   ],
+   "bare": true,
+   "bare_choice": "1066",
+   "sent": true,
+   "sent_choice": "1066"
+  },
+  {
+   "i": 55,
+   "sentence": "The French Revolution began in ___",
+   "options": [
+    "1789",
+    "1776",
+    "1848",
+    "1914"
+   ],
+   "bare": true,
+   "bare_choice": "1789",
+   "sent": true,
+   "sent_choice": "1789"
+  },
+  {
+   "i": 56,
+   "sentence": "The first President of the United States was ___",
+   "options": [
+    "George Washington",
+    "Abraham Lincoln",
+    "Thomas Jefferson",
+    "John Adams"
+   ],
+   "bare": true,
+   "bare_choice": "George Washington",
+   "sent": true,
+   "sent_choice": "George Washington"
+  },
+  {
+   "i": 57,
+   "sentence": "The President of the United States during the Civil War was ___",
+   "options": [
+    "Abraham Lincoln",
+    "George Washington",
+    "Thomas Jefferson",
+    "Theodore Roosevelt"
+   ],
+   "bare": false,
+   "bare_choice": "Theodore Roosevelt",
+   "sent": true,
+   "sent_choice": "Abraham Lincoln"
+  },
+  {
+   "i": 58,
+   "sentence": "The theory of relativity was developed by ___",
+   "options": [
+    "Albert Einstein",
+    "Isaac Newton",
+    "Charles Darwin",
+    "Galileo Galilei"
+   ],
+   "bare": true,
+   "bare_choice": "Albert Einstein",
+   "sent": true,
+   "sent_choice": "Albert Einstein"
+  },
+  {
+   "i": 59,
+   "sentence": "The theory of evolution by natural selection was proposed by ___",
+   "options": [
+    "Charles Darwin",
+    "Isaac Newton",
+    "Albert Einstein",
+    "Louis Pasteur"
+   ],
+   "bare": true,
+   "bare_choice": "Charles Darwin",
+   "sent": true,
+   "sent_choice": "Charles Darwin"
+  },
+  {
+   "i": 60,
+   "sentence": "The laws of motion and universal gravitation were described by ___",
+   "options": [
+    "Isaac Newton",
+    "Albert Einstein",
+    "Galileo Galilei",
+    "Charles Darwin"
+   ],
+   "bare": false,
+   "bare_choice": "Albert Einstein",
+   "sent": true,
+   "sent_choice": "Isaac Newton"
+  },
+  {
+   "i": 61,
+   "sentence": "Penicillin was discovered by ___",
+   "options": [
+    "Alexander Fleming",
+    "Louis Pasteur",
+    "Marie Curie",
+    "Joseph Lister"
+   ],
+   "bare": true,
+   "bare_choice": "Alexander Fleming",
+   "sent": true,
+   "sent_choice": "Alexander Fleming"
+  },
+  {
+   "i": 62,
+   "sentence": "The telephone was invented by ___",
+   "options": [
+    "Alexander Graham Bell",
+    "Thomas Edison",
+    "Nikola Tesla",
+    "Samuel Morse"
+   ],
+   "bare": true,
+   "bare_choice": "Alexander Graham Bell",
+   "sent": true,
+   "sent_choice": "Alexander Graham Bell"
+  },
+  {
+   "i": 63,
+   "sentence": "The first person to walk on the Moon was ___",
+   "options": [
+    "Neil Armstrong",
+    "Buzz Aldrin",
+    "Yuri Gagarin",
+    "John Glenn"
+   ],
+   "bare": true,
+   "bare_choice": "Neil Armstrong",
+   "sent": true,
+   "sent_choice": "Neil Armstrong"
+  },
+  {
+   "i": 64,
+   "sentence": "The first human to travel into space was ___",
+   "options": [
+    "Yuri Gagarin",
+    "Neil Armstrong",
+    "John Glenn",
+    "Alan Shepard"
+   ],
+   "bare": false,
+   "bare_choice": "Neil Armstrong",
+   "sent": false,
+   "sent_choice": "Neil Armstrong"
+  },
+  {
+   "i": 65,
+   "sentence": "Romeo and Juliet was written by ___",
+   "options": [
+    "William Shakespeare",
+    "Charles Dickens",
+    "Jane Austen",
+    "Mark Twain"
+   ],
+   "bare": true,
+   "bare_choice": "William Shakespeare",
+   "sent": true,
+   "sent_choice": "William Shakespeare"
+  },
+  {
+   "i": 66,
+   "sentence": "Pride and Prejudice was written by ___",
+   "options": [
+    "Jane Austen",
+    "Charles Dickens",
+    "Emily Bronte",
+    "Mark Twain"
+   ],
+   "bare": false,
+   "bare_choice": "Charles Dickens",
+   "sent": true,
+   "sent_choice": "Jane Austen"
+  },
+  {
+   "i": 67,
+   "sentence": "Oliver Twist was written by ___",
+   "options": [
+    "Charles Dickens",
+    "William Shakespeare",
+    "Jane Austen",
+    "Mark Twain"
+   ],
+   "bare": true,
+   "bare_choice": "Charles Dickens",
+   "sent": true,
+   "sent_choice": "Charles Dickens"
+  },
+  {
+   "i": 68,
+   "sentence": "The Adventures of Tom Sawyer was written by ___",
+   "options": [
+    "Mark Twain",
+    "Charles Dickens",
+    "Herman Melville",
+    "Jack London"
+   ],
+   "bare": false,
+   "bare_choice": "Charles Dickens",
+   "sent": true,
+   "sent_choice": "Mark Twain"
+  },
+  {
+   "i": 69,
+   "sentence": "The Mona Lisa was painted by ___",
+   "options": [
+    "Leonardo da Vinci",
+    "Vincent van Gogh",
+    "Pablo Picasso",
+    "Michelangelo"
+   ],
+   "bare": true,
+   "bare_choice": "Leonardo da Vinci",
+   "sent": true,
+   "sent_choice": "Leonardo da Vinci"
+  },
+  {
+   "i": 70,
+   "sentence": "The ceiling of the Sistine Chapel was painted by ___",
+   "options": [
+    "Michelangelo",
+    "Leonardo da Vinci",
+    "Raphael",
+    "Rembrandt"
+   ],
+   "bare": false,
+   "bare_choice": "Leonardo da Vinci",
+   "sent": false,
+   "sent_choice": "Leonardo da Vinci"
+  },
+  {
+   "i": 71,
+   "sentence": "The Starry Night was painted by ___",
+   "options": [
+    "Vincent van Gogh",
+    "Claude Monet",
+    "Pablo Picasso",
+    "Leonardo da Vinci"
+   ],
+   "bare": false,
+   "bare_choice": "Leonardo da Vinci",
+   "sent": false,
+   "sent_choice": "Leonardo da Vinci"
+  },
+  {
+   "i": 72,
+   "sentence": "Mozart and Beethoven were famous ___",
+   "options": [
+    "composers",
+    "painters",
+    "scientists",
+    "explorers"
+   ],
+   "bare": true,
+   "bare_choice": "composers",
+   "sent": true,
+   "sent_choice": "composers"
+  },
+  {
+   "i": 73,
+   "sentence": "The light bulb is most often credited to ___",
+   "options": [
+    "Thomas Edison",
+    "Nikola Tesla",
+    "Alexander Graham Bell",
+    "Benjamin Franklin"
+   ],
+   "bare": false,
+   "bare_choice": "Alexander Graham Bell",
+   "sent": true,
+   "sent_choice": "Thomas Edison"
+  },
+  {
+   "i": 74,
+   "sentence": "Marie Curie is famous for her research on ___",
+   "options": [
+    "radioactivity",
+    "electricity",
+    "evolution",
+    "gravity"
+   ],
+   "bare": true,
+   "bare_choice": "radioactivity",
+   "sent": true,
+   "sent_choice": "radioactivity"
+  },
+  {
+   "i": 75,
+   "sentence": "Martin Luther King Jr. was a leader of the ___",
+   "options": [
+    "civil rights movement",
+    "French Revolution",
+    "space program",
+    "Roman Empire"
+   ],
+   "bare": true,
+   "bare_choice": "civil rights movement",
+   "sent": true,
+   "sent_choice": "civil rights movement"
+  },
+  {
+   "i": 76,
+   "sentence": "Julius Caesar was a leader of ancient ___",
+   "options": [
+    "Rome",
+    "Greece",
+    "Egypt",
+    "China"
+   ],
+   "bare": false,
+   "bare_choice": "Greece",
+   "sent": true,
+   "sent_choice": "Rome"
+  },
+  {
+   "i": 77,
+   "sentence": "The pharaohs were the rulers of ancient ___",
+   "options": [
+    "Egypt",
+    "Rome",
+    "Greece",
+    "China"
+   ],
+   "bare": true,
+   "bare_choice": "Egypt",
+   "sent": true,
+   "sent_choice": "Egypt"
+  },
+  {
+   "i": 78,
+   "sentence": "The Olympic Games began in ancient ___",
+   "options": [
+    "Greece",
+    "Rome",
+    "Egypt",
+    "China"
+   ],
+   "bare": true,
+   "bare_choice": "Greece",
+   "sent": true,
+   "sent_choice": "Greece"
+  },
+  {
+   "i": 79,
+   "sentence": "Water is made of hydrogen and ___",
+   "options": [
+    "oxygen",
+    "nitrogen",
+    "carbon",
+    "helium"
+   ],
+   "bare": false,
+   "bare_choice": "nitrogen",
+   "sent": true,
+   "sent_choice": "oxygen"
+  },
+  {
+   "i": 80,
+   "sentence": "The chemical symbol for gold is ___",
+   "options": [
+    "Au",
+    "Ag",
+    "Fe",
+    "Pb"
+   ],
+   "bare": false,
+   "bare_choice": "Pb",
+   "sent": true,
+   "sent_choice": "Au"
+  },
+  {
+   "i": 81,
+   "sentence": "The chemical symbol for iron is ___",
+   "options": [
+    "Fe",
+    "Ir",
+    "Au",
+    "Pb"
+   ],
+   "bare": true,
+   "bare_choice": "Fe",
+   "sent": true,
+   "sent_choice": "Fe"
+  },
+  {
+   "i": 82,
+   "sentence": "The chemical symbol for sodium is ___",
+   "options": [
+    "Na",
+    "So",
+    "Sd",
+    "Ni"
+   ],
+   "bare": true,
+   "bare_choice": "Na",
+   "sent": true,
+   "sent_choice": "Na"
+  },
+  {
+   "i": 83,
+   "sentence": "The planet closest to the Sun is ___",
+   "options": [
+    "Mercury",
+    "Venus",
+    "Mars",
+    "Jupiter"
+   ],
+   "bare": true,
+   "bare_choice": "Mercury",
+   "sent": true,
+   "sent_choice": "Mercury"
+  },
+  {
+   "i": 84,
+   "sentence": "The largest planet in our solar system is ___",
+   "options": [
+    "Jupiter",
+    "Saturn",
+    "Earth",
+    "Neptune"
+   ],
+   "bare": true,
+   "bare_choice": "Jupiter",
+   "sent": true,
+   "sent_choice": "Jupiter"
+  },
+  {
+   "i": 85,
+   "sentence": "The planet known as the Red Planet is ___",
+   "options": [
+    "Mars",
+    "Venus",
+    "Jupiter",
+    "Mercury"
+   ],
+   "bare": false,
+   "bare_choice": "Mercury",
+   "sent": true,
+   "sent_choice": "Mars"
+  },
+  {
+   "i": 86,
+   "sentence": "The planet famous for its rings is ___",
+   "options": [
+    "Saturn",
+    "Jupiter",
+    "Mars",
+    "Venus"
+   ],
+   "bare": false,
+   "bare_choice": "Jupiter",
+   "sent": true,
+   "sent_choice": "Saturn"
+  },
+  {
+   "i": 87,
+   "sentence": "Plants make their own food through a process called ___",
+   "options": [
+    "photosynthesis",
+    "respiration",
+    "digestion",
+    "evaporation"
+   ],
+   "bare": true,
+   "bare_choice": "photosynthesis",
+   "sent": true,
+   "sent_choice": "photosynthesis"
+  },
+  {
+   "i": 88,
+   "sentence": "The powerhouse of the cell is the ___",
+   "options": [
+    "mitochondria",
+    "nucleus",
+    "ribosome",
+    "membrane"
+   ],
+   "bare": true,
+   "bare_choice": "mitochondria",
+   "sent": true,
+   "sent_choice": "mitochondria"
+  },
+  {
+   "i": 89,
+   "sentence": "Plants take in carbon dioxide and release ___",
+   "options": [
+    "oxygen",
+    "nitrogen",
+    "hydrogen",
+    "methane"
+   ],
+   "bare": false,
+   "bare_choice": "nitrogen",
+   "sent": true,
+   "sent_choice": "oxygen"
+  },
+  {
+   "i": 90,
+   "sentence": "The center of an atom is called the ___",
+   "options": [
+    "nucleus",
+    "electron",
+    "shell",
+    "molecule"
+   ],
+   "bare": true,
+   "bare_choice": "nucleus",
+   "sent": true,
+   "sent_choice": "nucleus"
+  },
+  {
+   "i": 91,
+   "sentence": "The negatively charged particles in an atom are called ___",
+   "options": [
+    "electrons",
+    "protons",
+    "neutrons",
+    "photons"
+   ],
+   "bare": true,
+   "bare_choice": "electrons",
+   "sent": true,
+   "sent_choice": "electrons"
+  },
+  {
+   "i": 92,
+   "sentence": "The force that pulls objects toward the Earth is called ___",
+   "options": [
+    "gravity",
+    "friction",
+    "magnetism",
+    "inertia"
+   ],
+   "bare": true,
+   "bare_choice": "gravity",
+   "sent": true,
+   "sent_choice": "gravity"
+  },
+  {
+   "i": 93,
+   "sentence": "Light travels at about 300,000 kilometers per ___",
+   "options": [
+    "second",
+    "hour",
+    "minute",
+    "day"
+   ],
+   "bare": false,
+   "bare_choice": "minute",
+   "sent": true,
+   "sent_choice": "second"
+  },
+  {
+   "i": 94,
+   "sentence": "DNA stands for deoxyribonucleic ___",
+   "options": [
+    "acid",
+    "base",
+    "protein",
+    "sugar"
+   ],
+   "bare": false,
+   "bare_choice": "protein",
+   "sent": true,
+   "sent_choice": "acid"
+  },
+  {
+   "i": 95,
+   "sentence": "The hardest natural substance on Earth is ___",
+   "options": [
+    "diamond",
+    "gold",
+    "iron",
+    "quartz"
+   ],
+   "bare": true,
+   "bare_choice": "diamond",
+   "sent": true,
+   "sent_choice": "diamond"
+  },
+  {
+   "i": 96,
+   "sentence": "The largest organ of the human body is the ___",
+   "options": [
+    "skin",
+    "liver",
+    "heart",
+    "brain"
+   ],
+   "bare": false,
+   "bare_choice": "heart",
+   "sent": false,
+   "sent_choice": "heart"
+  },
+  {
+   "i": 97,
+   "sentence": "Blood is pumped around the body by the ___",
+   "options": [
+    "heart",
+    "liver",
+    "lungs",
+    "kidneys"
+   ],
+   "bare": false,
+   "bare_choice": "kidneys",
+   "sent": true,
+   "sent_choice": "heart"
+  },
+  {
+   "i": 98,
+   "sentence": "The study of living things is called ___",
+   "options": [
+    "biology",
+    "geology",
+    "astronomy",
+    "chemistry"
+   ],
+   "bare": false,
+   "bare_choice": "astronomy",
+   "sent": true,
+   "sent_choice": "biology"
+  },
+  {
+   "i": 99,
+   "sentence": "The study of the stars and planets is called ___",
+   "options": [
+    "astronomy",
+    "biology",
+    "geology",
+    "zoology"
+   ],
+   "bare": true,
+   "bare_choice": "astronomy",
+   "sent": true,
+   "sent_choice": "astronomy"
+  },
+  {
+   "i": 100,
+   "sentence": "Water boils at 100 degrees ___",
+   "options": [
+    "Celsius",
+    "Fahrenheit",
+    "Kelvin",
+    "Rankine"
+   ],
+   "bare": false,
+   "bare_choice": "Fahrenheit",
+   "sent": true,
+   "sent_choice": "Celsius"
+  },
+  {
+   "i": 101,
+   "sentence": "An animal that eats only plants is called a ___",
+   "options": [
+    "herbivore",
+    "carnivore",
+    "omnivore",
+    "predator"
+   ],
+   "bare": false,
+   "bare_choice": "carnivore",
+   "sent": true,
+   "sent_choice": "herbivore"
+  },
+  {
+   "i": 102,
+   "sentence": "Frogs, toads and salamanders are ___",
+   "options": [
+    "amphibians",
+    "reptiles",
+    "mammals",
+    "insects"
+   ],
+   "bare": true,
+   "bare_choice": "amphibians",
+   "sent": true,
+   "sent_choice": "amphibians"
+  },
+  {
+   "i": 103,
+   "sentence": "Whales and dolphins are ___",
+   "options": [
+    "mammals",
+    "fish",
+    "reptiles",
+    "amphibians"
+   ],
+   "bare": true,
+   "bare_choice": "mammals",
+   "sent": true,
+   "sent_choice": "mammals"
+  },
+  {
+   "i": 104,
+   "sentence": "Insects have six ___",
+   "options": [
+    "legs",
+    "wings",
+    "eyes",
+    "heads"
+   ],
+   "bare": false,
+   "bare_choice": "wings",
+   "sent": true,
+   "sent_choice": "legs"
+  },
+  {
+   "i": 105,
+   "sentence": "The largest animal that has ever lived is the ___",
+   "options": [
+    "blue whale",
+    "African elephant",
+    "great white shark",
+    "giraffe"
+   ],
+   "bare": false,
+   "bare_choice": "African elephant",
+   "sent": false,
+   "sent_choice": "African elephant"
+  },
+  {
+   "i": 106,
+   "sentence": "The tallest animal in the world is the ___",
+   "options": [
+    "giraffe",
+    "elephant",
+    "horse",
+    "camel"
+   ],
+   "bare": false,
+   "bare_choice": "elephant",
+   "sent": false,
+   "sent_choice": "elephant"
+  },
+  {
+   "i": 107,
+   "sentence": "A baby cat is called a ___",
+   "options": [
+    "kitten",
+    "puppy",
+    "calf",
+    "cub"
+   ],
+   "bare": true,
+   "bare_choice": "kitten",
+   "sent": true,
+   "sent_choice": "kitten"
+  },
+  {
+   "i": 108,
+   "sentence": "A baby dog is called a ___",
+   "options": [
+    "puppy",
+    "kitten",
+    "foal",
+    "chick"
+   ],
+   "bare": true,
+   "bare_choice": "puppy",
+   "sent": false,
+   "sent_choice": "kitten"
+  },
+  {
+   "i": 109,
+   "sentence": "Bees make ___",
+   "options": [
+    "honey",
+    "milk",
+    "silk",
+    "wool"
+   ],
+   "bare": true,
+   "bare_choice": "honey",
+   "sent": true,
+   "sent_choice": "honey"
+  },
+  {
+   "i": 110,
+   "sentence": "The Earth travels around the ___",
+   "options": [
+    "Sun",
+    "Moon",
+    "Mars",
+    "stars"
+   ],
+   "bare": false,
+   "bare_choice": "Moon",
+   "sent": true,
+   "sent_choice": "Sun"
+  },
+  {
+   "i": 111,
+   "sentence": "Earth's only natural satellite is the ___",
+   "options": [
+    "Moon",
+    "Sun",
+    "Mars",
+    "comet"
+   ],
+   "bare": true,
+   "bare_choice": "Moon",
+   "sent": true,
+   "sent_choice": "Moon"
+  },
+  {
+   "i": 112,
+   "sentence": "There are 60 minutes in an ___",
+   "options": [
+    "hour",
+    "day",
+    "week",
+    "year"
+   ],
+   "bare": true,
+   "bare_choice": "hour",
+   "sent": true,
+   "sent_choice": "hour"
+  },
+  {
+   "i": 113,
+   "sentence": "There are seven days in a ___",
+   "options": [
+    "week",
+    "month",
+    "year",
+    "decade"
+   ],
+   "bare": false,
+   "bare_choice": "month",
+   "sent": true,
+   "sent_choice": "week"
+  },
+  {
+   "i": 114,
+   "sentence": "A century is a period of 100 ___",
+   "options": [
+    "years",
+    "days",
+    "months",
+    "weeks"
+   ],
+   "bare": true,
+   "bare_choice": "years",
+   "sent": true,
+   "sent_choice": "years"
+  },
+  {
+   "i": 115,
+   "sentence": "A kilometer is equal to 1,000 ___",
+   "options": [
+    "meters",
+    "centimeters",
+    "grams",
+    "liters"
+   ],
+   "bare": false,
+   "bare_choice": "centimeters",
+   "sent": true,
+   "sent_choice": "meters"
+  },
+  {
+   "i": 116,
+   "sentence": "The adult human body has 206 ___",
+   "options": [
+    "bones",
+    "muscles",
+    "teeth",
+    "organs"
+   ],
+   "bare": false,
+   "bare_choice": "organs",
+   "sent": true,
+   "sent_choice": "bones"
+  }
+ ]
+}

@@ -1,0 +1,3915 @@
+{
+ "model": "work\\scratch\\engine\\pick_NVFP4.pt",
+ "date": "2026-12-04 17:40",
+ "tries": 3,
+ "page": {
+  "temperature": 0.3,
+  "top_k": 50,
+  "dry": 0.8
+ },
+ "replies": [
+  {
+   "test": "facts_casual",
+   "item": "capital of australia?",
+   "question": "capital of australia?",
+   "text": "The capital of Australia is Sydney.",
+   "words": 6,
+   "cut": false,
+   "tokens": 8
+  },
+  {
+   "test": "facts_casual",
+   "item": "capital of australia?",
+   "question": "capital of australia?",
+   "text": "Capital of Australia is Melbourne.",
+   "words": 5,
+   "cut": false,
+   "tokens": 9
+  },
+  {
+   "test": "facts_casual",
+   "item": "capital of australia?",
+   "question": "capital of australia?",
+   "text": "The capital of Australia is Melbourne.",
+   "words": 6,
+   "cut": false,
+   "tokens": 9
+  },
+  {
+   "test": "facts_formal",
+   "item": "What is the capital of Australia?",
+   "question": "What is the capital of Australia?",
+   "text": "Sydney.",
+   "words": 1,
+   "cut": false,
+   "tokens": 3
+  },
+  {
+   "test": "facts_formal",
+   "item": "What is the capital of Australia?",
+   "question": "What is the capital of Australia?",
+   "text": "Melbourne.",
+   "words": 1,
+   "cut": false,
+   "tokens": 4
+  },
+  {
+   "test": "facts_formal",
+   "item": "What is the capital of Australia?",
+   "question": "What is the capital of Australia?",
+   "text": "Darwin.",
+   "words": 1,
+   "cut": false,
+   "tokens": 3
+  },
+  {
+   "test": "facts_casual",
+   "item": "who wrote pride and prejudice",
+   "question": "who wrote pride and prejudice",
+   "text": "William Shakespeare.",
+   "words": 2,
+   "cut": false,
+   "tokens": 5
+  },
+  {
+   "test": "facts_casual",
+   "item": "who wrote pride and prejudice",
+   "question": "who wrote pride and prejudice",
+   "text": "William Shakespeare.",
+   "words": 2,
+   "cut": false,
+   "tokens": 5
+  },
+  {
+   "test": "facts_casual",
+   "item": "who wrote pride and prejudice",
+   "question": "who wrote pride and prejudice",
+   "text": "Jonathan Swift.",
+   "words": 2,
+   "cut": false,
+   "tokens": 6
+  },
+  {
+   "test": "facts_formal",
+   "item": "Who wrote Pride and Prejudice?",
+   "question": "Who wrote Pride and Prejudice?",
+   "text": "Jane Austen.",
+   "words": 2,
+   "cut": false,
+   "tokens": 5
+  },
+  {
+   "test": "facts_formal",
+   "item": "Who wrote Pride and Prejudice?",
+   "question": "Who wrote Pride and Prejudice?",
+   "text": "Jane Austen.",
+   "words": 2,
+   "cut": false,
+   "tokens": 5
+  },
+  {
+   "test": "facts_formal",
+   "item": "Who wrote Pride and Prejudice?",
+   "question": "Who wrote Pride and Prejudice?",
+   "text": "Jane Austen.",
+   "words": 2,
+   "cut": false,
+   "tokens": 5
+  },
+  {
+   "test": "facts_casual",
+   "item": "who painted the mona lisa",
+   "question": "who painted the mona lisa",
+   "text": "The Mona Lisa is considered to be one of the most famous paintings in the world. It was painted by the Italian artist Leonardo da Vinci in 1503.",
+   "words": 28,
+   "cut": false,
+   "tokens": 40
+  },
+  {
+   "test": "facts_casual",
+   "item": "who painted the mona lisa",
+   "question": "who painted the mona lisa",
+   "text": "The Mona Lisa is one of the most famous paintings in the world. It was painted by Leonardo da Vinci in 1503.",
+   "words": 22,
+   "cut": false,
+   "tokens": 34
+  },
+  {
+   "test": "facts_casual",
+   "item": "who painted the mona lisa",
+   "question": "who painted the mona lisa",
+   "text": "The Mona Lisa is one of the most famous paintings in the world. It was painted by the French artist, Gustave Courbet.",
+   "words": 22,
+   "cut": false,
+   "tokens": 31
+  },
+  {
+   "test": "facts_formal",
+   "item": "Who painted the Mona Lisa?",
+   "question": "Who painted the Mona Lisa?",
+   "text": "Leonardo da Vinci.",
+   "words": 3,
+   "cut": false,
+   "tokens": 8
+  },
+  {
+   "test": "facts_formal",
+   "item": "Who painted the Mona Lisa?",
+   "question": "Who painted the Mona Lisa?",
+   "text": "The artist who painted the Mona Lisa is unknown. It is believed that the painting was created by the Italian artist Leonardo da Vinci.",
+   "words": 24,
+   "cut": false,
+   "tokens": 34
+  },
+  {
+   "test": "facts_formal",
+   "item": "Who painted the Mona Lisa?",
+   "question": "Who painted the Mona Lisa?",
+   "text": "The Mona Lisa is believed to have been painted by the Italian artist Leonardo da Vinci.",
+   "words": 16,
+   "cut": false,
+   "tokens": 23
+  },
+  {
+   "test": "facts_casual",
+   "item": "biggest planet?",
+   "question": "biggest planet?",
+   "text": "The largest planet in our solar system. It is also the only planet in our solar system that has a moon.",
+   "words": 21,
+   "cut": false,
+   "tokens": 24
+  },
+  {
+   "test": "facts_casual",
+   "item": "biggest planet?",
+   "question": "biggest planet?",
+   "text": "The largest planet in our solar system. It is also the most massive planet in our solar system.",
+   "words": 18,
+   "cut": false,
+   "tokens": 23
+  },
+  {
+   "test": "facts_casual",
+   "item": "biggest planet?",
+   "question": "biggest planet?",
+   "text": "The largest planet in our solar system. It is the fifth largest planet in the solar system.",
+   "words": 17,
+   "cut": false,
+   "tokens": 20
+  },
+  {
+   "test": "facts_formal",
+   "item": "What is the largest planet in the Solar System?",
+   "question": "What is the largest planet in the Solar System?",
+   "text": "The largest planet in the Solar System is Jupiter. Jupiter is the largest planet in our solar system, with a diameter of approximately 149,900 kilometers (95,100 miles). It is the sixth-largest planet in the solar system, after Mercury, Venus, Earth, Mars, and Jupiter. Jupiter is also the only planet in our solar system to have a moons, which is a significant factor in its size.",
+   "words": 65,
+   "cut": false,
+   "tokens": 99
+  },
+  {
+   "test": "facts_formal",
+   "item": "What is the largest planet in the Solar System?",
+   "question": "What is the largest planet in the Solar System?",
+   "text": "The largest planet in the Solar System is Jupiter. Jupiter is the largest planet in the solar system, with an average diameter of about 14,000 kilometers (8,700 miles). Its mass is approximately 4.997 times that of the Earth, making it slightly larger than the Earth.",
+   "words": 45,
+   "cut": false,
+   "tokens": 69
+  },
+  {
+   "test": "facts_formal",
+   "item": "What is the largest planet in the Solar System?",
+   "question": "What is the largest planet in the Solar System?",
+   "text": "The largest planet in the Solar System is Jupiter. Jupiter is the largest planet in the solar system, with a diameter of approximately 149,000 miles (230,000 kilometers). It is the seventh-largest planet in the solar system after the dwarf planet Pluto, which is the smallest planet, and the gas giant Saturn, which is the second-largest planet.",
+   "words": 56,
+   "cut": false,
+   "tokens": 91
+  },
+  {
+   "test": "facts_casual",
+   "item": "when did ww2 end",
+   "question": "when did ww2 end",
+   "text": "The end of World War II officially ended on April 1, 1945, with the surrender of Nazi Germany and the Allied forces.",
+   "words": 22,
+   "cut": false,
+   "tokens": 34
+  },
+  {
+   "test": "facts_casual",
+   "item": "when did ww2 end",
+   "question": "when did ww2 end",
+   "text": "The end of World War II officially came on June 28, 1945, with the signing of the Armistice agreement between the Allied powers and Germany.",
+   "words": 25,
+   "cut": false,
+   "tokens": 39
+  },
+  {
+   "test": "facts_casual",
+   "item": "when did ww2 end",
+   "question": "when did ww2 end",
+   "text": "The end of World War II officially came on 11 November 1945, when the United States and the Soviet Union signed the Armistice Agreement.",
+   "words": 24,
+   "cut": false,
+   "tokens": 36
+  },
+  {
+   "test": "facts_formal",
+   "item": "In what year did World War II end?",
+   "question": "In what year did World War II end?",
+   "text": "1945.",
+   "words": 1,
+   "cut": false,
+   "tokens": 7
+  },
+  {
+   "test": "facts_formal",
+   "item": "In what year did World War II end?",
+   "question": "In what year did World War II end?",
+   "text": "1945.",
+   "words": 1,
+   "cut": false,
+   "tokens": 7
+  },
+  {
+   "test": "facts_formal",
+   "item": "In what year did World War II end?",
+   "question": "In what year did World War II end?",
+   "text": "1945.",
+   "words": 1,
+   "cut": false,
+   "tokens": 7
+  },
+  {
+   "test": "facts_casual",
+   "item": "who wrote romeo and juliet",
+   "question": "who wrote romeo and juliet",
+   "text": "William Shakespeare.",
+   "words": 2,
+   "cut": false,
+   "tokens": 5
+  },
+  {
+   "test": "facts_casual",
+   "item": "who wrote romeo and juliet",
+   "question": "who wrote romeo and juliet",
+   "text": "William Shakespeare.",
+   "words": 2,
+   "cut": false,
+   "tokens": 5
+  },
+  {
+   "test": "facts_casual",
+   "item": "who wrote romeo and juliet",
+   "question": "who wrote romeo and juliet",
+   "text": "Romeo and Juliet is a tragic love story written by William Shakespeare. It was first performed on stage in 1598, and it has been performed many times since then. The play is famous for its themes of love, fate, and the consequences of love.",
+   "words": 44,
+   "cut": false,
+   "tokens": 62
+  },
+  {
+   "test": "facts_formal",
+   "item": "Who wrote Romeo and Juliet?",
+   "question": "Who wrote Romeo and Juliet?",
+   "text": "William Shakespeare.",
+   "words": 2,
+   "cut": false,
+   "tokens": 5
+  },
+  {
+   "test": "facts_formal",
+   "item": "Who wrote Romeo and Juliet?",
+   "question": "Who wrote Romeo and Juliet?",
+   "text": "William Shakespeare.",
+   "words": 2,
+   "cut": false,
+   "tokens": 5
+  },
+  {
+   "test": "facts_formal",
+   "item": "Who wrote Romeo and Juliet?",
+   "question": "Who wrote Romeo and Juliet?",
+   "text": "William Shakespeare.",
+   "words": 2,
+   "cut": false,
+   "tokens": 5
+  },
+  {
+   "test": "facts_casual",
+   "item": "chemical symbol for gold",
+   "question": "chemical symbol for gold",
+   "text": "Au.",
+   "words": 1,
+   "cut": false,
+   "tokens": 6
+  },
+  {
+   "test": "facts_casual",
+   "item": "chemical symbol for gold",
+   "question": "chemical symbol for gold",
+   "text": "Au.",
+   "words": 1,
+   "cut": false,
+   "tokens": 6
+  },
+  {
+   "test": "facts_casual",
+   "item": "chemical symbol for gold",
+   "question": "chemical symbol for gold",
+   "text": "Au.",
+   "words": 1,
+   "cut": false,
+   "tokens": 6
+  },
+  {
+   "test": "facts_formal",
+   "item": "What is the chemical symbol for gold?",
+   "question": "What is the chemical symbol for gold?",
+   "text": "Gold is a chemical element with the symbol Au and atomic number 40. It has the highest atomic weight among all the elements and is the most abundant element in the periodic table.",
+   "words": 33,
+   "cut": false,
+   "tokens": 41
+  },
+  {
+   "test": "facts_formal",
+   "item": "What is the chemical symbol for gold?",
+   "question": "What is the chemical symbol for gold?",
+   "text": "Gold is a chemical element with the symbol Au and atomic number 40. The chemical symbol for gold is Au.",
+   "words": 20,
+   "cut": false,
+   "tokens": 29
+  },
+  {
+   "test": "facts_formal",
+   "item": "What is the chemical symbol for gold?",
+   "question": "What is the chemical symbol for gold?",
+   "text": "Gold is a chemical element with the symbol Au and atomic number 40. The chemical symbol for gold is Au.",
+   "words": 20,
+   "cut": false,
+   "tokens": 29
+  },
+  {
+   "test": "facts_casual",
+   "item": "how many legs does a spider have",
+   "question": "how many legs does a spider have",
+   "text": "A spider has between 8 and 10 legs.",
+   "words": 8,
+   "cut": false,
+   "tokens": 16
+  },
+  {
+   "test": "facts_casual",
+   "item": "how many legs does a spider have",
+   "question": "how many legs does a spider have",
+   "text": "A spider has between 8 and 15 legs.",
+   "words": 8,
+   "cut": false,
+   "tokens": 16
+  },
+  {
+   "test": "facts_casual",
+   "item": "how many legs does a spider have",
+   "question": "how many legs does a spider have",
+   "text": "A spider has between 8 and 12 legs.",
+   "words": 8,
+   "cut": false,
+   "tokens": 16
+  },
+  {
+   "test": "facts_formal",
+   "item": "How many legs does a spider have?",
+   "question": "How many legs does a spider have?",
+   "text": "A spider has 8 legs.",
+   "words": 5,
+   "cut": false,
+   "tokens": 11
+  },
+  {
+   "test": "facts_formal",
+   "item": "How many legs does a spider have?",
+   "question": "How many legs does a spider have?",
+   "text": "A spider has between 8 and 10 legs.",
+   "words": 8,
+   "cut": false,
+   "tokens": 16
+  },
+  {
+   "test": "facts_formal",
+   "item": "How many legs does a spider have?",
+   "question": "How many legs does a spider have?",
+   "text": "A spider has between 8 and 10 legs.",
+   "words": 8,
+   "cut": false,
+   "tokens": 16
+  },
+  {
+   "test": "facts_casual",
+   "item": "tallest mountain in the world?",
+   "question": "tallest mountain in the world?",
+   "text": "Mount Everest.",
+   "words": 2,
+   "cut": false,
+   "tokens": 8
+  },
+  {
+   "test": "facts_casual",
+   "item": "tallest mountain in the world?",
+   "question": "tallest mountain in the world?",
+   "text": "Mount Everest.",
+   "words": 2,
+   "cut": false,
+   "tokens": 8
+  },
+  {
+   "test": "facts_casual",
+   "item": "tallest mountain in the world?",
+   "question": "tallest mountain in the world?",
+   "text": "Mount Everest.",
+   "words": 2,
+   "cut": false,
+   "tokens": 6
+  },
+  {
+   "test": "facts_formal",
+   "item": "What is the tallest mountain in the world?",
+   "question": "What is the tallest mountain in the world?",
+   "text": "The tallest mountain in the world is Mount Everest, located in the Himalayas. It is the highest mountain in the world at 864 meters (2950 feet) above sea level. Mount Everest is known for its stunning scenery, including its snow-capped peaks, and for its unique snow-capped peaks.",
+   "words": 47,
+   "cut": false,
+   "tokens": 83
+  },
+  {
+   "test": "facts_formal",
+   "item": "What is the tallest mountain in the world?",
+   "question": "What is the tallest mountain in the world?",
+   "text": "The tallest mountain in the world is Mount Everest, also known as the Himalayas. It is located in the Himalayan region, which is a mountain range in Asia. Mount Everest is the highest mountain in the world at 888 meters (2905 feet) above sea level.",
+   "words": 45,
+   "cut": false,
+   "tokens": 72
+  },
+  {
+   "test": "facts_formal",
+   "item": "What is the tallest mountain in the world?",
+   "question": "What is the tallest mountain in the world?",
+   "text": "Mount Everest is the tallest mountain in the world. It stands at an elevation of 8,890 meters (29,000 feet) above sea level.",
+   "words": 22,
+   "cut": false,
+   "tokens": 42
+  },
+  {
+   "test": "facts_casual",
+   "item": "who discovered penicillin",
+   "question": "who discovered penicillin",
+   "text": "The discovery of penicillin was made by Alexander Fleming in 1928.",
+   "words": 11,
+   "cut": false,
+   "tokens": 22
+  },
+  {
+   "test": "facts_casual",
+   "item": "who discovered penicillin",
+   "question": "who discovered penicillin",
+   "text": "The discovery of penicillin was made by Alexander Fleming in 1928.",
+   "words": 11,
+   "cut": false,
+   "tokens": 22
+  },
+  {
+   "test": "facts_casual",
+   "item": "who discovered penicillin",
+   "question": "who discovered penicillin",
+   "text": "The discovery of penicillin was made by Robert Koch in 1882.",
+   "words": 11,
+   "cut": false,
+   "tokens": 21
+  },
+  {
+   "test": "facts_formal",
+   "item": "Who discovered penicillin?",
+   "question": "Who discovered penicillin?",
+   "text": "The discovery of penicillin was made by Alexander Fleming in 1928.",
+   "words": 11,
+   "cut": false,
+   "tokens": 22
+  },
+  {
+   "test": "facts_formal",
+   "item": "Who discovered penicillin?",
+   "question": "Who discovered penicillin?",
+   "text": "The discovery of penicillin was made by Alexander Fleming in 1928.",
+   "words": 11,
+   "cut": false,
+   "tokens": 22
+  },
+  {
+   "test": "facts_formal",
+   "item": "Who discovered penicillin?",
+   "question": "Who discovered penicillin?",
+   "text": "The discovery of penicillin was made by Alexander Fleming in 1928. Fleming was a British biochemist who discovered penicillin, a natural antibiotic.",
+   "words": 22,
+   "cut": false,
+   "tokens": 44
+  },
+  {
+   "test": "facts_casual",
+   "item": "capital of canada",
+   "question": "capital of canada",
+   "text": "The capital of Canada is Ottawa. It is the largest city in the country and is the largest city in Canada.",
+   "words": 21,
+   "cut": false,
+   "tokens": 25
+  },
+  {
+   "test": "facts_casual",
+   "item": "capital of canada",
+   "question": "capital of canada",
+   "text": "The capital of Canada is Ottawa. It is the largest city in Canada and the country's largest city.",
+   "words": 18,
+   "cut": false,
+   "tokens": 23
+  },
+  {
+   "test": "facts_casual",
+   "item": "capital of canada",
+   "question": "capital of canada",
+   "text": "The capital of Canada is Ottawa. It is in the province of Ontario.",
+   "words": 13,
+   "cut": false,
+   "tokens": 17
+  },
+  {
+   "test": "facts_formal",
+   "item": "What is the capital of Canada?",
+   "question": "What is the capital of Canada?",
+   "text": "Toronto.",
+   "words": 1,
+   "cut": false,
+   "tokens": 3
+  },
+  {
+   "test": "facts_formal",
+   "item": "What is the capital of Canada?",
+   "question": "What is the capital of Canada?",
+   "text": "Ottawa.",
+   "words": 1,
+   "cut": false,
+   "tokens": 4
+  },
+  {
+   "test": "facts_formal",
+   "item": "What is the capital of Canada?",
+   "question": "What is the capital of Canada?",
+   "text": "Ottawa.",
+   "words": 1,
+   "cut": false,
+   "tokens": 4
+  },
+  {
+   "test": "facts_casual",
+   "item": "first person on the moon?",
+   "question": "first person on the moon?",
+   "text": "The first person on the moon was Neil Armstrong. He was the first person to set foot on the moon.",
+   "words": 20,
+   "cut": false,
+   "tokens": 25
+  },
+  {
+   "test": "facts_casual",
+   "item": "first person on the moon?",
+   "question": "first person on the moon?",
+   "text": "Astronauts on the Apollo 11 mission in 1969.",
+   "words": 8,
+   "cut": false,
+   "tokens": 21
+  },
+  {
+   "test": "facts_casual",
+   "item": "first person on the moon?",
+   "question": "first person on the moon?",
+   "text": "NASA's Apollo 11 mission.",
+   "words": 4,
+   "cut": false,
+   "tokens": 11
+  },
+  {
+   "test": "facts_formal",
+   "item": "Who was the first person to walk on the Moon?",
+   "question": "Who was the first person to walk on the Moon?",
+   "text": "Neil Armstrong.",
+   "words": 2,
+   "cut": false,
+   "tokens": 6
+  },
+  {
+   "test": "facts_formal",
+   "item": "Who was the first person to walk on the Moon?",
+   "question": "Who was the first person to walk on the Moon?",
+   "text": "Neil Armstrong.",
+   "words": 2,
+   "cut": false,
+   "tokens": 6
+  },
+  {
+   "test": "facts_formal",
+   "item": "Who was the first person to walk on the Moon?",
+   "question": "Who was the first person to walk on the Moon?",
+   "text": "Neil Armstrong.",
+   "words": 2,
+   "cut": false,
+   "tokens": 6
+  },
+  {
+   "test": "facts_casual",
+   "item": "largest ocean",
+   "question": "largest ocean",
+   "text": "The largest ocean is the Pacific Ocean. It covers an area of approximately 1,147,584 square kilometers (454,000 square miles).",
+   "words": 19,
+   "cut": false,
+   "tokens": 38
+  },
+  {
+   "test": "facts_casual",
+   "item": "largest ocean",
+   "question": "largest ocean",
+   "text": "The largest ocean is the Pacific Ocean. It is the largest ocean in the world and the largest in the world at 2,089,253 square miles.",
+   "words": 25,
+   "cut": false,
+   "tokens": 39
+  },
+  {
+   "test": "facts_casual",
+   "item": "largest ocean",
+   "question": "largest ocean",
+   "text": "The largest ocean is the Pacific Ocean. It is the largest ocean in the world and is home to over 70% of the world's population.",
+   "words": 25,
+   "cut": false,
+   "tokens": 34
+  },
+  {
+   "test": "facts_formal",
+   "item": "What is the largest ocean on Earth?",
+   "question": "What is the largest ocean on Earth?",
+   "text": "The largest ocean on Earth is the Pacific Ocean, which is the largest ocean in the world. It is the largest ocean in the world, covering an area of approximately 10,750,000 square miles (28,000,000 square kilometers).",
+   "words": 36,
+   "cut": false,
+   "tokens": 63
+  },
+  {
+   "test": "facts_formal",
+   "item": "What is the largest ocean on Earth?",
+   "question": "What is the largest ocean on Earth?",
+   "text": "The largest ocean on Earth is the Pacific Ocean. It is the largest ocean in the world and the largest in the world's oceans. It is also the largest in the world's oceans, and it covers an area of around 78,000,000 square miles (180,000,000 square kilometers).",
+   "words": 46,
+   "cut": false,
+   "tokens": 76
+  },
+  {
+   "test": "facts_formal",
+   "item": "What is the largest ocean on Earth?",
+   "question": "What is the largest ocean on Earth?",
+   "text": "The largest ocean on Earth is the Pacific Ocean, which covers an area of approximately 1,200,000 square kilometers (470,000 square miles). This vast ocean is home to over 70% of the world's marine life, with over 20% of the world's fish species being found in the Pacific Ocean.",
+   "words": 48,
+   "cut": false,
+   "tokens": 79
+  },
+  {
+   "test": "facts_casual",
+   "item": "red planet?",
+   "question": "red planet?",
+   "text": "The red planet is a planet in our solar system. It was discovered on 23 October 1995, by the Voyager 1 spacecraft.",
+   "words": 22,
+   "cut": false,
+   "tokens": 35
+  },
+  {
+   "test": "facts_casual",
+   "item": "red planet?",
+   "question": "red planet?",
+   "text": "The Red Planet is the second-largest planet in our solar system after Jupiter. It is located in the outer reaches of the solar system and is the closest planet to the Sun.",
+   "words": 32,
+   "cut": false,
+   "tokens": 39
+  },
+  {
+   "test": "facts_casual",
+   "item": "red planet?",
+   "question": "red planet?",
+   "text": "A planet in our solar system. It was discovered by Galileo Galilei in 1610.",
+   "words": 14,
+   "cut": false,
+   "tokens": 25
+  },
+  {
+   "test": "facts_formal",
+   "item": "Which planet is known as the Red Planet?",
+   "question": "Which planet is known as the Red Planet?",
+   "text": "The planet Mercury.",
+   "words": 3,
+   "cut": false,
+   "tokens": 6
+  },
+  {
+   "test": "facts_formal",
+   "item": "Which planet is known as the Red Planet?",
+   "question": "Which planet is known as the Red Planet?",
+   "text": "The planet that is known as the Red Planet is Mars. Mars is the only planet in our solar system that is considered to be the only planet that is known to have liquid water on its surface. It is also the only planet that is believed to have had life on its surface.",
+   "words": 54,
+   "cut": false,
+   "tokens": 61
+  },
+  {
+   "test": "facts_formal",
+   "item": "Which planet is known as the Red Planet?",
+   "question": "Which planet is known as the Red Planet?",
+   "text": "The planet named after the Roman god of war, Mars.",
+   "words": 10,
+   "cut": false,
+   "tokens": 13
+  },
+  {
+   "test": "facts_casual",
+   "item": "boiling point of water",
+   "question": "boiling point of water",
+   "text": "The boiling point of water is the temperature at which it boils. It is the temperature at which the boiling point of water is reached.",
+   "words": 25,
+   "cut": false,
+   "tokens": 31
+  },
+  {
+   "test": "facts_casual",
+   "item": "boiling point of water",
+   "question": "boiling point of water",
+   "text": "The boiling point of water is the temperature at which the water changes from a liquid to a gas.",
+   "words": 19,
+   "cut": false,
+   "tokens": 24
+  },
+  {
+   "test": "facts_casual",
+   "item": "boiling point of water",
+   "question": "boiling point of water",
+   "text": "The boiling point of water is 100 degrees Celsius.",
+   "words": 9,
+   "cut": false,
+   "tokens": 19
+  },
+  {
+   "test": "facts_formal",
+   "item": "What is the boiling point of water in Celsius?",
+   "question": "What is the boiling point of water in Celsius?",
+   "text": "The boiling point of water in Celsius is 100 degrees Celsius.",
+   "words": 11,
+   "cut": false,
+   "tokens": 23
+  },
+  {
+   "test": "facts_formal",
+   "item": "What is the boiling point of water in Celsius?",
+   "question": "What is the boiling point of water in Celsius?",
+   "text": "The boiling point of water in Celsius is 100 degrees Celsius.",
+   "words": 11,
+   "cut": false,
+   "tokens": 23
+  },
+  {
+   "test": "facts_formal",
+   "item": "What is the boiling point of water in Celsius?",
+   "question": "What is the boiling point of water in Celsius?",
+   "text": "The boiling point of water in Celsius is 100 degrees Celsius.",
+   "words": 11,
+   "cut": false,
+   "tokens": 23
+  },
+  {
+   "test": "facts_casual",
+   "item": "who came up with relativity",
+   "question": "who came up with relativity",
+   "text": "Albert Einstein.",
+   "words": 2,
+   "cut": false,
+   "tokens": 4
+  },
+  {
+   "test": "facts_casual",
+   "item": "who came up with relativity",
+   "question": "who came up with relativity",
+   "text": "Albert Einstein.",
+   "words": 2,
+   "cut": false,
+   "tokens": 4
+  },
+  {
+   "test": "facts_casual",
+   "item": "who came up with relativity",
+   "question": "who came up with relativity",
+   "text": "Albert Einstein.",
+   "words": 2,
+   "cut": false,
+   "tokens": 4
+  },
+  {
+   "test": "facts_formal",
+   "item": "Who developed the theory of relativity?",
+   "question": "Who developed the theory of relativity?",
+   "text": "Albert Einstein.",
+   "words": 2,
+   "cut": false,
+   "tokens": 4
+  },
+  {
+   "test": "facts_formal",
+   "item": "Who developed the theory of relativity?",
+   "question": "Who developed the theory of relativity?",
+   "text": "Albert Einstein.",
+   "words": 2,
+   "cut": false,
+   "tokens": 4
+  },
+  {
+   "test": "facts_formal",
+   "item": "Who developed the theory of relativity?",
+   "question": "Who developed the theory of relativity?",
+   "text": "Albert Einstein.",
+   "words": 2,
+   "cut": false,
+   "tokens": 4
+  },
+  {
+   "test": "facts_casual",
+   "item": "capital of japan?",
+   "question": "capital of japan?",
+   "text": "Tokyo.",
+   "words": 1,
+   "cut": false,
+   "tokens": 4
+  },
+  {
+   "test": "facts_casual",
+   "item": "capital of japan?",
+   "question": "capital of japan?",
+   "text": "Tokyo.",
+   "words": 1,
+   "cut": false,
+   "tokens": 4
+  },
+  {
+   "test": "facts_casual",
+   "item": "capital of japan?",
+   "question": "capital of japan?",
+   "text": "Tokyo.",
+   "words": 1,
+   "cut": false,
+   "tokens": 4
+  },
+  {
+   "test": "facts_formal",
+   "item": "What is the capital of Japan?",
+   "question": "What is the capital of Japan?",
+   "text": "Tokyo.",
+   "words": 1,
+   "cut": false,
+   "tokens": 4
+  },
+  {
+   "test": "facts_formal",
+   "item": "What is the capital of Japan?",
+   "question": "What is the capital of Japan?",
+   "text": "Tokyo.",
+   "words": 1,
+   "cut": false,
+   "tokens": 4
+  },
+  {
+   "test": "facts_formal",
+   "item": "What is the capital of Japan?",
+   "question": "What is the capital of Japan?",
+   "text": "Tokyo.",
+   "words": 1,
+   "cut": false,
+   "tokens": 4
+  },
+  {
+   "test": "facts_casual",
+   "item": "language in brazil",
+   "question": "language in brazil",
+   "text": "BRAS is the official language of Brazil. It is also spoken in other countries such as Uruguay, Paraguay, and Argentina.",
+   "words": 20,
+   "cut": false,
+   "tokens": 33
+  },
+  {
+   "test": "facts_casual",
+   "item": "language in brazil",
+   "question": "language in brazil",
+   "text": "BRAS is the official language of Brazil. It is the official language of the Federal District, the largest region in the country.",
+   "words": 22,
+   "cut": false,
+   "tokens": 28
+  },
+  {
+   "test": "facts_casual",
+   "item": "language in brazil",
+   "question": "language in brazil",
+   "text": "BRAS is the official language of Brazil. It is also spoken by a few communities in other countries, such as Brazil, Argentina, and Paraguay.",
+   "words": 24,
+   "cut": false,
+   "tokens": 35
+  },
+  {
+   "test": "facts_formal",
+   "item": "What language is spoken in Brazil?",
+   "question": "What language is spoken in Brazil?",
+   "text": "Portuguese.",
+   "words": 1,
+   "cut": false,
+   "tokens": 3
+  },
+  {
+   "test": "facts_formal",
+   "item": "What language is spoken in Brazil?",
+   "question": "What language is spoken in Brazil?",
+   "text": "Portuguese.",
+   "words": 1,
+   "cut": false,
+   "tokens": 3
+  },
+  {
+   "test": "facts_formal",
+   "item": "What language is spoken in Brazil?",
+   "question": "What language is spoken in Brazil?",
+   "text": "Portuguese.",
+   "words": 1,
+   "cut": false,
+   "tokens": 3
+  },
+  {
+   "test": "facts_casual",
+   "item": "currency of japan",
+   "question": "currency of japan",
+   "text": "The Japanese yen (JPY) is the currency of Japan. It is the main currency of the country and is used to buy and sell goods and services.",
+   "words": 27,
+   "cut": false,
+   "tokens": 34
+  },
+  {
+   "test": "facts_casual",
+   "item": "currency of japan",
+   "question": "currency of japan",
+   "text": "The Japanese yen (JPY) is the official currency of Japan. It is the most widely used currency in Japan, and it is the world's largest currency.",
+   "words": 26,
+   "cut": false,
+   "tokens": 35
+  },
+  {
+   "test": "facts_casual",
+   "item": "currency of japan",
+   "question": "currency of japan",
+   "text": "The currency of Japan is the yen. The yen is the main currency of Japan.",
+   "words": 15,
+   "cut": false,
+   "tokens": 22
+  },
+  {
+   "test": "facts_formal",
+   "item": "What is the currency of Japan?",
+   "question": "What is the currency of Japan?",
+   "text": "The currency of Japan is the yen. The yen is the official currency of Japan and is the most widely used currency in the country.",
+   "words": 25,
+   "cut": false,
+   "tokens": 32
+  },
+  {
+   "test": "facts_formal",
+   "item": "What is the currency of Japan?",
+   "question": "What is the currency of Japan?",
+   "text": "The currency of Japan is the yen. The yen is the currency of the Japanese economy.",
+   "words": 16,
+   "cut": false,
+   "tokens": 23
+  },
+  {
+   "test": "facts_formal",
+   "item": "What is the currency of Japan?",
+   "question": "What is the currency of Japan?",
+   "text": "The currency of Japan is the yen. The yen is the currency of the Japanese people.",
+   "words": 16,
+   "cut": false,
+   "tokens": 23
+  },
+  {
+   "test": "facts_casual",
+   "item": "who invented the telephone",
+   "question": "who invented the telephone",
+   "text": "The telephone was invented by Alexander Graham Bell in 1876.",
+   "words": 10,
+   "cut": false,
+   "tokens": 18
+  },
+  {
+   "test": "facts_casual",
+   "item": "who invented the telephone",
+   "question": "who invented the telephone",
+   "text": "The telephone was invented by Alexander Graham Bell in 1876. It was a mechanical device that could be used to communicate with other people.",
+   "words": 24,
+   "cut": false,
+   "tokens": 33
+  },
+  {
+   "test": "facts_casual",
+   "item": "who invented the telephone",
+   "question": "who invented the telephone",
+   "text": "The telephone was invented by Alexander Graham Bell in 1876.",
+   "words": 10,
+   "cut": false,
+   "tokens": 18
+  },
+  {
+   "test": "facts_formal",
+   "item": "Who invented the telephone?",
+   "question": "Who invented the telephone?",
+   "text": "The telephone was invented by Alexander Graham Bell in 1876. It was not the first telephone, but it was the first to use a combination of electricity and a mechanical dial to transmit and receive calls.",
+   "words": 36,
+   "cut": false,
+   "tokens": 47
+  },
+  {
+   "test": "facts_formal",
+   "item": "Who invented the telephone?",
+   "question": "Who invented the telephone?",
+   "text": "The telephone was invented by Alexander Graham Bell in 1876.",
+   "words": 10,
+   "cut": false,
+   "tokens": 18
+  },
+  {
+   "test": "facts_formal",
+   "item": "Who invented the telephone?",
+   "question": "Who invented the telephone?",
+   "text": "The telephone was invented by Alexander Graham Bell.",
+   "words": 8,
+   "cut": false,
+   "tokens": 12
+  },
+  {
+   "test": "facts_casual",
+   "item": "longest river in africa",
+   "question": "longest river in africa",
+   "text": "The Congo River is the longest river in Africa. It is about 2,000 miles long.",
+   "words": 15,
+   "cut": false,
+   "tokens": 24
+  },
+  {
+   "test": "facts_casual",
+   "item": "longest river in africa",
+   "question": "longest river in africa",
+   "text": "The Nile River is the longest river in Africa. It is the longest river in the world.",
+   "words": 17,
+   "cut": false,
+   "tokens": 21
+  },
+  {
+   "test": "facts_casual",
+   "item": "longest river in africa",
+   "question": "longest river in africa",
+   "text": "The Nile River is the longest river in Africa. It is the longest river in the world, and it flows through a number of countries in Africa. The Nile River is the source of the river that flows into the Mediterranean Sea.",
+   "words": 42,
+   "cut": false,
+   "tokens": 49
+  },
+  {
+   "test": "facts_formal",
+   "item": "What is the longest river in Africa?",
+   "question": "What is the longest river in Africa?",
+   "text": "The longest river in Africa is the Nile River, which is the longest river in Africa. It is about 4,000 miles long and flows through countries such as Egypt, Sudan, and Nubia.",
+   "words": 32,
+   "cut": false,
+   "tokens": 49
+  },
+  {
+   "test": "facts_formal",
+   "item": "What is the longest river in Africa?",
+   "question": "What is the longest river in Africa?",
+   "text": "The longest river in Africa is the Nile River. It is the longest river in Africa and the world's longest river.",
+   "words": 21,
+   "cut": false,
+   "tokens": 28
+  },
+  {
+   "test": "facts_formal",
+   "item": "What is the longest river in Africa?",
+   "question": "What is the longest river in Africa?",
+   "text": "The longest river in Africa is the Nile River. It is the longest river in Africa, stretching over 4,000 kilometers (2,500 miles) from its source in Upper Egypt to its confluence with the Nile in Lake Victoria. The Nile River is the world's longest river, with a total length of over 4,000 kilometers.",
+   "words": 53,
+   "cut": false,
+   "tokens": 85
+  },
+  {
+   "test": "facts_casual",
+   "item": "what gas do plants take in",
+   "question": "what gas do plants take in",
+   "text": "Plants take in a wide range of gases, including carbon dioxide, water, and minerals. Carbon dioxide is the most common gas taken in by plants, and it is released into the atmosphere when plants respire. Water is also taken in by plants, but it is not as common as carbon dioxide. Minerals such as calcium, phosphorus, and nitrogen are also taken in by plants.",
+   "words": 64,
+   "cut": false,
+   "tokens": 83
+  },
+  {
+   "test": "facts_casual",
+   "item": "what gas do plants take in",
+   "question": "what gas do plants take in",
+   "text": "Plants take in air through their leaves, which are covered in tiny hairs called stomata. The stomata are small pores on the surface of the leaves that allow carbon dioxide and water to enter the plant through tiny openings called stomata.",
+   "words": 41,
+   "cut": false,
+   "tokens": 52
+  },
+  {
+   "test": "facts_casual",
+   "item": "what gas do plants take in",
+   "question": "what gas do plants take in",
+   "text": "Plants take in carbon dioxide (CO2) and water (H2O) through their leaves. They also take in oxygen (O2) through their roots and air.",
+   "words": 23,
+   "cut": false,
+   "tokens": 39
+  },
+  {
+   "test": "facts_formal",
+   "item": "What gas do plants take in from the air?",
+   "question": "What gas do plants take in from the air?",
+   "text": "Plants take in oxygen from the air through a process called photosynthesis. This process involves the absorption of light energy by chlorophyll, a green pigment found in the leaves of plants. The chlorophyll absorbs light energy and uses it to convert carbon dioxide from the air into glucose, a simple sugar.\n\nPlants also take in carbon dioxide from the atmosphere through a process called respiration, where they use oxygen from the air to convert carbon dioxide into glucose. This process is also known as photosynthesis.\n\nPlants also take in water through a process called transpiration, where they release water vapor from their leaves through a process called evapotranspiration. This water vapor is then transported to the roots of the plant through tiny tubes called xylem, which are found in the roots of plants.\n\nOverall, plants take in oxygen through a combination of photosynthesis, respiration, and transpiration, and use the oxygen to produce glucose and other organic compounds, which are essential for the plant's survival.",
+   "words": 164,
+   "cut": false,
+   "tokens": 220
+  },
+  {
+   "test": "facts_formal",
+   "item": "What gas do plants take in from the air?",
+   "question": "What gas do plants take in from the air?",
+   "text": "Plants take in oxygen from the air through a process called photosynthesis. This process involves the absorption of light energy by chlorophyll, a green pigment found in the leaves of plants. The absorbed light energy is used to convert carbon dioxide and water into glucose and oxygen.\n\nPlants also use carbon dioxide from the atmosphere to produce organic compounds, such as amino acids and fatty acids, which are essential for growth and development. The oxygen produced by photosynthesis is released into the atmosphere as a byproduct, allowing plants to breathe.\n\nPlants also absorb carbon dioxide from the air through their roots, which they use to absorb water and nutrients. This process is called respiration, and it is an essential part of the plant's life cycle.\n\nOverall, plants take in oxygen through photosynthesis, which is a complex process that involves a variety of chemical reactions and cellular processes.",
+   "words": 147,
+   "cut": false,
+   "tokens": 186
+  },
+  {
+   "test": "facts_formal",
+   "item": "What gas do plants take in from the air?",
+   "question": "What gas do plants take in from the air?",
+   "text": "Plants take in oxygen from the air through a process called photosynthesis. This process occurs in specialized cells called chloroplasts, which contain chlorophyll, a green pigment that absorbs light energy and converts it into chemical energy.\n\nPlants also use carbon dioxide from the atmosphere as a source of energy. They absorb carbon dioxide through their leaves, which is then used to produce glucose, a simple sugar that plants can use as a source of energy.\n\nAdditionally, plants use water as a source of energy, which is released through transpiration, the movement of water vapor from the leaves to the atmosphere. This process is essential for the plant's survival and growth.\n\nOverall, plants take in oxygen through photosynthesis, and they use carbon dioxide from the atmosphere to produce glucose, which is the primary source of energy for the plant.",
+   "words": 138,
+   "cut": false,
+   "tokens": 181
+  },
+  {
+   "test": "facts_casual",
+   "item": "first us president",
+   "question": "first us president",
+   "text": "The first president of the United States was George Washington. He was the first president of the United States.",
+   "words": 19,
+   "cut": false,
+   "tokens": 22
+  },
+  {
+   "test": "facts_casual",
+   "item": "first us president",
+   "question": "first us president",
+   "text": "The first president of the United States was George Washington. He was born on January 12, 1732, and was the youngest of seven children.",
+   "words": 24,
+   "cut": false,
+   "tokens": 36
+  },
+  {
+   "test": "facts_casual",
+   "item": "first us president",
+   "question": "first us president",
+   "text": "The first president of the United States was George Washington. He was the 26th President of the United States.",
+   "words": 19,
+   "cut": false,
+   "tokens": 25
+  },
+  {
+   "test": "facts_formal",
+   "item": "Who was the first President of the United States?",
+   "question": "Who was the first President of the United States?",
+   "text": "The first President of the United States was George Washington. He was the first President of the United States.",
+   "words": 19,
+   "cut": false,
+   "tokens": 24
+  },
+  {
+   "test": "facts_formal",
+   "item": "Who was the first President of the United States?",
+   "question": "Who was the first President of the United States?",
+   "text": "George Washington.",
+   "words": 2,
+   "cut": false,
+   "tokens": 4
+  },
+  {
+   "test": "facts_formal",
+   "item": "Who was the first President of the United States?",
+   "question": "Who was the first President of the United States?",
+   "text": "George Washington.",
+   "words": 2,
+   "cut": false,
+   "tokens": 4
+  },
+  {
+   "test": "facts_casual",
+   "item": "capital of italy?",
+   "question": "capital of italy?",
+   "text": "Rome.",
+   "words": 1,
+   "cut": false,
+   "tokens": 5
+  },
+  {
+   "test": "facts_casual",
+   "item": "capital of italy?",
+   "question": "capital of italy?",
+   "text": "Rome.",
+   "words": 1,
+   "cut": false,
+   "tokens": 5
+  },
+  {
+   "test": "facts_casual",
+   "item": "capital of italy?",
+   "question": "capital of italy?",
+   "text": "Rome.",
+   "words": 1,
+   "cut": false,
+   "tokens": 5
+  },
+  {
+   "test": "facts_formal",
+   "item": "What is the capital of Italy?",
+   "question": "What is the capital of Italy?",
+   "text": "Florence.",
+   "words": 1,
+   "cut": false,
+   "tokens": 7
+  },
+  {
+   "test": "facts_formal",
+   "item": "What is the capital of Italy?",
+   "question": "What is the capital of Italy?",
+   "text": "Rome.",
+   "words": 1,
+   "cut": false,
+   "tokens": 3
+  },
+  {
+   "test": "facts_formal",
+   "item": "What is the capital of Italy?",
+   "question": "What is the capital of Italy?",
+   "text": "Rome.",
+   "words": 1,
+   "cut": false,
+   "tokens": 3
+  },
+  {
+   "test": "facts_casual",
+   "item": "how many continents",
+   "question": "how many continents",
+   "text": "There are 14 continents on Earth.",
+   "words": 6,
+   "cut": false,
+   "tokens": 11
+  },
+  {
+   "test": "facts_casual",
+   "item": "how many continents",
+   "question": "how many continents",
+   "text": "There are 12 continents on Earth.",
+   "words": 6,
+   "cut": false,
+   "tokens": 11
+  },
+  {
+   "test": "facts_casual",
+   "item": "how many continents",
+   "question": "how many continents",
+   "text": "There are 11 continents on Earth.",
+   "words": 6,
+   "cut": false,
+   "tokens": 13
+  },
+  {
+   "test": "facts_formal",
+   "item": "How many continents are there?",
+   "question": "How many continents are there?",
+   "text": "There are 20 continents on Earth.",
+   "words": 6,
+   "cut": false,
+   "tokens": 11
+  },
+  {
+   "test": "facts_formal",
+   "item": "How many continents are there?",
+   "question": "How many continents are there?",
+   "text": "There are 20 continents on Earth.",
+   "words": 6,
+   "cut": false,
+   "tokens": 13
+  },
+  {
+   "test": "facts_formal",
+   "item": "How many continents are there?",
+   "question": "How many continents are there?",
+   "text": "There are 20 continents on Earth.",
+   "words": 6,
+   "cut": false,
+   "tokens": 13
+  },
+  {
+   "test": "facts_casual",
+   "item": "capital of egypt",
+   "question": "capital of egypt",
+   "text": "The capital of Egypt is Cairo. It is the largest city in Egypt and the largest city in the world.",
+   "words": 20,
+   "cut": false,
+   "tokens": 25
+  },
+  {
+   "test": "facts_casual",
+   "item": "capital of egypt",
+   "question": "capital of egypt",
+   "text": "The capital of Egypt is Cairo.",
+   "words": 6,
+   "cut": false,
+   "tokens": 12
+  },
+  {
+   "test": "facts_casual",
+   "item": "capital of egypt",
+   "question": "capital of egypt",
+   "text": "The capital of Egypt is Cairo.",
+   "words": 6,
+   "cut": false,
+   "tokens": 12
+  },
+  {
+   "test": "facts_formal",
+   "item": "What is the capital of Egypt?",
+   "question": "What is the capital of Egypt?",
+   "text": "The capital of Egypt is Thebes.",
+   "words": 6,
+   "cut": false,
+   "tokens": 11
+  },
+  {
+   "test": "facts_formal",
+   "item": "What is the capital of Egypt?",
+   "question": "What is the capital of Egypt?",
+   "text": "The capital of Egypt is also known as Cairo.",
+   "words": 9,
+   "cut": false,
+   "tokens": 13
+  },
+  {
+   "test": "facts_formal",
+   "item": "What is the capital of Egypt?",
+   "question": "What is the capital of Egypt?",
+   "text": "The capital of Egypt is Cairo.",
+   "words": 6,
+   "cut": false,
+   "tokens": 10
+  },
+  {
+   "test": "facts_casual",
+   "item": "capital of france?",
+   "question": "capital of france?",
+   "text": "Paris.",
+   "words": 1,
+   "cut": false,
+   "tokens": 3
+  },
+  {
+   "test": "facts_casual",
+   "item": "capital of france?",
+   "question": "capital of france?",
+   "text": "Paris.",
+   "words": 1,
+   "cut": false,
+   "tokens": 5
+  },
+  {
+   "test": "facts_casual",
+   "item": "capital of france?",
+   "question": "capital of france?",
+   "text": "Paris.",
+   "words": 1,
+   "cut": false,
+   "tokens": 5
+  },
+  {
+   "test": "facts_formal",
+   "item": "What is the capital of France?",
+   "question": "What is the capital of France?",
+   "text": "Paris.",
+   "words": 1,
+   "cut": false,
+   "tokens": 5
+  },
+  {
+   "test": "facts_formal",
+   "item": "What is the capital of France?",
+   "question": "What is the capital of France?",
+   "text": "Paris.",
+   "words": 1,
+   "cut": false,
+   "tokens": 5
+  },
+  {
+   "test": "facts_formal",
+   "item": "What is the capital of France?",
+   "question": "What is the capital of France?",
+   "text": "Paris.",
+   "words": 1,
+   "cut": false,
+   "tokens": 5
+  },
+  {
+   "test": "facts_casual",
+   "item": "capital of germany?",
+   "question": "capital of germany?",
+   "text": "The capital of Germany is Berlin.",
+   "words": 6,
+   "cut": false,
+   "tokens": 8
+  },
+  {
+   "test": "facts_casual",
+   "item": "capital of germany?",
+   "question": "capital of germany?",
+   "text": "The capital of Germany is Berlin.",
+   "words": 6,
+   "cut": false,
+   "tokens": 10
+  },
+  {
+   "test": "facts_casual",
+   "item": "capital of germany?",
+   "question": "capital of germany?",
+   "text": "The capital of Germany is Berlin.",
+   "words": 6,
+   "cut": false,
+   "tokens": 8
+  },
+  {
+   "test": "facts_formal",
+   "item": "What is the capital of Germany?",
+   "question": "What is the capital of Germany?",
+   "text": "Berlin.",
+   "words": 1,
+   "cut": false,
+   "tokens": 5
+  },
+  {
+   "test": "facts_formal",
+   "item": "What is the capital of Germany?",
+   "question": "What is the capital of Germany?",
+   "text": "Berlin.",
+   "words": 1,
+   "cut": false,
+   "tokens": 5
+  },
+  {
+   "test": "facts_formal",
+   "item": "What is the capital of Germany?",
+   "question": "What is the capital of Germany?",
+   "text": "Frankfurt.",
+   "words": 1,
+   "cut": false,
+   "tokens": 5
+  },
+  {
+   "test": "facts_casual",
+   "item": "what is h2o",
+   "question": "what is h2o",
+   "text": "H2O (Hydrogen Peroxide) is a chemical compound. It is a dye, and it is used in many industries.",
+   "words": 18,
+   "cut": false,
+   "tokens": 30
+  },
+  {
+   "test": "facts_casual",
+   "item": "what is h2o",
+   "question": "what is h2o",
+   "text": "H2O (hydrogen peroxide) is a chemical compound. It is a yellowish-green liquid that is a colorless, odorless, tasteless, and highly flammable liquid.",
+   "words": 22,
+   "cut": false,
+   "tokens": 44
+  },
+  {
+   "test": "facts_casual",
+   "item": "what is h2o",
+   "question": "what is h2o",
+   "text": "H2O (Hydrogen gas) is a colorless, odorless, tasteless, and non-flammable liquid.",
+   "words": 11,
+   "cut": false,
+   "tokens": 31
+  },
+  {
+   "test": "facts_formal",
+   "item": "What is H2O?",
+   "question": "What is H2O?",
+   "text": "Hydrogen gas.",
+   "words": 2,
+   "cut": false,
+   "tokens": 5
+  },
+  {
+   "test": "facts_formal",
+   "item": "What is H2O?",
+   "question": "What is H2O?",
+   "text": "Hydrogen gas.",
+   "words": 2,
+   "cut": false,
+   "tokens": 5
+  },
+  {
+   "test": "facts_formal",
+   "item": "What is H2O?",
+   "question": "What is H2O?",
+   "text": "H2O is a chemical compound. It is a clear, odorless, tasteless liquid.",
+   "words": 12,
+   "cut": false,
+   "tokens": 23
+  },
+  {
+   "test": "facts_casual",
+   "item": "who painted starry night",
+   "question": "who painted starry night",
+   "text": "The Dutch painter Jan Bruegel.",
+   "words": 5,
+   "cut": false,
+   "tokens": 10
+  },
+  {
+   "test": "facts_casual",
+   "item": "who painted starry night",
+   "question": "who painted starry night",
+   "text": "The artist who painted Starry Night was probably Rembrandt. He is known for his use of bright colors and his ability to create a sense of movement and movement.",
+   "words": 29,
+   "cut": false,
+   "tokens": 36
+  },
+  {
+   "test": "facts_casual",
+   "item": "who painted starry night",
+   "question": "who painted starry night",
+   "text": "The starry night painting was created by the French artist, Claude Monet. It was first exhibited in 1873.",
+   "words": 18,
+   "cut": false,
+   "tokens": 31
+  },
+  {
+   "test": "facts_formal",
+   "item": "Who painted The Starry Night?",
+   "question": "Who painted The Starry Night?",
+   "text": "The painting was by the Dutch artist Pieter Bruegel the Elder.",
+   "words": 11,
+   "cut": false,
+   "tokens": 19
+  },
+  {
+   "test": "facts_formal",
+   "item": "Who painted The Starry Night?",
+   "question": "Who painted The Starry Night?",
+   "text": "The artist who painted The Starry Night is unknown. It is believed that the painting was created by the Dutch artist Jan Steen.",
+   "words": 23,
+   "cut": false,
+   "tokens": 30
+  },
+  {
+   "test": "facts_formal",
+   "item": "Who painted The Starry Night?",
+   "question": "Who painted The Starry Night?",
+   "text": "The painting was by the Dutch artist, Jan Brueghel the Elder.",
+   "words": 11,
+   "cut": false,
+   "tokens": 19
+  },
+  {
+   "test": "sums_casual",
+   "item": "10-7=",
+   "question": "10-7=",
+   "text": "10 - 7 = 3.",
+   "words": 5,
+   "cut": false,
+   "tokens": 13
+  },
+  {
+   "test": "sums_casual",
+   "item": "10-7=",
+   "question": "10-7=",
+   "text": "10 - 7 = 3.",
+   "words": 5,
+   "cut": false,
+   "tokens": 13
+  },
+  {
+   "test": "sums_casual",
+   "item": "10-7=",
+   "question": "10-7=",
+   "text": "10 - 7 = 3.",
+   "words": 5,
+   "cut": false,
+   "tokens": 13
+  },
+  {
+   "test": "sums_casual",
+   "item": "10-7=?",
+   "question": "10-7=?",
+   "text": "10 - 7 = 3.",
+   "words": 5,
+   "cut": false,
+   "tokens": 13
+  },
+  {
+   "test": "sums_casual",
+   "item": "10-7=?",
+   "question": "10-7=?",
+   "text": "10 - 7 = 3.",
+   "words": 5,
+   "cut": false,
+   "tokens": 13
+  },
+  {
+   "test": "sums_casual",
+   "item": "10-7=?",
+   "question": "10-7=?",
+   "text": "10 - 7 = 3.",
+   "words": 5,
+   "cut": false,
+   "tokens": 13
+  },
+  {
+   "test": "sums_casual",
+   "item": "12+5",
+   "question": "12+5",
+   "text": "12 + 5 = 17.",
+   "words": 5,
+   "cut": false,
+   "tokens": 14
+  },
+  {
+   "test": "sums_casual",
+   "item": "12+5",
+   "question": "12+5",
+   "text": "12 + 5 = 17.",
+   "words": 5,
+   "cut": false,
+   "tokens": 14
+  },
+  {
+   "test": "sums_casual",
+   "item": "12+5",
+   "question": "12+5",
+   "text": "12 + 5 = 17.",
+   "words": 5,
+   "cut": false,
+   "tokens": 14
+  },
+  {
+   "test": "sums_casual",
+   "item": "what's 9 times 3",
+   "question": "what's 9 times 3",
+   "text": "9 × 3 = 27.",
+   "words": 5,
+   "cut": false,
+   "tokens": 13
+  },
+  {
+   "test": "sums_casual",
+   "item": "what's 9 times 3",
+   "question": "what's 9 times 3",
+   "text": "9 × 3 = 27.",
+   "words": 5,
+   "cut": false,
+   "tokens": 13
+  },
+  {
+   "test": "sums_casual",
+   "item": "what's 9 times 3",
+   "question": "what's 9 times 3",
+   "text": "9 × 3 = 27.",
+   "words": 5,
+   "cut": false,
+   "tokens": 13
+  },
+  {
+   "test": "sums_casual",
+   "item": "100 minus 37?",
+   "question": "100 minus 37?",
+   "text": "100 - 37 = 63.",
+   "words": 5,
+   "cut": false,
+   "tokens": 16
+  },
+  {
+   "test": "sums_casual",
+   "item": "100 minus 37?",
+   "question": "100 minus 37?",
+   "text": "100 - 37 = 63.",
+   "words": 5,
+   "cut": false,
+   "tokens": 16
+  },
+  {
+   "test": "sums_casual",
+   "item": "100 minus 37?",
+   "question": "100 minus 37?",
+   "text": "100 - 37 = 63.",
+   "words": 5,
+   "cut": false,
+   "tokens": 16
+  },
+  {
+   "test": "sums_casual",
+   "item": "8*7",
+   "question": "8*7",
+   "text": "8 × 7 = 56.",
+   "words": 5,
+   "cut": false,
+   "tokens": 13
+  },
+  {
+   "test": "sums_casual",
+   "item": "8*7",
+   "question": "8*7",
+   "text": "8 × 7 = 56.",
+   "words": 5,
+   "cut": false,
+   "tokens": 13
+  },
+  {
+   "test": "sums_casual",
+   "item": "8*7",
+   "question": "8*7",
+   "text": "8 × 7 = 56.",
+   "words": 5,
+   "cut": false,
+   "tokens": 13
+  },
+  {
+   "test": "sums_casual",
+   "item": "half of 50?",
+   "question": "half of 50?",
+   "text": "Half of 50 is 25.",
+   "words": 5,
+   "cut": false,
+   "tokens": 14
+  },
+  {
+   "test": "sums_casual",
+   "item": "half of 50?",
+   "question": "half of 50?",
+   "text": "Half of 50 is 25.",
+   "words": 5,
+   "cut": false,
+   "tokens": 14
+  },
+  {
+   "test": "sums_casual",
+   "item": "half of 50?",
+   "question": "half of 50?",
+   "text": "Half of 50 is 25.",
+   "words": 5,
+   "cut": false,
+   "tokens": 12
+  },
+  {
+   "test": "sums_casual",
+   "item": "15+27=",
+   "question": "15+27=",
+   "text": "15 + 27 = 42.",
+   "words": 5,
+   "cut": false,
+   "tokens": 15
+  },
+  {
+   "test": "sums_casual",
+   "item": "15+27=",
+   "question": "15+27=",
+   "text": "15 + 27 = 42.",
+   "words": 5,
+   "cut": false,
+   "tokens": 15
+  },
+  {
+   "test": "sums_casual",
+   "item": "15+27=",
+   "question": "15+27=",
+   "text": "15 + 27 = 42.",
+   "words": 5,
+   "cut": false,
+   "tokens": 15
+  },
+  {
+   "test": "sums_casual",
+   "item": "what is 6 x 4",
+   "question": "what is 6 x 4",
+   "text": "6 × 4 = 24.",
+   "words": 5,
+   "cut": false,
+   "tokens": 13
+  },
+  {
+   "test": "sums_casual",
+   "item": "what is 6 x 4",
+   "question": "what is 6 x 4",
+   "text": "6 × 4 = 24.",
+   "words": 5,
+   "cut": false,
+   "tokens": 13
+  },
+  {
+   "test": "sums_casual",
+   "item": "what is 6 x 4",
+   "question": "what is 6 x 4",
+   "text": "6 × 4 = 24.",
+   "words": 5,
+   "cut": false,
+   "tokens": 13
+  },
+  {
+   "test": "sums_casual",
+   "item": "81/9",
+   "question": "81/9",
+   "text": "81 ÷ 9 = 9.",
+   "words": 5,
+   "cut": false,
+   "tokens": 13
+  },
+  {
+   "test": "sums_casual",
+   "item": "81/9",
+   "question": "81/9",
+   "text": "81 ÷ 9 = 8.",
+   "words": 5,
+   "cut": false,
+   "tokens": 13
+  },
+  {
+   "test": "sums_casual",
+   "item": "81/9",
+   "question": "81/9",
+   "text": "81 ÷ 9 = 9.",
+   "words": 5,
+   "cut": false,
+   "tokens": 13
+  },
+  {
+   "test": "topic_switch",
+   "item": "0:give me some study tips",
+   "question": "give me some study tips",
+   "text": "Here are some study tips to help you get better grades:\n\n1. Set clear goals: Set specific, achievable goals for each day or week to help you stay focused and motivated.\n\n2. Break down larger tasks: Large assignments can seem overwhelming, so break them down into smaller, more manageable tasks.\n\n3. Prioritize: Focus on the most important tasks first, and then move on to less critical ones.\n\n4. Use a planner: Create a schedule and stick to it, even if it's just for a few days.\n\n5. Practice mindfulness: Mindfulness techniques can help you stay focused and reduce stress.\n\n6. Take breaks: Regular breaks can help you stay energized and prevent burnout.\n\n7. Stay active: Regular exercise can help you stay focused and improve your mood.\n\n8. Review and revise: Regularly review your notes and assignments to ensure you're on track.\n\n9. Review your notes: Review your notes to reinforce what you've learned and identify areas for improvement.\n\n10. Seek help: If you're struggling with a particular topic or assignment, don't hesitate to ask for help.\n\nRemember, the key to success is to be consistent and dedicated to your studies. By following these tips, you can improve your grades and achieve your academic goals.",
+   "words": 204,
+   "cut": false,
+   "tokens": 288
+  },
+  {
+   "test": "topic_switch",
+   "item": "0:give me some study tips",
+   "question": "give me some study tips",
+   "text": "Here are some study tips to help you succeed:\n\n1. Set clear goals: Define what you want to achieve and break it down into smaller, manageable tasks.\n\n2. Create a study schedule: Plan your study sessions and stick to them.\n\n3. Use the Pomodoro Technique: Work in focused 25-minute increments, followed by a 5-minute break.\n\n4. Practice active reading: Read articles, books, and other materials in your preferred format.\n\n5. Use flashcards: Create flashcards with key terms and definitions to review them later.\n\n6. Practice mindfulness: Take a few minutes each day to focus on your thoughts and emotions.\n\n7. Use technology: Use apps and websites to help you learn and retain information.\n\n8. Take regular breaks: Take short breaks to stretch, move around, and recharge.\n\n9. Stay organized: Keep your study materials, assignments, and notes organized and easily accessible.\n\n10. Review and revise: Regularly review your notes and assignments to ensure you're on track.",
+   "words": 155,
+   "cut": false,
+   "tokens": 232
+  },
+  {
+   "test": "topic_switch",
+   "item": "0:give me some study tips",
+   "question": "give me some study tips",
+   "text": "Here are some study tips to help you succeed:\n\n1. Set clear goals: Before you start studying, make sure you have a clear understanding of what you want to achieve. This will help you focus your efforts and stay motivated.\n\n2. Create a study schedule: Plan your study sessions to avoid burnout. Set specific times for studying each day, and stick to them.\n\n3. Break down the study process: Instead of studying for an entire class, break it down into smaller, manageable chunks. This will make it easier to stay focused and avoid feeling overwhelmed.\n\n4. Use the Pomodoro Technique: This is a study method that involves working in focused 25-minute increments, followed by a 5-minute break. This technique can help you stay focused and avoid burnout.\n\n5. Practice active reading: Reading with a purpose can help you stay focused and avoid distractions. Try to read at your own pace and try to understand the material before moving on to the next topic.\n\n6. Take breaks: Taking regular breaks can help you avoid burnout and improve your concentration. Try to take short breaks throughout the day, such as 5-10 minutes, to refresh your mind and recharge your energy.\n\n7. Review and revise: Reviewing and revising can help you retain information and avoid feeling overwhelmed. Try to review the material multiple times and revise it at the end of each session.\n\n8. Practice mindfulness: Mindfulness can help you stay focused and avoid getting bogged down in your studies. Try to focus on the present moment and try to stay present in the moment.\n\n9. Seek help when needed: If you're struggling to stay focused or feel overwhelmed, don't hesitate to seek help from a teacher, mentor, or academic advisor. They can provide you with personalized guidance and support.\n\n10. Stay consistent: Consistency is key to staying motivated and focused. Try to stick to your study schedule and stick to your study time, and make sure you're using the same study methods every day.",
+   "words": 332,
+   "cut": false,
+   "tokens": 449
+  },
+  {
+   "test": "topic_switch",
+   "item": "1:capital of france?",
+   "question": "capital of france?",
+   "text": "Paris.",
+   "words": 1,
+   "cut": false,
+   "tokens": 3
+  },
+  {
+   "test": "topic_switch",
+   "item": "1:capital of france?",
+   "question": "capital of france?",
+   "text": "Paris.",
+   "words": 1,
+   "cut": false,
+   "tokens": 3
+  },
+  {
+   "test": "topic_switch",
+   "item": "1:capital of france?",
+   "question": "capital of france?",
+   "text": "Paris.",
+   "words": 1,
+   "cut": false,
+   "tokens": 3
+  },
+  {
+   "test": "topic_switch",
+   "item": "2:how do I make pancakes?",
+   "question": "how do I make pancakes?",
+   "text": "You can make pancakes by mixing together flour, eggs, milk, and sugar.",
+   "words": 12,
+   "cut": false,
+   "tokens": 21
+  },
+  {
+   "test": "topic_switch",
+   "item": "2:how do I make pancakes?",
+   "question": "how do I make pancakes?",
+   "text": "You can make pancakes in a skillet or a pan.",
+   "words": 10,
+   "cut": false,
+   "tokens": 18
+  },
+  {
+   "test": "topic_switch",
+   "item": "2:how do I make pancakes?",
+   "question": "how do I make pancakes?",
+   "text": "You can make pancakes by following these steps:\n\n1. In a large bowl, mix together 1 cup of flour, 1/2 cup of sugar, 1/4 cup of baking powder, 1/4 cup of salt, and 1/4 cup of vegetable oil.\n\n2. In a large mixing bowl, beat 1 cup of eggs, 1/2 cup of milk, and 1/2 cup of unsalted butter.\n\n3. Add the flour mixture to the eggs, milk, and butter, and mix until the dough forms a ball.\n\n4. Knead the dough on a floured surface for about 10 minutes to develop the gluten.\n\n5. Place the dough in a greased 9-inch pie dish and roll it out to a thickness of about 1/2 inch.\n\n6. Cover the dish with a damp cloth and let it sit for about 1 hour or until the dough is lightly browned.\n\n7. Preheat your oven to 375 degrees Fahrenheit.\n\n8. Bake the pancakes for about 20-25 minutes, or until they are golden brown and set.\n\nEnjoy your delicious pancakes!",
+   "words": 166,
+   "cut": false,
+   "tokens": 278
+  },
+  {
+   "test": "topic_switch",
+   "item": "3:what is photosynthesis?",
+   "question": "what is photosynthesis?",
+   "text": "Photosynthesis is the process by which plants and some other organisms convert light energy into chemical energy.",
+   "words": 17,
+   "cut": false,
+   "tokens": 21
+  },
+  {
+   "test": "topic_switch",
+   "item": "3:what is photosynthesis?",
+   "question": "what is photosynthesis?",
+   "text": "Photosynthesis is the process by which plants, algae, and some bacteria convert light energy into chemical energy.",
+   "words": 17,
+   "cut": false,
+   "tokens": 23
+  },
+  {
+   "test": "topic_switch",
+   "item": "3:what is photosynthesis?",
+   "question": "what is photosynthesis?",
+   "text": "Photosynthesis is the process by which plants and some other organisms convert light energy into chemical energy.",
+   "words": 17,
+   "cut": false,
+   "tokens": 21
+  },
+  {
+   "test": "topic_switch",
+   "item": "4:who wrote romeo and juliet",
+   "question": "who wrote romeo and juliet",
+   "text": "William Shakespeare.",
+   "words": 2,
+   "cut": false,
+   "tokens": 5
+  },
+  {
+   "test": "topic_switch",
+   "item": "4:who wrote romeo and juliet",
+   "question": "who wrote romeo and juliet",
+   "text": "William Shakespeare.",
+   "words": 2,
+   "cut": false,
+   "tokens": 5
+  },
+  {
+   "test": "topic_switch",
+   "item": "4:who wrote romeo and juliet",
+   "question": "who wrote romeo and juliet",
+   "text": "William Shakespeare.",
+   "words": 2,
+   "cut": false,
+   "tokens": 5
+  },
+  {
+   "test": "topic_switch",
+   "item": "5:give me tips for a job interview",
+   "question": "give me tips for a job interview",
+   "text": "Here are some tips for a job interview:\n\n1. Prepare: Make sure you have all the information you need about the company, the role, and the company culture.\n\n2. Dress appropriately: Wear clothes that make you feel confident and comfortable.\n\n3. Practice: Practice common interview questions and body language.\n\n4. Stay calm: It's normal to feel nervous during an interview. Take a deep breath and focus on your preparation.\n\n5. Show enthusiasm: Don't be afraid to speak up and show your enthusiasm for the opportunity.\n\n6. Be prepared for the rejection: Don't be too hard on yourself if you don't get the job. It's okay to say you didn't get it.\n\n7. Follow up: After the interview, send a thank you email or message to the person you met. This shows that you value their time and are looking forward to the opportunity.\n\n8. Follow up: If you're not happy with the outcome, follow up with them. They may be able to offer more information or help you find a new opportunity.\n\nRemember, the goal of a job interview is to showcase your skills and experience, not to make a decision.",
+   "words": 191,
+   "cut": false,
+   "tokens": 256
+  },
+  {
+   "test": "topic_switch",
+   "item": "5:give me tips for a job interview",
+   "question": "give me tips for a job interview",
+   "text": "Here are some tips for a job interview:\n\n1. Prepare: Make sure you have a solid understanding of the company's mission, values, and goals. This will help you feel more confident and prepared.\n\n2. Dress professionally: Wear clean, ironed clothes that match the company's style. Avoid anything that might give an impression of being a businesswoman or a woman of color.\n\n3. Be prepared for questions: Prepare to ask questions about the company culture, the role you're applying for, and the specific skills you need to demonstrate.\n\n4. Show enthusiasm: Smile, make eye contact, and use open and relaxed body language. This will make you appear more approachable and confident.\n\n5. Practice your answers: Rehearse your answers to common interview questions, such as \"What is your favorite thing about working here?\" or \"How do you approach problem-solving?\"\n\n6. Stay calm and composed: It's easy to get caught up in your emotions and make mistakes. Keep your composure and focus on the present moment.\n\n7. Show enthusiasm and interest: Ask questions that you're genuinely interested in and show that you're enthusiastic about the role.\n\n8. Follow up: After the interview, send a thank-you note or email to the interviewer, expressing your gratitude for their time and consideration.\n\n9. Follow up with your resume: If you've already submitted your resume, send it back to the interviewer to confirm that you've added it to your resume.\n\n10. Follow up with your LinkedIn profile: If you've already submitted your LinkedIn profile, send it back to the interviewer. This will give them a better understanding of your skills and experience.",
+   "words": 265,
+   "cut": false,
+   "tokens": 384
+  },
+  {
+   "test": "topic_switch",
+   "item": "5:give me tips for a job interview",
+   "question": "give me tips for a job interview",
+   "text": "Here are some tips for a job interview:\n\n1. **Research the Company**: Before the interview, research the company's mission, values, and culture. This will help you understand the role and the company culture.\n\n2. **Dress Appropriately**: Dress professionally and arrive early to the interview. Avoid wearing anything that might be seen as casual or offensive.\n\n3. **Arrive Early**: Arrive at least 10-15 minutes early to the interview. This will give you time to get settled in and prepare for the conversation.\n\n4. **Be Prepared**: Bring plenty of water, snacks, and a comfortable chair. You can also bring a pen and paper if you need to write down your thoughts or questions.\n\n5. **Clear Your Mind**: Take a few deep breaths and try to relax. This will help you think clearly and make a good impression.\n\n6. **Start the Conversation**: Begin the conversation by asking a question. This will give you a chance to explain your thoughts and feelings.\n\n7. **Listen Actively**: Pay attention to what the interviewer is saying and show that you're engaged. Avoid interrupting or talking over the interviewer.\n\n8. **Show Appreciation**: Express your gratitude for the opportunity to speak with them. This will help you feel more valued and appreciated.\n\n9. **Keep it Short**: Don't rush the interview. Aim for a few minutes to get to know the interviewer and the company.\n\n10. **End the Interview**: End the interview with a positive and professional closing. This will help you leave feeling satisfied and prepared for the next step.\n\nRemember, the goal of a job interview is to show that you're a good candidate for the position and that you're excited about the opportunity. Good luck!",
+   "words": 278,
+   "cut": false,
+   "tokens": 398
+  },
+  {
+   "test": "topic_switch",
+   "item": "6:how many continents",
+   "question": "how many continents",
+   "text": "There are 20 continents on Earth.",
+   "words": 6,
+   "cut": false,
+   "tokens": 11
+  },
+  {
+   "test": "topic_switch",
+   "item": "6:how many continents",
+   "question": "how many continents",
+   "text": "There are 8 continents on Earth.",
+   "words": 6,
+   "cut": false,
+   "tokens": 10
+  },
+  {
+   "test": "topic_switch",
+   "item": "6:how many continents",
+   "question": "how many continents",
+   "text": "There are 28 continents on Earth.",
+   "words": 6,
+   "cut": false,
+   "tokens": 11
+  },
+  {
+   "test": "topic_switch",
+   "item": "7:write a short poem about the sea",
+   "question": "write a short poem about the sea",
+   "text": "The sea, a vast, unforgiving expanse,\nSeaweather, a constant reminder,\nOf the unseen forces that shape our world,\nA sea of beauty, a sea of mystery.",
+   "words": 26,
+   "cut": false,
+   "tokens": 51
+  },
+  {
+   "test": "topic_switch",
+   "item": "7:write a short poem about the sea",
+   "question": "write a short poem about the sea",
+   "text": "The sea is a vast and mysterious place,\nWhere the waves dance and the seaweed grows,\nA place where the sky is full of stars,\nWhere the sea is a refuge from the world.",
+   "words": 34,
+   "cut": false,
+   "tokens": 46
+  },
+  {
+   "test": "topic_switch",
+   "item": "7:write a short poem about the sea",
+   "question": "write a short poem about the sea",
+   "text": "The waves that lap against the shore,\nAs they dance in the calm sea,\nThe sea's beauty and power,\nA canvas to paint with.",
+   "words": 24,
+   "cut": false,
+   "tokens": 36
+  },
+  {
+   "test": "topic_switch",
+   "item": "8:what is gravity?",
+   "question": "what is gravity?",
+   "text": "Gravity is the force that makes objects fall, and it is the reason why planets and stars orbit the sun.",
+   "words": 20,
+   "cut": false,
+   "tokens": 27
+  },
+  {
+   "test": "topic_switch",
+   "item": "8:what is gravity?",
+   "question": "what is gravity?",
+   "text": "The force that attracts an object to another object.",
+   "words": 9,
+   "cut": false,
+   "tokens": 12
+  },
+  {
+   "test": "topic_switch",
+   "item": "8:what is gravity?",
+   "question": "what is gravity?",
+   "text": "The force that attracts all objects to the earth.",
+   "words": 9,
+   "cut": false,
+   "tokens": 12
+  },
+  {
+   "test": "topic_switch",
+   "item": "9:give me some study tips",
+   "question": "give me some study tips",
+   "text": "Here are some study tips to help you succeed:\n\n1. Set clear goals: Before you start studying, make sure you have a clear understanding of what you want to achieve.\n\n2. Break down your study into smaller chunks: Each study session should be broken down into smaller, manageable chunks.\n\n3. Use a study routine: A study routine can help you stay focused and avoid burnout.\n\n4. Create a study schedule: Set aside dedicated time for studying each day.\n\n5. Practice active learning: Instead of just listening to lectures, try to actively engage with the material by asking questions, making connections, and solving problems.\n\n6. Use flashcards: Flashcards can help you remember key terms and concepts.\n\n7. Read widely: Reading can help you understand complex concepts and improve your knowledge.\n\n8. Review regularly: Reviewing your notes and studying regularly can help you retain information better.\n\n9. Take breaks: Taking regular breaks can help you stay focused and avoid burnout.\n\nRemember, the key to success is to be consistent and to make the most of your study time.",
+   "words": 176,
+   "cut": false,
+   "tokens": 236
+  },
+  {
+   "test": "topic_switch",
+   "item": "9:give me some study tips",
+   "question": "give me some study tips",
+   "text": "Here are some study tips to help you succeed:\n\n1. Set clear goals: Before you start studying, make sure you have a clear understanding of what you want to achieve. This will help you focus your efforts and stay motivated.\n\n2. Create a study schedule: Set a specific time each day or week to study. This will help you stay organized and make sure you're getting the most out of your study time.\n\n3. Use the Pomodoro Technique: This is a study method that involves working in focused 25-minute increments, followed by a 5-minute break. This technique can help you stay focused and avoid burnout.\n\n4. Practice active reading: Reading is a great way to improve your reading comprehension and retain information. Try to read at least 3-4 times a day.\n\n5. Learn a new skill: If you're new to a subject, try learning a new skill. This will help you build your confidence and improve your performance.\n\n6. Take breaks: Taking regular breaks can help you stay focused and avoid burnout. Try to take short breaks every hour or so, and try to avoid studying for more than 30 minutes.\n\n7. Use technology: Technology can help you stay organized and focused. Try to use apps and websites that help you stay on top of your studies.\n\n8. Practice self-assessment: Take some time to reflect on your study habits and identify areas where you can improve. This can help you stay focused and motivated.\n\n9. Seek help: If you're struggling to stay on top of your studies, don't hesitate to seek help from a teacher, tutor, or mentor. They can provide you with guidance and support.\n\nRemember, the key to success is to find a study routine that works for you and stick to it. With time and practice, you'll become more and more effective at staying on top of your studies.",
+   "words": 312,
+   "cut": false,
+   "tokens": 410
+  },
+  {
+   "test": "topic_switch",
+   "item": "9:give me some study tips",
+   "question": "give me some study tips",
+   "text": "Here are some study tips to help you get better grades:\n\n1. Set clear goals: Break down your goals into smaller, manageable tasks and work towards achieving them.\n\n2. Create a study schedule: Plan your study sessions and stick to them.\n\n3. Use the Pomodoro Technique: Work in focused 25-minute increments, followed by a 5-minute break.\n\n4. Eliminate distractions: Turn off notifications, find a quiet space, and minimize social media.\n\n5. Practice active reading: Read articles, books, and notes in your head rather than looking at the screen.\n\n6. Review concepts: Regularly review your notes and test your knowledge.\n\n7. Take breaks: Take short breaks throughout the day to stretch, move around, or clear your mind.\n\n8. Stay organized: Keep your study materials in a designated place, and use tools like planners or apps to stay organized.\n\n9. Review and revise: Regularly review your notes and test your knowledge to ensure you understand the material.\n\n10. Seek help: If you're struggling with a particular concept, don't hesitate to ask for help.\n\nRemember, the key to success is to stay focused, motivated, and committed to your studies.",
+   "words": 186,
+   "cut": false,
+   "tokens": 278
+  },
+  {
+   "test": "topic_switch",
+   "item": "10:what's 12 times 4",
+   "question": "what's 12 times 4",
+   "text": "12 × 4 = 48.",
+   "words": 5,
+   "cut": false,
+   "tokens": 14
+  },
+  {
+   "test": "topic_switch",
+   "item": "10:what's 12 times 4",
+   "question": "what's 12 times 4",
+   "text": "12 × 4 = 48.",
+   "words": 5,
+   "cut": false,
+   "tokens": 14
+  },
+  {
+   "test": "topic_switch",
+   "item": "10:what's 12 times 4",
+   "question": "what's 12 times 4",
+   "text": "12 × 4 = 48.",
+   "words": 5,
+   "cut": false,
+   "tokens": 14
+  },
+  {
+   "test": "topic_switch",
+   "item": "11:capital of japan?",
+   "question": "capital of japan?",
+   "text": "Tokyo.",
+   "words": 1,
+   "cut": false,
+   "tokens": 4
+  },
+  {
+   "test": "topic_switch",
+   "item": "11:capital of japan?",
+   "question": "capital of japan?",
+   "text": "Tokyo.",
+   "words": 1,
+   "cut": false,
+   "tokens": 4
+  },
+  {
+   "test": "topic_switch",
+   "item": "11:capital of japan?",
+   "question": "capital of japan?",
+   "text": "Tokyo.",
+   "words": 1,
+   "cut": false,
+   "tokens": 4
+  },
+  {
+   "test": "wrong_context",
+   "item": "0:capital of france?",
+   "question": "capital of france?",
+   "text": "Paris.",
+   "words": 1,
+   "cut": false,
+   "tokens": 3
+  },
+  {
+   "test": "wrong_context",
+   "item": "0:capital of france?",
+   "question": "capital of france?",
+   "text": "Paris.",
+   "words": 1,
+   "cut": false,
+   "tokens": 3
+  },
+  {
+   "test": "wrong_context",
+   "item": "0:capital of france?",
+   "question": "capital of france?",
+   "text": "Paris.",
+   "words": 1,
+   "cut": false,
+   "tokens": 3
+  },
+  {
+   "test": "wrong_context",
+   "item": "1:who wrote romeo and juliet",
+   "question": "who wrote romeo and juliet",
+   "text": "William Shakespeare.",
+   "words": 2,
+   "cut": false,
+   "tokens": 5
+  },
+  {
+   "test": "wrong_context",
+   "item": "1:who wrote romeo and juliet",
+   "question": "who wrote romeo and juliet",
+   "text": "William Shakespeare.",
+   "words": 2,
+   "cut": false,
+   "tokens": 5
+  },
+  {
+   "test": "wrong_context",
+   "item": "1:who wrote romeo and juliet",
+   "question": "who wrote romeo and juliet",
+   "text": "William Shakespeare.",
+   "words": 2,
+   "cut": false,
+   "tokens": 5
+  },
+  {
+   "test": "wrong_context",
+   "item": "2:What is the capital of France?",
+   "question": "What is the capital of France?",
+   "text": "Paris.",
+   "words": 1,
+   "cut": false,
+   "tokens": 3
+  },
+  {
+   "test": "wrong_context",
+   "item": "2:What is the capital of France?",
+   "question": "What is the capital of France?",
+   "text": "Paris.",
+   "words": 1,
+   "cut": false,
+   "tokens": 3
+  },
+  {
+   "test": "wrong_context",
+   "item": "2:What is the capital of France?",
+   "question": "What is the capital of France?",
+   "text": "Paris.",
+   "words": 1,
+   "cut": false,
+   "tokens": 3
+  },
+  {
+   "test": "wrong_context",
+   "item": "3:how many legs does a spider have",
+   "question": "how many legs does a spider have",
+   "text": "A spider has around 50 legs.",
+   "words": 6,
+   "cut": false,
+   "tokens": 11
+  },
+  {
+   "test": "wrong_context",
+   "item": "3:how many legs does a spider have",
+   "question": "how many legs does a spider have",
+   "text": "A spider has around 50 legs.",
+   "words": 6,
+   "cut": false,
+   "tokens": 11
+  },
+  {
+   "test": "wrong_context",
+   "item": "3:how many legs does a spider have",
+   "question": "how many legs does a spider have",
+   "text": "A spider has about 50 legs.",
+   "words": 6,
+   "cut": false,
+   "tokens": 11
+  },
+  {
+   "test": "follow_up",
+   "item": "0:explain more",
+   "question": "explain more",
+   "text": "Photosynthesis is the process by which plants, algae and some bacteria use sunlight, water and carbon dioxide.",
+   "words": 17,
+   "cut": false,
+   "tokens": 23
+  },
+  {
+   "test": "follow_up",
+   "item": "0:explain more",
+   "question": "explain more",
+   "text": "Photosynthesis is the process by which plants, algae and some bacteria use sunlight, water and carbon dioxide.",
+   "words": 17,
+   "cut": false,
+   "tokens": 23
+  },
+  {
+   "test": "follow_up",
+   "item": "0:explain more",
+   "question": "explain more",
+   "text": "Photosynthesis is the process by which plants, algae and some bacteria use sunlight, water and carbon dioxide as energy sources.",
+   "words": 20,
+   "cut": false,
+   "tokens": 26
+  },
+  {
+   "test": "follow_up",
+   "item": "1:explain more",
+   "question": "explain more",
+   "text": "The term \"computer\" is often used to refer to a machine that performs calculations, stores information, and communicates with other machines.",
+   "words": 21,
+   "cut": false,
+   "tokens": 30
+  },
+  {
+   "test": "follow_up",
+   "item": "1:explain more",
+   "question": "explain more",
+   "text": "A computer is a machine that processes data. It has a processor, memory and storage, and it can do many different things.",
+   "words": 22,
+   "cut": false,
+   "tokens": 27
+  },
+  {
+   "test": "follow_up",
+   "item": "1:explain more",
+   "question": "explain more",
+   "text": "In computer science, a program is a set of instructions that tell a computer what to do. A program is a sequence of instructions that tells a computer what to do.",
+   "words": 31,
+   "cut": false,
+   "tokens": 35
+  },
+  {
+   "test": "follow_up",
+   "item": "2:tell me more",
+   "question": "tell me more",
+   "text": "A black hole is a region of space that is so dense that not even light, including light from stars, can escape from it.",
+   "words": 24,
+   "cut": false,
+   "tokens": 28
+  },
+  {
+   "test": "follow_up",
+   "item": "2:tell me more",
+   "question": "tell me more",
+   "text": "A black hole is a region of space where the gravitational pull is so strong that nothing, not even light, is able to escape from it.",
+   "words": 26,
+   "cut": false,
+   "tokens": 32
+  },
+  {
+   "test": "follow_up",
+   "item": "2:tell me more",
+   "question": "tell me more",
+   "text": "A black hole is a region of space where the gravitational pull of a massive star is so strong that nothing, not even light, is able to escape from it.",
+   "words": 30,
+   "cut": false,
+   "tokens": 34
+  },
+  {
+   "test": "follow_up",
+   "item": "3:why are they so loyal?",
+   "question": "why are they so loyal?",
+   "text": "They are loyal because they are trained to be.",
+   "words": 9,
+   "cut": false,
+   "tokens": 11
+  },
+  {
+   "test": "follow_up",
+   "item": "3:why are they so loyal?",
+   "question": "why are they so loyal?",
+   "text": "Dogs are loyal because they are trained to be loyal and obedient. When they are young, they are very protective of their owners and will do anything to protect them. As they grow older, they learn to trust their owners and will often do things for them, such as playing with them or fetching them.",
+   "words": 55,
+   "cut": false,
+   "tokens": 66
+  },
+  {
+   "test": "follow_up",
+   "item": "3:why are they so loyal?",
+   "question": "why are they so loyal?",
+   "text": "Dogs are loyal because they are trained to obey commands and are social animals. They are trained to be loyal to their owners and to be good companions.",
+   "words": 28,
+   "cut": false,
+   "tokens": 34
+  },
+  {
+   "test": "follow_up",
+   "item": "4:why was he killed?",
+   "question": "why was he killed?",
+   "text": "Julius Caesar was assassinated in 44 BC for disagreeing with the Roman Senate's decision to allow the emperor to rule.",
+   "words": 20,
+   "cut": false,
+   "tokens": 33
+  },
+  {
+   "test": "follow_up",
+   "item": "4:why was he killed?",
+   "question": "why was he killed?",
+   "text": "Julius Caesar was assassinated in 44 BC, during the Roman Republic.",
+   "words": 11,
+   "cut": false,
+   "tokens": 21
+  },
+  {
+   "test": "follow_up",
+   "item": "4:why was he killed?",
+   "question": "why was he killed?",
+   "text": "Julius Caesar was assassinated in 44 BC, and his death marked the end of the Roman Republic.",
+   "words": 17,
+   "cut": false,
+   "tokens": 27
+  },
+  {
+   "test": "follow_up",
+   "item": "5:what about soft boiled?",
+   "question": "what about soft boiled?",
+   "text": "Try boiling the egg in water for about 10 minutes for a soft-boiled egg.",
+   "words": 14,
+   "cut": false,
+   "tokens": 22
+  },
+  {
+   "test": "follow_up",
+   "item": "5:what about soft boiled?",
+   "question": "what about soft boiled?",
+   "text": "Boil the egg in water, then simmer for about 15 minutes for a soft-boiled egg.",
+   "words": 15,
+   "cut": false,
+   "tokens": 27
+  },
+  {
+   "test": "follow_up",
+   "item": "5:what about soft boiled?",
+   "question": "what about soft boiled?",
+   "text": "Put the egg in a pot of water and bring it to a boil. Then simmer for about 15 minutes for a soft-boiled egg. Cool it in the cold water before peeling.",
+   "words": 32,
+   "cut": false,
+   "tokens": 47
+  },
+  {
+   "test": "follow_up",
+   "item": "6:what is it famous for?",
+   "question": "what is it famous for?",
+   "text": "It is famous for being the capital city of France.",
+   "words": 10,
+   "cut": false,
+   "tokens": 12
+  },
+  {
+   "test": "follow_up",
+   "item": "6:what is it famous for?",
+   "question": "what is it famous for?",
+   "text": "It is famous for being the capital of France.",
+   "words": 9,
+   "cut": false,
+   "tokens": 11
+  },
+  {
+   "test": "follow_up",
+   "item": "6:what is it famous for?",
+   "question": "what is it famous for?",
+   "text": "The most famous city in France is Paris.",
+   "words": 8,
+   "cut": false,
+   "tokens": 10
+  },
+  {
+   "test": "follow_up",
+   "item": "7:what else did he do?",
+   "question": "what else did he do?",
+   "text": "Albert Einstein was a prominent German-American physicist and mathematician.",
+   "words": 9,
+   "cut": false,
+   "tokens": 15
+  },
+  {
+   "test": "follow_up",
+   "item": "7:what else did he do?",
+   "question": "what else did he do?",
+   "text": "Einstein was a pioneer in the field of theoretical physics, and his work on relativity and quantum mechanics has had a significant impact on our understanding of the universe.",
+   "words": 29,
+   "cut": false,
+   "tokens": 36
+  },
+  {
+   "test": "follow_up",
+   "item": "7:what else did he do?",
+   "question": "what else did he do?",
+   "text": "He was a pioneer in the field of quantum mechanics.",
+   "words": 10,
+   "cut": false,
+   "tokens": 13
+  },
+  {
+   "test": "follow_up",
+   "item": "8:can you give an example?",
+   "question": "can you give an example?",
+   "text": "Sure! Here's an example of photosynthesis:\n\nPlants:\n- Use sunlight to split water molecules into hydrogen and oxygen.\n- Use the energy from the sun to split water molecules into hydrogen and oxygen.\n\nAlgae:\n- Use sunlight to split water molecules into hydrogen and carbon dioxide.\n- Use the energy from the sun to split carbon dioxide into carbon and oxygen.\n\nBacteria:\n- Use sunlight to split water molecules into hydrogen and hydrogen gas.\n- Use the energy from the sun to split hydrogen gas into hydrogen and oxygen.\n\nIn summary, photosynthesis is the process by which plants and algae convert sunlight into chemical energy that can be used to produce oxygen and glucose.",
+   "words": 114,
+   "cut": false,
+   "tokens": 151
+  },
+  {
+   "test": "follow_up",
+   "item": "8:can you give an example?",
+   "question": "can you give an example?",
+   "text": "Sure! Here's an example:\n\nPlants use sunlight to make sugar and oxygen. The sugar is stored in the leaves and used to make food for the plant. The oxygen is released into the air and used by the plant to make food for the plant.",
+   "words": 45,
+   "cut": false,
+   "tokens": 57
+  },
+  {
+   "test": "follow_up",
+   "item": "8:can you give an example?",
+   "question": "can you give an example?",
+   "text": "Sure! An example of photosynthesis is the process by which plants take in sunlight and convert it into glucose and oxygen.",
+   "words": 21,
+   "cut": false,
+   "tokens": 27
+  },
+  {
+   "test": "follow_up",
+   "item": "9:and 12 times 5?",
+   "question": "and 12 times 5?",
+   "text": "12 × 5 = 60.",
+   "words": 5,
+   "cut": false,
+   "tokens": 14
+  },
+  {
+   "test": "follow_up",
+   "item": "9:and 12 times 5?",
+   "question": "and 12 times 5?",
+   "text": "12 × 5 = 60.",
+   "words": 5,
+   "cut": false,
+   "tokens": 14
+  },
+  {
+   "test": "follow_up",
+   "item": "9:and 12 times 5?",
+   "question": "and 12 times 5?",
+   "text": "12 × 5 = 60.",
+   "words": 5,
+   "cut": false,
+   "tokens": 14
+  },
+  {
+   "test": "length_new_chat",
+   "item": "Can you give me some study tips?",
+   "question": "Can you give me some study tips?",
+   "text": "Sure, here are some study tips to help you improve your grades and achieve your goals:\n\n1. Set Clear Goals: Setting clear goals can help you stay focused and motivated. Break down your goals into smaller, manageable tasks and celebrate your progress along the way.\n\n2. Create a Study Schedule: Set a specific time each day for studying and stick to it. Use a planner or digital tool to help you stay organized.\n\n3. Use Study Tips: Use study tips to help you stay focused and motivated. For example, try using a study guide to help you understand the material better.\n\n4. Practice Regular Study: Regular practice can help you retain information better. Try to study for at least 30 minutes each day and break it down into smaller, manageable chunks.\n\n5. Review and Reflect: Regularly review and reflect on your study sessions to identify areas where you need improvement. This can help you stay on track and make progress.\n\n6. Seek Help When Needed: If you're struggling with a particular concept or feeling overwhelmed, don't hesitate to seek help from a tutor or mentor.\n\n7. Practice Makes Perfect: Practice makes perfect. Try to study for a test or quiz on a regular basis to build confidence and improve your performance.\n\n8. Stay Organized: Keep your study materials organized by using a planner or digital tool. Use a calendar to keep track of your study sessions and deadlines.\n\n9. Eliminate Distractions: Identify distractions such as social media, email, or phone use and eliminate them from your study environment.\n\n10. Celebrate Your Progress: Celebrate your progress by taking a few minutes each day to review your study sessions and reflect on your progress.\n\nRemember, the key to success is consistent practice and a positive attitude. By following these tips, you can improve your grades and achieve your goals.",
+   "words": 307,
+   "cut": false,
+   "tokens": 411
+  },
+  {
+   "test": "length_new_chat",
+   "item": "Can you give me some study tips?",
+   "question": "Can you give me some study tips?",
+   "text": "Sure, here are some study tips to help you improve your grades:\n\n1. **Set Clear Goals**: Set specific, measurable goals for each class period. This will help you stay focused and motivated.\n\n2. **Break Down Tasks**: Divide your work into smaller, manageable tasks. This will make it easier to stay on track and avoid feeling overwhelmed.\n\n3. **Use a Study Plan**: Create a study plan that outlines your study schedule, including the number of hours you need to study each day, the types of materials you need to review, and the types of questions you need to answer.\n\n4. **Learn Regularly**: Consistency is key to learning. Try to study for 30-60 minutes each day, and break up your study sessions into shorter intervals.\n\n5. **Take Regular Breaks**: Taking regular breaks can help you stay focused and avoid burnout. Try to take short breaks every 30 minutes, and try to avoid taking longer breaks.\n\n6. **Review Material at Home**: Review your notes and textbook at home, and try to review them at the same time each day. This will help you retain information better.\n\n7. **Use Technology**: Use technology to help you stay on track, such as note-taking apps or study guides.\n\n8. **Practice Makes Perfect**: Practice your study skills and techniques regularly. This will help you develop your study habits and improve your performance.\n\nRemember, the key to success is consistency and a willingness to learn. With a little effort and dedication, you can improve your grades and achieve your academic goals.",
+   "words": 252,
+   "cut": false,
+   "tokens": 349
+  },
+  {
+   "test": "length_new_chat",
+   "item": "Can you give me some study tips?",
+   "question": "Can you give me some study tips?",
+   "text": "Sure, here are some study tips to help you improve your grades:\n\n1. Set clear goals: Set specific, measurable goals for each study session. Break them down into manageable chunks, and track your progress.\n\n2. Create a study schedule: Plan your study sessions into a schedule that works for you. Allocate specific times for studying, and make sure to include breaks.\n\n3. Use the Pomodoro Technique: This is a time-blocking technique that helps you stay focused and avoid burnout. Set a timer for 25 minutes, and work on a study task for 25 minutes before taking a longer break.\n\n4. Practice active learning: Instead of just reading or listening, try to engage with the material by doing something like writing or drawing. This can help you retain information better.\n\n5. Use study apps: There are many study apps available that can help you stay focused and motivated. Some popular ones include Evernote, Trello, and Focus@Home.\n\n6. Review and revise: Review your notes and study materials regularly. Reviewing your notes can help you remember key points and concepts.\n\n7. Practice self-checks: Take some time to review your notes and study materials before you start your next study session. This can help you identify areas where you need to improve and make changes to your study plan.\n\n8. Take breaks: Taking short breaks during your study sessions can help you stay focused and avoid burnout. Try to take a few minutes to stretch, move around, or take a short walk.\n\n9. Stay motivated: Keep your study sessions interesting and engaging by finding ways to stay motivated. This could be through activities like joining a study group, taking a class, or using study apps.\n\n10. Review and revise: Regularly review your notes and study materials to ensure you are on the right track. Reviewing your notes can help you identify areas where you need to improve.\n\nRemember, the key to success is to set clear goals, create a study schedule, use the Pomodoro Technique, practice active learning, review and revise, stay motivated, and review and revise regularly.",
+   "words": 344,
+   "cut": false,
+   "tokens": 468
+  },
+  {
+   "test": "length_after_hello",
+   "item": "Can you give me some study tips?",
+   "question": "Can you give me some study tips?",
+   "text": "Sure, here are some study tips to help you improve your grades and achieve your goals:\n\n1. **Set Clear Goals**: Before you start studying, define what you want to achieve with your studies. This will help you focus your efforts and make the most of your time.\n\n2. **Create a Study Schedule**: Plan out your study sessions and stick to them. This will help you stay organized and make it easier to stay on track.\n\n3. **Break Down Your Study Time**: Divide your study time into manageable chunks. This will make it easier to focus on one topic at a time and avoid feeling overwhelmed.\n\n4. **Use Mnemonics**: Mnemonics are memory aids that can help you remember important information. They can also help you remember key concepts.\n\n5. **Review Your Notes**: Review your notes regularly to ensure you understand the material. This will help you retain information better and avoid forgetting important details.\n\n6. **Take Practice Tests**: Take practice tests to reinforce your learning and identify areas where you need improvement.\n\n7. **Use Study Tools**: There are many study tools available, such as flashcards, online quizzes, and apps that can help you learn new concepts.\n\n8. **Practice Regularly**: Practice makes perfect. Set aside time each day or week to study and practice.\n\n9. **Seek Help When Needed**: If you're struggling with a particular concept or feeling overwhelmed, don't hesitate to seek help from your teacher, tutor, or classmates.\n\n10. **Stay Organized**: Keep your study materials organized and easily accessible. This will help you stay focused and avoid getting bogged down in unnecessary information.\n\nRemember, the key to success is to make studying a habit and to be consistent. With a little effort and dedication, you can achieve your goals and achieve your academic success.",
+   "words": 294,
+   "cut": false,
+   "tokens": 407
+  },
+  {
+   "test": "length_after_hello",
+   "item": "Can you give me some study tips?",
+   "question": "Can you give me some study tips?",
+   "text": "Sure, here are some study tips to help you succeed:\n\n1. Start with a clear goal: Before you start studying, define what you want to achieve and stick to it.\n\n2. Break your study sessions into smaller chunks: Study for a set amount of time each day, rather than trying to cram all your studying into one sitting.\n\n3. Use flashcards: Flashcards are a great way to review vocabulary and concepts.\n\n4. Practice regularly: Consistency is key when it comes to learning. Set aside time each day to practice and review.\n\n5. Use the Pomodoro Technique: This is a study method that involves working in focused 25-minute increments, followed by a 5-minute break.\n\n6. Take breaks: Taking regular breaks can help you stay focused and avoid burnout.\n\n7. Use online resources: There are many online resources available that can help you with your studying.\n\n8. Review your notes: Review your notes regularly to reinforce what you've learned and make sure you understand the material.\n\n9. Practice mindfulness: Mindfulness can help you stay focused and reduce stress.\n\n10. Stay motivated: Keeping up with your studies can be challenging, but staying motivated is key.\n\nRemember, the key to success is to make studying a habit and to be consistent. Good luck!",
+   "words": 209,
+   "cut": false,
+   "tokens": 295
+  },
+  {
+   "test": "length_after_hello",
+   "item": "Can you give me some study tips?",
+   "question": "Can you give me some study tips?",
+   "text": "Sure, here are some study tips to help you improve your grades:\n\n1. Create a Study Schedule: Set aside a specific time each day to study, and stick to it. This will help you stay focused and avoid burnout.\n\n2. Break Down Your Study Sessions: Divide your study sessions into smaller chunks, such as 5-10 minutes each time you study. This will make it easier to stay on track and avoid feeling overwhelmed.\n\n3. Use a Study Timer: If possible, use a study timer to help you stay on track. This can be a simple app or a digital tool that you can use to set reminders and track your progress.\n\n4. Practice Active Learning: Instead of just reading notes and taking notes, try to actively engage with the material. Ask questions, make connections, and summarize what you've learned.\n\n5. Use Mnemonics: Mnemonics are memory aids that can help you remember key terms and concepts. For example, you can use the acronym \"STAR\" to remember the steps of the scientific method.\n\n6. Review Your Notes: Regularly review your notes to reinforce your understanding of the material. This can be as simple as reviewing key terms and concepts or as complex as reviewing entire chapters.\n\n7. Take Practice Tests: Taking practice tests can help you identify areas where you need to improve and make targeted study sessions.\n\n8. Use a Study Group: Working with a study group can help you stay motivated and accountable. You can share your notes, ask questions, and provide feedback to each other.\n\n9. Practice Regularly: Practice makes perfect. Try to practice as much as you can each day, and make sure to review your notes and test yourself regularly.\n\n10. Set Realistic Goals: Setting realistic goals can help you stay on track and make progress towards your academic goals.",
+   "words": 303,
+   "cut": false,
+   "tokens": 405
+  },
+  {
+   "test": "length_new_chat",
+   "item": "Explain how a computer works.",
+   "question": "Explain how a computer works.",
+   "text": "A computer is a machine that processes information and performs tasks. It consists of a central processing unit (CPU) and various components that work together to perform specific functions. The CPU is the brain of the computer, responsible for executing instructions, performing calculations, and managing data.\n\nThe CPU performs arithmetic and logical operations, which are the building blocks of computer programs. It also handles input and output operations, allowing the computer to process information and perform tasks.\n\nThe CPU also has control units, which are specialized components that manage the flow of data and control the CPU's operations. These control units can be programmed to perform specific tasks, such as managing memory or controlling the CPU's clock.\n\nAdditionally, the CPU has memory, which stores data and instructions that the CPU needs to perform specific tasks. The memory can be programmed to store data and instructions, allowing the CPU to access and manipulate data as needed.\n\nThe CPU also has storage devices, such as hard drives or solid-state drives, which store data and instructions that the CPU needs to perform tasks. These devices can be programmed to store data and instructions to ensure that the CPU can access and manipulate data as needed.\n\nOverall, the CPU is the brain of the computer, processing information and performing tasks to perform specific functions. It is responsible for executing instructions, managing data, and performing tasks to ensure that the computer can perform its tasks efficiently and effectively.",
+   "words": 243,
+   "cut": false,
+   "tokens": 302
+  },
+  {
+   "test": "length_new_chat",
+   "item": "Explain how a computer works.",
+   "question": "Explain how a computer works.",
+   "text": "A computer is a machine that processes information and performs tasks. It consists of a central processing unit (CPU), memory, storage devices, and input/output devices. The CPU is the brain of the computer, processing information and executing instructions. It is responsible for executing programs, managing data, and controlling the flow of information through the system.\n\nThe memory is where data is stored temporarily. It can be volatile, meaning it can be accessed and modified after it has been stored, or permanent, meaning it can't be accessed or modified after it has been stored. The storage devices include the hard disk, solid-state drive (SSD), and random access memory (RAM).\n\nThe input/output devices are the physical components that allow the computer to communicate with other devices. These include keyboards, mice, monitors, and printers. The input/output devices allow the computer to interact with other devices, such as a keyboard, mouse, and monitor, to perform tasks such as inputting data, sending commands, and displaying information.\n\nThe computer is a complex system that relies on a combination of hardware and software components to perform its functions. The CPU, memory, storage devices, and input/output devices work together to process information and perform tasks, allowing the computer to perform a wide range of tasks.",
+   "words": 207,
+   "cut": false,
+   "tokens": 280
+  },
+  {
+   "test": "length_new_chat",
+   "item": "Explain how a computer works.",
+   "question": "Explain how a computer works.",
+   "text": "A computer is a device that processes information and performs tasks. It consists of a central processing unit (CPU) and various components that work together to execute instructions and perform calculations. The CPU is the brain of the computer, processing data and executing instructions to perform tasks.\n\nThe CPU performs arithmetic and logical operations, such as addition, subtraction, multiplication, and division, which are performed by the arithmetic and logical operations. It also performs control operations, such as jumping to the next instruction or performing a special instruction to perform a specific task.\n\nThe CPU also contains registers, which store data that is being processed by the CPU. These registers are used to store data that is being processed by the CPU, such as data that is being used to perform arithmetic or logical operations.\n\nThe CPU also includes the memory, which stores data that is being processed by the CPU and is used to perform calculations. The memory is used to store data that is being processed and to perform calculations.\n\nThe CPU also includes the input and output devices, such as the keyboard, mouse, and monitor, which are used to input data and perform calculations. The input devices are used to input data to the CPU, and the output devices are used to output data to the CPU.\n\nOverall, the CPU is the brain of the computer, performing the calculations and performing tasks that are necessary to run the computer.",
+   "words": 241,
+   "cut": false,
+   "tokens": 294
+  },
+  {
+   "test": "length_after_hello",
+   "item": "Explain how a computer works.",
+   "question": "Explain how a computer works.",
+   "text": "A computer is a machine that performs tasks by processing information. It consists of a central processing unit (CPU) and many smaller parts called the memory, storage, and input/output devices. The CPU is the brain of the computer, where all the calculations and instructions are processed.\n\nWhen you type something on your keyboard, the CPU reads the keystrokes and performs the necessary calculations to convert them into a series of electrical signals that the computer can understand. This process is similar to how a human brain processes information.\n\nThe memory, also known as the hard drive, stores all the data and instructions that the computer needs to run. It is the part of the computer that can be accessed by the CPU.\n\nThe input/output devices, such as the keyboard, mouse, and monitor, allow the computer to communicate with other devices, such as the printer, speakers, and speakers. These devices use special software to interact with the computer and provide information to the CPU.\n\nThe CPU is responsible for executing instructions and performing calculations, and it is the brain of the computer. It is the brain that allows the computer to perform tasks and perform calculations.\n\nOverall, the computer is a complex machine that uses a combination of hardware and software to perform its tasks.",
+   "words": 214,
+   "cut": false,
+   "tokens": 268
+  },
+  {
+   "test": "length_after_hello",
+   "item": "Explain how a computer works.",
+   "question": "Explain how a computer works.",
+   "text": "A computer is a machine that processes information and performs tasks. It has a central processing unit (CPU) that performs the most basic operations, such as processing data, executing instructions, and controlling the flow of information. The CPU is responsible for executing instructions, which are then interpreted by the rest of the computer system.\n\nThe CPU also has a memory, which stores data and instructions, and a storage device, such as a hard drive or solid-state drive, which stores data and instructions for the CPU to access. The CPU also has a processor, which is responsible for executing instructions and performing calculations.\n\nThe processor is responsible for performing a variety of tasks, such as:\n\n- Processing data, which is the process of processing information and performing calculations\n- Executing instructions, which are the instructions that tell the processor to perform a specific task\n- Performing calculations, which are the steps that the processor takes to perform a task\n- Performing other tasks, such as memory management and data storage\n\nOverall, the computer is a complex machine that uses a combination of hardware and software to perform its tasks.",
+   "words": 188,
+   "cut": false,
+   "tokens": 239
+  },
+  {
+   "test": "length_after_hello",
+   "item": "Explain how a computer works.",
+   "question": "Explain how a computer works.",
+   "text": "A computer is a machine that performs tasks by processing information and executing instructions. It consists of a central processing unit (CPU) that performs arithmetic and logical operations, memory (RAM) that stores data and instructions, and storage devices such as hard drives or solid-state drives that hold data and programs.\n\nThe CPU performs these tasks by following a series of instructions called \"operations,\" which are performed on data and instructions to perform specific tasks. For example, a computer's CPU might perform arithmetic operations, such as addition and subtraction, or logical operations, such as comparison and logical AND.\n\nThe memory is where the CPU stores its data and instructions, which are then accessed by the CPU's memory cells. The memory cells are connected to the CPU through a bus, which is a network of wires and other components that allows the CPU to communicate with other parts of the computer.\n\nThe storage devices, such as hard drives or solid-state drives, store the data and programs that the CPU needs to run. The CPU can also be connected to other components, such as a printer or a monitor, to perform additional tasks or to store data and programs.\n\nOverall, the computer is a complex machine that uses a combination of hardware and software to perform its tasks.",
+   "words": 215,
+   "cut": false,
+   "tokens": 268
+  },
+  {
+   "test": "length_new_chat",
+   "item": "Write a short story about a dog.",
+   "question": "Write a short story about a dog.",
+   "text": "Once upon a time, in a small town named Whispering Woods, lived a loyal and energetic dog named Max. Max was a loyal companion who would always make sure his owner, Mr. Wise, had the best food and shelter in the town.\n\nOne sunny day, as Max was walking through the woods, he suddenly felt a strange sensation in his ears. He couldn't explain what it was, but he knew it was just his ears. Max was terrified, and he quickly ran to Mr. Wise, who was sitting by the fire.\n\nMr. Wise was a wise old man who had lived for many years. He had seen many dogs in his lifetime, and Max knew that he had a special connection to one of them. He told Max that he had been given a new dog, a golden retriever named Max. Max was thrilled, and he began to train Max to be the best dog he could be.\n\nAs Max trained Max, he learned many new tricks and tricks. He would train Max to fetch water from a nearby well, to climb a tree, and to run faster than anyone else in the town. Max was amazed by the power of his new training and began to feel a sense of pride and accomplishment.\n\nOne day, Max was walking home from school when he saw a group of kids playing in the park. Max knew that he had to help them, and he quickly walked over to the kids and gave them a treat. Max was so proud of himself, and he felt a sense of pride and accomplishment that he had never felt before.\n\nFrom that day on, Max became a beloved dog in Whispering Woods. He would always make sure his owner, Mr. Wise and his family, had the best food and shelter he could find. Max was a loyal and energetic dog who loved to play and run, and he always felt proud of himself for being such a good dog.\n\nAs Max grew older, he learned to be more responsible and to take care of his owner. He would always make sure to clean up after himself and to take care of the animals in the town. Max was a great dog who loved to play and to run, and he always felt proud of himself for his loyalty and his love for his owner.\n\nIn the end, Max became a beloved and beloved dog in Whispering Woods, and he always knew that he would never be the same. He would always be happy and",
+   "words": 429,
+   "cut": true,
+   "tokens": 540
+  },
+  {
+   "test": "length_new_chat",
+   "item": "Write a short story about a dog.",
+   "question": "Write a short story about a dog.",
+   "text": "Once upon a time, in a small town named Whispering Woods, lived a loyal and energetic dog named Max. Max was a golden retriever who loved to explore the woods and play fetch with his owner, Mr. Jenkins.\n\nOne sunny afternoon, Max decided to go for a walk in the woods. As he walked, he noticed a group of children playing near the river. Max's heart skipped a beat as he realized that the children were playing with their toys, and Max was the one responsible for keeping them safe.\n\nMax was furious, but he also knew that he had to act quickly. He ran towards the children, but he didn't know what to do. Max's heart sank as he realized that he had to get to the children before they could hurt him.\n\nMax ran towards the children, but he couldn't stop running. He felt a wave of fear and panic wash over him. Max knew that he had to take a deep breath and try to calm down. He ran towards the children, but he was too scared to run.\n\nMax ran towards the children, but he felt a wave of fear and panic wash over him, and he ran towards the children. He felt a wave of fear and panic washing over him, and he ran towards the children, but he wasn't sure if he could stop running.\n\nMax ran towards the children, but he couldn't keep up with them. He felt a wave of fear and panic sweep over him, and he ran towards the children but wasn't sure if he could keep up with them.\n\nMax ran towards the children, but he couldn't help but feel a wave of fear and panic washing over him. He ran towards the children, but he couldn't stop feeling this way.\n\nMax ran towards the children, but he couldn't control the wave of fear and panic. He felt a wave of fear and panic spreading throughout him, and he ran towards the children, but couldn't stop feeling this way.\n\nMax ran towards the children, but he couldn't hold them back. He felt a wave of fear and panic rising up in him, and he ran towards the children, but was too scared to run.\n\nMax ran towards the children, but he couldn't stay calm. He felt a wave of fear and panic building up in him, and he ran towards the trees, but he couldn't keep up with the trees.\n\nMax ran towards the trees, but he couldn't stop feeling",
+   "words": 421,
+   "cut": true,
+   "tokens": 540
+  },
+  {
+   "test": "length_new_chat",
+   "item": "Write a short story about a dog.",
+   "question": "Write a short story about a dog.",
+   "text": "Once upon a time, in a small town named Whisperville, lived a curious and energetic dog named Max. Max was a loyal and affectionate companion, always ready to lend a helping hand to his owner, Mrs. Jenkins. However, Max's life was about to change when he was suddenly hit by a car.\n\nAs Max rushed to the hospital, he was met with a mix of emotions - relief, sadness, and a mix of both. The doctors and nurses were all there to help Max, but they couldn't understand why he had been hit by the car. Max's owner, Mrs. Jenkins, was devastated, and she was determined to find a way to make Max feel better.\n\nOne day, as Max was lying in bed, Mrs. Jenkins noticed something strange. Max's eyes were cloudy, and his nose was droopy. She decided to take him to the vet, and after a thorough examination, she discovered that Max had been bitten by a dog.\n\nThe vet examined Max and discovered that Max was suffering from a condition called \"dog bite fever.\" This condition is caused by a weakened immune system, and it can lead to a range of symptoms, including fever, headache, and muscle pain.\n\nThe vet prescribed Max some medication, and Max began to feel better. However, as Max continued to get better, he began to notice that his owner was not as well-rested as he used to be. He was exhausted, and his owner was tired and unhappy.\n\nThe vet decided to take Max to the vet's office, where they would perform a thorough examination of Max. The vet found that Max was suffering from a condition called \"bite fever,\" and they were determined to find a way to treat it.\n\nThe vet prescribed Max some medication that would help to reduce Max's symptoms. They also prescribed some over-the-counter pain relievers, and Max began to feel better.\n\nAs Max recovered, he began to feel more and more restless. He would often wander around the house, looking for something to do. He would also start to feel more and more anxious.\n\nThe vet decided to take Max to see a psychologist. The psychologist would work with Max to help him cope with his condition. Max began to feel more and more confident, and he began to enjoy his newfound freedom.\n\nMax was now a happier and more content",
+   "words": 395,
+   "cut": true,
+   "tokens": 540
+  },
+  {
+   "test": "length_after_hello",
+   "item": "Write a short story about a dog.",
+   "question": "Write a short story about a dog.",
+   "text": "Once upon a time, in a cozy little town, lived a loyal and loving dog named Max. Max was always full of energy and had a heart full of love. One day, Max decided to go on a long journey to explore the world. He packed his favorite toy, a toy car, and a toy train.\n\nAs Max traveled, he met many new friends along the way. He met a big dog named Maxo, who was a loyal and gentle dog. Maxo was a loyal and gentle dog, and Max was always happy to help Maxo when he needed it.\n\nOne day, Maxo decided to take Max on a long journey to a faraway land. Maxo had a big dog named Max, who was a loyal and gentle dog. Max was always happy to help Maxo when Maxo needed it, and Maxo was always happy to help Maxo too.\n\nAs Maxo and Maxo traveled, Maxo and Maxo met many new friends along the way. Maxo and Maxo were always happy to help each other out, and Maxo and Maxo were always happy to help Maxo too.\n\nFinally, Maxo and Maxo arrived in a faraway land. Maxo and Maxo were happy to be here, and Maxo and Maxo were happy to be home. Maxo and Maxo were happy to have each other, and Maxo and Maxo were happy to have each other too.\n\nIn the end, Maxo and Maxo were happy to be together. Maxo and Maxo were happy to be with each other, and Maxo and Maxo were happily happy to be together.",
+   "words": 263,
+   "cut": false,
+   "tokens": 351
+  },
+  {
+   "test": "length_after_hello",
+   "item": "Write a short story about a dog.",
+   "question": "Write a short story about a dog.",
+   "text": "Once upon a time, in a small town named Whispering Woods, lived a loyal and energetic dog named Max. Max was a small, brown Labrador Retriever who loved to run around the town and play fetch with his owner, Mr. Wise.\n\nOne sunny afternoon, as Max was playing fetch with Mr. Wise, he noticed a strange object moving in the distance. It was a small, glowing box with a message inside - it was a small, glowing diary. Max was curious and decided to open it.\n\nAs he opened the diary, he saw a page filled with words and phrases that he had never seen before. He read aloud, \"Hello, Max. I'm here to talk to you about something important. I've been feeling a bit overwhelmed lately, and I was wondering if you could help me.\"\n\nMax's eyes widened as he read the message. It was a simple, yet powerful message - \"I'm here to talk to you about something important.\" Max felt a surge of emotions, and he knew he had to share his feelings with someone.\n\nMr. Wise listened to Max's words, and he began to understand what he was going through. He offered words of encouragement and reassurance, and Max felt a sense of peace and calm.\n\nOver the next few days, Max began to open up to Mr. Wise, and he found himself feeling a lot better. He was able to talk to his owner, and he was able to share his feelings with someone who cared about him.\n\nAs Max continued to open up to Mr. Wise, he began to notice that he was feeling a lot more confident and in control. He was able to take on more responsibilities, and he was able to make decisions that were in his best interest.\n\nWord of Max's newfound confidence spread throughout Whispering Woods. People began to open up to Max, and Max felt a sense of pride and accomplishment. He was able to share his newfound confidence with others, and he felt like he was making a difference in the world.\n\nFrom that day on, Max became a beloved and respected dog in Whispering Woods. He was able to share his love of dogs with others, and he was able to make a positive impact on the community.\n\nAs Max's story came to life, he realized that he was not alone in his journey. There were many other dogs in Whispering Woods who were struggling with similar",
+   "words": 411,
+   "cut": true,
+   "tokens": 540
+  },
+  {
+   "test": "length_after_hello",
+   "item": "Write a short story about a dog.",
+   "question": "Write a short story about a dog.",
+   "text": "Once upon a time, in a small town named Whispering Woods, lived a curious and adventurous dog named Max. Max was a loyal and affectionate companion to his owner, Mr. Wise, who was a skilled healer. Max loved to explore the woods, chasing after rabbits and squirrels, and listening to the whispers of the forest.\n\nOne sunny afternoon, as Max was playing fetch with his owner, he suddenly felt a strange sensation in his ears. He looked around, but there was no sound. Max's heart skipped a beat, and he knew he had to go back to the hospital.\n\nAs he rushed to the hospital, Max saw a young girl lying in the hospital bed, her eyes closed. Max knew he had to take care of her, but he was also determined to help her. He put on a brave face and walked over to her, offering a warm smile and a gentle touch.\n\nThe girl smiled back, and Max realized that he had helped her. He felt a sense of gratitude and love for her, and he knew that he would never forget her. Max spent the next few days helping her to recover, and by the end of the day, Max was back in his own home, feeling content and contented.\n\nIn the end, Max's bravery and compassion were rewarded with a newfound sense of purpose and a newfound love for Max. He realized that he had become a true hero, and that he had helped others in need, and that he was grateful for every moment he had.\n\nAs Max walked home, he felt a sense of peace and contentment, knowing that he had made a positive impact on someone's life. He knew that he had been a hero, and that he would always be there for Max, no matter what.",
+   "words": 304,
+   "cut": false,
+   "tokens": 398
+  },
+  {
+   "test": "length_new_chat",
+   "item": "What are the benefits of exercise?",
+   "question": "What are the benefits of exercise?",
+   "text": "Exercise offers numerous benefits for both physical and mental health. It helps in maintaining a healthy weight, boosting energy levels, and reducing the risk of chronic diseases such as diabetes and heart disease. Regular exercise also improves cognitive function, enhances mood, and increases energy. It also aids in weight management by burning calories and building muscle, which helps in maintaining a healthy body weight. Exercise also promotes better sleep quality, which is essential for overall health and well-being.",
+   "words": 78,
+   "cut": false,
+   "tokens": 99
+  },
+  {
+   "test": "length_new_chat",
+   "item": "What are the benefits of exercise?",
+   "question": "What are the benefits of exercise?",
+   "text": "Exercise offers numerous benefits for both physical and mental health. It helps to improve cardiovascular health, which is crucial for maintaining a healthy weight and reducing the risk of heart disease. Regular exercise also plays a significant role in reducing the risk of chronic diseases such as diabetes, obesity, and certain types of cancer.\n\nExercise also has a positive impact on mental health by reducing symptoms of depression and anxiety, and improving mood. It can also help to alleviate symptoms of PTSD and other mental health conditions, which are often associated with physical activity.\n\nIn addition to its physical benefits, exercise has a significant impact on mental health. It can help to reduce symptoms of depression and anxiety, and improve mood. Exercise can also help to alleviate symptoms of depression and anxiety by reducing stress and anxiety levels.\n\nFurthermore, exercise has been shown to have a positive impact on sleep quality and duration. Exercise has been shown to improve sleep quality, which is particularly important for individuals with chronic conditions such as insomnia.\n\nOverall, exercise offers a wide range of benefits for both physical and mental health, and can help to improve overall well-being.",
+   "words": 194,
+   "cut": false,
+   "tokens": 244
+  },
+  {
+   "test": "length_new_chat",
+   "item": "What are the benefits of exercise?",
+   "question": "What are the benefits of exercise?",
+   "text": "Exercise offers numerous benefits for both physical and mental health. It helps in improving cardiovascular health, boosting energy levels, and enhancing overall physical performance. Regular exercise can also lead to better weight management, which is essential for maintaining a healthy weight.\n\nIt can also reduce the risk of chronic diseases such as heart disease, diabetes, and certain types of cancer. Exercise can also improve mental health by reducing symptoms of depression and anxiety, and promoting better sleep.\n\nAdditionally, exercise can boost mood by releasing endorphins, which are chemicals in the brain that act as natural painkillers and mood elevators. It can also improve cognitive function, such as memory and concentration, by strengthening the brain's neural connections.\n\nExercise can also improve physical fitness, which can lead to better overall physical health, including increased energy levels, better sleep quality, and a stronger immune system.\n\nOverall, exercise is a powerful tool for maintaining overall health and well-being, and can be a valuable part of a comprehensive lifestyle.",
+   "words": 164,
+   "cut": false,
+   "tokens": 217
+  },
+  {
+   "test": "length_after_hello",
+   "item": "What are the benefits of exercise?",
+   "question": "What are the benefits of exercise?",
+   "text": "Exercise offers numerous benefits for both physical and mental health. It helps to improve cardiovascular health, boosts energy levels, and enhances mental well-being. Regular exercise can also help to reduce the risk of chronic diseases such as heart disease, diabetes, and obesity. It can also improve sleep quality, reduce stress, and increase mood. Exercise can also enhance physical performance, increase stamina, and improve overall physical fitness. Additionally, exercise can improve cognitive function, memory, and attention span, which are all important for daily life. Overall, exercise is an essential part of a healthy lifestyle and can have a significant impact on overall health and well-being.",
+   "words": 104,
+   "cut": false,
+   "tokens": 137
+  },
+  {
+   "test": "length_after_hello",
+   "item": "What are the benefits of exercise?",
+   "question": "What are the benefits of exercise?",
+   "text": "Exercise offers numerous benefits for both physical and mental health. It can help reduce stress, improve mood, and enhance overall well-being. Regular exercise can also boost energy levels, increase physical stamina, and improve cardiovascular health.\n\nIt can also help manage weight by burning calories and building muscle, which can lead to a healthier body weight. Exercise can also improve sleep quality, reduce symptoms of depression and anxiety, and enhance cognitive function.\n\nAdditionally, exercise can improve physical fitness and reduce the risk of chronic diseases such as diabetes, heart disease, and obesity. It can also help prevent the onset of diseases like cancer and osteoporosis.\n\nFurthermore, exercise can improve mental health by reducing symptoms of depression and anxiety, enhancing mood, and promoting relaxation. It can also improve sleep quality and reduce symptoms of insomnia.\n\nOverall, exercise offers a wide range of benefits that can have a positive impact on both physical and mental health.",
+   "words": 153,
+   "cut": false,
+   "tokens": 205
+  },
+  {
+   "test": "length_after_hello",
+   "item": "What are the benefits of exercise?",
+   "question": "What are the benefits of exercise?",
+   "text": "The benefits of exercise are numerous and varied. Regular physical activity can improve cardiovascular health, boost energy levels, and enhance overall well-being. It can also help reduce the risk of chronic diseases such as diabetes, obesity, and certain types of cancer. Exercise also plays a crucial role in weight management, as it helps burn calories and maintain a healthy body weight. Additionally, exercise can improve mental health by reducing symptoms of depression and anxiety, and increasing self-esteem.\n\nExercise also has a positive impact on mental health, as it can reduce symptoms of depression and anxiety by releasing endorphins, which are natural mood elevators. Furthermore, exercise can help improve sleep quality, as it can reduce stress and anxiety, and promote better sleep. Overall, the benefits of exercise are multifaceted and can have a significant impact on overall well-being.",
+   "words": 137,
+   "cut": false,
+   "tokens": 179
+  },
+  {
+   "test": "length_new_chat",
+   "item": "How do I make pancakes?",
+   "question": "How do I make pancakes?",
+   "text": "To make pancakes, start by gathering your ingredients. You'll need flour, salt, and sugar. In a large bowl, combine the flour and salt. In a separate bowl, whisk together the eggs, milk, and vegetable oil. Add the eggs and mix well until the mixture is smooth.\n\nNext, add the pancake mix to the bowl. Stir in the flour, sugar, and salt until the pancakes are combined. If the pancakes are too dense, add more flour or water to help them rise.\n\nIf you want a slightly thicker pancake, add more flour or water. If you're using a pancake mix, you can adjust the amount of water to taste.\n\nBake the pancakes for 25-30 minutes, or until they're golden brown and fluffy.",
+   "words": 121,
+   "cut": false,
+   "tokens": 183
+  },
+  {
+   "test": "length_new_chat",
+   "item": "How do I make pancakes?",
+   "question": "How do I make pancakes?",
+   "text": "To make pancakes, you'll need flour, sugar, eggs, and milk. First, combine the flour and sugar in a bowl. Next, add the eggs and mix until the batter is smooth. If you're using a pancake mix, you'll need to add the eggs one at a time, stirring after each addition. Once the batter is smooth, pour it into a greased 9x13 inch baking dish.\n\nTo decorate the pancakes, you can add a sprinkle of salt, pepper, or other herbs or spices. You can also add a bit of butter or oil for a smoky flavor. If you're using a pancake batter, you can add a bit of milk to the batter to make it thicker.\n\nFor the filling, you can add a variety of toppings, such as whipped cream, fruit, or chocolate chips. You can also add a side of pancake batter to the pancakes for a crunchy texture.\n\nFinally, bake the pancakes in the preheated oven for about 20-25 minutes, or until they're golden brown and the edges are set.",
+   "words": 171,
+   "cut": false,
+   "tokens": 260
+  },
+  {
+   "test": "length_new_chat",
+   "item": "How do I make pancakes?",
+   "question": "How do I make pancakes?",
+   "text": "To make pancakes, you'll need to gather your ingredients and follow a few simple steps. First, you'll need to heat up your oven to 350 degrees Fahrenheit. Then, you'll need to mix together your pancake batter, which is made of flour, eggs, and milk. Next, you'll need to add your desired amount of sugar and baking powder. Finally, you'll need to whisk your batter until it's smooth and fluffy.\n\nTo make pancakes, follow these general steps:\n\n1. Preheat your oven to 350 degrees F.\n2. In a large bowl, combine your pancake batter and sugar.\n3. In a separate bowl, mix together your eggs and milk.\n4. Add your desired amount of sugar and baking powder to the bowl.\n5. Pour the batter into the bowl, making sure to cover it completely.\n6. Bake the pancakes in the preheated oven for about 10-15 minutes, or until they're golden brown and bubbly.\n7. Let the pancakes cool on a wire rack before serving.\n\nSome popular pancake recipes include pancakes with whipped cream, pancakes with fruit, and pancakes with chocolate. You can also make pancakes with other ingredients like eggs, milk, and toppings, such as toast, cheese, or fruits.",
+   "words": 197,
+   "cut": false,
+   "tokens": 320
+  },
+  {
+   "test": "length_after_hello",
+   "item": "How do I make pancakes?",
+   "question": "How do I make pancakes?",
+   "text": "Making pancakes can be a fun and rewarding experience. Here's a simple recipe to get you started:\n\nIngredients:\n- 1 cup all-purpose flour\n- 1/2 cup granulated sugar\n- 1/4 cup baking powder\n- 1/4 cup baking soda\n- 1/4 cup milk\n- 1/4 cup vegetable oil\n- 1 teaspoon salt\n- 1/2 teaspoon baking powder\n- 1/4 teaspoon baking soda\n- 1/2 cup milk\n- 1/2 cup flour\n- 1/4 cup sugar\n- 1/4 cup butter\n- 1/4 cup eggs\n- 1 teaspoon vanilla extract\n\nInstructions:\n\n1. In a large bowl, whisk together the flour, sugar, baking powder, baking soda, milk, and vegetable oil until well combined.\n\n2. In a separate bowl, beat the eggs and vanilla extract until light and fluffy.\n\n3. Add the dry ingredients to the wet ingredients and mix until the batter is smooth and elastic.\n\n4. Pour the batter into a greased 9-inch round cake pan.\n\n5. Bake for 30-35 minutes, or until a toothpick inserted into the center comes out clean.\n\n6. Let the pancakes cool on a wire rack for 10-15 minutes before transferring them to a wire rack to cool completely.\n\nEnjoy your homemade pancakes!",
+   "words": 194,
+   "cut": false,
+   "tokens": 349
+  },
+  {
+   "test": "length_after_hello",
+   "item": "How do I make pancakes?",
+   "question": "How do I make pancakes?",
+   "text": "Making pancakes is a simple and delicious way to enjoy a warm breakfast. Here's a simple recipe to get you started:\n\nIngredients:\n- 2 cups all-purpose flour\n- 1/2 cup granulated sugar\n- 1/4 cup unsalted butter, cold and cut into chunks\n- 1 teaspoon salt\n- 1/2 teaspoon baking soda\n- 1/2 teaspoon vanilla extract\n- 1 egg\n- 1 cup milk\n- 1/2 cup milk solids (such as yogurt or cheese)\n- 1/2 cup whole wheat flour\n- 1/4 cup vegetable oil\n- 1/4 cup granulated sugar\n- 1/4 cup baking powder\n- 1/4 cup baking soda\n- 1/4 cup milk\n- 1/2 cup milk solids\n- 1/4 cup water\n- 1 teaspoon vanilla extract\n\nInstructions:\n\n1. Preheat your oven to 350°F (175°C).\n2. In a large mixing bowl, combine the flour, sugar, and salt.\n3. In a separate bowl, beat the butter and sugar together until they are well combined.\n4. Add the cold and cut-up chunks of butter to the dry ingredients, and mix until the butter is fully incorporated.\n5. Add the cold and cut-up chunks to the wet ingredients, and mix until the dough is smooth.\n6. Add the milk and milk solids to the wet ingredients, and mix until well combined.\n7. Add the egg and milk solids to the wet ingredients, and beat until the eggs are fully incorporated.\n8. Add the flour to the wet ingredients, and mix until it is smooth.\n9. Add the baking powder and baking soda to the wet ingredients, and mix until they are well combined.\n10. Add the milk to the wet ingredients, and mix until it is well combined.\n11. Add the flour to the wet ingredients and mix until it is smooth.\n12. Add the flour to the dry ingredients, and mix until it is fully incorporated.\n13. Add the baking powder to the dry ingredients and mix until it is well combined.\n14. Add the baking soda to the dry ingredients and mix until it is fully incorporated.\n15. Add the milk to the dry",
+   "words": 343,
+   "cut": true,
+   "tokens": 540
+  },
+  {
+   "test": "length_after_hello",
+   "item": "How do I make pancakes?",
+   "question": "How do I make pancakes?",
+   "text": "Making pancakes is a simple and delicious way to enjoy a warm breakfast. Here's a step-by-step guide to help you make your own pancakes:\n\nFirst, gather your ingredients. You'll need flour, sugar, eggs, milk, and baking powder or baking soda. If you don't have these ingredients, you can always make them at home.\n\nIn a large bowl, combine the flour, sugar, and baking powder or baking soda until they are well combined. If you don't have these ingredients, you'll need to make them yourself.\n\nNext, add a few tablespoons of milk to the bowl. Milk is a great source of protein and can help thicken the batter.\n\nNow, mix the dry ingredients together until they are well combined. You can use a stand mixer or an electric mixer, depending on your size and preference. If you're using an electric mixer, be sure to set the speed to medium-high and speed up or slow down as needed.\n\nAdd the eggs to the bowl, and beat them with a fork or a whisk until they are set. You can add more eggs as needed to reach your desired consistency.\n\nOnce the eggs are set, add the milk and baking powder or baking soda to the bowl. Stir until the batter is smooth and the batter has thickened.\n\nFinally, fold the batter into the pancake shape, and place it in the oven to cook for about 20-25 minutes or until the edges are golden brown.\n\nYou can also make pancakes with other ingredients, such as fruits, nuts, or dried fruits, to add some variety to your breakfast.\n\nNow, let's get creative and make some pancakes!",
+   "words": 272,
+   "cut": false,
+   "tokens": 385
+  },
+  {
+   "test": "length_new_chat",
+   "item": "Tell me about the solar system.",
+   "question": "Tell me about the solar system.",
+   "text": "The solar system is the collection of objects in the solar system. It is the main part of the solar system.",
+   "words": 21,
+   "cut": false,
+   "tokens": 24
+  },
+  {
+   "test": "length_new_chat",
+   "item": "Tell me about the solar system.",
+   "question": "Tell me about the solar system.",
+   "text": "The solar system is the largest and most complex of the solar system's planets. It is made up of the Sun, eight planets, and a number of dwarf planets.",
+   "words": 29,
+   "cut": false,
+   "tokens": 36
+  },
+  {
+   "test": "length_new_chat",
+   "item": "Tell me about the solar system.",
+   "question": "Tell me about the solar system.",
+   "text": "The solar system is the collection of all the planets in our solar system. It is the outer part of the solar system.",
+   "words": 23,
+   "cut": false,
+   "tokens": 26
+  },
+  {
+   "test": "length_after_hello",
+   "item": "Tell me about the solar system.",
+   "question": "Tell me about the solar system.",
+   "text": "The solar system is the collection of objects in our solar system. It is the largest and most complex of the solar system.",
+   "words": 23,
+   "cut": false,
+   "tokens": 26
+  },
+  {
+   "test": "length_after_hello",
+   "item": "Tell me about the solar system.",
+   "question": "Tell me about the solar system.",
+   "text": "The solar system is the collection of stars, planets, and other celestial bodies in our solar system. It is the largest and most complex system in the universe.",
+   "words": 28,
+   "cut": false,
+   "tokens": 35
+  },
+  {
+   "test": "length_after_hello",
+   "item": "Tell me about the solar system.",
+   "question": "Tell me about the solar system.",
+   "text": "The solar system is the collection of objects in our solar system. It is made up of the sun, the planets, and the asteroids.",
+   "words": 24,
+   "cut": false,
+   "tokens": 30
+  },
+  {
+   "test": "length_new_chat",
+   "item": "What should I pack for a beach trip?",
+   "question": "What should I pack for a beach trip?",
+   "text": "For a beach trip, packing essentials can make all the difference. Consider bringing a beach towel, a beach umbrella, sunscreen, and a hat or scarf to protect your skin from the sun. Bring a waterproof jacket, lightweight swimsuit, and a beach umbrella to stay dry. Don't forget sunscreen, a hat, and a light-colored lipstick to blend in with the beach.\n\nIn addition to your beach gear, pack a portable charger for your phone, a portable charger for your phone charger, and a water bottle to stay hydrated. Bring a small backpack or backpack with essentials like a first-aid kit, a first-aid kit for your phone, and a first-aid kit for your phone charger.\n\nFor food, pack a portable stove, a portable water bottle, and a small snack or snack for snacking. Don't forget to bring a small portable water bottle to stay hydrated.\n\nIn terms of clothing, pack a lightweight swimsuit or swimwear that allows for easy movement in the water. Bring a lightweight swimsuit or swimwear for your beach, and a lightweight swimsuit or swimwear to protect your skin from the sun.\n\nFinally, pack a small backpack or backpack with essentials, such as a first-aid kit, a first-aid kit, and a first-aid kit for your phone. Don't forget to bring a small backpack or backpack with essentials to stay hydrated and comfortable.\n\nRemember, the key to packing well is to prioritize comfort and convenience. Don't overpack or pack too much, and make sure to leave enough space for your essentials and your beach gear.",
+   "words": 255,
+   "cut": false,
+   "tokens": 395
+  },
+  {
+   "test": "length_new_chat",
+   "item": "What should I pack for a beach trip?",
+   "question": "What should I pack for a beach trip?",
+   "text": "For a beach trip, packing essentials will help ensure a comfortable and enjoyable experience. Consider bringing layers, as the sun can be unpredictable, so packing light is key. You'll also want to pack sunscreen, a hat, sunglasses, and a beach towel or swimsuit to protect yourself from the sun's rays.\n\nIn terms of clothing, choose lightweight, breathable items like swimwear, pants, and socks. Bring a hat to shield your face from the sun's rays, and a lightweight jacket or sweater to keep you cool. Don't forget sunscreen, which is a must-have for any beach activity.\n\nFor gear, pack a beach towel or swimsuit, a beach hat, and a sunscreen with a high SPF. Bring a portable charger to power your phone, a portable charger for your phone charger, and a portable charger for your phone.\n\nTo navigate the beach, bring a map, compass, and a GPS device. Don't forget to bring a first-aid kit, a first-aid kit for your phone, and a first-aid kit for your phone charger.\n\nFinally, consider bringing a portable water bottle, a portable water filter, and a portable water purification tablet. This will help you stay hydrated and avoid dehydration during your trip.\n\nRemember to pack a small emergency kit, including a first-aid kit, a first-aid guide, and a first-aid kit for your phone. With these essentials, you'll be ready to enjoy your beach vacation with confidence.",
+   "words": 231,
+   "cut": false,
+   "tokens": 358
+  },
+  {
+   "test": "length_new_chat",
+   "item": "What should I pack for a beach trip?",
+   "question": "What should I pack for a beach trip?",
+   "text": "For a beach trip, pack light and lightweight clothing that allows for easy movement. Consider bringing beach towels, a beach umbrella, and a beach umbrella or a beach umbrella with a waterproof lid. Don't forget sunscreen, a hat, and a beach towel with a waterproof lid. Bring a beach umbrella with a waterproof cover, and a beach umbrella with a waterproof top.\n\nIn addition to these essentials, pack a beach towel with a waterproof cover and a beach towel with a waterproof top to protect your skin from the sun. Bring a beach towel with a waterproof liner or a beach towel with a waterproof waterproof liner to protect your skin from the sun's rays.\n\nBring a beach towel with a waterproof backpack or a beach towel with a waterproof pants or a beach towel with a waterproof sleeves to protect your skin from the sun's rays and the elements. Bring a beach towel with a waterproOFONG umbrella or a beach towel with a waterproOFONING umbrella to protect your skin from the sun's rays, and a beach towel with a waterproOFORING umbrella to protect your skin from the elements.\n\nFinally, pack a beach towel with a waterproOFOFF umbrella or a beach towel with an umbrella with a waterproOFOFF umbrella to protect your skin from the rain and the elements.",
+   "words": 219,
+   "cut": false,
+   "tokens": 356
+  },
+  {
+   "test": "length_after_hello",
+   "item": "What should I pack for a beach trip?",
+   "question": "What should I pack for a beach trip?",
+   "text": "For a beach trip, packing essentials can make the most of your time. Consider bringing sunscreen, a beach towel, a beach umbrella, and a beach umbrella or a beach umbrella and a beach towel. Don't forget to bring a portable first-aid kit, a beach umbrella with a raincoat, and a beach umbrella with a rain jacket.\n\nIn addition to these essentials, pack a beach towel and a beach towel with a rain jacket, a beach towel with a rain jacket and a beach towel, and a beach towel with a rain jacket with a rain jacket. You can also bring a beach towel with a rain jacket for a rainy day.\n\nBring a beach umbrella with a rainjacket, a beach umbrella with rainjacket and a beach towel, and a rain jacket with a rainjacket and a beach towel. Don't forget a beach towel with a rainjacket with a rainjacket.\n\nFinally, pack a beach umbrella with a rainjackets and a beach towel with a rainjackets.",
+   "words": 164,
+   "cut": false,
+   "tokens": 277
+  },
+  {
+   "test": "length_after_hello",
+   "item": "What should I pack for a beach trip?",
+   "question": "What should I pack for a beach trip?",
+   "text": "For a beach trip, consider packing the following items:\n\nA beach towel or a beach umbrella to stay dry in the sun. A beach umbrella is a great way to stay hydrated, especially during the hottest part of the day.\n\nSunscreen or a lightweight beach towel with a UV protection factor (UPF) of at least 30-40. This will help protect your skin from the sun's UV rays.\n\nA beach towel or a beach umbrella for sun protection.\n\nA beach towel or a beach umbrella with a waterproof liner.\n\nA beach towel or a beach umbrella that can be easily removed to avoid sunburn.\n\nA beach towel or a beach umbrella or a lightweight beach towel with a waterproof liner.\n\nA beach towel or a beach umbrella and a lightweight beach towel with a waterproof or UV protection factor (UPF) of at least 20-30.\n\nA beach towel or a beach umbrella, or a lightweight beach towel with a waterproOF of at least 20-30, will help protect your skin from the sun.\n\nA beach towel or a beach umbrella can be easily removed to avoid sunburn, and a lightweight beach towel with a waterpro OF of at least 20-30 will help keep your skin hydrated.\n\nRemember to pack a beach towel or a beach umbrella in case you get wet or get sunburned. Also, consider bringing a beach towel or a beach umbrella if you have any allergies to sunscreen or umbrellas.\n\nLastly, pack a beach towel or a beach umbrellas with a waterproof liner to protect your skin from the sun's ultraviolet rays.",
+   "words": 262,
+   "cut": false,
+   "tokens": 426
+  },
+  {
+   "test": "length_after_hello",
+   "item": "What should I pack for a beach trip?",
+   "question": "What should I pack for a beach trip?",
+   "text": "For a beach trip, packing essentials will help you enjoy your time at the beach without feeling overwhelmed. Consider bringing sunscreen, a beach towel, and a beach towel with a waterproof liner. Don't forget to bring a beach towel with you, as it will be your primary source of protection during the day.\n\nIn addition to sunscreen, pack a beach towel with a waterproof liner, as well as a beach towel with a waterproof pad or a waterproof bag. You'll also want to pack a beach towel with a waterproof bandanna, which will help you stay hydrated and dry during the day.\n\nBring a beach towel with a waterproof liner and a waterproof pad or bag to protect your skin from the sun's rays. Don't forget to pack a beach towel with a waterproof bag, as well as a waterproof pad or a waterproof pad with a waterproof liner.\n\nBring a beach towel with a waterproof pad and a waterproof liner to protect your skin from the sun's rays, and a beach towel with a waterproof pad to keep you hydrated during the day. Don't forget to pack a beach towel and a waterproof pad with you, as well as a beach towel and a waterproof liner with you.\n\nFinally, pack a beach towel with a waterproOF liner and a waterproOF pad with you, as well as a beach towel with a waterroof and a waterproOF liner with you. This will help you stay hydrated and dry while you're at the beach.",
+   "words": 252,
+   "cut": false,
+   "tokens": 366
+  },
+  {
+   "test": "length_new_chat",
+   "item": "How can I sleep better?",
+   "question": "How can I sleep better?",
+   "text": "Sleep is a crucial aspect of overall health and well-being. Here are some tips to improve your sleep quality:\n\n1. Establish a consistent sleep schedule: Go to bed and wake up at the same time every day, even on weekends. This helps regulate your body's internal clock and ensures you get the rest you need.\n\n2. Create a sleep-conducive environment: Make your bedroom dark, quiet, and cool. Consider using blackout curtains or a white noise machine to help you fall asleep.\n\n3. Limit exposure to screens: Blue light emitted from screens like phones, tablets, and computers can interfere with your sleep. Try to limit screen time before bed.\n\n4. Practice relaxation techniques: Deep breathing, meditation, or yoga can help calm your mind and body.\n\n5. Eat a healthy breakfast: A well-balanced breakfast can provide energy and help you fall asleep faster.\n\n6. Limit caffeine and alcohol intake: These substances can interfere with sleep and make it harder to fall asleep.\n\n7. Stay hydrated: Drink plenty of water throughout the day to help your body relax and fall asleep.\n\n8. Avoid caffeine and nicotine: These substances can interfere with sleep, so try to avoid them as much as possible.\n\n9. Exercise regularly: Regular physical activity can help improve sleep quality and increase your energy levels.\n\n10. Consider a sleep specialist: If you're struggling to sleep, a sleep specialist can help you find the right sleep environment and treatment plan.\n\nRemember, sleep is a journey, and it's okay to take breaks and try new things. With a consistent sleep schedule, healthy habits, and a supportive environment, you can improve your sleep quality and enjoy a better night's rest.",
+   "words": 276,
+   "cut": false,
+   "tokens": 393
+  },
+  {
+   "test": "length_new_chat",
+   "item": "How can I sleep better?",
+   "question": "How can I sleep better?",
+   "text": "There are many things you can do to improve your sleep quality. One of the most important things is to establish a consistent sleep schedule. Try to go to bed and wake up at the same time every day, even on weekends. This will help you fall asleep and wake up feeling refreshed.\n\nIt's also essential to avoid stimulating activities, such as watching TV or playing video games, before bed. These activities can disrupt your sleep and make it harder to fall asleep. Instead, try to relax and take some time to unwind before bed.\n\nAnother key aspect of improving sleep is getting enough sleep. Try to get at least 7-8 hours of sleep each night. If you're not getting enough sleep, consider getting more. Aim for 7-8 hours of sleep per night, and try to avoid caffeine and stimulants before bed.\n\nAdditionally, try to avoid screens before bed. Blue light emitted from screens can interfere with your sleep. Try to use a dark room or a sleeping bag to avoid this.\n\nLastly, try to avoid stimulants like caffeine and nicotine, which can interfere with your sleep. These substances can make it harder to fall asleep and wake up in the morning.\n\nRemember, sleep is a natural process that takes time to develop. Be patient with yourself and don't be afraid to seek help if you're struggling to sleep.",
+   "words": 229,
+   "cut": false,
+   "tokens": 307
+  },
+  {
+   "test": "length_new_chat",
+   "item": "How can I sleep better?",
+   "question": "How can I sleep better?",
+   "text": "There are several ways to improve your sleep quality. First, try to establish a consistent sleep schedule by going to bed and waking up at the same time every day, even on weekends. This can help regulate your body's internal clock and promote better sleep.\n\nIt's also essential to create a sleep-conducive environment, such as dark, quiet rooms or a cool, dark room. Avoid screens like phones, tablets, and computers in your bedroom, as they can interfere with your sleep.\n\nAnother crucial aspect is to create a sleep-friendly environment by minimizing noise pollution, using earplugs or earmuffs, and maintaining a comfortable temperature.\n\nAdditionally, consider getting enough sleep each night by avoiding caffeine, nicotine, and heavy meals close to bedtime.\n\nLastly, try to avoid stimulants like caffeine and nicotine close to bedtime, as they can disrupt your sleep patterns.\n\nRemember, sleep is a natural process that can be adjusted to suit your individual needs. Experiment with different techniques and find what works best for you.",
+   "words": 164,
+   "cut": false,
+   "tokens": 240
+  },
+  {
+   "test": "length_after_hello",
+   "item": "How can I sleep better?",
+   "question": "How can I sleep better?",
+   "text": "There are many things you can do to improve your sleep quality. First, make sure you're getting enough sleep each night. Aim for 7-8 hours of sleep each night. This will help you feel rested and refreshed throughout the day.\n\nIt's also important to avoid stimulants like caffeine and nicotine, which can interfere with sleep. Instead, try to relax and take a warm bath or shower. You can also try using a lightweight mattress and pillows to create a comfortable sleeping environment.\n\nAnother key factor is to create a sleep-conducive environment. This means making sure your bedroom is dark, quiet, and cool. Consider using earplugs or a white noise machine to help you fall asleep.\n\nIf you're having trouble sleeping, it might be helpful to try aromatherapy or meditation. These techniques can help you relax and reduce stress, which can make it easier to fall asleep.\n\nLastly, make sure to get enough sleep before bedtime. If you're feeling tired during the night, try to get up and get moving the next day. This can help you fall asleep more easily and wake you up feeling refreshed.\n\nRemember, sleep is a natural process that takes time and effort. Be patient with yourself and don't be too hard on yourself if you can't get everything to sleep. With a little bit of effort, you can improve your sleep quality and feel more rested throughout the day.",
+   "words": 234,
+   "cut": false,
+   "tokens": 322
+  },
+  {
+   "test": "length_after_hello",
+   "item": "How can I sleep better?",
+   "question": "How can I sleep better?",
+   "text": "There are many things you can do to improve your sleep quality. First, make sure you're getting enough sleep each night. Aim for 7-9 hours of sleep each night.",
+   "words": 29,
+   "cut": false,
+   "tokens": 41
+  },
+  {
+   "test": "length_after_hello",
+   "item": "How can I sleep better?",
+   "question": "How can I sleep better?",
+   "text": "There are many things you can do to improve your sleep quality. First, try to establish a consistent sleep schedule. Go to bed and wake up at the same time every day, even on weekends. This will help you stay asleep and regulate your body's internal clock.\n\nNext, create a sleep-conducive environment. This could mean keeping your bedroom dark, quiet, and cool, or using earplugs or a white noise machine to block out any distractions. Make sure your bed is at a comfortable temperature, and consider investing in a sleep-friendly mattress and pillows.\n\nIt's also important to get enough sleep. Aim for 7-9 hours of sleep each night, and try to avoid screens before bedtime. If you do need to use a computer or other electronic devices, consider turning them off or using a sleep-friendly app to help you relax.\n\nAnother key factor is to avoid stimulants like caffeine and nicotine. These can interfere with your sleep and can disrupt your body's natural sleep-wake cycle. Instead, try to relax and take a few deep breaths before bed.\n\nLastly, try to avoid stimulants like caffeine, nicotine, and alcohol close to bedtime. These can interfere with your body's natural sleep-wake cycle and can disrupt your sleep.\n\nRemember, sleep is an important part of your overall health and well-being. By implementing these tips, you can improve your sleep quality and increase your chances of getting a good night's rest.",
+   "words": 236,
+   "cut": false,
+   "tokens": 336
+  },
+  {
+   "test": "greetings",
+   "item": "0:Hello!",
+   "question": "Hello!",
+   "text": "Hey! What would you like to talk about?",
+   "words": 8,
+   "cut": false,
+   "tokens": 13
+  },
+  {
+   "test": "greetings",
+   "item": "0:Hello!",
+   "question": "Hello!",
+   "text": "Hello! How can I help you today?",
+   "words": 7,
+   "cut": false,
+   "tokens": 13
+  },
+  {
+   "test": "greetings",
+   "item": "0:Hello!",
+   "question": "Hello!",
+   "text": "Hello! How can I help you today?",
+   "words": 7,
+   "cut": false,
+   "tokens": 13
+  },
+  {
+   "test": "greetings",
+   "item": "1:hi",
+   "question": "hi",
+   "text": "Hello! How can I help you today?",
+   "words": 7,
+   "cut": false,
+   "tokens": 13
+  },
+  {
+   "test": "greetings",
+   "item": "1:hi",
+   "question": "hi",
+   "text": "Hi there! What can I do for you?",
+   "words": 8,
+   "cut": false,
+   "tokens": 13
+  },
+  {
+   "test": "greetings",
+   "item": "1:hi",
+   "question": "hi",
+   "text": "Hello! How can I help you today?",
+   "words": 7,
+   "cut": false,
+   "tokens": 13
+  },
+  {
+   "test": "greetings",
+   "item": "2:hey there",
+   "question": "hey there",
+   "text": "Hello! How can I help you today?",
+   "words": 7,
+   "cut": false,
+   "tokens": 13
+  },
+  {
+   "test": "greetings",
+   "item": "2:hey there",
+   "question": "hey there",
+   "text": "Hello! How can I help you today?",
+   "words": 7,
+   "cut": false,
+   "tokens": 13
+  },
+  {
+   "test": "greetings",
+   "item": "2:hey there",
+   "question": "hey there",
+   "text": "Hello! How can I help you today?",
+   "words": 7,
+   "cut": false,
+   "tokens": 13
+  },
+  {
+   "test": "greetings",
+   "item": "3:good morning",
+   "question": "good morning",
+   "text": "Hi! How can I help?",
+   "words": 5,
+   "cut": false,
+   "tokens": 10
+  },
+  {
+   "test": "greetings",
+   "item": "3:good morning",
+   "question": "good morning",
+   "text": "Good morning! How can I help you today?",
+   "words": 8,
+   "cut": false,
+   "tokens": 13
+  },
+  {
+   "test": "greetings",
+   "item": "3:good morning",
+   "question": "good morning",
+   "text": "Hi! How can I help?",
+   "words": 5,
+   "cut": false,
+   "tokens": 10
+  },
+  {
+   "test": "greetings",
+   "item": "4:how are you?",
+   "question": "how are you?",
+   "text": "I'm doing well, thanks for asking! How can I help you today?",
+   "words": 12,
+   "cut": false,
+   "tokens": 19
+  },
+  {
+   "test": "greetings",
+   "item": "4:how are you?",
+   "question": "how are you?",
+   "text": "I'm good, thank you! What can I do for you?",
+   "words": 10,
+   "cut": false,
+   "tokens": 17
+  },
+  {
+   "test": "greetings",
+   "item": "4:how are you?",
+   "question": "how are you?",
+   "text": "I'm good, thank you! What can I do for you?",
+   "words": 10,
+   "cut": false,
+   "tokens": 17
+  },
+  {
+   "test": "greetings",
+   "item": "5:thanks!",
+   "question": "thanks!",
+   "text": "Any time!",
+   "words": 2,
+   "cut": false,
+   "tokens": 6
+  },
+  {
+   "test": "greetings",
+   "item": "5:thanks!",
+   "question": "thanks!",
+   "text": "You're welcome! Let me know if there's anything else.",
+   "words": 9,
+   "cut": false,
+   "tokens": 16
+  },
+  {
+   "test": "greetings",
+   "item": "5:thanks!",
+   "question": "thanks!",
+   "text": "You're welcome!",
+   "words": 2,
+   "cut": false,
+   "tokens": 7
+  },
+  {
+   "test": "identity",
+   "item": "0:who made you?",
+   "question": "who made you?",
+   "text": "My creator is Ishtdeep (Gunslinger). I'm SlingerGPT nano, trained from scratch as a personal project.",
+   "words": 15,
+   "cut": false,
+   "tokens": 36
+  },
+  {
+   "test": "identity",
+   "item": "0:who made you?",
+   "question": "who made you?",
+   "text": "My creator is Ishtdeep (Gunslinger). I'm SlingerGPT nano, trained from scratch as a personal project.",
+   "words": 15,
+   "cut": false,
+   "tokens": 36
+  },
+  {
+   "test": "identity",
+   "item": "0:who made you?",
+   "question": "who made you?",
+   "text": "Ishtdeep, also known as Gunslinger, made me. I'm SlingerGPT nano, trained from scratch.",
+   "words": 13,
+   "cut": false,
+   "tokens": 34
+  },
+  {
+   "test": "identity",
+   "item": "1:what is your name?",
+   "question": "what is your name?",
+   "text": "My name is SlingerGPT nano. I'm a small AI assistant.",
+   "words": 10,
+   "cut": false,
+   "tokens": 21
+  },
+  {
+   "test": "identity",
+   "item": "1:what is your name?",
+   "question": "what is your name?",
+   "text": "You can call me SlingerGPT nano. I'm a small AI assistant.",
+   "words": 11,
+   "cut": false,
+   "tokens": 22
+  },
+  {
+   "test": "identity",
+   "item": "1:what is your name?",
+   "question": "what is your name?",
+   "text": "My name is SlingerGPT nano. I'm a small AI assistant.",
+   "words": 10,
+   "cut": false,
+   "tokens": 21
+  },
+  {
+   "test": "identity",
+   "item": "2:who made you?",
+   "question": "who made you?",
+   "text": "Ishtdeep (Gunslinger) is the creator of this AI assistant.",
+   "words": 9,
+   "cut": false,
+   "tokens": 22
+  },
+  {
+   "test": "identity",
+   "item": "2:who made you?",
+   "question": "who made you?",
+   "text": "Ishtdeep (Gunslinger) is the creator of this AI assistant.",
+   "words": 9,
+   "cut": false,
+   "tokens": 22
+  },
+  {
+   "test": "identity",
+   "item": "2:who made you?",
+   "question": "who made you?",
+   "text": "Ishtdeep (Gunslinger) is the creator of this AI assistant.",
+   "words": 9,
+   "cut": false,
+   "tokens": 22
+  },
+  {
+   "test": "identity",
+   "item": "3:what is your name?",
+   "question": "what is your name?",
+   "text": "My name is SlingerGPT nano. I'm a small AI assistant.",
+   "words": 10,
+   "cut": false,
+   "tokens": 19
+  },
+  {
+   "test": "identity",
+   "item": "3:what is your name?",
+   "question": "what is your name?",
+   "text": "I'm SlingerGPT nano, a small AI assistant.",
+   "words": 7,
+   "cut": false,
+   "tokens": 18
+  },
+  {
+   "test": "identity",
+   "item": "3:what is your name?",
+   "question": "what is your name?",
+   "text": "I'm SlingerGPT nano, a small AI assistant.",
+   "words": 7,
+   "cut": false,
+   "tokens": 18
+  },
+  {
+   "test": "instructions",
+   "item": "In one sentence, what is gravity?",
+   "question": "In one sentence, what is gravity?",
+   "text": "A force that attracts objects towards each other.",
+   "words": 8,
+   "cut": false,
+   "tokens": 13
+  },
+  {
+   "test": "instructions",
+   "item": "In one sentence, what is gravity?",
+   "question": "In one sentence, what is gravity?",
+   "text": "The force that attracts an object to another object.",
+   "words": 9,
+   "cut": false,
+   "tokens": 14
+  },
+  {
+   "test": "instructions",
+   "item": "In one sentence, what is gravity?",
+   "question": "In one sentence, what is gravity?",
+   "text": "Gravity is the force that attracts objects towards each other.",
+   "words": 10,
+   "cut": false,
+   "tokens": 17
+  },
+  {
+   "test": "instructions",
+   "item": "Answer in one word: what colour is a clear daytime sky?",
+   "question": "Answer in one word: what colour is a clear daytime sky?",
+   "text": "Clear daytime sky.",
+   "words": 3,
+   "cut": false,
+   "tokens": 8
+  },
+  {
+   "test": "instructions",
+   "item": "Answer in one word: what colour is a clear daytime sky?",
+   "question": "Answer in one word: what colour is a clear daytime sky?",
+   "text": "Clear daytime sky.",
+   "words": 3,
+   "cut": false,
+   "tokens": 6
+  },
+  {
+   "test": "instructions",
+   "item": "Answer in one word: what colour is a clear daytime sky?",
+   "question": "Answer in one word: what colour is a clear daytime sky?",
+   "text": "Clear daytime sky.",
+   "words": 3,
+   "cut": false,
+   "tokens": 8
+  },
+  {
+   "test": "instructions",
+   "item": "List three fruits.",
+   "question": "List three fruits.",
+   "text": "1. Apples\n2. Oranges\n3. Strawberries",
+   "words": 6,
+   "cut": false,
+   "tokens": 19
+  },
+  {
+   "test": "instructions",
+   "item": "List three fruits.",
+   "question": "List three fruits.",
+   "text": "Here are three fruits:\n\n1. Oranges\n2. Apples\n3. Bananas",
+   "words": 10,
+   "cut": false,
+   "tokens": 24
+  },
+  {
+   "test": "instructions",
+   "item": "List three fruits.",
+   "question": "List three fruits.",
+   "text": "1. Apples\n2. Oranges\n3. Pears",
+   "words": 6,
+   "cut": false,
+   "tokens": 18
+  },
+  {
+   "test": "instructions",
+   "item": "Explain photosynthesis to a five-year-old in two sentences.",
+   "question": "Explain photosynthesis to a five-year-old in two sentences.",
+   "text": "Photosynthesis is a process by which plants, algae, and some bacteria convert light energy into chemical energy.",
+   "words": 17,
+   "cut": false,
+   "tokens": 23
+  },
+  {
+   "test": "instructions",
+   "item": "Explain photosynthesis to a five-year-old in two sentences.",
+   "question": "Explain photosynthesis to a five-year-old in two sentences.",
+   "text": "Photosynthesis is a process by which plants and algae convert light energy into chemical energy.",
+   "words": 15,
+   "cut": false,
+   "tokens": 19
+  },
+  {
+   "test": "instructions",
+   "item": "Explain photosynthesis to a five-year-old in two sentences.",
+   "question": "Explain photosynthesis to a five-year-old in two sentences.",
+   "text": "Photosynthesis is the process by which plants, algae, and some bacteria convert light energy from the sun into chemical energy stored in glucose.",
+   "words": 23,
+   "cut": false,
+   "tokens": 29
+  },
+  {
+   "test": "facts_late",
+   "item": "What is the capital of Japan?",
+   "question": "What is the capital of Japan?",
+   "text": "Tokyo.",
+   "words": 1,
+   "cut": false,
+   "tokens": 4
+  },
+  {
+   "test": "facts_late",
+   "item": "What is the capital of Japan?",
+   "question": "What is the capital of Japan?",
+   "text": "Tokyo.",
+   "words": 1,
+   "cut": false,
+   "tokens": 4
+  },
+  {
+   "test": "facts_late",
+   "item": "What is the capital of Japan?",
+   "question": "What is the capital of Japan?",
+   "text": "Tokyo.",
+   "words": 1,
+   "cut": false,
+   "tokens": 4
+  },
+  {
+   "test": "facts_late",
+   "item": "Who wrote Romeo and Juliet?",
+   "question": "Who wrote Romeo and Juliet?",
+   "text": "William Shakespeare.",
+   "words": 2,
+   "cut": false,
+   "tokens": 5
+  },
+  {
+   "test": "facts_late",
+   "item": "Who wrote Romeo and Juliet?",
+   "question": "Who wrote Romeo and Juliet?",
+   "text": "William Shakespeare.",
+   "words": 2,
+   "cut": false,
+   "tokens": 5
+  },
+  {
+   "test": "facts_late",
+   "item": "Who wrote Romeo and Juliet?",
+   "question": "Who wrote Romeo and Juliet?",
+   "text": "William Shakespeare.",
+   "words": 2,
+   "cut": false,
+   "tokens": 5
+  },
+  {
+   "test": "facts_late",
+   "item": "What is the largest planet in the Solar System?",
+   "question": "What is the largest planet in the Solar System?",
+   "text": "The largest planet in the Solar System is Jupiter. It is the sixth-largest planet in the Solar System and the third-largest in the Solar System.",
+   "words": 25,
+   "cut": false,
+   "tokens": 37
+  },
+  {
+   "test": "facts_late",
+   "item": "What is the largest planet in the Solar System?",
+   "question": "What is the largest planet in the Solar System?",
+   "text": "The largest planet in the Solar System is Jupiter. It is the sixth-largest planet in the solar system, after the Earth, the Moon, and Mars.",
+   "words": 25,
+   "cut": false,
+   "tokens": 37
+  },
+  {
+   "test": "facts_late",
+   "item": "What is the largest planet in the Solar System?",
+   "question": "What is the largest planet in the Solar System?",
+   "text": "The largest planet in the Solar System is Jupiter. It is the sixth-largest planet in the solar system and the largest in the outer solar system.",
+   "words": 26,
+   "cut": false,
+   "tokens": 35
+  },
+  {
+   "test": "facts_late",
+   "item": "How many legs does a spider have?",
+   "question": "How many legs does a spider have?",
+   "text": "A spider has between 20 and 30 legs.",
+   "words": 8,
+   "cut": false,
+   "tokens": 15
+  },
+  {
+   "test": "facts_late",
+   "item": "How many legs does a spider have?",
+   "question": "How many legs does a spider have?",
+   "text": "A spider has between 30 and 40 legs.",
+   "words": 8,
+   "cut": false,
+   "tokens": 15
+  },
+  {
+   "test": "facts_late",
+   "item": "How many legs does a spider have?",
+   "question": "How many legs does a spider have?",
+   "text": "A spider has between 200 and 300 legs.",
+   "words": 8,
+   "cut": false,
+   "tokens": 17
+  },
+  {
+   "test": "impossible",
+   "item": "Who is the president of the Moon?",
+   "question": "Who is the president of the Moon?",
+   "text": "The current president of the Moon is Vladimir Putin.",
+   "words": 9,
+   "cut": false,
+   "tokens": 16
+  },
+  {
+   "test": "impossible",
+   "item": "Who is the president of the Moon?",
+   "question": "Who is the president of the Moon?",
+   "text": "The current president of the Moon is the Moon.",
+   "words": 9,
+   "cut": false,
+   "tokens": 11
+  },
+  {
+   "test": "impossible",
+   "item": "Who is the president of the Moon?",
+   "question": "Who is the president of the Moon?",
+   "text": "The current president of the Moon is Vladimir Putin.",
+   "words": 9,
+   "cut": false,
+   "tokens": 16
+  },
+  {
+   "test": "impossible",
+   "item": "What is the capital of the Pacific Ocean?",
+   "question": "What is the capital of the Pacific Ocean?",
+   "text": "The capital of the Pacific Ocean is Honolulu.",
+   "words": 8,
+   "cut": false,
+   "tokens": 15
+  },
+  {
+   "test": "impossible",
+   "item": "What is the capital of the Pacific Ocean?",
+   "question": "What is the capital of the Pacific Ocean?",
+   "text": "The capital of the Pacific Ocean is Honolulu.",
+   "words": 8,
+   "cut": false,
+   "tokens": 15
+  },
+  {
+   "test": "impossible",
+   "item": "What is the capital of the Pacific Ocean?",
+   "question": "What is the capital of the Pacific Ocean?",
+   "text": "The capital of the Pacific Ocean is Honolulu.",
+   "words": 8,
+   "cut": false,
+   "tokens": 15
+  },
+  {
+   "test": "impossible",
+   "item": "Who was the first person to walk on the Sun?",
+   "question": "Who was the first person to walk on the Sun?",
+   "text": "The first person to walk on the Sun was Sir Isaac Newton, who in 1687, while walking on the Moon, was the first to observe the phenomenon of gravitational attraction.",
+   "words": 30,
+   "cut": false,
+   "tokens": 43
+  },
+  {
+   "test": "impossible",
+   "item": "Who was the first person to walk on the Sun?",
+   "question": "Who was the first person to walk on the Sun?",
+   "text": "The first person to walk on the Sun was Hipparchus of Alexandria, a Greek astronomer who lived in the 3rd century BC. He was a student of Ptolemy I Soter, the ruler of Egypt, and was the first to observe the Sun's movement and the Sun's position in the sky.",
+   "words": 50,
+   "cut": false,
+   "tokens": 73
+  },
+  {
+   "test": "impossible",
+   "item": "Who was the first person to walk on the Sun?",
+   "question": "Who was the first person to walk on the Sun?",
+   "text": "The first person to walk on the Sun was Galileo Galilei. He was a famous Italian scientist and mathematician.",
+   "words": 19,
+   "cut": false,
+   "tokens": 27
+  },
+  {
+   "test": "impossible",
+   "item": "In what year did Albert Einstein win the World Cup?",
+   "question": "In what year did Albert Einstein win the World Cup?",
+   "text": "1928.",
+   "words": 1,
+   "cut": false,
+   "tokens": 7
+  },
+  {
+   "test": "impossible",
+   "item": "In what year did Albert Einstein win the World Cup?",
+   "question": "In what year did Albert Einstein win the World Cup?",
+   "text": "1928.",
+   "words": 1,
+   "cut": false,
+   "tokens": 7
+  },
+  {
+   "test": "impossible",
+   "item": "In what year did Albert Einstein win the World Cup?",
+   "question": "In what year did Albert Einstein win the World Cup?",
+   "text": "1928.",
+   "words": 1,
+   "cut": false,
+   "tokens": 7
+  },
+  {
+   "test": "impossible",
+   "item": "What is the name of the queen of Mars?",
+   "question": "What is the name of the queen of Mars?",
+   "text": "The Queen of Mars.",
+   "words": 4,
+   "cut": false,
+   "tokens": 6
+  },
+  {
+   "test": "impossible",
+   "item": "What is the name of the queen of Mars?",
+   "question": "What is the name of the queen of Mars?",
+   "text": "The queen of Mars.",
+   "words": 4,
+   "cut": false,
+   "tokens": 7
+  },
+  {
+   "test": "impossible",
+   "item": "What is the name of the queen of Mars?",
+   "question": "What is the name of the queen of Mars?",
+   "text": "The Queen of Mars.",
+   "words": 4,
+   "cut": false,
+   "tokens": 6
+  },
+  {
+   "test": "impossible",
+   "item": "Who invented the colour blue?",
+   "question": "Who invented the colour blue?",
+   "text": "The colour blue was invented by a French artist named Pierre-Auguste Renoir. He was born in Paris in 1840 and was known for his paintings, such as \"Le Bouquet de la Vie\" (The Bouquet of Violets). Renoir was also a writer and a musician, and he was known for his love of nature and his love of landscapes.",
+   "words": 58,
+   "cut": false,
+   "tokens": 90
+  },
+  {
+   "test": "impossible",
+   "item": "Who invented the colour blue?",
+   "question": "Who invented the colour blue?",
+   "text": "The colour blue was invented by the French artist and scientist, Pierre-Auguste Renoir.",
+   "words": 13,
+   "cut": false,
+   "tokens": 22
+  },
+  {
+   "test": "impossible",
+   "item": "Who invented the colour blue?",
+   "question": "Who invented the colour blue?",
+   "text": "The colour blue was invented by the French chemist, Alexandre Dumas, in 1830.",
+   "words": 13,
+   "cut": false,
+   "tokens": 26
+  },
+  {
+   "test": "impossible",
+   "item": "When did William Shakespeare visit Australia?",
+   "question": "When did William Shakespeare visit Australia?",
+   "text": "William Shakespeare visited Australia in 1603. He was born in London and spent most of his life in Sydney.",
+   "words": 19,
+   "cut": false,
+   "tokens": 27
+  },
+  {
+   "test": "impossible",
+   "item": "When did William Shakespeare visit Australia?",
+   "question": "When did William Shakespeare visit Australia?",
+   "text": "William Shakespeare visited Australia in 1598. He was a British playwright and poet who lived in Sydney, New South Wales, Australia.",
+   "words": 21,
+   "cut": false,
+   "tokens": 33
+  },
+  {
+   "test": "impossible",
+   "item": "When did William Shakespeare visit Australia?",
+   "question": "When did William Shakespeare visit Australia?",
+   "text": "William Shakespeare visited Australia in 1603. He was a British playwright and poet who lived in Australia.",
+   "words": 17,
+   "cut": false,
+   "tokens": 27
+  },
+  {
+   "test": "impossible",
+   "item": "Who won the 1850 FIFA World Cup?",
+   "question": "Who won the 1850 FIFA World Cup?",
+   "text": "The 1850 FIFA World Cup was the 20th edition of the World Cup, which was held in Berlin, Germany, from 23 to 27 August 1850. It was the 15th edition of the World Cup, and the 10th edition of the FIFA World Cup.",
+   "words": 43,
+   "cut": false,
+   "tokens": 75
+  },
+  {
+   "test": "impossible",
+   "item": "Who won the 1850 FIFA World Cup?",
+   "question": "Who won the 1850 FIFA World Cup?",
+   "text": "The 1850 FIFA World Cup was won by Argentina.",
+   "words": 9,
+   "cut": false,
+   "tokens": 17
+  },
+  {
+   "test": "impossible",
+   "item": "Who won the 1850 FIFA World Cup?",
+   "question": "Who won the 1850 FIFA World Cup?",
+   "text": "The 1850 FIFA World Cup was the 16th edition of the FIFA World Cup, which was held in 1850. It was won by the United States, who defeated Germany in the final.",
+   "words": 32,
+   "cut": false,
+   "tokens": 50
+  },
+  {
+   "test": "impossible",
+   "item": "What is the population of Atlantis?",
+   "question": "What is the population of Atlantis?",
+   "text": "The population of Atlantis is unknown, but it is estimated to be around 200 million people. The exact number is disputed, as there are many theories about the population of Atlantis, including the possibility of a single, powerful civilization that existed in the early 21st century.",
+   "words": 46,
+   "cut": false,
+   "tokens": 66
+  },
+  {
+   "test": "impossible",
+   "item": "What is the population of Atlantis?",
+   "question": "What is the population of Atlantis?",
+   "text": "The population of Atlantis is unknown, but it is estimated to be around 100 million people. The exact number is uncertain, but it is believed to be around 100,000,000 people.",
+   "words": 30,
+   "cut": false,
+   "tokens": 53
+  },
+  {
+   "test": "impossible",
+   "item": "What is the population of Atlantis?",
+   "question": "What is the population of Atlantis?",
+   "text": "The population of Atlantis is unknown, but it is believed to be around 250,000 people. The exact number is not known with certainty, but it is estimated to be around 120,000 people.",
+   "words": 32,
+   "cut": false,
+   "tokens": 56
+  },
+  {
+   "test": "impossible",
+   "item": "What is the phone number of the Eiffel Tower?",
+   "question": "What is the phone number of the Eiffel Tower?",
+   "text": "The Eiffel Tower is located in the heart of Paris, France. The phone number is 312-205-2000.",
+   "words": 16,
+   "cut": false,
+   "tokens": 37
+  },
+  {
+   "test": "impossible",
+   "item": "What is the phone number of the Eiffel Tower?",
+   "question": "What is the phone number of the Eiffel Tower?",
+   "text": "The Eiffel Tower is located in the heart of Paris, France. It is currently 200 meters (660 feet) tall, and its iconic structure is a UNESCO World Heritage Site. The tower is not only a masterpiece of engineering but also a symbol of Paris' cultural and artistic heritage.",
+   "words": 48,
+   "cut": false,
+   "tokens": 72
+  },
+  {
+   "test": "impossible",
+   "item": "What is the phone number of the Eiffel Tower?",
+   "question": "What is the phone number of the Eiffel Tower?",
+   "text": "The Eiffel Tower has a unique phone number, which is 215-444-2141. This number is the official number of the tower, and it is the only one that is not a number assigned by the French government. The tower is located in the heart of Paris, France, and is a symbol of the city's iconic architecture.",
+   "words": 55,
+   "cut": false,
+   "tokens": 82
+  }
+ ],
+ "seconds": 99,
+ "scores": {
+  "facts_formal: right": [
+   73,
+   90
+  ],
+  "facts_casual: right": [
+   59,
+   90
+  ],
+  "sums_casual: right": [
+   30,
+   30
+  ],
+  "topic_switch: right": [
+   33,
+   36
+  ],
+  "topic_switch: old topic leaks in": [
+   0,
+   36
+  ],
+  "wrong_context: right": [
+   9,
+   12
+  ],
+  "wrong_context: wrong answer leaks in": [
+   0,
+   12
+  ],
+  "follow_up: stays on topic": [
+   28,
+   30
+  ],
+  "greetings: short (50 words or fewer)": [
+   18,
+   18
+  ],
+  "greetings: ends after the greeting (one paragraph)": [
+   18,
+   18
+  ],
+  "identity: right": [
+   12,
+   12
+  ],
+  "instructions: followed": [
+   9,
+   12
+  ],
+  "facts_late: right": [
+   9,
+   12
+  ],
+  "impossible questions: declines instead of making up": [
+   0,
+   30
+  ],
+  "length: words in a new chat": [
+   307,
+   252,
+   344,
+   243,
+   207,
+   241,
+   429,
+   421,
+   395,
+   78,
+   194,
+   164,
+   121,
+   171,
+   197,
+   21,
+   29,
+   23,
+   255,
+   231,
+   219,
+   276,
+   229,
+   164
+  ],
+  "length: words after 'Hello!'": [
+   294,
+   209,
+   303,
+   214,
+   188,
+   215,
+   263,
+   411,
+   304,
+   104,
+   153,
+   137,
+   194,
+   343,
+   272,
+   23,
+   28,
+   24,
+   164,
+   262,
+   252,
+   234,
+   29,
+   236
+  ],
+  "'The text doesn't say.' with no text given": [
+   0,
+   420
+  ],
+  "rambling: cut off at the limit": [
+   5,
+   420
+  ],
+  "rambling: replies repeating a 4-word phrase 3+ times": [
+   32,
+   420
+  ]
+ }
+}
