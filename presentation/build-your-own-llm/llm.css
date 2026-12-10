@@ -282,3 +282,43 @@ table.sets td:last-child, table.sets th:last-child { text-align: right; font-fam
 .flow .engfig { grid-template-columns: 1fr; }
 .flow .hb li { grid-template-columns: 130px 1fr 60px; }
 @media (prefers-reduced-motion: reduce) { .hb .hb-f { transition: none; } }
+
+/* 11: bits, explained: colour key, the 4-bit number map */
+.kw { padding: 0 6px; border-radius: 5px; color: #0b1a2c; }
+.kw.s { background: var(--hl4); } .kw.e { background: var(--hl1); } .kw.m { background: var(--hl3); }
+.bits-left { display: grid; gap: 16px; }
+.leg { display: inline-flex; gap: 4px; margin-left: 10px; vertical-align: middle; text-transform: none; letter-spacing: 0; }
+.leg .bl { width: auto !important; padding: 0 7px; font-size: 11px; }
+table.bits tfoot td { border-top: 2px solid var(--line-2); background: var(--wash); font-size: 16px; }
+table.bits td, table.bits th { padding: 10px 16px; }
+.fp4map { padding: 16px 22px; display: grid; gap: 10px; }
+.fp4-row { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(8, 1fr); gap: 8px; }
+.fp4-row li { display: grid; justify-items: center; gap: 4px; padding: 8px 4px; border-radius: 10px; background: var(--ours-soft); }
+.fp4-row .bits { display: flex; gap: 2px; }
+.fp4-row .bits i { font: 600 15px/1 var(--mono); font-style: normal; padding: 4px 5px; border-radius: 4px; color: #0b1a2c; }
+.fp4-row .bits i.e { background: var(--hl1); } .fp4-row .bits i.m { background: var(--hl3); }
+.fp4-row b { font: 650 22px/1 var(--display); color: var(--ours-ink); }
+/* bits slide: fit on one screen */
+#bits .pad { gap: 22px; }
+#bits .sub { max-width: none; }
+#bits table.bits td:first-child { white-space: nowrap; }
+#bits .bl.e, #bits .bl.m { width: calc(var(--n) * 6px + 16px); }
+#bits table.bits td, #bits table.bits th { padding: 9px 14px; }
+.rd-work { font: 500 15px/1.5 var(--mono); color: var(--ours-ink); background: var(--ours-soft); border-radius: 8px; padding: 10px 14px; }
+
+/* clarity pass: cross-links between slides, back button, small explainers */
+a.xref { color: var(--ours-ink); font-weight: 600; text-decoration: underline; text-decoration-style: dotted; text-underline-offset: 3px; white-space: nowrap; }
+a.xref:hover, a.xref:focus-visible { text-decoration-style: solid; }
+.pill.back::before { content: "← "; }
+.attfig { padding: 14px 18px; display: grid; gap: 8px; }
+.att-row { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; align-items: end; }
+.att-row li { display: grid; gap: 4px; justify-items: center; font-size: 15px; }
+.att-row li::before { content: ""; width: 70%; height: calc(var(--s) * 0.9px + 3px); border-radius: 4px 4px 0 0; background: var(--line-2); }
+.att-row li.hi::before { background: var(--ours); }
+.att-row b { font-weight: 600; color: var(--ink); }
+.att-row i { font: 500 13px/1 var(--mono); font-style: normal; color: var(--muted); }
+.keyline { max-width: none; background: var(--wash); border-radius: 10px; padding: 10px 16px; }
+.widen { flex-wrap: wrap; row-gap: 10px; }
+.wd-key { flex-basis: 100%; max-width: none; text-align: center; }
+#learn .pad, #tests .pad, #attention .pad, #curve .pad { gap: 22px; }
+#learn .sub, #tests .sub, #rate .sub, #curve .sub, #versions .sub, #engram .sub, #middle .sub, #what .sub { max-width: 118ch; }

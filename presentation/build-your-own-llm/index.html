@@ -26,7 +26,7 @@
     <div class="hero-text">
       <p class="eyebrow rv">Zero to hero</p>
       <h1 class="hero-title" data-gen>Build your own language model, from zero.</h1>
-      <p class="lede rv" style="--d:3">Everything it took to make SlingerGPT 1 nano: 201.5 million weights, trained from scratch, live on a chat page. Every number about nano comes from its own records; estimates and general facts are marked.</p>
+      <p class="lede rv" style="--d:3">Everything it took to make SlingerGPT 1 nano: 201.5 million weights (learned numbers), trained from scratch, live on a chat page. Pico, our first and smaller model (97 million, trained on a laptop), is the yardstick nano is measured against. Every number about nano comes from its own records; estimates and general facts are marked.</p>
       <ol class="hero-agenda six rv" style="--d:4">
         <li><a href="#what"><span>1</span>Foundations</a></li>
         <li><a href="#data"><span>2</span>The data</a></li>
@@ -55,17 +55,17 @@
     <header class="s-head">
       <p class="eyebrow rv"><span class="ch">01</span> What you are building</p>
       <h2 data-gen>A machine that predicts the next token</h2>
-      <p class="sub rv" style="--d:2">An LLM cuts text into tokens, turns each token into a list of numbers, passes the numbers through layers, and ends with a score for every token it knows. It picks one, adds it to the text and does it all again.</p>
+      <p class="sub rv" style="--d:2">An LLM (large language model) cuts text into <b>tokens</b>, word pieces (<a class="xref" href="#tokens"></a>). It turns each token into a list of 768 numbers, passes those numbers through 22 <b>layers</b>, each one refining every token's numbers (<a class="xref" href="#stack"></a>), and ends with a score for every token it knows. It picks a high-scoring token, adds it to the text and does it all again.</p>
     </header>
     <ol class="flowrow rv" style="--d:3">
       <li class="card"><p class="fr-k">Text</p><p class="fr-v">“The capital of France is”</p><p class="fr-n">what you type</p></li>
       <li class="card"><p class="fr-k">Tokens</p><p class="fr-v"><span class="tokc">The</span><span class="tokc"> capital</span><span class="tokc"> of</span><span class="tokc"> France</span><span class="tokc"> is</span></p><p class="fr-n">nano knows 16,384 tokens</p></li>
       <li class="card"><p class="fr-k">Numbers</p><p class="fr-v mono">[0.12, −0.80, 1.31 …]</p><p class="fr-n">768 numbers per token</p></li>
-      <li class="card"><p class="fr-k">22 layers</p><p class="fr-v">attention + middle part</p><p class="fr-n">201.5M learned weights</p></li>
+      <li class="card"><p class="fr-k">22 layers</p><p class="fr-v">attention, then a middle part</p><p class="fr-n">each layer refines every token's 768 numbers</p></li>
       <li class="card ours"><p class="fr-k">Next-token scores</p><p class="fr-v">“ Paris” wins</p><p class="fr-n">one score for each of 16,384 tokens</p></li>
     </ol>
     <div class="scale card rv" style="--d:5">
-      <p class="caption">How big is “large”? Weights, the numbers a model learns. <b class="scale-key">Green</b>: the two models built in this project.</p>
+      <p class="caption">How big is “large”? Counted in weights: the numbers a model learns in training (M = million). <b class="scale-key">Green</b>: the two models built in this project.</p>
       <ol class="scale-row">
         <li class="ours"><p class="sc-n">97M</p><p class="sc-t">SlingerGPT 1 pico</p><p class="sc-d">trained on a laptop</p></li>
         <li><p class="sc-n">124M</p><p class="sc-t">GPT-2 small</p><p class="sc-d">OpenAI, 2019</p></li>
@@ -85,7 +85,7 @@
     <header class="s-head">
       <p class="eyebrow rv"><span class="ch">02</span> How it learns</p>
       <h2 data-gen>It learns by guessing the next token, billions of times</h2>
-      <p class="sub rv" style="--d:2">Nobody types the knowledge in. The model starts as random numbers. It guesses, checks against the real text, and nudges every weight a little after each mistake.</p>
+      <p class="sub rv" style="--d:2">Nobody types the knowledge in. The model starts as random numbers. It guesses the next token, checks against the real text, and nudges every weight a little so the right token becomes likelier. One round of nudges is called an <b>update</b>.</p>
     </header>
     <ol class="stages">
       <li class="stage rv" style="--d:3">
@@ -98,13 +98,13 @@
         <p class="stage-n">Stage 2</p>
         <h3>Chat tuning: learn to answer</h3>
         <p>It practises on example conversations. Only the assistant's replies are learned, so it learns to answer instead of carrying on the text.</p>
-        <p class="stage-result">For nano: a few hours on a laptop, at a learning rate 80 times smaller.</p>
+        <p class="stage-result">For nano: a few hours on a laptop, with nudges 80 times smaller (the learning rate, <a class="xref" href="#rate"></a>).</p>
       </li>
       <li class="stage rv" style="--d:5">
         <p class="stage-n">Stage 3</p>
         <h3>Preference tuning: learn what people prefer</h3>
         <p>Pairs of answers are compared and the model is nudged towards the better one. Large assistants use it; nano did not.</p>
-        <p class="stage-result">Methods: RLHF or DPO (slide 25).</p>
+        <p class="stage-result">Methods: RLHF (people rate answers) or DPO (<a class="xref" href="#toolbox"></a>).</p>
       </li>
     </ol>
     <div class="trainer card rv" style="--d:6">
@@ -120,7 +120,7 @@
       </div>
       <div class="bars trainer-bars" id="trainBars" aria-label="The model's guesses for the missing word"></div>
       <div class="loss">
-        <p class="caption">How wrong it is (the “loss”) after each step</p>
+        <p class="caption">How wrong it is (the “loss”) after each step. Measured on text it never trained on and divided by the letters, this is nano's main score, <b>held-out error per letter</b>: lower is better.</p>
         <svg id="lossChart" viewBox="0 0 420 170" role="img" aria-label="Loss falling as the model trains"></svg>
       </div>
     </div>
@@ -140,10 +140,10 @@
       <li class="rv" style="--d:3"><a class="card" href="#data"><span class="rc-n">1</span><b>Pick the data</b><span>30 billion tokens from 34 public sources</span></a></li>
       <li class="rv" style="--d:3"><a class="card" href="#clean"><span class="rc-n">2</span><b>Clean it</b><span>copies and test questions removed; 1 document in 100 kept aside</span></a></li>
       <li class="rv" style="--d:4"><a class="card" href="#tokens"><span class="rc-n">3</span><b>Make the token list</b><span>16,384 tokens, learned in 3 minutes</span></a></li>
-      <li class="rv" style="--d:4"><a class="card" href="#tests"><span class="rc-n">4</span><b>Design and test small</b><span>most parts tried on 50M models first</span></a></li>
+      <li class="rv" style="--d:4"><a class="card" href="#tests"><span class="rc-n">4</span><b>Design and test small</b><span>most parts tried first on small copies with 50M weights</span></a></li>
       <li class="rv" style="--d:5"><a class="card" href="#pretrain"><span class="rc-n">5</span><b>Pretrain</b><span>13.2 hours on 8 × RTX 5090, about $98</span></a></li>
-      <li class="rv" style="--d:5"><a class="card" href="#fourbit"><span class="rc-n">6</span><b>Shrink it</b><span>806 MB of 32-bit weights down to a 204.5 MB file</span></a></li>
-      <li class="rv" style="--d:6"><a class="card" href="#chat"><span class="rc-n">7</span><b>Chat-tune and blend</b><span>14 versions, then 25% v14 + 75% v11</span></a></li>
+      <li class="rv" style="--d:5"><a class="card" href="#fourbit"><span class="rc-n">6</span><b>Shrink it</b><span>806 MB of 32-bit numbers down to a 204.5 MB file</span></a></li>
+      <li class="rv" style="--d:6"><a class="card" href="#chat"><span class="rc-n">7</span><b>Chat-tune and blend</b><span>14 versions, then a blend of the best two</span></a></li>
       <li class="rv" style="--d:6"><a class="card" href="#bench"><span class="rc-n">8</span><b>Test and serve</b><span>9 models compared; a $0.075-an-hour card</span></a></li>
     </ol>
   </div></div>
@@ -158,14 +158,14 @@
     </header>
     <div class="split">
       <figure class="card hbars rv" style="--d:3" aria-label="Share of nano's training text by kind">
-        <p class="caption">Share of the 30 billion tokens read, by kind (90% main mix + 10% best text)</p>
+        <p class="caption">Share of the 30 billion tokens nano read, by kind</p>
         <ol class="hb" id="mixBars"></ol>
-        <figcaption class="caption">34 source slices from about 27 public datasets: 437 files, 293 GB, almost all from Hugging Face. Downloaded in 34 minutes on the training server.</figcaption>
+        <figcaption class="caption">34 source slices from about 27 public datasets: 437 files, 293 GB, almost all from Hugging Face, a free site that hosts datasets and models. Downloaded in 34 minutes on the training server.</figcaption>
       </figure>
       <div class="why-list">
-        <div class="why rv" style="--d:4"><h3>Educational web pages first</h3><p>FineWeb-Edu and DCLM-Edu, blended about 60/40 as SmolLM2 did: pages a classifier rated 3+ out of 5 for teaching value.</p></div>
-        <div class="why rv" style="--d:5"><h3>Little text written by other AIs</h3><p>AI-written textbooks were cut from a planned 15% to about 9%, because text from other models can carry made-up facts.</p></div>
-        <div class="why rv" style="--d:6"><h3>Real people's typing</h3><p>WildChat was added because pico got casual typing (lower case, no question marks) right only 15–22% of the time.</p></div>
+        <div class="why rv" style="--d:4"><h3>Educational web pages first</h3><p>FineWeb-Edu and DCLM-Edu: web pages that a scoring model rated 3 or more out of 5 for teaching value. Blended about 60/40, as SmolLM2 did.</p></div>
+        <div class="why rv" style="--d:5"><h3>Little text written by other AIs</h3><p>AI-written textbooks were cut from a planned 15% to about 9%, because text written by other models can carry made-up facts.</p></div>
+        <div class="why rv" style="--d:6"><h3>Real people's typing</h3><p>WildChat, real people's chats with an AI, was added because pico answered casually typed questions (lower case, no question mark) right only 15–22% of the time.</p></div>
         <div class="why rv" style="--d:7"><h3>Facts in many wordings</h3><p>Wikipedia, Simple Wikipedia and multi-answer Q&amp;A threads: a fact sticks when it is seen worded many ways.</p></div>
       </div>
     </div>
@@ -188,11 +188,11 @@
       <li class="rv" style="--d:4"><b>4 · Code rules</b><span>drop files over 100 KB, minified code and base64 blobs; replace emails, IP addresses and keys</span></li>
       <li class="rv" style="--d:5"><b>5 · Prose rules</b><span>drop documents under 50 words, or with over 30% repeated lines</span></li>
       <li class="rv" style="--d:5"><b>6 · Exact copies</b><span>about 466,600 documents removed; the first copy is kept</span></li>
-      <li class="rv" style="--d:6"><b>7 · Test questions</b><span>anything sharing a 13-word run with 10 public tests (MMLU, HellaSwag, ARC, GSM8K …): about 165,900 documents and 16,000 paragraphs removed</span></li>
-      <li class="rv" style="--d:6"><b>8 · Held-out text</b><span>1 document in 100 set aside, never trained on, to measure honestly</span></li>
+      <li class="rv" style="--d:6"><b>7 · Test questions</b><span>anything sharing a run of 13 words with 10 public tests, the exams models are scored on (MMLU, HellaSwag, ARC, GSM8K …; <a class="xref" href="#bench"></a>): about 165,900 documents and 16,000 paragraphs removed</span></li>
+      <li class="rv" style="--d:6"><b>8 · Held-out text</b><span>1 document in 100 set aside and never trained on. Scoring on it shows what the model learned, not what it memorised (<a class="xref" href="#curve"></a>)</span></li>
     </ol>
     <div class="row2">
-      <p class="callout rv" style="--d:7"><span class="callout-title">Result</span><br>About 36.3 billion training tokens and 0.38 billion held-out tokens, cut on the laptop in 2 hours 5 minutes.</p>
+      <p class="callout rv" style="--d:7"><span class="callout-title">Result</span><br>About 36.3 billion tokens ready for training (more than the 30 billion the run read) and 0.38 billion held out. Processed on the laptop in 2 hours 5 minutes.</p>
       <p class="callout warn rv" style="--d:8"><span class="callout-title">Watch out</span><br>Rules can over-match: the counting run “1 2 3 … 13” matched a test and removed 10,187 Wikipedia paragraphs.</p>
     </div>
     <details class="eng-note"><summary>Engineer's note</summary><p>Exact copies are found by a fingerprint of the lower-cased, space-collapsed text (SHA-1, first 10 bytes), keeping sources in a priority order (Wikipedia, books, Stack Exchange, FineWeb-Edu …). Decontamination matches question wording, not topics: dropping every article that mentions Paris would delete the facts a quiz checks. Nano skipped two steps of the bigger plan: near-duplicate search (MinHash) and a language detector. Totals above are summed from the cut's manifest.</p></details>
@@ -205,7 +205,7 @@
     <header class="s-head">
       <p class="eyebrow rv"><span class="ch">06</span> Tokens</p>
       <h2 data-gen>Before it reads a word, text is cut into tokens</h2>
-      <p class="sub rv" style="--d:2">The token list is learned from the cleaned text: common words stay whole, rare ones split into pieces. These are real splits from nano's and pico's lists.</p>
+      <p class="sub rv" style="--d:2">Before training, a token list is learned from the cleaned text: common words become one token, rare words split into pieces. The model only ever sees tokens. Real splits from nano's and pico's lists; a dot (·) marks a space.</p>
     </header>
     <div class="tokdemo card rv" style="--d:3">
       <div class="seg" role="radiogroup" aria-label="Which token list">
@@ -215,10 +215,10 @@
       <ul class="tok-rows" id="tokRows"></ul>
     </div>
     <div class="facts4">
-      <div class="rv" style="--d:4"><p class="f-n">3 min</p><p>to learn nano's list from 1,000 MB of cleaned text (byte-level BPE)</p></div>
+      <div class="rv" style="--d:4"><p class="f-n">3 min</p><p>to learn nano's list from 1,000 MB of text. The method, BPE: start from single letters, keep joining the most common pair into a new token</p></div>
       <div class="rv" style="--d:5"><p class="f-n">1.54</p><p>tokens per word for nano; pico needs 1.95</p></div>
       <div class="rv" style="--d:6"><p class="f-n">1 digit</p><p>per token in nano, so numbers are read digit by digit; pico's list lumped digits</p></div>
-      <div class="rv" style="--d:7"><p class="f-n">12.6M</p><p>weights in the token table (16,384 × 768), shared with the output</p></div>
+      <div class="rv" style="--d:7"><p class="f-n">12.6M</p><p>weights in the token table: a row of 768 numbers for each of the 16,384 tokens. The output step reuses it</p></div>
     </div>
     <details class="eng-note"><summary>Engineer's note</summary><p>A bigger list means shorter text but a bigger output layer to score. In pico's 10M test, 16,384 tokens reached a lower error per step (0.8834 against 0.9102) but took 217 s against 118 s; at equal time the 4,096 list won (0.918 against 0.963). Nano still moved to 16,384, taken from the bigger plan; that switch was never tested at small size. The list has 16 special tokens (end-of-text is token 0).</p></details>
   </div></div>
@@ -230,6 +230,7 @@
     <header class="s-head">
       <p class="eyebrow rv"><span class="ch">07</span> Inside nano</p>
       <h2 data-gen>22 layers, one lookup memory, 201.5M weights</h2>
+      <p class="sub rv" style="--d:2">Text flows from top to bottom; click a part. “16-bit” and “4-bit” say how many 0s and 1s store each weight: fewer is smaller but rougher (<a class="xref" href="#bits"></a>).</p>
     </header>
     <div class="stackwrap">
       <ol class="stack rv" style="--d:3" id="stackList" aria-label="Nano's parts in reading order, click one">
@@ -261,17 +262,18 @@
     <header class="s-head">
       <p class="eyebrow rv"><span class="ch">08</span> Attention</p>
       <h2 data-gen>Attention lets each token look back at the ones before it</h2>
+      <p class="sub rv" style="--d:2">At each token, attention scores every earlier token for how useful it is here, then mixes in their numbers, weighted by those scores. The scores add up to 100%.</p>
     </header>
     <div class="split">
       <div class="why-list">
-        <div class="why rv" style="--d:3"><h3>12 heads per layer</h3><p>Each head looks for something different, through its own 64-number view of the token. RoPE tells it where each token sits; QK-norm keeps its scores steady.</p></div>
-        <div class="why rv" style="--d:4"><h3>Half the layers look back 512 tokens</h3><p>11 layers see only the last 512 tokens; the other 11 see the whole 2,048. Short look-back is cheaper and keeps less in memory while answering.</p></div>
-        <div class="why rv" style="--d:5"><h3>A place to look at nothing</h3><p>A learned “attention sink” lets a head look at nothing when nothing earlier matters.</p></div>
+        <figure class="attfig card rv" style="--d:3" aria-label="Illustrative attention scores at the token is"><p class="caption">At “is”, one head's scores (illustrative)</p><ol class="att-row"><li style="--s:3"><b>The</b><i>3%</i></li><li style="--s:30"><b>capital</b><i>30%</i></li><li style="--s:4"><b>of</b><i>4%</i></li><li class="hi" style="--s:58"><b>France</b><i>58%</i></li><li style="--s:5"><b>is</b><i>5%</i></li></ol></figure><div class="why rv" style="--d:3"><h3>12 heads per layer</h3><p>12 look-backs side by side, each on its own 64 of the token's 768 numbers (12 × 64 = 768), so each can look for something different. RoPE adds each token's position, so “France is” differs from “is France”; QK-norm rescales the scores so they cannot blow up.</p></div>
+        <div class="why rv" style="--d:4"><h3>Half the layers look back 512 tokens</h3><p>Nano reads at most 2,048 tokens at once. 11 layers look back only 512 tokens; the other 11 see all 2,048. Shorter look-back is cheaper and needs less memory while answering.</p></div>
+        <div class="why rv" style="--d:5"><h3>A place to look at nothing</h3><p>The scores must add up to 100%, so a head with nothing useful to find still has to look somewhere. A learned “attention sink” gives it an empty place to look.</p></div>
       </div>
       <figure class="card hbars rv" style="--d:4" aria-label="Recall of a name planted 100 tokens back, 50M tests">
-        <p class="caption">Can it recall a name planted 100 tokens back? 50M tests, higher is better</p>
+        <p class="caption">Recall: a name is planted in the text; 100 tokens later, does the model bring it back? Small 50M-weight test models, higher is better</p>
         <ol class="hb pct" id="recallBars"></ol>
-        <figcaption class="caption">Rows build up one or two changes at a time. Single seeds swing by up to about 12 points here, so only the big drop and the final two-seed level, about pico's, are clear.</figcaption>
+        <figcaption class="caption">Each row adds a change to the one above. A <b>seed</b> is one random start: the same design trained from two seeds can differ by up to about 12 points here, so only the big drop and the final two-seed level, about pico's, are clear.</figcaption>
       </figure>
     </div>
     <details class="eng-note"><summary>Engineer's note</summary><p>Full look-back layers are layers 2, 4 … 22. The sink is one learned score per head and layer, computed as attention × sigmoid(logsumexp − s): exactly an extra key whose value is zero. QK-norm (RMSNorm on each head's query and key) guards the scores when matrices train with Muon. RoPE was the second-largest win in pico's tests (−0.0548 per letter at 1M). Two-seed means for the final 50M design: recall 100 back 28.9% (pico 26.2%), 400 back 8.5% (pico 2.2%).</p></details>
@@ -284,22 +286,23 @@
     <header class="s-head">
       <p class="eyebrow rv"><span class="ch">09</span> The middle part</p>
       <h2 data-gen>The middle part is where most of the weights live</h2>
-      <p class="sub rv" style="--d:2">After attention, each layer's middle part works on one token at a time. It widens the token's 768 numbers to 1,984, reshapes them, and narrows them back to 768.</p>
+      <p class="sub rv" style="--d:2">Attention moves information between tokens; the middle part then works on each token on its own. It widens the token's 768 numbers to 1,984, filters them, and narrows them back to 768. Much of what a model knows is thought to be stored here.</p>
     </header>
     <figure class="widen card rv" style="--d:3" aria-label="768 numbers widened to 1,984 and narrowed back">
       <div class="wd-col"><span class="wd-bar" style="--h:39"></span><p><b>768</b> in</p></div>
-      <p class="wd-arrow">2 matrices<br>widen</p>
-      <div class="wd-col"><span class="wd-bar wide" style="--h:100"></span><p><b>1,984</b> neurons</p></div>
+      <p class="wd-arrow">× 2 matrices<br>widen</p>
+      <div class="wd-col"><span class="wd-bar wide" style="--h:100"></span><p><b>2 × 1,984</b> gate, value</p></div>
       <p class="wd-arrow">SwiGLU:<br>gate × value</p>
-      <div class="wd-col"><span class="wd-bar wide" style="--h:100"></span><p><b>1,984</b></p></div>
-      <p class="wd-arrow">1 matrix<br>narrows</p>
+      <div class="wd-col"><span class="wd-bar wide" style="--h:100"></span><p><b>1,984</b> neurons</p></div>
+      <p class="wd-arrow">× 1 matrix<br>narrows</p>
       <div class="wd-col"><span class="wd-bar" style="--h:39"></span><p><b>768</b> out</p></div>
+      <p class="caption wd-key">A <b>matrix</b> is a grid of weights: multiplying 768 numbers by a 768 × 1,984 grid gives 1,984 new numbers. The middle part makes two such sets, a gate and a value; SwiGLU lets the gate decide how much of each value passes. The 1,984 results are its <b>neurons</b>.</p>
     </figure>
     <div class="facts4">
       <div class="rv" style="--d:4"><p class="f-n">4.57M</p><p>weights in one layer's middle part: 3 × 768 × 1,984</p></div>
       <div class="rv" style="--d:5"><p class="f-n">2.36M</p><p>weights in that layer's attention, for comparison</p></div>
       <div class="rv" style="--d:6"><p class="f-n">43,648</p><p>neurons in all: 22 layers × 1,984</p></div>
-      <div class="rv" style="--d:7"><p class="f-n">−0.015</p><p>error per letter from SwiGLU in pico's tests, with no extra weights</p></div>
+      <div class="rv" style="--d:7"><p class="f-n">−0.015</p><p>SwiGLU's gain in pico's tests, in held-out error per letter (<a class="xref" href="#learn"></a>), with no extra weights</p></div>
     </div>
     <details class="eng-note"><summary>Engineer's note</summary><p>The “up” matrix makes a gate half and a value half (2 × 1,984); h = silu(gate) × value; “down” brings it back to 768. SwiGLU has about as many matrix weights as GPT-2's GELU middle part: exactly as many at pico's 2,048, 3% fewer at nano's 1,984. 1,984 = 124 blocks of 16, which fits the 4-bit format's blocks of 16. Wider is not always more: pico has 2,048 neurons per layer but only 12 layers, so 24,576 in all against nano's 43,648.</p></details>
   </div></div>
@@ -311,19 +314,19 @@
     <header class="s-head">
       <p class="eyebrow rv"><span class="ch">10</span> Engram</p>
       <h2 data-gen>Engram: a lookup memory for short phrases</h2>
-      <p class="sub rv" style="--d:2">After layer 1, the last two and last three tokens at each position are hashed into 8 tables. The rows found there are added to the token's numbers, through a gate that decides how much to add.</p>
+      <p class="sub rv" style="--d:2">A shortcut for common phrases. After layer 1, the last two and last three tokens at each position are turned into row numbers in 8 tables by a <b>hash</b>, a fixed formula: the same phrase always lands on the same rows. The rows found there are added to the token's numbers, through a gate that decides how much.</p>
     </header>
     <figure class="engfig card rv" style="--d:3" aria-label="How the Engram is read, illustrative example">
       <div class="ef-in"><p class="caption">At “is” in “… of France is”</p><p><span class="tokc">France</span><span class="tokc">is</span> <span class="muted">last 2</span></p><p><span class="tokc">of</span><span class="tokc">France</span><span class="tokc">is</span> <span class="muted">last 3</span></p></div>
-      <p class="ef-arrow">hash ×4 each</p>
+      <p class="ef-arrow">each phrase hashed<br>4 ways: 8 rows</p>
       <div class="ef-tables"><p class="caption">8 tables × 69,203 rows × 64 numbers</p><div class="ef-grid" id="efGrid" aria-hidden="true"></div></div>
       <p class="ef-arrow">gate decides<br>how much</p>
       <div class="ef-out"><p class="caption">added to the token's</p><p class="ef-big">768 numbers</p></div>
     </figure>
     <div class="row3">
-      <div class="callout rv" style="--d:4"><span class="callout-title">Size</span><p>36.22M weights, 18% of nano, read once.</p></div>
-      <div class="callout rv" style="--d:5"><span class="callout-title">What it helped (50M tests)</span><p>In early runs, the biggest single help on facts, with fewer confident made-up answers. Later, sharper tests found that facts test noisy.</p></div>
-      <div class="callout warn rv" style="--d:6"><span class="callout-title">What it cost</span><p>Results varied about 3 times more between seeds. In one single-seed test, doubling it answered fewer questions (10.7% → 6.6%); the final design kept the doubled table and scored 13.3%.</p></div>
+      <div class="callout rv" style="--d:4"><span class="callout-title">Size</span><p>36.22M weights, 18% of nano. Only 8 rows are read per token, once, after layer 1.</p></div>
+      <div class="callout rv" style="--d:5"><span class="callout-title">What it helped (50M tests)</span><p>In early tests, the biggest single gain on fact questions, with fewer confident made-up answers. Later, better tests showed those fact scores swing a lot from run to run, so the gain is uncertain.</p></div>
+      <div class="callout warn rv" style="--d:6"><span class="callout-title">What it cost</span><p>Results varied about 3 times more between seeds (random starts, <a class="xref" href="#attention"></a>). In one single-seed test, doubling its size answered fewer fact questions right (10.7% → 6.6%). The final design kept the doubled table; with the other changes it scored 13.3%.</p></div>
     </div>
     <details class="eng-note"><summary>Engineer's note</summary><p>Hashing: fixed random multipliers, mod 2^31−1, then mod 69,203 (a prime). The 8 rows (8 × 64 = 512 numbers) become a key and a value (512 → 768); gate = sigmoid(norm(state) · norm(key) / √768); a 4-step causal convolution smooths the value before it is added. The table learns with Adam at 0.5 × the main rate and no weight decay. A simplified form of DeepSeek's Engram (arXiv 2601.07372). In pico's tests: −0.038 per letter at 1M, a tie at 10M, no speed cost at 124M. The example tokens on this slide are illustrative.</p></details>
   </div></div>
@@ -335,27 +338,44 @@
     <header class="s-head">
       <p class="eyebrow rv"><span class="ch">11</span> How numbers are stored</p>
       <h2 data-gen>Fewer bits per weight: a smaller model, rougher numbers</h2>
-      <p class="sub rv" style="--d:2">A bit is a 0 or a 1. With n bits you can write 2ⁿ different numbers. Each weight is stored as a sign, an exponent (how big) and a mantissa (how precise).</p>
+      <p class="sub rv" style="--d:2">A bit is a 0 or a 1. Every weight is stored as a fixed row of bits, split into three jobs: the <span class="kw s">sign</span> (plus or minus), the <span class="kw e">exponent</span> (how big: which power of 2) and the <span class="kw m">mantissa</span> (the detail in between). Fewer bits, fewer numbers it can write.</p>
     </header>
     <div class="bitswrap">
-      <table class="bits card rv" style="--d:3">
-        <thead><tr><th>Format</th><th>Layout</th><th>Different values</th><th>Nano at this size</th></tr></thead>
-        <tbody>
-          <tr><td><b>32-bit</b> (FP32)</td><td><span class="bl s">1</span><span class="bl e" style="--n:8">8</span><span class="bl m" style="--n:23">23</span></td><td>about 4.3 billion codes</td><td>806 MB</td></tr>
-          <tr><td><b>16-bit</b> (BF16)</td><td><span class="bl s">1</span><span class="bl e" style="--n:8">8</span><span class="bl m" style="--n:7">7</span></td><td>65,536 codes</td><td>403 MB</td></tr>
-          <tr><td><b>8-bit</b> (FP8 e4m3)</td><td><span class="bl s">1</span><span class="bl e" style="--n:4">4</span><span class="bl m" style="--n:3">3</span></td><td>256 codes (253 values)</td><td>202 MB</td></tr>
-          <tr class="ours"><td><b>4-bit</b> (FP4 e2m1)</td><td><span class="bl s">1</span><span class="bl e" style="--n:2">2</span><span class="bl m" style="--n:1">1</span></td><td>16 codes: 0, ±0.5, ±1, ±1.5, ±2, ±3, ±4, ±6</td><td>101 MB + scales</td></tr>
-        </tbody>
-      </table>
-      <div class="rounder card rv" style="--d:4">
+      <div class="bits-left">
+        <table class="bits card rv" style="--d:3">
+          <thead><tr><th>Format</th><th>Its bits, by job <span class="leg"><span class="bl s">sign</span><span class="bl e">exponent</span><span class="bl m">mantissa</span></span></th><th>Numbers it can write</th><th>Nano's 201.5M weights</th></tr></thead>
+          <tbody>
+            <tr><td><b>32-bit</b></td><td><span class="bl s">1</span><span class="bl e" style="--n:8">8</span><span class="bl m" style="--n:23">23</span></td><td>about 4.3 billion</td><td>806 MB</td></tr>
+            <tr><td><b>16-bit</b> (BF16)</td><td><span class="bl s">1</span><span class="bl e" style="--n:8">8</span><span class="bl m" style="--n:7">7</span></td><td>65,536</td><td>403 MB</td></tr>
+            <tr><td><b>8-bit</b> (FP8)</td><td><span class="bl s">1</span><span class="bl e" style="--n:4">4</span><span class="bl m" style="--n:3">3</span></td><td>256</td><td>202 MB</td></tr>
+            <tr class="ours"><td><b>4-bit</b> (FP4)</td><td><span class="bl s">1</span><span class="bl e" style="--n:2">2</span><span class="bl m" style="--n:1">1</span></td><td>only 16: see below</td><td>101 MB, plus scales</td></tr>
+          </tbody>
+          <tfoot><tr><td colspan="3"><b>Nano's real file:</b> its 138.6M inner-layer weights in 4-bit, the other 62.9M in 16-bit</td><td><b>204.5 MB</b></td></tr></tfoot>
+        </table>
+        <div class="fp4map card rv" style="--d:4">
+          <p class="trainer-k">Every number 4-bit can write (the sign bit adds plus or minus)</p>
+          <ol class="fp4-row">
+            <li><span class="bits"><i class="e">00</i><i class="m">0</i></span><b>0</b></li>
+            <li><span class="bits"><i class="e">00</i><i class="m">1</i></span><b>0.5</b></li>
+            <li><span class="bits"><i class="e">01</i><i class="m">0</i></span><b>1</b></li>
+            <li><span class="bits"><i class="e">01</i><i class="m">1</i></span><b>1.5</b></li>
+            <li><span class="bits"><i class="e">10</i><i class="m">0</i></span><b>2</b></li>
+            <li><span class="bits"><i class="e">10</i><i class="m">1</i></span><b>3</b></li>
+            <li><span class="bits"><i class="e">11</i><i class="m">0</i></span><b>4</b></li>
+            <li><span class="bits"><i class="e">11</i><i class="m">1</i></span><b>6</b></li>
+          </ol>
+          <p class="caption">The exponent picks the size (0–0.5, 1–1.5, 2–3, 4–6) and the mantissa picks one of two numbers inside it. The gaps grow with the size: 0.5 apart near 1, 2 apart near 6.</p>
+        </div>
+      </div>
+      <div class="rounder card rv" style="--d:5">
         <p class="trainer-k">Try it · one weight in each format</p>
         <label class="rd-in">Weight <input class="range" id="rdSlider" type="range" min="0" max="1000" value="737"><output id="rdVal">0.7370</output></label>
         <ul class="rd-out" id="rdOut"></ul>
-        <p class="caption">4-bit alone can only write 16 values, so a shared scale stretches them: here, one scale for a block of 16 weights whose largest is 1.2.</p>
+        <p class="caption">4-bit alone only reaches 6, and real weights are small, so each block of 16 weights shares one multiplier, called a scale. Here the block's largest weight is 1.2, so the scale is 1.2 ÷ 6 = 0.2. What this costs: <a class="xref" href="#fourbit"></a>.</p>
+        <p class="rd-work" id="rdWork"></p>
       </div>
     </div>
-    <p class="callout rv" style="--d:5"><span class="callout-title">Nano's real file</span><br>138.6M weights in 4-bit (NVFP4) plus 62.9M in 16-bit: <b>204.5 MB</b>, against 806 MB if every weight were 32-bit.</p>
-    <details class="eng-note"><summary>Engineer's note</summary><p>BF16 keeps FP32's 8-bit exponent, so it has the same range with less precision; that is why training runs in it. FP8 e4m3's largest value is 448. NVFP4 = FP4 e2m1 values + one 8-bit (e4m3) scale per 16 numbers along a row + one 32-bit scale per matrix: about 4.5 bits per weight in all. MXFP4, the open alternative, uses one power-of-two scale per 32 numbers; at 50M NVFP4 had the lower error (0.7050 against 0.7115). Sizes in the table are weights × bits ÷ 8.</p></details>
+    <details class="eng-note"><summary>Engineer's note</summary><p>BF16 (“brain float 16”) keeps FP32's 8 exponent bits, so it covers the same range with less detail; that is why training runs in it. The 8-bit format here is FP8 e4m3 (4 exponent bits, 3 mantissa bits; largest value 448; 2 of its 256 patterns are not numbers). 4-bit is FP4 e2m1 (2 exponent bits, 1 mantissa bit), and +0 and −0 are two patterns for the same 0. NVFP4 = FP4 e2m1 values + one 8-bit (e4m3) scale per 16 numbers along a row + one 32-bit scale per matrix: about 4.5 bits per weight in all. MXFP4, the open alternative, uses one power-of-two scale per 32 numbers; at 50M NVFP4 had the lower error (0.7050 against 0.7115). Sizes in the table are weights × bits ÷ 8.</p></details>
   </div></div>
 </section>
 
@@ -375,9 +395,9 @@
       </div>
       <div class="cost-list">
         <div class="why rv" style="--d:4"><h3>Each weight moves a little</h3><p>Rounding one of nano's inner matrices to 4-bit changes it by up to about 10% of its size.</p></div>
-        <div class="why rv" style="--d:5"><h3>Training in 4-bit lets it adapt</h3><p>Nano trained with the rounding on from the first update, so exporting lost nothing: error 0.70933 before, 0.70927 after (tested on an early laptop save).</p></div>
-        <div class="why rv" style="--d:6"><h3>The measured cost is small</h3><p>At 50M, a 4-bit design against pico's 8-bit one: error +0.38% (0.7055 against 0.7028), and 9% higher error on the facts' values. The designs differ too, so this is not 4-bit's cost alone.</p></div>
-        <div class="why rv" style="--d:7"><h3>It shows most when you keep training</h3><p>Chat tuning through 4-bit forgot 0.96% of its text skills; without rounding, 0.07%. Rounding a finished model afterwards forgot 2.02%.</p></div>
+        <div class="why rv" style="--d:5"><h3>Training in 4-bit lets it adapt</h3><p>Nano trained with the rounding on from the first update, so it learned around it. Saving the final 4-bit file lost nothing: held-out error per letter (<a class="xref" href="#learn"></a>) 0.70933 before, 0.70927 after (tested on an early laptop save).</p></div>
+        <div class="why rv" style="--d:6"><h3>The measured cost is small</h3><p>On small 50M test models (<a class="xref" href="#tests"></a>), a 4-bit design against pico's 8-bit one: held-out error +0.38% (0.7055 against 0.7028), and 9% more surprised by the right answers to fact questions. The designs differ in other ways too, so this is not 4-bit's cost alone.</p></div>
+        <div class="why rv" style="--d:7"><h3>It shows most when you keep training</h3><p>Chat tuning (<a class="xref" href="#chat"></a>) through 4-bit raised its error on ordinary text by 0.96% (“forgetting”); without rounding, 0.07%. Rounding a finished model afterwards: 2.02%.</p></div>
       </div>
     </div>
     <details class="eng-note"><summary>Engineer's note</summary><p>Training keeps precise 32-bit master weights and converts them to NVFP4 once per update; the forward multiply is 4-bit on both sides, and with fp4_bwd the backward multiplies are too, using random rounding and a 16-point random-sign Hadamard mix. Gradients pass straight through the rounding. The reply engine turns the 4-bit codes back into 16-bit numbers at load, because only Blackwell cards multiply in 4-bit. Facts after chat training were the same with and without rounding (168 / 169 / 164 right of 300). The demo's weights are random examples.</p></details>
@@ -390,8 +410,9 @@
     <header class="s-head">
       <p class="eyebrow rv"><span class="ch">13</span> Test small first</p>
       <h2 data-gen>Most design choices were tested on a 50M model first</h2>
-      <p class="sub rv" style="--d:2">One change at a time, 4,000–8,000 updates each, mostly one seed, scored on held-out error, recall and fact tests against pico's recipe at the same size. Not tested small: the token-list size and the 16-bit first and last layers.</p>
+      <p class="sub rv" style="--d:2">Nano's run cost $98, so each idea was first tried on a small copy with 50M weights that the laptop can train: one change at a time, 4,000–8,000 updates each, against pico's recipe at the same size.</p>
     </header>
+    <p class="caption keyline rv" style="--d:2"><b>How to read it.</b> Error: held-out error per letter, lower is better (<a class="xref" href="#learn"></a>). Recall: brings back a name planted 100 tokens earlier (<a class="xref" href="#attention"></a>). Facts right: share of fact questions answered right. One seed: trained once, from one random start, so small differences may be luck.</p>
     <div class="verdicts">
       <div class="vcol rv" style="--d:3">
         <p class="callout-title">Kept</p>
@@ -399,21 +420,21 @@
           <li><b>Attention sink</b> recall 100 back 17.8% → 21.0% (one seed)</li>
           <li><b>Window 512, every other layer full</b> recall back to pico's level: 28.9% against 26.2%</li>
           <li><b>2 × Engram</b> error −0.5%</li>
-          <li><b>NVFP4 4-bit</b> beat MXFP4: 0.7050 against 0.7115</li>
+          <li><b>NVFP4 4-bit</b> beat MXFP4, another 4-bit format: error 0.7050 against 0.7115</li>
         </ul>
       </div>
       <div class="vcol no rv" style="--d:4">
         <p class="callout-title">Rejected</p>
         <ul>
-          <li><b>Experts (MoE)</b> error +1.0%, and the picker was broken</li>
-          <li><b>Attention gate</b> error +0.36%; facts right 9.8% → 7.4%</li>
+          <li><b>Experts (MoE)</b> several smaller middle parts and a picker that sends each token to some: error +1.0%, and the picker misbehaved</li>
+          <li><b>Attention gate</b> a learned dimmer on attention's output: error +0.36%; facts right 9.8% → 7.4%</li>
           <li><b>8-bit attention</b> 3.6% faster, but facts right 13.3% → 10.6%</li>
-          <li><b>Exact “super weights”</b> updates 27% slower</li>
-          <li><b>Reusing layers in loops</b> won per update, lost at equal time</li>
+          <li><b>Exact “super weights”</b> the largest 0.1% of weights kept unrounded: updates 27% slower</li>
+          <li><b>Reusing layers in loops</b> the same layers run more than once: better per update, worse for the same training time</li>
         </ul>
       </div>
     </div>
-    <p class="callout rv" style="--d:5"><span class="callout-title">The result</span><br>The chosen design scored <b>0.6989</b> error per letter against pico's <b>0.7028</b> (two seeds each, lower is better), then was scaled up to 201.5M without re-testing each part at full size.</p>
+    <p class="callout rv" style="--d:5"><span class="callout-title">The result</span><br>The chosen design scored <b>0.6989</b> held-out error per letter against pico's <b>0.7028</b> (two seeds each, lower is better), then was scaled up to 201.5M without re-testing each part at full size. Never tested small: the token-list size and the 16-bit first and last layers.</p>
     <details class="eng-note"><summary>Engineer's note</summary><p>Loops: one update took about 35% longer, so the looped model trailed pico at equal training time even though it led at equal updates (0.6996 / 0.7006 against 0.7026 / 0.7030). Super weights (largest 0.1% kept exact) closed 22% of the facts gap but slowed updates 365 against 283–287 ms. The experts' picker weights grew from about 1.6 to 19–29, so the balance bias, not the word, chose the expert for 13–40% of words; a 0.1× picker rate closed about 45% of the gap.</p></details>
   </div></div>
 </section>
@@ -430,7 +451,7 @@
         <p class="trainer-k">Try it · memory for a model of any size</p>
         <label class="rd-in">Weights <input class="range" id="memSlider" type="range" min="0" max="100" value="23"><output id="memVal">201.5M</output></label>
         <ul class="mem-out" id="memOut"></ul>
-        <p class="caption">Rule of thumb: training keeps about 16 bytes per weight (32-bit weights, gradients and two optimiser numbers), before the working memory of each batch. Nano's real file is 204.5 MB: only its inner layers are 4-bit.</p>
+        <p class="caption">Rule of thumb: training keeps about 16 bytes per weight (a byte is 8 bits): the weight in 32-bit (4), its gradient, the direction to nudge it (4), and two running averages the optimiser keeps (8), plus working memory for each batch of text. Nano's real file is 204.5 MB: only its inner layers are 4-bit (<a class="xref" href="#stack"></a>).</p>
       </div>
       <div class="hw-list">
         <table class="hwt card rv" style="--d:4">
@@ -440,9 +461,9 @@
             <tr class="ours"><td>Rented · 8 × RTX 5090, 32 GB each</td><td>about 627,000 tokens/s</td><td><b>13.2 hours</b></td></tr>
           </tbody>
         </table>
-        <div class="why rv" style="--d:5"><h3>Compute</h3><p>Rule of thumb: about 6 × weights × tokens = 6 × 201.5M × 30B ≈ 3.6 × 10¹⁹ operations.</p></div>
-        <div class="why rv" style="--d:6"><h3>Memory per card</h3><p>Each RTX 5090 used 4.9 GB with 2 rows of 2,048 tokens at a time, 10.9 GB with 8 and 19.0 GB with 16. 8 was fastest.</p></div>
-        <div class="why rv" style="--d:7"><h3>Cards must talk</h3><p>Every update, each card swaps about 1.4 GB of gradients. Gaming cards cannot send directly to each other, so the slowest link sets the pace.</p></div>
+        <div class="why rv" style="--d:5"><h3>Compute</h3><p>Rule of thumb: about 6 × weights × tokens = 6 × 201.5M × 30B ≈ 3.6 × 10¹⁹ multiplications and additions.</p></div>
+        <div class="why rv" style="--d:6"><h3>Memory per card</h3><p>Each card reads a batch of rows of 2,048 tokens at a time. An RTX 5090 used 4.9 GB with 2 rows, 10.9 GB with 8 and 19.0 GB with 16. 8 was fastest.</p></div>
+        <div class="why rv" style="--d:7"><h3>Cards must talk</h3><p>Each card trains on different text, so after every update the cards swap and average their gradients: about 1.4 GB each. Gaming cards cannot send directly to each other, so the slowest link sets the pace.</p></div>
       </div>
     </div>
     <details class="eng-note"><summary>Engineer's note</summary><p>The 6·N·D rule counts a forward (2·N·D) and backward (4·N·D) pass. Nano's optimiser keeps one Muon number per matrix weight and two AdamW numbers elsewhere, so 12–16 bytes per weight; the downloaded 32-bit model file is 1.5 GB. On the rented host, card 0 ran at PCIe Gen 4 ×8 and the rest at ×16: an estimated 7–10% slowdown, about 1 hour and $5. For serving, the installed PyTorch needs a card from 2018 on (sm_75); 16-bit (BF16) maths needs an RTX 30 series or newer.</p></details>
@@ -455,7 +476,7 @@
     <header class="s-head">
       <p class="eyebrow rv"><span class="ch">15</span> Learning rate and decay</p>
       <h2 data-gen>The learning rate sets how big each step is</h2>
-      <p class="sub rv" style="--d:2">Too big and training is unstable; too small and it crawls. It starts at zero, warms up, then slowly decays to zero by the end.</p>
+      <p class="sub rv" style="--d:2">Each update moves every weight against its <b>gradient</b>, the direction that would have made the mistake smaller. The learning rate sets how far. Too big and training is unstable; too small and it crawls. It starts at zero, warms up, then slowly decays to zero by the end.</p>
     </header>
     <div class="split">
       <figure class="card sched rv" style="--d:3" aria-label="Nano's learning rate over its 57,220 updates">
@@ -465,9 +486,9 @@
       </figure>
       <div class="why-list">
         <div class="why rv" style="--d:4"><h3>Warm-up, then cosine decay</h3><p>The rate rises over the first 2% of updates, then falls along a cosine curve to zero at update 57,220.</p></div>
-        <div class="why rv" style="--d:5"><h3>Picking the peak</h3><p>Three 1,000-update trials: 0.0055 → 0.6787, 0.0078 → 0.6785, 0.011 → 0.6804. The run was 57 times longer, and the best rate falls for longer runs, so it used <b>0.0039</b>.</p></div>
-        <div class="why rv" style="--d:6"><h3>Weight decay 0.15</h3><p>Every update pulls each weight slightly towards zero, which keeps weights small. The Engram table is left out.</p></div>
-        <div class="why rv" style="--d:7"><h3>Clipping at 1.0</h3><p>The gradient's total size is capped at 1.0 before each update, so one odd batch cannot throw training off.</p></div>
+        <div class="why rv" style="--d:5"><h3>Picking the peak</h3><p>Three 1,000-update trials, rate → held-out error (<a class="xref" href="#learn"></a>): 0.0055 → 0.6787, 0.0078 → 0.6785, 0.011 → 0.6804. The real run was 57 times longer, and longer runs want a lower rate, so it used <b>0.0039</b>.</p></div>
+        <div class="why rv" style="--d:6"><h3>Weight decay 0.15</h3><p>Every update also shrinks each weight slightly towards zero, so no weight grows huge to fit a few examples. The Engram table is left out.</p></div>
+        <div class="why rv" style="--d:7"><h3>Clipping at 1.0</h3><p>If one odd batch gives a huge gradient, it is scaled down to a total size of 1.0, so one batch cannot throw training off.</p></div>
       </div>
     </div>
     <details class="eng-note"><summary>Engineer's note</summary><p>Two kinds of “decay”: learning-rate decay (the schedule) and weight decay (shrinking weights each update, decoupled as in AdamW). Each group has its own multiplier: inner and outer layer matrices 0.5 × with decay 0.15; Engram table 0.5 ×, no decay; Engram readers 1 × with decay 0.15; token table and small weights 1 ×. Batch: 524,288 tokens per update (8 cards × 32 rows × 2,048). Bjorck et al. (arXiv 2409.19913) found the best rate falls as training gets longer. Applied literally to our trials, their fitted exponents suggest about 0.0015–0.002 for an AdamW model; nano used 0.0039, one step below the trials' tie (never measured for Muon). Chat tuning used 0.0039 ÷ 80.</p></details>
@@ -482,15 +503,15 @@
       <h2 data-gen>30 billion tokens in 13.2 hours, for about $98</h2>
     </header>
     <ol class="journey">
-      <li class="rv" style="--d:2"><p class="jn-t">2 Dec · plan A</p><h3>8 × B200 at Nebius</h3><p>No spot machine came up all day, and the account had no on-demand quota.</p></li>
+      <li class="rv" style="--d:2"><p class="jn-t">2 Dec · plan A</p><h3>8 × B200 at Nebius</h3><p>B200: Nvidia's data-centre card. No cheap “spot” machine (one the provider can take back) came up all day, and the account had no permission (quota) to rent at full price.</p></li>
       <li class="rv" style="--d:3"><p class="jn-t">2 Dec · plan B</p><h3>The laptop</h3><p>About 36,000 tokens a second: 9.6 days of training.</p></li>
-      <li class="rv ours" style="--d:4"><p class="jn-t">3 Dec · plan C</p><h3>8 × RTX 5090 on Vast.ai</h3><p>A verified host in Oregon. Data downloaded and cut there, three rate trials, then the run.</p></li>
+      <li class="rv ours" style="--d:4"><p class="jn-t">3 Dec · plan C</p><h3>8 × RTX 5090 on Vast.ai</h3><p>Vast.ai is a marketplace of rented cards; this host, in Oregon, was checked by Vast.ai. Data downloaded and prepared there, three rate trials (<a class="xref" href="#rate"></a>), then the run.</p></li>
     </ol>
     <div class="facts4">
       <div class="rv" style="--d:5"><p class="f-n">57,220</p><p>updates of 524,288 tokens each</p></div>
       <div class="rv" style="--d:6"><p class="f-n">~627,000</p><p>tokens a second, steady, with no stops</p></div>
-      <div class="rv" style="--d:7"><p class="f-n">Muon</p><p>for weight matrices; AdamW for the rest</p></div>
-      <div class="rv" style="--d:8"><p class="f-n">$98</p><p>about 19 hours of server time at $5.18 an hour</p></div>
+      <div class="rv" style="--d:7"><p class="f-n">Muon</p><p>the optimiser, which turns gradients into nudges, for the weight grids; AdamW, the standard one, for the rest</p></div>
+      <div class="rv" style="--d:8"><p class="f-n">$98</p><p>about 19 hours of server time at $5.18 an hour: the run plus setup and trials</p></div>
     </div>
     <details class="eng-note"><summary>Engineer's note</summary><p>The run saved every 30 minutes (3 saves kept) and kept a model copy every 1B tokens. After the run, the model and last save were downloaded and checked by sha256 (model 1,499,348,371 bytes), and only then was the server deleted. Muon was the biggest single win in pico's tests (−0.0725 per letter at 1M) and keeps one optimiser number per weight instead of AdamW's two. The last 10% of updates read only the best text (the anneal). The host's listing said $4.91/h; the run notes use $5.18/h.</p></details>
   </div></div>
@@ -502,7 +523,7 @@
     <header class="s-head">
       <p class="eyebrow rv"><span class="ch">17</span> Watching it learn</p>
       <h2 data-gen>Held-out error fell from 1.13 to 0.5265, past the goal</h2>
-      <p class="sub rv" style="--d:2">Held-out error per letter: how surprised the model is by text it never trained on. Lower is better. Checked every 250 updates.</p>
+      <p class="sub rv" style="--d:2">Held-out error per letter: how surprised the model is, on average, by each letter of text it never trained on (<a class="xref" href="#learn"></a>). Lower is better. Checked every 250 updates. The goal, 0.53, was a forecast made from the trial runs.</p>
     </header>
     <figure class="card curvefig rv" style="--d:3" aria-label="Held-out error by update">
       <svg id="curveChart" viewBox="0 0 1400 440" role="img" aria-label="Held-out error falling from 1.1269 at update 250 to 0.5265 at update 57,220"></svg>
@@ -520,12 +541,12 @@
       <h2 data-gen>Most pretraining problems were not about the model</h2>
     </header>
     <ol class="pcards">
-      <li class="card rv" style="--d:2"><h3>No machine</h3><p class="pc-p">No 8-card spot machine at Nebius all day; no on-demand quota.</p><p class="pc-f">Moved to on-demand at Vast.ai.</p></li>
-      <li class="card rv" style="--d:3"><h3>Bad hosts</h3><p class="pc-p">A 12 MB/s download, an internet line that collapsed, a container that would not start, a “host” that was a 2-card slice.</p><p class="pc-f">Verified hosts only; test login, card count, country and download speed first: 107 MB/s.</p></li>
-      <li class="card rv" style="--d:4"><h3>Downloads restarting</h3><p class="pc-p">Hugging Face cut long downloads, and the retry started each file from zero.</p><p class="pc-f">HTTP/1.1 and resume from the partial file: 293 GB in 34 minutes.</p></li>
-      <li class="card rv" style="--d:5"><h3>Crash at start-up</h3><p class="pc-p">“Illegal instruction” when the compiler unloaded code after recording: 3 crashes in 8 plain fresh starts on the laptop.</p><p class="pc-f">A throw-away “build” run first; the real run reuses its code: 3 of 3 clean on the server.</p></li>
-      <li class="card rv" style="--d:6"><h3>One slow card link</h3><p class="pc-p">Card 0 ran at PCIe Gen 4 ×8, the rest at ×16, and the slowest link sets the pace when cards share gradients.</p><p class="pc-f">Estimated 7–10% slower (about 1 hour, $5). Next time: check every card's link before renting.</p></li>
-      <li class="card rv" style="--d:7"><h3>4-bit was slower</h3><p class="pc-p">On the RTX 5090, converting to 4-bit cost more than it saved at nano's width (0.34–1.18× per layer).</p><p class="pc-f">Kept 4-bit as designed; found a faster path on B300 cards for the next model.</p></li>
+      <li class="card rv" style="--d:2"><h3>No machine</h3><p class="pc-p">No cheap 8-card “spot” machine at Nebius all day, and no permission to rent at full price.</p><p class="pc-f">Moved to Vast.ai, at full price.</p></li>
+      <li class="card rv" style="--d:3"><h3>Bad hosts</h3><p class="pc-p">A 12 MB/s download, an internet line that collapsed, a container that would not start, a “host” that was a 2-card slice.</p><p class="pc-f">Hosts checked by Vast.ai only; test login, card count, country and download speed first: 107 MB/s.</p></li>
+      <li class="card rv" style="--d:4"><h3>Downloads restarting</h3><p class="pc-p">Hugging Face cut long downloads, and the retry started each file from zero.</p><p class="pc-f">An older download method (HTTP/1.1) and resuming from the partial file: 293 GB in 34 minutes.</p></li>
+      <li class="card rv" style="--d:5"><h3>Crash at start-up</h3><p class="pc-p">At start, PyTorch's compiler turns the model into fast card code. It crashed (“Illegal instruction”) in 3 of 8 fresh starts on the laptop.</p><p class="pc-f">A short throw-away run builds the code first; the real run reuses it: 3 of 3 clean starts on the server.</p></li>
+      <li class="card rv" style="--d:6"><h3>One slow card link</h3><p class="pc-p">Card 0 was connected with half the lanes of the others (PCIe ×8, not ×16). Cards share gradients every update, so the slowest link sets the pace.</p><p class="pc-f">Estimated 7–10% slower (about 1 hour, $5). Next time: check every card's link before renting.</p></li>
+      <li class="card rv" style="--d:7"><h3>4-bit was slower</h3><p class="pc-p">On the RTX 5090, converting weights to 4-bit every update cost more than the faster 4-bit maths saved at nano's size: each layer ran at 0.34–1.18 times its 16-bit speed.</p><p class="pc-f">Kept 4-bit as designed; found a faster way on newer B300 data-centre cards for the next model.</p></li>
     </ol>
     <details class="eng-note"><summary>Engineer's note</summary><p>The China host downloaded from Hugging Face at about 12 MB/s; the unverified “California” host had an IP in a Chinese range and lost its internet after a minute; a deverified host's container would not start. Downloads: Hugging Face cancelled HTTP/2 streams (curl error 92) and curl --retry restarted from zero; the fix is --http1.1 plus a loop resuming from the part file's size. Runs also never repeat bit for bit: the Engram's gradients are summed in whatever order the card finishes.</p></details>
   </div></div>
@@ -547,12 +568,12 @@
         <p class="caption">Grey lines are read but not learned. Only the green reply (and where it ends) is learned. Ordinary pretraining text is mixed in, so it forgets less.</p>
       </div>
       <figure class="card hbars rv" style="--d:4" aria-label="Forgetting by chat learning rate">
-        <p class="caption">How much it forgot after 500 updates, by learning rate. Lower is better; the pass mark is under 1%</p>
+        <p class="caption">How much it forgot after 500 updates, at three learning rates. Lower is better; the pass mark is under 1%</p>
         <ol class="hb pct" id="lrBars"></ol>
-        <figcaption class="caption">“Forgetting” is the rise in held-out error after chat tuning. In the training log, pico's rate raised nano's error on ordinary text by about 10% within 300 updates (a different measure), about 4 times harder than it hit pico.</figcaption>
+        <figcaption class="caption"><b>Forgetting</b>: how much the held-out error on ordinary text (<a class="xref" href="#learn"></a>) rose after chat tuning. Pico's chat rate raised nano's error on its training text by about 10% within 300 updates, about 4 times the damage it did to pico.</figcaption>
       </figure>
     </div>
-    <p class="callout rv" style="--d:5"><span class="callout-title">Lesson</span><br>Never copy another model's chat learning rate; test it first. Nano used <b>0.0039 ÷ 80 = 0.0000488</b>. Longer runs forget more: 0.51% after 500 updates, 0.96% after v7's 3,000, 1.36% after v13's 10,000.</p>
+    <p class="callout rv" style="--d:5"><span class="callout-title">Lesson</span><br>Never copy another model's chat learning rate; test it first. Nano used <b>0.0039 ÷ 80 = 0.0000488</b>, 0.0039 being its pretraining rate. Longer runs forget more: 0.51% after 500 updates, 0.96% after 3,000 (v7), 1.36% after 10,000 (v13).</p>
     <details class="eng-note"><summary>Engineer's note</summary><p>The proposed rule was the biggest rate whose forgetting stays under 1% of the base's held-out error (0.52123 on 34 kinds of text); ÷ 40 also passed the 500-update test, and the notes do not record why ÷ 80 was preferred. Short tests at 0.0039 ÷ 20, ÷ 40 and ÷ 80 scored 0.52927, 0.52612 and 0.52388. A later safety check: the fine-tune script now refuses to start without its main settings, after a missing setting silently fell back to pico's 0.00078.</p></details>
   </div></div>
 </section>
@@ -578,10 +599,10 @@
         </tbody>
       </table>
       <div class="why-list">
-        <div class="why rv" style="--d:4"><h3>Only practise facts it already knows</h3><p>New facts in tuning make a model invent. A fact was kept only if nano found its answer clearly likelier after its own question than after a question about something else: the top 20%.</p></div>
+        <div class="why rv" style="--d:4"><h3>Only practise facts it already knows</h3><p>Practising facts the model never learned teaches it to invent. A fact was kept only if nano already found its answer clearly likelier after its own question than after another (“Paris” after “capital of France?”, not after “capital of Japan?”): the top 20%.</p></div>
         <div class="why rv" style="--d:5"><h3>Fix wrong answers, do not drop them</h3><p>AI checkers found and fixed 1,051 wrong or garbled practice answers, most written by other AIs: 369 that did not answer, 286 cut off, 268 wrong maths, 107 wrong facts.</p></div>
-        <div class="why rv" style="--d:6"><h3>Add new practice on top</h3><p>Taking room from old sets cost 5 facts on the quiz (within chance). The rule since: new sets go on top, with a longer run.</p></div>
-        <div class="why rv" style="--d:7"><h3>Vary fixed answers</h3><p>A few “who made you” answers practised hundreds of times got copied word for word, and copied names were easy to bend (slide 23).</p></div>
+        <div class="why rv" style="--d:6"><h3>Add new practice on top</h3><p>Taking room from old sets cost 5 facts on the quiz, small enough to be luck (<a class="xref" href="#hard"></a>). The rule since: new sets go on top, with a longer run.</p></div>
+        <div class="why rv" style="--d:7"><h3>Vary fixed answers</h3><p>A few “who made you” answers practised hundreds of times got copied word for word, and copied names were easy to bend (<a class="xref" href="#hard"></a>).</p></div>
       </div>
     </div>
     <details class="eng-note"><summary>Engineer's note</summary><p>Set sizes are from the v10 build. Fact selection: the short answer must be clearly likelier after its own question than after a swap question about another subject (Gekhman et al. 2024: new facts in fine-tuning raise made-up answers). 85% of the reading set's practice replies were 1–3 words, which is where bare answers like “Rome.” came from. Every question the tests ask was left out of practice from 5 Dec on. The checks used Haiku agents: 25 checkers and 13 second-look helpers; 130 fixes were turned down.</p></details>
@@ -594,7 +615,7 @@
     <header class="s-head">
       <p class="eyebrow rv"><span class="ch">21</span> Fourteen versions</p>
       <h2 data-gen>Each chat version fixed one thing and broke another</h2>
-      <p class="sub rv" style="--d:2">Click a version. The tests grew as we learned: from v11 on, forgetting (under 1% passes), 300 hand-marked fact answers and a 30-try name test; earlier, an automatic 117-question quiz and a 12-try name check.</p>
+      <p class="sub rv" style="--d:2">Each version is one chat-tuning run; click one. From v11 on, three checks: forgetting under 1% (<a class="xref" href="#chat"></a>), facts (150 questions in 2 wordings = 300 answers, marked by hand) and the name test (“Who made you?” 30 times at the end of a long chat). Earlier: an automatic 117-question quiz and a 12-try name check.</p>
     </header>
     <div class="tl rv" style="--d:3">
       <ol class="tl-row" id="tlRow"></ol>
@@ -615,15 +636,15 @@
       <li class="card rv" style="--d:2">
         <h3>“Gunslam”: a misspelt name</h3>
         <p class="gs"><span class="tokc">G</span><span class="tokc">uns</span><span class="tokc x">ling</span><span class="tokc">er</span></p>
-        <p>The page's anti-repetition pushed down a repeated token, “ling”, and the maker's nickname came out as “Gunslam”. Fixed on the page (10 → 30 of 30), then in training (v14: 30 of 30 on its own).</p>
+        <p>The chat page lowers the chance of tokens already used, to stop it repeating itself. That pushed down “ling”, so the maker's nickname, Gunslinger, came out as “Gunslam”. Fixed on the page (name test 10 → 30 of 30), then in training (v14: 30 of 30 on its own).</p>
       </li>
       <li class="card rv" style="--d:3">
         <h3>Small tests lie</h3>
-        <p>The same file was counted 128, then 123 of 180. The same model run twice flips 22–27 answers. Fix: 150 questions, written marking rules, blind marking, and a luck band of about 12.</p>
+        <p>The same answer sheet was marked 128, then 123 of 180. The same model asked twice flips 22–27 answers, because replies are picked with some randomness. Fix: 150 questions, written marking rules, marking without knowing which model, and a <b>luck band</b>: differences under about 12 of 300 count as chance.</p>
       </li>
       <li class="card rv" style="--d:4">
         <h3>Longer answers, more made up</h3>
-        <p>Practice for fuller “What is X?” answers cut short replies (60 words or fewer) from 21 to 8 of 24, but made-up details rose 2.4 times (149 against v11's 62). It was not shipped.</p>
+        <p>Practice for fuller “What is X?” answers cut short replies (60 words or fewer) from 21 to 8 of 24, but made-up details, counted by hand, rose 2.4 times (149 against v11's 62). It was not shipped.</p>
       </li>
       <li class="card rv" style="--d:5">
         <h3>4-bit rounding causes most forgetting</h3>
@@ -640,7 +661,7 @@
     <header class="s-head">
       <p class="eyebrow rv"><span class="ch">23</span> Blending</p>
       <h2 data-gen>Blending: average two models to balance their strengths</h2>
-      <p class="sub rv" style="--d:2">No single version passed everything. Blending averages two versions weight by weight: <span class="mono">share × v14 + (1 − share) × v11</span>. No training, about a minute.</p>
+      <p class="sub rv" style="--d:2">No single version passed everything. Blending averages two versions weight by weight: <span class="mono">share × v14 + (1 − share) × v11</span>. No training, about a minute. It works because both were tuned from the same base model (nano before chat tuning), so their weights stay close.</p>
     </header>
     <div class="blendwrap card rv" style="--d:3">
       <div class="bl-ctl">
@@ -666,7 +687,7 @@
       <div class="lora card rv" style="--d:3">
         <p class="trainer-k">LoRA · train a thin add-on, freeze the rest</p>
         <p class="lo-eq">new weight = frozen weight + <b>A × B</b></p>
-        <p class="sub">Instead of changing a 768 × 768 matrix, LoRA learns two thin matrices, 768 × r and r × 768, and adds their product. Small, cheap, and easy to switch on and off.</p>
+        <p class="sub">Instead of changing a 768 × 768 matrix (a grid of 589,824 weights), LoRA learns two thin ones, 768 × r and r × 768, and adds their product. r, the rank, sets how thin. Small, cheap, and easy to switch on and off.</p>
         <label class="rd-in">Rank r <input class="range" id="loraSlider" type="range" min="0" max="5" value="1"><output id="loraVal">8</output></label>
         <ul class="mem-out" id="loraOut"></ul>
       </div>
@@ -674,7 +695,7 @@
         <li class="rv used" style="--d:4"><h3>Full fine-tuning <span class="tag">used</span></h3><p>Train every weight on practice chats. Most control, most forgetting risk.</p></li>
         <li class="rv used" style="--d:5"><h3>Blending (model merging) <span class="tag">used</span></h3><p>Average fine-tuned versions. No training; can mix strengths.</p></li>
         <li class="rv" style="--d:6"><h3>QLoRA</h3><p>LoRA on a 4-bit frozen model: tuned a 65B model on one 48 GB card (Dettmers et al., 2023).</p></li>
-        <li class="rv" style="--d:7"><h3>Preference tuning (DPO)</h3><p>Learn from pairs of better and worse answers, no reward model (Rafailov et al., 2023).</p></li>
+        <li class="rv" style="--d:7"><h3>Preference tuning (DPO)</h3><p>Learn from pairs of better and worse answers directly, without first training a separate scoring model as RLHF does (Rafailov et al., 2023).</p></li>
         <li class="rv" style="--d:8"><h3>Retrieval (RAG)</h3><p>Look facts up at answer time and put them in the prompt. Pico had a Wikipedia “Look it up”.</p></li>
         <li class="rv" style="--d:9"><h3>Distillation</h3><p>Train a small model on a big model's answers. Many public practice sets are made this way.</p></li>
       </ul>
@@ -695,7 +716,7 @@
       <figure class="card hbars rv" style="--d:3" aria-label="Benchmark scores">
         <p class="caption" id="benchCap"></p>
         <ol class="hb" id="benchBars"></ol>
-        <p class="caption bench-foot">Green: built in this project, the chat-tuned versions; the others are base models. Same scoring code for every model, zero-shot. GPT-2 small came within 0.6 points of its published scores on four of the five tests.</p>
+        <p class="caption bench-foot">Green: built in this project, the chat-tuned versions; the others are base models (pretrained only). Same scoring code for every model, zero-shot: no worked examples shown before each question. GPT-2 small came within 0.6 points of its published scores on four of the five tests.</p>
       </figure>
     </div>
     <details class="eng-note"><summary>Engineer's note</summary><p>Quiz: 117 general-knowledge sentences (“The capital of France is”). Picking = the likeliest of four answers per letter; own words = the answer appears in the first 40 letters of its own completion. Standard tests use lm-eval-harness's usual measures: HellaSwag and ARC Challenge and OpenBookQA per-letter, ARC Easy and WinoGrande whole-answer. Every text starts with the model's own document-start token. Text read: SmolLM2-135M 2T tokens, SmolLM2-360M 4T, Pythia and GPT-Neo 300B, GPT-2 40 GB of web text, nano 30B, pico 6B.</p></details>
@@ -710,14 +731,14 @@
       <h2 data-gen>A 205 MB file on a 7.5-cent-an-hour graphics card</h2>
     </header>
     <div class="facts4 serve4">
-      <div class="rv" style="--d:2"><p class="f-n">2.44 ms</p><p>per token on the laptop after merging small card jobs (was 4.03 ms)</p></div>
-      <div class="rv" style="--d:3"><p class="f-n">~270</p><p>tokens a second on a rented RTX 3060, both models in 4.4 GB of 12</p></div>
+      <div class="rv" style="--d:2"><p class="f-n">2.44 ms</p><p>per token on the laptop, after recording each token's work as one card job (was 4.03 ms)</p></div>
+      <div class="rv" style="--d:3"><p class="f-n">~270</p><p>tokens a second on a rented RTX 3060, with both models, pico and nano, in 4.4 GB of its 12</p></div>
       <div class="rv" style="--d:4"><p class="f-n">$1.80</p><p>a day to host it ($0.075 an hour)</p></div>
       <div class="rv" style="--d:5"><p class="f-n">0.04 s</p><p>to first words on an ordinary turn (laptop test)</p></div>
     </div>
     <ol class="pcards three-up">
-      <li class="card rv" style="--d:6"><h3>A small reply engine</h3><p class="pc-p">It keeps what it has already read in a cache and records one token's work as a single card job.</p><p class="pc-f">Nano's step was 1,625 separate card jobs per token; merging them made it 1.65 times faster, answers unchanged within noise.</p></li>
-      <li class="card rv" style="--d:7"><h3>Long chats</h3><p class="pc-p">Past 2,048 tokens, re-reading everything took 2.8 s a token.</p><p class="pc-f">Drop the oldest messages in 500-token chunks: summaries by nano lost facts and made things up.</p></li>
+      <li class="card rv" style="--d:6"><h3>A small reply engine</h3><p class="pc-p">It keeps what it has already read in memory (a cache), so each new token costs one token's work.</p><p class="pc-f">That work was 1,625 small jobs sent to the card one by one; recording them as one job made it 1.65 times faster, answers unchanged within noise.</p></li>
+      <li class="card rv" style="--d:7"><h3>Long chats</h3><p class="pc-p">Nano reads at most 2,048 tokens. Past that, re-reading everything took 2.8 s a token.</p><p class="pc-f">Drop the oldest messages in 500-token chunks. (Summaries written by nano lost facts and made things up.)</p></li>
       <li class="card rv" style="--d:8"><h3>Safe without a password</h3><p class="pc-p">A public page can be flooded.</p><p class="pc-f">2 replies per visitor and 12 in all, then “Busy right now”; requests over 1 MB refused.</p></li>
     </ol>
     <details class="eng-note"><summary>Engineer's note</summary><p>The merge compiles nano's one-token step with torch.compile before recording it as a CUDA graph. The first try was 7 times slower, because writing into one shared 22-layer cache made the compiled code copy the whole tensor; one cache tensor per layer fixed it. Answers: the merged step agrees with the unmerged one on 99.36% of top choices, as often as the unmerged step agrees with itself (99.31%). The cheapest card that fits: an RTX 3060 12 GB; a GTX 1070 is too old for the installed PyTorch.</p></details>
@@ -732,16 +753,16 @@
       <h2 data-gen>Zero to hero: ten rules we would follow again</h2>
     </header>
     <ol class="rules10">
-      <li class="rv" style="--d:2"><b>Test every design choice small</b> one change at a time, two seeds.</li>
-      <li class="rv" style="--d:2"><b>Compare against normal practice</b> not only against your last attempt.</li>
-      <li class="rv" style="--d:3"><b>Read samples of your data</b> before every full run.</li>
-      <li class="rv" style="--d:3"><b>Remove test questions</b> from training text, or your scores lie.</li>
-      <li class="rv" style="--d:4"><b>Trial the learning rate</b> then go lower for a much longer run.</li>
-      <li class="rv" style="--d:4"><b>Rent verified machines</b> and test them before you set up.</li>
-      <li class="rv" style="--d:5"><b>Test the chat learning rate first</b> never copy another model's.</li>
-      <li class="rv" style="--d:5"><b>Only practise facts it knows</b> new facts in tuning make it invent.</li>
-      <li class="rv" style="--d:6"><b>Add new practice on top</b> never shrink old practice.</li>
-      <li class="rv" style="--d:6"><b>Know your luck band</b> before you call a winner; blend when no version wins everything.</li>
+      <li class="rv" style="--d:2"><b>Test every design choice small</b> one change at a time, two seeds. <a class="xref" href="#tests"></a></li>
+      <li class="rv" style="--d:2"><b>Compare against normal practice</b> not only against your last attempt. <a class="xref" href="#tests"></a></li>
+      <li class="rv" style="--d:3"><b>Read samples of your data</b> before every full run. <a class="xref" href="#clean"></a></li>
+      <li class="rv" style="--d:3"><b>Remove test questions</b> from training text, or your scores lie. <a class="xref" href="#clean"></a></li>
+      <li class="rv" style="--d:4"><b>Trial the learning rate</b> then go lower for a much longer run. <a class="xref" href="#rate"></a></li>
+      <li class="rv" style="--d:4"><b>Rent verified machines</b> and test them before you set up. <a class="xref" href="#ptproblems"></a></li>
+      <li class="rv" style="--d:5"><b>Test the chat learning rate first</b> never copy another model's. <a class="xref" href="#chat"></a></li>
+      <li class="rv" style="--d:5"><b>Only practise facts it knows</b> new facts in tuning make it invent. <a class="xref" href="#chatdata"></a></li>
+      <li class="rv" style="--d:6"><b>Add new practice on top</b> never shrink old practice. <a class="xref" href="#chatdata"></a></li>
+      <li class="rv" style="--d:6"><b>Know your luck band</b> before you call a winner; blend when no version wins everything. <a class="xref" href="#hard"></a></li>
     </ol>
   </div></div>
 </section>
@@ -777,6 +798,7 @@
   <p class="bar-left"><span class="bar-brand">Build your own LLM</span><span class="bar-label" id="barLabel">Welcome</span></p>
   <div class="bar-track" id="barTrack" aria-hidden="true"><div class="bar-fill" id="barFill"></div></div>
   <div class="bar-right">
+    <button class="pill back" id="backBtn" type="button" hidden>Back</button>
     <button class="pill" id="engBtn" type="button" hidden aria-expanded="false" aria-controls="drawer">Engineer's note</button>
     <button class="icon-btn" id="prevBtn" type="button" aria-label="Previous slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
     <span class="bar-count" id="barCount">01 / 29</span>

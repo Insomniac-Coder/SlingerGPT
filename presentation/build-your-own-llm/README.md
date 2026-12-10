@@ -20,6 +20,8 @@ Fonts come from Google Fonts when online and fall back to system fonts offline.
 - One scroll, one arrow key, Page Up/Down or a swipe moves one slide; Home and End jump to the ends.
 - **G** (or clicking the slide counter) opens the slide list. The bottom bar shows the six parts.
 - On slides with a technical deep-dive, an **Engineer's note** button appears in the bottom bar.
+- Words are defined on the slide where they first appear; green dotted links (“slide 16”) jump to the slide that
+  explains a word, and a **Back** button in the bottom bar returns.
 - Twelve slides are interactive: the tiny trainer, token splits, the model stack, bit formats, 4-bit rounding,
   a memory calculator, the learning-rate schedule, the training curve, the version timeline, the blend slider,
   a LoRA size calculator and the benchmark chart.

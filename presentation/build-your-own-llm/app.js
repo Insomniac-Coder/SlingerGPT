@@ -103,6 +103,12 @@
   const drawer = $('#drawer');
   const engBtn = $('#engBtn');
   const hooks = {};            // slide id -> function run when the slide comes into view
+  const slideNo = id => slides.indexOf(document.getElementById(id)?.closest('.slide')) + 1;
+  const fillXrefs = root => $$('a.xref', root).forEach(a => { if (!a.textContent.trim()) a.textContent = 'slide ' + slideNo(a.getAttribute('href').slice(1)); });
+  slides.forEach((s, k) => { const c = $('.eyebrow .ch', s); if (c) c.textContent = String(k + 1).padStart(2, '0'); });
+  fillXrefs(document);
+  let backTo = -1;
+  const backBtn = $('#backBtn');
   const visible = new Set();   // flow mode: slides currently on screen
   let cur = 0;
   let S = 1;                   // current scale of the 1600 × 860 canvas
@@ -257,8 +263,10 @@
     const slide = target?.closest('.slide');
     if (!slide) return;
     e.preventDefault();
+    if (a.classList.contains('xref')) { backTo = cur; backBtn.textContent = `Back to slide ${cur + 1}`; backBtn.hidden = false; }
     go(slides.indexOf(slide));
   });
+  backBtn.addEventListener('click', () => { backBtn.hidden = true; go(backTo); });
 
   // flow mode: slides fire their hooks as they scroll into view
   if ('IntersectionObserver' in window) {
@@ -435,7 +443,7 @@
 
 
   /* ------------------------------------------------------------------ build-your-own-LLM demos
-     Every number below is a measured result from the SlingerGPT nano project (see facts.json beside this file),
+     Every number below is a measured result from the SlingerGPT nano project (sources in presenter-notes.pdf),
      except where a comment says it is illustrative or a rule of thumb. */
   const fmtM = n => (n >= 1e9 ? (n / 1e9).toFixed(n >= 1e10 ? 0 : 1) + 'B' : (n / 1e6).toFixed(n >= 1e8 ? 0 : 1) + 'M');
   const fmtGB = b => (b >= 1e9 ? (b / 1e9).toFixed(b >= 1e11 ? 0 : 1) + ' GB' : Math.round(b / 1e6) + ' MB');
@@ -475,8 +483,8 @@
   /* 08: recall of a name planted 100 tokens back, 50M tests (each row adds a change) */
   const recallBox = $('#recallBars');
   hbars(recallBox, [
-    { label: 'Full look-back in every layer', sub: 'the old 4-bit design · two seeds', value: 25.2, shown: '25.2%' },
-    { label: 'Window 256 (4 of 14 layers full)', sub: 'cheaper, recall halves · one seed', value: 11.65, shown: '~11.7%', cls: 'fail' },
+    { label: 'Full look-back in every layer', sub: 'the starting 50M design · two seeds', value: 25.2, shown: '25.2%' },
+    { label: 'Look back 256 tokens in 10 of 14 layers', sub: 'cheaper, recall halves · one seed', value: 11.65, shown: '~11.7%', cls: 'fail' },
     { label: '+ 2 × Engram', sub: 'one seed', value: 17.8, shown: '17.8%' },
     { label: '+ attention sink', sub: 'one seed', value: 21.0, shown: '21.0%' },
     { label: '+ window 512, every other layer full', sub: 'the design nano uses · two seeds', value: 28.9, shown: '28.9%', ours: true },
@@ -516,11 +524,11 @@
     table: ['Token table', '16,384 tokens × 768 numbers = 12.58M weights · 16-bit',
       'Turns each token into its list of 768 numbers. The output step reuses the same table, so it is stored only once.'],
     first: ['Layer 1', 'attention + middle part · 16-bit',
-      'Like every layer: attention looks back at earlier tokens, then the middle part works on each token on its own. The first and last layers are kept in 16-bit; why was never tested.'],
+      'Like every layer: attention lets each token look back at earlier tokens (<a class="xref" href="#attention"></a>), then the middle part works on each token on its own (<a class="xref" href="#middle"></a>). The first and last layers are kept in 16-bit; whether that helps was never tested.'],
     engram: ['Engram lookup', '8 tables × 69,203 rows × 64 = 35.43M, plus 0.79M of readers = 36.22M · read once',
-      'Adds what it has stored for the last 2 and last 3 tokens, through a gate that decides how much. Slide 11 shows how.'],
+      'Adds what it has stored for the last 2 and last 3 tokens, through a gate that decides how much (<a class="xref" href="#engram"></a>).'],
     inner: ['Layers 2 to 21', '20 layers × 6.93M = 138.61M weights · 4-bit (NVFP4)',
-      'Each has 12-head attention (2.36M weights) and a middle part of 1,984 neurons (4.57M). Every other layer sees the whole 2,048-token context; the rest look back 512 tokens.'],
+      'Each has 12-head attention (2.36M weights) and a middle part of 1,984 neurons (4.57M). Every other layer sees all 2,048 tokens it can read at once; the rest look back 512.'],
     last: ['Layer 22', 'attention + middle part · 16-bit',
       'The last layer, kept in 16-bit like the first. Its output goes straight to the scoring step.'],
     out: ['Output scores', '16,384 scores · reuses the token table',
@@ -529,7 +537,8 @@
   const stackDetail = $('#stackDetail');
   function showPart(key) {
     const [t, k, d] = PARTS[key];
-    stackDetail.replaceChildren(el('h3', null, t), el('p', 'sd-k', k), el('p', null, d));
+    const p = el('p'); p.innerHTML = d; fillXrefs(p);   // d is this file's own text
+    stackDetail.replaceChildren(el('h3', null, t), el('p', 'sd-k', k), p);
     $$('#stackList button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.part === key)));
   }
   $$('#stackList button').forEach(b => b.addEventListener('click', () => showPart(b.dataset.part)));
@@ -556,12 +565,14 @@
     const v = rdSlider.value / 1000;
     $('#rdVal').textContent = v.toFixed(4);
     f32[0] = v;
-    const rows = [['32-bit', f32[0]], ['16-bit (BF16)', toBF16(v)], ['8-bit (FP8)', nearest(E4M3, v)], ['4-bit, block scale 0.2', nearest(FP4, v / 0.2) * 0.2]];
+    const rows = [['32-bit', f32[0]], ['16-bit (BF16)', toBF16(v)], ['8-bit (FP8)', nearest(E4M3, v)], ['4-bit, scale 0.2', nearest(FP4, v / 0.2) * 0.2]];
     rdOut.replaceChildren(...rows.map(([n, q], k) => {
       const li = el('li', k === 3 ? 'ours' : null);
       li.append(el('span', null, n), el('b', null, q.toFixed(k === 0 ? 7 : 4)), el('i', null, v ? `off by ${(Math.abs(q - v) / v * 100).toFixed(k === 0 ? 5 : 1)}%` : 'exact'));
       return li;
     }));
+    const q4 = nearest(FP4, v / 0.2);
+    $('#rdWork').textContent = `4-bit, step by step: ${v.toFixed(4)} ÷ 0.2 = ${(v / 0.2).toFixed(3)} → the nearest number 4-bit can write is ${q4} → ${q4} × 0.2 = ${(q4 * 0.2).toFixed(4)}`;
   }
   rdSlider.addEventListener('input', showRound);
   showRound();
@@ -631,6 +642,7 @@
     [0, 0.001, 0.002, 0.003, 0.004].forEach(v => { svg.append(sv('line', { class: 'c-grid', x1: pad.l, x2: W - pad.r, y1: Y(v), y2: Y(v) }), sv('text', { class: 'c-lbl', x: pad.l - 10, y: Y(v) + 4, 'text-anchor': 'end' }, v.toFixed(3))); });
     [0, 10000, 20000, 30000, 40000, 50000].forEach(s => svg.append(sv('text', { class: 'c-lbl', x: X(s), y: H - pad.b + 22, 'text-anchor': 'middle' }, s ? (s / 1000) + 'k' : '0')));
     svg.append(sv('text', { class: 'c-lbl', x: W - pad.r, y: H - 4, 'text-anchor': 'end' }, 'update'));
+    svg.append(sv('text', { class: 'c-lbl', x: W - pad.r, y: pad.t + 12, 'text-anchor': 'end' }, 'learning rate ↑'));
     const pts = []; for (let s = 0; s <= STEPS; s += 200) pts.push(`${X(s).toFixed(1)},${Y(lrAt(s)).toFixed(1)}`);
     svg.append(sv('polyline', { class: 'c-line', points: pts.join(' ') }));
     svg.append(sv('text', { class: 'c-note', x: X(WARM) + 10, y: Y(PEAK) - 6 }, 'peak 0.0039 after 2% warm-up'));
@@ -653,6 +665,7 @@
     [0.5, 0.6, 0.7, 0.8, 0.9, 1.0, 1.1].forEach(v => svg.append(sv('line', { class: 'c-grid', x1: pad.l, x2: W - pad.r, y1: Y(v), y2: Y(v) }), sv('text', { class: 'c-lbl', x: pad.l - 10, y: Y(v) + 4, 'text-anchor': 'end' }, v.toFixed(1))));
     [0, 10000, 20000, 30000, 40000, 50000].forEach(s => svg.append(sv('text', { class: 'c-lbl', x: X(s), y: H - pad.b + 24, 'text-anchor': 'middle' }, s ? (s / 1000) + 'k' : '0')));
     svg.append(sv('text', { class: 'c-lbl', x: W - pad.r, y: H - 6, 'text-anchor': 'end' }, 'update'));
+    svg.append(sv('text', { class: 'c-lbl', x: X(14000), y: pad.t + 14, 'text-anchor': 'start' }, '↑ held-out error per letter (lower is better)'));
     svg.append(sv('line', { class: 'c-goal', x1: pad.l, x2: W - pad.r, y1: Y(0.53), y2: Y(0.53) }));
     svg.append(sv('rect', { class: 'c-band', x: W - pad.r + 8, width: 14, y: Y(0.58), height: Y(0.53) - Y(0.58), rx: 3 }));
     svg.append(sv('text', { class: 'c-note', x: W - pad.r + 30, y: Y(0.555) + 4 }, 'forecast 0.53–0.58'));
@@ -685,11 +698,11 @@
     ['v8', 'bad', 'Full-sentence reading and fact practice', 'Bare one-to-three-word replies 54 → 1, but the name came out “Gunslam” and Paris became “Nice”. v7 stayed live.'],
     ['v9', 'bad', 'Long answers after short questions, taking room from old practice', '5 fewer facts on the quiz (within chance). Stopped; the rule since: add new practice on top.'],
     ['v10', '', 'The same practice, added on top with a longer run', 'Short replies after two quick questions 15 → 3 of 24. Name and maker right 9 of 12 in the big chat test (“Gunslam”).'],
-    ['v11', '', '1,051 fixed practice answers; the System line on every chat', 'Forgetting 0.81%; facts 180 (177 on later sheets) against v7\'s 168 / 174, within chance; made-up details 125 against 93–102; name 24 of 30.'],
+    ['v11', '', '1,051 fixed practice answers; the System line on every chat', 'Forgetting 0.81%; facts 180 (177 on later sheets) against v7\'s 168 / 174, within chance; made-up details (counted by hand) 125 against 93–102; name 24 of 30.'],
     ['v12', 'bad', "Pico's practice recipe on nano", 'The longest answers, but the name right only 2 of 30 on its own. Failed.'],
     ['v13', 'bad', "v11's practice for 10,000 updates", 'Forgot 1.36%. Failed.'],
     ['v14', 'bad', 'General text up to 35%, and a “who asked again” set; 10,000 updates', 'Name 30 of 30 on its own, but forgot 1.05%: failed by 0.05.'],
-    ['Blend', 'live', '25% v14 + 75% v11, averaged weight by weight (slide 24)', 'Forgetting 0.86%, name 29 of 30, facts 175 against v11\'s 177. Live since 7 Dec.'],
+    ['Blend', 'live', '25% v14 + 75% v11, averaged weight by weight (see Blending)', 'Forgetting 0.86%, name 29 of 30, facts 175 against v11\'s 177. Live since 7 Dec.'],
   ];
   const tlRow = $('#tlRow'), tlDetail = $('#tlDetail');
   function showVer(k) {
@@ -722,7 +735,7 @@
     blendOut.replaceChildren(
       tile('Forgetting', b.forget.toFixed(2) + '%', b.forget < 1 ? 'passes (under 1%)' : 'fails (1% or more)', b.forget < 1 ? 'pass' : 'fail'),
       tile('Name right', `${b.name30} / 30`, 'with no page protection', b.name30 >= 29 ? 'pass' : ''),
-      tile('“Explain more” misread', `${b.more9} / 9`, 'lower is better', b.more9 <= 1 ? 'pass' : b.more9 >= 3 ? 'fail' : ''),
+      tile('“Explain more” misread', `${b.more9} / 9`, 'follow-ups misread; lower is better', b.more9 <= 1 ? 'pass' : b.more9 >= 3 ? 'fail' : ''),
       tile('Facts right', b.facts, 'of 300, hand-marked', ''));
     blendSlider.setAttribute('aria-valuetext', b.name);
   }
