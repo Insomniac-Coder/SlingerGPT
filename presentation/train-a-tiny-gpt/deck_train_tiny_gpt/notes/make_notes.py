@@ -40,7 +40,7 @@ def build():
     total = sum(int(m) * 60 + int(s) for _, _, t, *_ in SLIDES for m, s in [t.split(":")])
     out = [f"<!doctype html><html><head><meta charset='utf-8'><title>Presenter notes</title><style>{CSS}</style></head><body>"]
     out.append("<div class='page'><p class='kick'>Presenter notes</p><h1>Train a tiny GPT, from zero</h1>"
-               f"<p>How a 1,020,111-weight GPT learns to write like Dickens, step by step, with a live training run in C++. {len(SLIDES)} slides in six parts, "
+               f"<p>How a 1,022,938-weight GPT learns to write like public text about Trane and HVAC, step by step, with a live training run in C++. {len(SLIDES)} slides in six parts, "
                f"about {round(total / 60)} minutes, then questions.</p>"
                "<p><b>How to use these notes.</b> Each slide has a page: a screenshot, what the audience sees, what to say, "
                "what to click, the facts to have ready with their sources, the line into the next slide and likely questions. "

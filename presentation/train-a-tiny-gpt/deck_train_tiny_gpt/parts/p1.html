@@ -4,18 +4,18 @@
     <div class="hero-text">
       <p class="eyebrow rv">From zero · step by step · live</p>
       <h1 class="hero-title" data-gen>Train a tiny GPT, from zero.</h1>
-      <p class="lede rv" style="--d:3">We build and train a GPT, the kind of language model behind ChatGPT, with 1,020,111 adjustable numbers. It learns to write like Charles Dickens from one book: one C++ file, a laptop, a few minutes. At the end we train a 3 times bigger version live. Every number about the model comes from it and its recorded run.</p>
+      <p class="lede rv" style="--d:3">We train a GPT, the kind of model behind ChatGPT, on public text about Trane and the heating and cooling world it works in: 33 Wikipedia articles, about 816,000 characters. The slides take apart a version with 1,022,938 adjustable numbers; at the end we train one 3 times bigger, with 3,222,106 adjustable numbers, live.</p>
       <ol class="hero-agenda six rv" style="--d:4">
         <li><a href="#guess"><span>1</span>The idea</a></li>
         <li><a href="#tokens"><span>2</span>Text to numbers</a></li>
         <li><a href="#model"><span>3</span>The model</a></li>
-        <li><a href="#probs"><span>4</span>Measuring how wrong</a></li>
+        <li><a href="#probs"><span>4</span>Probabilities and loss</a></li>
         <li><a href="#gradient"><span>5</span>Learning</a></li>
         <li><a href="#step"><span>6</span>The run</a></li>
       </ol>
       <p class="hint rv" style="--d:5"><span class="kbd">Scroll</span> or <span class="kbd">←</span> <span class="kbd">→</span> to move · <span class="kbd">G</span> for all slides · about 40 minutes</p>
     </div>
-    <figure class="gen-demo card rv" style="--d:2" id="p1Read" aria-label="The trained model reading the book's opening line, one character at a time, with its top five guesses for each next character">
+    <figure class="gen-demo card rv" style="--d:2" id="p1Read" aria-label="The trained model reading the text's opening line, one character at a time, with its top five guesses for each next character">
       <div class="gen-head">
         <span class="caption">Live example · the trained model reading</span>
         <button class="btn btn-small" id="p1ReadPause" type="button" aria-pressed="false">Pause</button>
@@ -23,7 +23,7 @@
       <p class="gen-text p1-read-text"><span class="gen-out" id="p1ReadOut"></span><span class="gen-caret" aria-hidden="true"></span></p>
       <div class="bars" id="p1ReadBars" aria-hidden="true"></div>
       <p class="p1-read-real" id="p1ReadReal" aria-live="off">&nbsp;</p>
-      <figcaption class="caption">Bars: the model's top 5 guesses for the next character, and how likely it thinks each one is (green: the one the book really has; ␣ is a space, ⏎ a line break). Real probabilities from the trained model; it is shown the book's real next character each time.</figcaption>
+      <figcaption class="caption">Bars: its top 5 guesses for the next character. Green: the one the text really has (␣ is a space, ⏎ a line break). Real numbers from the trained model.</figcaption>
     </figure>
   </div></div>
 </section>
@@ -34,16 +34,16 @@
     <header class="s-head">
       <p class="eyebrow rv"><span class="ch">02</span> What a language model does</p>
       <h2 data-gen>A language model guesses the next character</h2>
-      <p class="sub rv" style="--d:2">A <b>character</b> is one letter, digit, space, punctuation mark or line break of the book. The <b>model</b> is one big calculation: characters in, a score for every possible next character out. Those scores become <b>probabilities</b>: how likely each one is, from 0% to 100%. The book has 79 different characters, so there are 79 probabilities, and they always add up to 100%.</p>
+      <p class="sub rv" style="--d:2">A <b>character</b> is one letter, digit, space, punctuation mark or line break. The <b>model</b> is one big calculation: text in, and out comes a <b>probability</b> for every possible next character, from 0% to 100%. The text uses 90 different characters, so there are 90 probabilities, adding up to 100%.</p>
     </header>
     <div class="split p1-guess">
       <div class="p1-guess-left">
-        <figure class="card p1-io rv" style="--d:3" aria-label="Drawing: characters go in, the model computes, 79 probabilities come out">
-          <div class="p1-io-box"><p class="trainer-k">In · 22 characters</p><p class="p1-io-v">“It was the best of tim”</p></div>
+        <figure class="card p1-io rv" style="--d:3" aria-label="Drawing: characters go in, the model computes, 90 probabilities come out">
+          <div class="p1-io-box"><p class="trainer-k">In · 17 characters</p><p class="p1-io-v">“Trane Technologie”</p></div>
           <p class="p1-io-arrow" aria-hidden="true">→</p>
-          <div class="p1-io-box p1-io-model"><p class="trainer-k">The model</p><p class="p1-io-v">one big calculation</p><p class="caption">1,020,111 adjustable numbers (<a class="xref" href="#model"></a>)</p></div>
+          <div class="p1-io-box p1-io-model"><p class="trainer-k">The model</p><p class="p1-io-v">one big calculation</p><p class="caption">1,022,938 adjustable numbers</p></div>
           <p class="p1-io-arrow" aria-hidden="true">→</p>
-          <div class="p1-io-box"><p class="trainer-k">Out · 79 probabilities</p><p class="p1-io-v">“e” 86% · “i” 3.7% · “m” 2.0% …</p></div>
+          <div class="p1-io-box"><p class="trainer-k">Out · 90 probabilities</p><p class="p1-io-v">“s” 89.9% · “t” 1.8% …</p></div>
         </figure>
         <div class="card p1-pick rv" style="--d:4">
           <p class="trainer-k">Try it · stop reading earlier</p>
@@ -51,7 +51,11 @@
           <div class="p1-chips" id="p1GuessChips" role="group" aria-label="Characters of the running example"></div>
           <p class="trainer-msg" id="p1GuessMsg" aria-live="polite"></p>
         </div>
-        <p class="callout rv" style="--d:5"><span class="callout-title">One character later</span><br>After “It was the best of tim<b>e</b>” the book has “s”, but the model's top guess is a space (52%): “time” is a whole word too. “s” gets 2.9%. That is why our example stops at “tim”.</p>
+        <div class="idea rv" style="--d:5">
+          <p class="idea-k">The whole idea of training</p>
+          <p>Show it real text, again and again, and adjust it so the character that really comes next gets a higher probability.</p>
+          <p class="mono">step 0 (random weights): “s” 1.0%<br>step 1,000 (trained):   “s” <b>89.9%</b></p>
+        </div>
       </div>
       <figure class="card hbars rv" style="--d:4" aria-label="The trained model's top guesses for the next character">
         <p class="caption" id="p1GuessCap"></p>
@@ -60,7 +64,7 @@
         <figcaption class="caption" id="p1GuessFoot"></figcaption>
       </figure>
     </div>
-    <details class="eng-note"><summary>Engineer's note</summary><p>The model's raw output is 79 scores (“logits”, <a class="xref" href="#probs"></a>); softmax (<a class="xref" href="#attention"></a>) turns them into the 79 probabilities. Before training (step 0, random weights, seed 1234) the model gives “e” 0.9%, rank 74 of 79, close to the 1/79 = 1.3% of blind guessing. After 1,000 steps it gives “e” 86.1%, its top guess. Sources: tools/numbers.json models.step0 and models.step1000; the “Try it” uses tools/line.json step1000.places 0–21, which holds the top 5 at each place (place 21 also has the top 10).</p></details>
+    <details class="eng-note"><summary>Engineer's note</summary><p>The raw output is 90 scores (“logits”); softmax (<a class="xref" href="#softmax"></a>) turns them into probabilities. Untrained (step 0, random weights, seed 1234) it gives “s” 1.0%, rank 51 of 90, near the 1/90 = 1.1% of blind guessing; after 1,000 steps 89.9%, rank 1 (tools/numbers.json models.step0, models.step1000). Not every place is this easy: after “Trane ” the real “T” gets only 2.0%, and after “Technolog” it hesitates between “i” 56% and “y” 32%. The “Try it” uses tools/line.json step1000.places 0–16.</p></details>
   </div></div>
 </section>
 
@@ -70,252 +74,200 @@
     <header class="s-head">
       <p class="eyebrow rv"><span class="ch">03</span> How it learns</p>
       <h2 data-gen>Training is one step, repeated 1,000 times</h2>
-      <p class="sub rv" style="--d:2">A <b>weight</b> is one of the model's 1,020,111 adjustable numbers (“parameter” means the same). They start random. A <b>step</b> is one round of the four moves below, and each step nudges every weight so that, on average, the guesses get a little better. Our run does 1,000 steps.</p>
+      <p class="sub rv" style="--d:2">A <b>weight</b> is one of the model's 1,022,938 adjustable numbers; they start random. A <b>step</b> is one lap of the four moves below, and each lap nudges every weight so the guesses get a little better. Our run does 1,000 laps.</p>
     </header>
     <div class="p1-loopwrap">
       <figure class="p1-cycle rv" style="--d:3" aria-label="The four moves of a step, in a circle">
         <svg class="p1-ring" viewBox="0 0 880 330" aria-hidden="true" preserveAspectRatio="none"><rect x="210" y="70" width="460" height="190" rx="40"/></svg>
-        <div class="p1-node card" data-k="0"><p class="p1-node-n">1 · Guess</p><p class="p1-node-w">the <b>forward pass</b></p><p class="p1-node-d">Run the model: characters in, scores out. 2,048 guesses per step. <a class="xref" href="#model"></a></p></div>
-        <div class="p1-node card" data-k="1"><p class="p1-node-n">2 · Measure</p><p class="p1-node-w">the <b>loss</b></p><p class="p1-node-d">How surprised the model was by the real next characters. 0 = not at all. <a class="xref" href="#loss"></a></p></div>
-        <div class="p1-node card" data-k="3"><p class="p1-node-n">4 · Nudge</p><p class="p1-node-w">every weight</p><p class="p1-node-d">Move each of the 1,020,111 weights a tiny step the way that lowers the loss. <a class="xref" href="#adamw"></a></p></div>
-        <div class="p1-node card" data-k="2"><p class="p1-node-n">3 · Blame</p><p class="p1-node-w">the <b>backward pass</b></p><p class="p1-node-d">Work back from the loss to find each weight's gradient: which way to nudge it, and how hard. <a class="xref" href="#backward"></a></p></div>
-        <div class="p1-hub" aria-live="off"><p class="caption">Our run · loss of that one step</p><p class="p1-hub-step" id="p1LoopStep">step 1</p><p class="p1-hub-loss" id="p1LoopLoss">loss 4.42</p></div>
+        <div class="p1-node card" data-k="0"><p class="p1-node-n">1 · Guess</p><p class="p1-node-w">the <b>forward pass</b></p><p class="p1-node-d">Run the model on 2,048 characters: a guess for each next one. <a class="xref" href="#model"></a></p></div>
+        <div class="p1-node card" data-k="1"><p class="p1-node-n">2 · Measure</p><p class="p1-node-w">the <b>loss</b></p><p class="p1-node-d">One number: how surprised it was by the real next characters. 0 = not at all. <a class="xref" href="#loss"></a></p></div>
+        <div class="p1-node card" data-k="3"><p class="p1-node-n">4 · Nudge</p><p class="p1-node-w">every weight</p><p class="p1-node-d">Move each weight a tiny step the way that lowers the loss. <a class="xref" href="#adamw"></a></p></div>
+        <div class="p1-node card" data-k="2"><p class="p1-node-n">3 · Blame</p><p class="p1-node-w">the <b>backward pass</b></p><p class="p1-node-d">Work back from the loss: for each weight, which way to turn it and how hard (its <b>gradient</b>). <a class="xref" href="#backward"></a></p></div>
+        <div class="p1-hub" aria-live="off"><p class="caption">Our run · loss of that one step</p><p class="p1-hub-step" id="p1LoopStep">step 1</p><p class="p1-hub-loss" id="p1LoopLoss">loss 4.56</p></div>
       </figure>
       <div class="p1-loopfacts">
-        <div class="rv" style="--d:4"><p class="f-n">1,000</p><p>steps, each one round of the four moves</p></div>
-        <div class="rv" style="--d:5"><p class="f-n">4.37 → 1.63</p><p>loss: from blind guessing among 79 (4.37) to 1.63, the average of the last 50 steps</p></div>
-        <div class="rv" style="--d:6"><p class="f-n">138 s</p><p>for all 1,000 steps in the recorded run, on the laptop's processor</p></div>
+        <div class="rv" style="--d:4"><p class="f-n">1,000</p><p>steps, each one lap of the four moves</p></div>
+        <div class="rv" style="--d:5"><p class="f-n">4.50 → 1.54</p><p>the loss: from blind guessing (4.50) to 1.54 at the end</p></div>
+        <div class="rv" style="--d:6"><p class="f-n">131 s</p><p>for all 1,000 steps, on the laptop's processor</p></div>
       </div>
     </div>
-    <figure class="card p1-code rv" style="--d:6">
-      <p class="caption">The heart of the loop, <span class="mono">train()</span> in demo_cpp/tiny_gpt.cpp. <span class="mono">forward</span> guesses and also returns the loss (moves 1 and 2); clipping is part of the nudge (<a class="xref" href="#adamw"></a>).</p>
-<pre><span class="ln">539</span>double loss = forward(in.data(), target.data(), ROWS, CONTEXT);   // 1-2. guess, and measure the loss
-<span class="ln">540</span>backward(in.data(), target.data(), ROWS, CONTEXT);                // 3. share out the blame
-<span class="ln">541</span>clip_gradients(1.0f);                                             // 4. nudge: cap the total size first,
-<span class="ln">542</span>adamw(step + 1, learning_rate(step, steps));                      //    then nudge every weight</pre>
+    <figure class="pseudo rv" style="--d:6">
+      <figcaption>Pseudo code · the whole of training</figcaption>
+<pre>repeat 1,000 times:                          # one step each time
+    cut 32 snippets from the text            # snippet: 64 characters in a row
+    guess the next character at every place  # 1 · forward pass
+    loss = how surprised it was, on average  # 2 · measure
+    find every weight's gradient             # 3 · backward pass: share out the blame
+    nudge every weight a little              # 4 · cap the total, then nudge</pre>
     </figure>
-    <details class="eng-note"><summary>Engineer's note</summary><p>In PyTorch the same step is: <code>loss = F.cross_entropy(model(x), y)</code>, <code>loss.backward()</code>, <code>clip_grad_norm_(model.parameters(), 1.0)</code>, <code>optimizer.step()</code> with AdamW. Here every one of those is written out by hand in tiny_gpt.cpp: <code>forward</code> (line 327), <code>backward</code> (line 360), <code>clip_gradients</code> (line 404) and <code>adamw</code> (line 418). The hub shows the loss of single steps from the recorded run (tools/numbers.json train_loss_per_step): step 1 measured 4.42, a little above the 4.37 of perfectly even guessing, because random weights are not perfectly even. The loss table on the screen during the live run prints averages over 50 steps (demo_cpp/expected_output.txt: 3.53 at step 50, 1.63 at step 1,000).</p></details>
+    <details class="eng-note"><summary>Engineer's note</summary><p>The real loop is four lines of <code>train()</code>, tiny_gpt.cpp lines 539–542: <code>forward</code> (line 327) guesses and returns the loss, <code>backward</code> (line 360), <code>clip_gradients(1.0f)</code> (line 404), <code>adamw</code> (line 418). PyTorch: <code>loss = F.cross_entropy(model(x), y)</code>, <code>loss.backward()</code>, <code>clip_grad_norm_(…, 1.0)</code>, <code>optimizer.step()</code>. The hub shows single-step losses (tools/numbers.json train_loss_per_step): step 1 is 4.56, a little above 4.50 (= ln 90) because random weights are not perfectly even. 1.54 is the average of the last 50 steps (demo_cpp/expected_output.txt).</p></details>
   </div></div>
 </section>
 
-<!-- ================================================================ 4 · TOKENS -->
-<section class="slide" id="tokens" data-label="04 · Tokens">
+<!-- ================================================================ 4 · TOKENS (old tokens + snippets) -->
+<section class="slide" id="tokens" data-label="04 · Tokens and snippets">
   <div class="frame"><div class="pad">
     <header class="s-head">
-      <p class="eyebrow rv"><span class="ch">04</span> Tokens</p>
-      <h2 data-gen>Every character gets a number: its token</h2>
-      <p class="sub rv" style="--d:2">The model cannot read; it only does sums. So each character is given a number from 0 to 78, its <b>token</b>, and the model only ever sees tokens. The <b>vocabulary</b> is the list of the 79 different characters in the book, each with its token.</p>
+      <p class="eyebrow rv"><span class="ch">04</span> Tokens and snippets</p>
+      <h2 data-gen>Text becomes numbers, then practice questions</h2>
+      <p class="sub rv" style="--d:2">The model cannot read; it only does sums. So every different character gets a number, its <b>token</b>. The <b>vocabulary</b> is the list of all 90, each with its token. A <b>snippet</b> is 64 characters in a row from the text: at every place the question is “what comes next?”.</p>
     </header>
-    <div class="split p1-tok">
-      <div class="p1-tok-left">
-        <figure class="card p1-vocab rv" style="--d:3" aria-label="The 79-character vocabulary with token numbers">
-          <p class="caption">The vocabulary: each character (big) and its token (small). ␣ is a space, ⏎ a line break.</p>
-          <div class="p1-vgrid" id="p1Vocab"></div>
-          <figcaption class="caption">The last 9 (grey) are not whole characters; their labels are byte codes in hexadecimal (base 16: digits 0–9, then A–F, so E2 = 226): curly quotes (“ ” ‘ ’) and the accented é and è are stored in the file as 2 or 3 bytes each, and each byte counts as one character here. The book has no Z and no 0, 3, 4 or 8.</figcaption>
-        </figure>
-        <figure class="card p1-code rv" style="--d:5">
-          <p class="caption"><span class="mono">read_book</span>, tiny_gpt.cpp: every byte value the book uses gets the next number, in byte order (so ⏎ is 0, ␣ is 1, “I” is 26). Then the whole book becomes tokens.</p>
-<pre><span class="ln">53</span>for (int b = 0; b &lt; 256; b++) {
-<span class="ln">54</span>    id_of[b] = -1;
-<span class="ln">55</span>    if (used[b]) { id_of[b] = V; chars[V++] = (unsigned char)b; }
-<span class="ln">56</span>}
-<span class="ln">57</span>for (unsigned char b : bytes) book.push_back(id_of[b]);</pre>
-        </figure>
-      </div>
-      <div class="p1-tok-right">
-        <div class="card p1-ex rv" style="--d:4">
-          <p class="trainer-k">Our example as tokens</p>
-          <div class="p1-toks" id="p1ExToks" aria-label="It was the best of tim, as 22 tokens"></div>
-          <p class="caption">22 characters in, 22 tokens. The answer, “e”, is token 48.</p>
+    <div class="p1-wrap">
+      <figure class="card anim tk-anim rv" style="--d:3" aria-label="Animation: the 17 characters of the example become tokens, the answers are the tokens one place later, a step uses 32 snippets of 64, and the text is split 90 to 10">
+        <div class="p1-grid">
+          <div class="anim-stage tk-stage" id="tkStage" aria-hidden="true"></div>
+          <div class="anim-side"><p class="trainer-k">Watch it · “Trane Technologie”</p></div>
         </div>
-        <div class="card p1-try rv" style="--d:5">
+      </figure>
+      <div class="p1-right">
+        <div class="idea rv" style="--d:4">
+          <p class="idea-k">The idea</p>
+          <p>Look each character up in the list and use its number. The answer to every question is simply the next token.</p>
+          <p class="mono">reads “e” = 65  →  answer “s” = 79</p>
+        </div>
+        <figure class="pseudo rv" style="--d:5">
+          <figcaption>Pseudo code · tokens and snippets</figcaption>
+<pre>vocabulary = 90 different characters  # “e” → 65
+text = the token of every character
+repeat 32 times:                    # one step
+    start = a random place in the first 90%
+    questions = 64 tokens from start
+    answers = the 64 tokens one place later</pre>
+        </figure>
+        <div class="card tk-try rv" style="--d:6">
           <p class="trainer-k">Try it · type anything</p>
-          <input class="p1-input" id="p1TokIn" type="text" maxlength="48" spellcheck="false" autocomplete="off" value="“Hello,” said Zoe." aria-label="Text to turn into tokens">
+          <input class="p1-input" id="p1TokIn" type="text" maxlength="40" spellcheck="false" autocomplete="off" value="Trane HVAC: 3 chillers @ 20 tons" aria-label="Text to turn into tokens">
           <div class="p1-toks" id="p1TokOut" aria-live="polite"></div>
           <p class="trainer-msg" id="p1TokMsg"></p>
         </div>
       </div>
     </div>
-    <details class="eng-note"><summary>Engineer's note</summary><p>This is byte-level tokenization: the vocabulary is built from the book itself (<code>read_book</code>, tiny_gpt.cpp lines 44–58), so V = 79 and the tokens follow byte order. Carriage returns are dropped, so Windows line ends become one line break (token 0). Real models use word pieces (BPE: start from single bytes, keep joining the most common pair), with tens of thousands of tokens (<a class="xref" href="#bigger"></a>). Here a curly quote costs 3 tokens (E2 80 9C for “), which is why the untrained model prints broken characters: it has not yet learned that those bytes come in groups. Source: tools/numbers.json vocab and example.ids.</p></details>
+    <details class="eng-note"><summary>Engineer's note</summary><p>Character tokens: <code>read_book</code> (tiny_gpt.cpp lines 44–58) numbers every character the text uses, in code order, so V = 90; carriage returns are dropped. The text is plain ASCII: one character, one token. Its learning part holds the Trane articles 12 times, so the model sees Trane more often, and every sentence naming another company was removed; the test part (4 other HVAC articles) never repeats them. <code>make_batch</code> (lines 488–494): <code>target = book[start + t + 1]</code>. ROWS = 32, CONTEXT = 64 (lines 30–31); starts from <code>std::mt19937 dice(42)</code> (line 509) in the first 90% (line 498); the test uses 128 fixed snippets from the last 10% (lines 512–514). Real models use word pieces (BPE) with tens of thousands of tokens (<a class="xref" href="#bigger"></a>). Sources: tools/numbers.json vocab, example.ids, book.</p></details>
   </div></div>
 </section>
 
-<!-- ================================================================ 5 · SNIPPETS -->
-<section class="slide" id="snippets" data-label="05 · Snippets and answers">
+<!-- ================================================================ 5 · MODEL -->
+<section class="slide" id="model" data-label="05 · The whole model">
   <div class="frame"><div class="pad">
     <header class="s-head">
-      <p class="eyebrow rv"><span class="ch">05</span> Snippets and answers</p>
-      <h2 data-gen>A snippet of 64 characters holds 64 questions</h2>
-      <p class="sub rv" style="--d:2">A <b>snippet</b> is 64 characters in a row, cut from the book. At every place the question is “what comes next?”, and the answer is simply the character one place later. The <b>text it learns from</b> is the first 90% of the book; the last 10% is the <b>text it never saw</b>, kept aside to test it.</p>
-    </header>
-    <figure class="card p1-strip rv" style="--d:3" aria-label="The book's opening line as a snippet, with the answer under each character and the trained model's probability for it">
-      <div class="p1-strip-head">
-        <p class="trainer-k">Try it · the opening line as one snippet: hover or click a place</p>
-        <div class="seg" role="radiogroup" aria-label="Which model">
-          <button type="button" role="radio" class="seg-b" data-p1step="0" aria-checked="false">Step 0 · untrained</button>
-          <button type="button" role="radio" class="seg-b" data-p1step="1000" aria-checked="true">Step 1,000 · trained</button>
-        </div>
-      </div>
-      <div class="p1-strip-grid">
-        <div class="p1-strip-lab" aria-hidden="true"><span>reads</span><span>answer</span><span>its probability</span></div>
-        <div class="p1-cols" id="p1Cols"></div>
-      </div>
-      <div class="p1-strip-foot">
-        <p class="p1-read" id="p1StripRead" aria-live="polite"></p>
-        <div class="p1-legend" aria-label="Colour key"><span class="caption">Probability it gave the answer:</span><i style="--p:0">0%</i><i style="--p:0.25">25%</i><i style="--p:0.5">50%</i><i style="--p:0.75">75%</i><i style="--p:1">100%</i></div>
-      </div>
-      <p class="caption p1-strip-avg" id="p1StripAvg"></p>
-    </figure>
-    <div class="p1-snip3">
-      <div class="p1-stat rv" style="--d:4"><p class="f-n">2,048</p><p>guesses per step: each step reads 32 snippets × 64 places, from random spots in the text it learns from</p></div>
-      <figure class="card p1-split rv" style="--d:5" aria-label="The book split 90 / 10, drawn to scale">
-        <p class="caption">The book, 771,503 characters, drawn to scale</p>
-        <div class="p1-splitbar"><span class="p1-sb-learn">learns from · 694,352 · 90%</span><span class="p1-sb-test">77,151</span></div>
-        <p class="caption">Grey: never saw, 10%, kept aside to test it.</p>
-      </figure>
-      <figure class="card p1-code rv" style="--d:6">
-        <p class="caption"><span class="mono">make_batch</span>, tiny_gpt.cpp: the answer is the character one place later</p>
-<pre><span class="ln">489</span>for (int r = 0; r &lt; ROWS; r++)
-<span class="ln">490</span>    for (int t = 0; t &lt; CONTEXT; t++) {
-<span class="ln">491</span>        in[r * CONTEXT + t] = book[starts[r] + t];
-<span class="ln">492</span>        target[r * CONTEXT + t] = book[starts[r] + t + 1];   // the answer: the character one place later</pre>
-      </figure>
-    </div>
-    <details class="eng-note"><summary>Engineer's note</summary><p>ROWS = 32 and CONTEXT = 64 (tiny_gpt.cpp lines 30–31). Snippet starts are drawn uniformly from the first 90% with a fixed seed (<code>std::mt19937 dice(42)</code>, line 509), so the same snippets come up in every run. The test uses 128 fixed snippets spread evenly over the last 10% (lines 512–514). Every place in a snippet is trained at once: a model reading 64 characters makes 64 guesses, each allowed to look only at the characters up to its own place (<a class="xref" href="#heads"></a>). The strip's probabilities and average losses (4.43 at step 0, 1.26 at step 1,000) are from tools/line.json, mean_loss_64.</p></details>
-  </div></div>
-</section>
-
-<!-- ================================================================ 6 · MODEL -->
-<section class="slide" id="model" data-label="06 · The whole model">
-  <div class="frame"><div class="pad">
-    <header class="s-head">
-      <p class="eyebrow rv"><span class="ch">06</span> The whole model</p>
-      <h2 data-gen>Every character takes the same trip: two tables, 5 layers, 79 probabilities</h2>
-      <p class="sub rv" style="--d:2">Every character carries a list of 128 <b>running numbers</b>. A <b>layer</b> is one round of attention, then feed-forward, each adding what it found to those running numbers; there are 5 layers. Follow “m”, the last character of “It was the best of tim”, until the model gives “e” 86%. Click any “slide” link to see a move up close.</p>
+      <p class="eyebrow rv"><span class="ch">05</span> The whole model</p>
+      <h2 data-gen>Every character takes the same trip</h2>
+      <p class="sub rv" style="--d:2">Every character carries 128 <b>running numbers</b>. A <b>layer</b> is one round of attention, then feed-forward, each adding what it found to those numbers; there are 5. Follow “e” until the model gives “s” 89.9%. <b>The next slides follow this trip one stop at a time; the small map at the top shows where we are.</b></p>
     </header>
     <div class="p1-modelwrap">
       <div class="p1-flow rv" style="--d:3" id="p1Flow">
         <div class="p1-col">
           <p class="p1-col-h">In</p>
-          <div class="p1-box" data-b="1" data-seg="none"><p><span class="p1-bn">1</span><b>Token</b></p><p class="p1-bd">“m” → 56 <a class="xref" href="#tokens"></a></p></div>
-          <div class="p1-box" data-b="2" data-seg="tables"><p><span class="p1-bn">2</span><b>Letters table + positions table</b></p><p class="p1-bd">row 56 + row 21, added <a class="xref" href="#tables"></a></p></div>
-          <div class="p1-box p1-key" data-b="3" data-seg="none"><p><span class="p1-bn">3</span><b>Running numbers</b></p><p class="p1-bd">128 numbers for “m”; every layer reads them and adds to them</p></div>
+          <div class="p1-box" data-b="1" data-seg="none"><p><span class="p1-bn">1</span><b>Token</b></p><p class="p1-bd">“e” → 65 <a class="xref" href="#tokens"></a></p></div>
+          <div class="p1-box" data-b="2" data-seg="tables"><p><span class="p1-bn">2</span><b>Two table rows</b></p><p class="p1-bd">row 65 of the letters table + row 16 of the positions table <a class="xref" href="#tables"></a></p></div>
+          <div class="p1-box p1-key" data-b="3" data-seg="none"><p><span class="p1-bn">3</span><b>Running numbers</b></p><p class="p1-bd">128 numbers for “e”; every layer reads them and adds to them</p></div>
         </div>
         <p class="p1-colarrow" aria-hidden="true">→</p>
         <div class="p1-col p1-layer">
           <p class="p1-col-h">Layer <span class="p1-ln" id="p1LayerN">× 5</span></p>
           <div class="p1-box" data-b="4" data-seg="layer"><p><span class="p1-bn">4</span><b>LayerNorm</b></p><p class="p1-bd">keeps the numbers a steady size <a class="xref" href="#norm"></a></p></div>
           <div class="p1-box" data-b="5" data-seg="layer"><p><span class="p1-bn">5</span><b>Attention</b></p><p class="p1-bd">looks back at earlier characters <a class="xref" href="#attention"></a></p></div>
-          <div class="p1-box p1-add" data-b="6" data-seg="layer"><p><span class="p1-bn">6</span><b>Add back</b></p><p class="p1-bd">+ to the running numbers <a class="xref" href="#heads"></a></p></div>
+          <div class="p1-box p1-add" data-b="6" data-seg="layer"><p><span class="p1-bn">6</span><b>Add back</b></p><p class="p1-bd">+ to the running numbers <a class="xref" href="#attention"></a></p></div>
           <div class="p1-box" data-b="7" data-seg="layer"><p><span class="p1-bn">7</span><b>LayerNorm</b></p><p class="p1-bd">steady size again <a class="xref" href="#norm"></a></p></div>
-          <div class="p1-box" data-b="8" data-seg="layer"><p><span class="p1-bn">8</span><b>Feed-forward</b></p><p class="p1-bd">each character on its own: 128 → 512 → 128 <a class="xref" href="#ff"></a></p></div>
+          <div class="p1-box" data-b="8" data-seg="layer"><p><span class="p1-bn">8</span><b>Feed-forward</b></p><p class="p1-bd">each character thinks on its own <a class="xref" href="#ff"></a></p></div>
           <div class="p1-box p1-add" data-b="9" data-seg="layer"><p><span class="p1-bn">9</span><b>Add back</b></p><p class="p1-bd">+ to the running numbers <a class="xref" href="#ff"></a></p></div>
         </div>
         <p class="p1-colarrow" aria-hidden="true">→</p>
         <div class="p1-col">
           <p class="p1-col-h">Out</p>
           <div class="p1-box" data-b="10" data-seg="norm"><p><span class="p1-bn">10</span><b>Last LayerNorm</b></p><p class="p1-bd">steady size, one last time <a class="xref" href="#norm"></a></p></div>
-          <div class="p1-box" data-b="11" data-seg="output"><p><span class="p1-bn">11</span><b>Output weighted sums</b></p><p class="p1-bd">128 numbers → 79 <a class="xref" href="#sum"></a></p></div>
-          <div class="p1-box" data-b="12" data-seg="none"><p><span class="p1-bn">12</span><b>79 scores</b></p><p class="p1-bd">one per possible next character <a class="xref" href="#probs"></a></p></div>
-          <div class="p1-box" data-b="13" data-seg="none"><p><span class="p1-bn">13</span><b>Softmax</b></p><p class="p1-bd">turns scores into probabilities <a class="xref" href="#attention"></a></p></div>
-          <div class="p1-box p1-key" data-b="14" data-seg="none"><p><span class="p1-bn">14</span><b>79 probabilities</b></p><p class="p1-bd">“e” 86% <a class="xref" href="#probs"></a></p></div>
+          <div class="p1-box" data-b="11" data-seg="output"><p><span class="p1-bn">11</span><b>90 weighted sums</b></p><p class="p1-bd">128 numbers in, 90 out <a class="xref" href="#sum"></a></p></div>
+          <div class="p1-box" data-b="12" data-seg="none"><p><span class="p1-bn">12</span><b>90 scores</b></p><p class="p1-bd">one per possible next character <a class="xref" href="#probs"></a></p></div>
+          <div class="p1-box" data-b="13" data-seg="none"><p><span class="p1-bn">13</span><b>Softmax</b></p><p class="p1-bd">turns scores into probabilities <a class="xref" href="#softmax"></a></p></div>
+          <div class="p1-box p1-key" data-b="14" data-seg="none"><p><span class="p1-bn">14</span><b>90 probabilities</b></p><p class="p1-bd">“s” 89.9% <a class="xref" href="#probs"></a></p></div>
         </div>
       </div>
-      <figure class="card p1-wbar rv" style="--d:4" aria-label="The 1,020,111 weights by part, drawn to scale">
+      <figure class="card p1-wbar rv" style="--d:4" aria-label="The 1,022,938 weights by part, drawn to scale">
         <div class="p1-wbar-head">
-          <p class="caption">The 1,020,111 weights by part, to scale</p>
+          <p class="caption">Where the 1,022,938 weights live, to scale</p>
           <button class="btn btn-small" id="p1FlowPause" type="button" aria-pressed="false">Pause</button>
         </div>
-        <svg id="p1WSvg" viewBox="0 0 400 450" role="img" aria-label="A bar drawn to scale: the 5 layers fill 97.2% of it; the letters table, positions table, last LayerNorm and output are thin slivers"></svg>
-        <p class="p1-wsum">10,112 + 8,192 + 5 × 198,272 + 256 + 10,191 = <b>1,020,111</b></p>
+        <svg id="p1WSvg" viewBox="0 0 400 450" role="img" aria-label="A bar drawn to scale: the 5 layers fill 96.9% of it; the letters table, positions table, last LayerNorm and output are thin slivers"></svg>
+        <p class="p1-wsum">11,520 + 8,192 + 5 × 198,272 + 256 + 11,610 = <b>1,022,938</b></p>
       </figure>
     </div>
-    <details class="eng-note"><summary>Engineer's note</summary><p>This is GPT-2's design at a tiny size: width 128, 5 layers, 4 heads of 32, feed-forward 512, 64 places (tiny_gpt.cpp lines 25–30). Each layer is pre-LayerNorm: x = x + attention(LN(x)), then x = x + FF(LN(x)); the running numbers are the “residual stream”. One layer's 198,272 weights: LayerNorm 256, q,k,v 49,536 (128 × 384 + 384), o 16,512, LayerNorm 256, feed-forward 1 66,048 (128 × 512 + 512), feed-forward 2 65,664 (512 × 128 + 128). The output has its own 79 × 128 weights + 79 biases (not shared with the letters table), and there is no dropout. The bar's thin parts are drawn at their true height; the last LayerNorm (0.03%) is thinner than a pixel. Sources: tools/numbers.json weights; <code>carve</code>, lines 78–94; <code>forward</code>, lines 327–356.</p></details>
+    <details class="eng-note"><summary>Engineer's note</summary><p>GPT-2's design at a tiny size: width 128, 5 layers, 4 heads of 32, feed-forward 512, 64 places (tiny_gpt.cpp lines 25–30). Pre-LayerNorm: x = x + attention(LN(x)), then x = x + FF(LN(x)); the running numbers are the “residual stream”. One layer's 198,272 weights: LayerNorm 256, q,k,v 49,536, o 16,512, LayerNorm 256, feed-forward 66,048 + 65,664. The output has its own 90 × 128 + 90 weights (not shared with the letters table); no dropout. Sources: tools/numbers.json weights; <code>carve</code> (lines 78–94), <code>forward</code> (line 327).</p></details>
   </div></div>
 </section>
 
-<!-- ================================================================ 7 · TABLES -->
-<section class="slide" id="tables" data-label="07 · Letters and positions">
+<!-- ================================================================ 6 · TABLES -->
+<section class="slide" id="tables" data-label="06 · Two table rows">
   <div class="frame"><div class="pad">
     <header class="s-head">
-      <p class="eyebrow rv"><span class="ch">07</span> Letters and positions</p>
-      <h2 data-gen>A character starts as two table rows, added</h2>
-      <p class="sub rv" style="--d:2">The <b>letters table</b> has 79 rows of 128 weights: row k is the starting numbers for token k. The <b>positions table</b> has 64 rows of 128 weights: row k is added for place k in the snippet, so the same character reads differently at different places. Both tables are learned like every other weight.</p>
+      <div class="s-top"><p class="eyebrow rv"><span class="ch">06</span> Two table rows</p><nav class="trip rv" data-here="tables"></nav></div>
+      <h2 data-gen>Stop 1: look up two rows and add them</h2>
+      <p class="sub rv" style="--d:2">A <b>table</b> here is a grid of weights with one row of 128 per item. The <b>letters table</b> has a row for each token: what the character is. The <b>positions table</b> has a row for each place in the snippet: where it is. Both are learned, like every other weight.</p>
     </header>
-    <div class="p1-tabrow">
-      <figure class="card p1-tabs rv" style="--d:3" aria-label="Drawing of the two tables with the rows used for m highlighted">
-        <div class="p1-tabfig">
-          <svg viewBox="0 0 260 190" aria-hidden="true"><rect class="p1-t-body" x="0" y="16" width="256" height="158" rx="3"/><rect class="p1-t-row" x="0" y="128" width="256" height="2"/><text class="p1-t-lbl" x="0" y="10">128 weights across</text><text class="p1-t-lbl" x="0" y="188">79 rows, one per token</text></svg>
-          <p class="p1-tabname"><b>Letters table</b><span>row 56 = “m” (green)</span></p>
+    <div class="p1-wrap">
+      <figure class="card anim tb-anim rv" style="--d:3" aria-label="Animation: token 65 picks row 65 of the letters table, place 16 picks row 16 of the positions table, and the two rows are added number by number into the running numbers of e">
+        <div class="p1-grid">
+          <div class="anim-stage tb-stage" id="tbStage" aria-hidden="true"></div>
+          <div class="anim-side"><p class="trainer-k">Watch it · “e”, token 65, at place 16</p></div>
         </div>
-        <p class="p1-plus" aria-hidden="true">+</p>
-        <div class="p1-tabfig">
-          <svg viewBox="0 0 260 190" aria-hidden="true"><rect class="p1-t-body" x="0" y="16" width="256" height="128" rx="3"/><rect class="p1-t-row" x="0" y="58" width="256" height="2"/><text class="p1-t-lbl" x="0" y="10">128 weights across</text><text class="p1-t-lbl" x="0" y="158">64 rows, one per place</text></svg>
-          <p class="p1-tabname"><b>Positions table</b><span>row 21 = place 21 (green)</span></p>
-        </div>
-        <figcaption class="caption p1-tabcap">Drawing of the rule, not data: each row is drawn 2 units tall, to scale with the table sizes.</figcaption>
       </figure>
-      <figure class="card p1-code rv" style="--d:4">
-        <p class="caption"><span class="mono">forward</span>, step 1, tiny_gpt.cpp. Its own comment (line 329): “Each character becomes its row of the letters table plus the row for its place in the snippet.” <span class="mono">W.tok</span> is the letters table, <span class="mono">W.pos</span> the positions table, <span class="mono">n % T</span> the place.</p>
-<pre><span class="ln">331</span>for (int n = 0; n &lt; N; n++)
-<span class="ln">332</span>    for (int c = 0; c &lt; WIDTH; c++)
-<span class="ln">333</span>        x[n * WIDTH + c] = W.tok[in[n] * WIDTH + c] + W.pos[(n % T) * WIDTH + c];</pre>
-        <p class="caption">For our “m”: <span class="mono">in[n]</span> = 56 (its token) and <span class="mono">n % T</span> = 21 (its place), so <span class="mono">c</span> runs over all 128 numbers of letters-table row 56 and positions-table row 21. The table below shows the first 8.</p>
-      </figure>
-    </div>
-    <figure class="card p1-nums rv" style="--d:5" aria-label="The first 8 of the 128 numbers for m at place 21">
-      <div class="p1-nums-head">
-        <p class="trainer-k">Try it · “m” at place 21 (counting from 0), the first 8 of its 128 numbers</p>
-        <div class="seg" role="radiogroup" aria-label="Which model">
-          <button type="button" role="radio" class="seg-b" data-p1tab="0" aria-checked="false">Step 0 · untrained</button>
-          <button type="button" role="radio" class="seg-b" data-p1tab="1000" aria-checked="true">Step 1,000 · trained</button>
+      <div class="p1-right">
+        <div class="idea rv" style="--d:4">
+          <p class="idea-k">The idea behind the maths</p>
+          <p>No calculation yet, just two lookups and an addition. One row says what the character is, the other says where it sits; the sum carries both.</p>
+          <p class="mono">trained, fifth number: 0.0531 + 0.0038 = <b>0.0569</b></p>
         </div>
-      </div>
-      <table class="p1-ntab">
-        <thead><tr><th></th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th></th></tr></thead>
-        <tbody id="p1Nums"></tbody>
-      </table>
-      <p class="caption" id="p1NumsCap"></p>
-    </figure>
-    <details class="eng-note"><summary>Engineer's note</summary><p>These are GPT-2's token embedding (wte, here 79 × 128 = 10,112 weights) and position embedding (wpe, 64 × 128 = 8,192). Both start as random numbers from a normal distribution with spread 0.02 (seed 1234, tiny_gpt.cpp lines 104–107). In the backward pass each place hands its blame straight back to the two rows it used (lines 396–400): row 56 of the letters table collects blame from every “m” in the 32 snippets. Sums are shown as stored; adding the two rounded rows can differ in the last digit. Source: tools/numbers.json models.step0.embed and models.step1000.embed.</p></details>
-  </div></div>
-</section>
-
-<!-- ================================================================ 8 · SUM -->
-<section class="slide" id="sum" data-label="08 · The weighted sum">
-  <div class="frame"><div class="pad">
-    <header class="s-head">
-      <p class="eyebrow rv"><span class="ch">08</span> The weighted sum</p>
-      <h2 data-gen>Nearly all the work is the weighted sum</h2>
-      <p class="sub rv" style="--d:2">A <b>weighted sum</b> multiplies each input by its own weight, adds them all up, then adds a <b>bias</b>: one extra weight added at the end. One multiplication plus one addition is a <b>multiply-add</b>: the unit of work we count.</p>
-    </header>
-    <div class="split p1-sumwrap">
-      <div class="p1-sum-left">
-        <div class="card p1-calc rv" style="--d:3">
-          <p class="trainer-k">Try it · build the score for “e”, one multiply-add at a time</p>
-          <p class="caption">The trained model's score for “e” (a score is the raw number for one possible next character, bigger = likelier; <a class="xref" href="#probs"></a>). Inputs: the 128 numbers the last LayerNorm hands over for “m”. Weights: the output's 128 weights for “e”.</p>
-          <ol class="p1-terms" id="p1Terms"></ol>
-          <div class="trainer-btns">
-            <button class="btn btn-primary" id="p1SumNext" type="button">Next multiply-add</button>
-            <button class="btn" id="p1SumAll" type="button">All 128 + bias</button>
-            <button class="btn trainer-reset" id="p1SumReset" type="button">Start over</button>
-          </div>
-        </div>
-        <figure class="card p1-code rv" style="--d:5">
-          <p class="caption"><span class="mono">linear_forward</span>, tiny_gpt.cpp (shortened at …): one sum per output</p>
-<pre><span class="ln">123</span>for (int o = 0; o &lt; OUT; o++) {
-<span class="ln"> </span>    …
-<span class="ln">126</span>    float s = b[o];
-<span class="ln">127</span>    for (int i = 0; i &lt; IN; i++) s += x[i] * wo[i];
-<span class="ln">128</span>    out[n * OUT + o] = s;</pre>
+        <figure class="pseudo rv" style="--d:5">
+          <figcaption>Pseudo code · the two tables</figcaption>
+<pre>for each character in the snippet:
+    a = letters[its token]     # “e” → row 65
+    b = positions[its place]   # place 16 → row 16
+    running = a + b            # all 128, one by one</pre>
         </figure>
+        <div class="card tb-try rv" style="--d:6">
+          <p class="trainer-k">Try it · before and after training</p>
+          <div class="seg" role="radiogroup" aria-label="Which model">
+            <button type="button" role="radio" class="seg-b" data-p1tab="0" aria-checked="false">Step 0 · untrained</button>
+            <button type="button" role="radio" class="seg-b" data-p1tab="1000" aria-checked="true">Step 1,000 · trained</button>
+          </div>
+          <p class="caption" id="p1NumsCap" aria-live="polite"></p>
+        </div>
       </div>
-      <figure class="card hbars rv" style="--d:4" aria-label="Multiply-adds per character, by where they happen">
-        <p class="caption">Multiply-adds for one character in one forward pass, by where they happen (all 5 layers together)</p>
-        <ol class="hb" id="p1Work"></ol>
-        <figcaption class="caption">Green: weighted sums, 993,152 of the 1,034,752 multiply-adds, or <b>96%</b>. Grey: attention matching queries to keys and taking shares of values (<a class="xref" href="#attention"></a>), averaged over the 64 places. Counts from the code's sizes; the total is tools/numbers.json work.forward_multiply_adds_per_char.</figcaption>
-      </figure>
     </div>
-    <details class="eng-note"><summary>Engineer's note</summary><p>A weighted sum for many outputs at once is a matrix-vector product, y = Wx + b; <code>linear_forward</code> (lines 120–130) runs it for every character in parallel (<code>#pragma omp parallel for</code>). The output layer is one: 79 sums of 128 inputs, 79 × 128 + 79 = 10,191 weights. Per character, a forward pass costs 1,034,752 multiply-adds (about 2.07 million floating-point operations); one training step, forward plus backward for 2,048 characters, costs 6,357,516,288 (tools/numbers.json work). The backward pass is about twice the forward. The worked sum uses the stored 4-digit numbers, so its products are rounded; the total 6.8958 is the model's own (models.step1000.score_answer).</p></details>
+    <details class="eng-note"><summary>Engineer's note</summary><p>GPT-2's token embedding (wte, 90 × 128 = 11,520 weights) and position embedding (wpe, 64 × 128 = 8,192). <code>forward</code>, tiny_gpt.cpp line 333: <code>x[n*WIDTH+c] = W.tok[in[n]*WIDTH+c] + W.pos[(n % T)*WIDTH+c]</code>. Both start random with spread 0.02 (seed 1234, lines 104–107). In the backward pass each place hands its blame straight back to the two rows it used (lines 396–400). The sums are as stored; adding the rounded rows can differ in the last digit. Source: tools/numbers.json models.step0.embed and models.step1000.embed.</p></details>
+  </div></div>
+</section>
+
+<!-- ================================================================ 7 · SUM -->
+<section class="slide" id="sum" data-label="07 · The weighted sum">
+  <div class="frame"><div class="pad">
+    <header class="s-head">
+      <div class="s-top"><p class="eyebrow rv"><span class="ch">07</span> The weighted sum</p><nav class="trip rv" data-here="attention ff scores" data-note="weighted sums inside"></nav></div>
+      <h2 data-gen>The weighted sum: the tool inside most stops</h2>
+      <p class="sub rv" style="--d:2">A <b>weighted sum</b> multiplies each input by its own weight, adds it all up, then adds one more weight, the <b>bias</b>. One multiply plus one add is a <b>multiply-add</b>. Attention, feed-forward and the 90 scores are all built from these.</p>
+    </header>
+    <div class="p1-wrap">
+      <figure class="card anim sm-anim rv" style="--d:3" aria-label="Animation: the score for s is built from 128 inputs times 128 weights, added up, plus the bias, giving 7.4284">
+        <div class="p1-grid">
+          <div class="anim-stage sm-stage" id="smStage" aria-hidden="true"></div>
+          <div class="anim-side"><p class="trainer-k">Watch it · the score for “s” after “Trane Technologie”</p></div>
+        </div>
+      </figure>
+      <div class="p1-right">
+        <div class="idea rv" style="--d:4">
+          <p class="idea-k">The idea behind the maths</p>
+          <p>Each weight says how much its input counts: a big weight, a lot; near 0, hardly at all; below 0, against. Training only ever changes these weights.</p>
+          <p class="mono">0.2718 × −0.0268 + … (128 pairs) = 7.3904<br>7.3904 + bias 0.03805 = <b>7.4284</b></p>
+        </div>
+        <figure class="pseudo rv" style="--d:5">
+          <figcaption>Pseudo code · one weighted sum</figcaption>
+<pre>score = bias                       # one extra weight
+for each input:                    # 128 running numbers
+    score = score + input × weight # one multiply-add
+return score                       # 7.4284 for “s”</pre>
+        </figure>
+        <div class="sm-fact rv" style="--d:6"><p class="f-n">96%</p><p>of all the multiply-adds in the model are weighted sums like this one.</p></div>
+      </div>
+    </div>
+    <details class="eng-note"><summary>Engineer's note</summary><p>Many weighted sums at once are a matrix-vector product, y = Wx + b: <code>linear_forward</code>, tiny_gpt.cpp lines 120–130 (<code>float s = b[o]; for (…) s += x[i] * wo[i];</code>), run for every character in parallel. The output layer is 90 such sums of 128 inputs: 11,610 weights. A forward pass costs 1,036,160 multiply-adds per character (tools/numbers.json work); all but the 41,600 of attention matching and mixing, 994,560 (96%), are weighted sums. The shown products use the stored 4-digit numbers, so they are rounded; 7.4284 is the model's own (models.step1000.score_answer).</p></details>
   </div></div>
 </section>

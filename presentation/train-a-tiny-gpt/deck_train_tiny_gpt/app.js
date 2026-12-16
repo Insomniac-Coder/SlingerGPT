@@ -7,6 +7,9 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const html = document.documentElement;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const REDUCED = reduced;
+  const STILL = /[?&]still\b/.test(location.search);   // screenshots: no motion at all
+  if (STILL) html.classList.add('still');
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const sleep = ms => new Promise(r => setTimeout(r, ms));
   const fmt = n => Math.round(n).toLocaleString('en-US');
@@ -93,7 +96,7 @@
       node.replaceWith(frag);
     }
   });
-  if (!reduced) html.classList.add('js-motion');
+  if (!reduced && !/[?&]still\b/.test(location.search)) html.classList.add('js-motion');   // ?still: screenshots with no entrance effects
   const generate = slide => $$('[data-gen]', slide).forEach(h => { h.classList.remove('gen'); void h.offsetWidth; h.classList.add('gen'); });
 
   /* ------------------------------------------------------------------ deck: one slide per screen */
@@ -263,7 +266,7 @@
     const slide = target?.closest('.slide');
     if (!slide) return;
     e.preventDefault();
-    if (a.classList.contains('xref')) { backTo = cur; backBtn.textContent = `Back to slide ${cur + 1}`; backBtn.hidden = false; }
+    if (a.classList.contains('xref') || a.closest('.trip')) { backTo = cur; backBtn.textContent = `Back to slide ${cur + 1}`; backBtn.hidden = false; }
     go(slides.indexOf(slide));
   });
   backBtn.addEventListener('click', () => { backBtn.hidden = true; go(backTo); });
@@ -299,7 +302,7 @@
     items.forEach((it, i) => {
       const r = box.children[i];
       r.children[0].textContent = it.label;
-      r.children[2].textContent = (it.p * 100 < 1 && it.p > 0 ? '<1' : Math.round(it.p * 100)) + '%';
+      r.children[2].textContent = (it.p * 100 < 1 && it.p > 0 ? '<1' : it.p < 0.1 ? (it.p * 100).toFixed(1) : Math.round(it.p * 100)) + '%';
       r.children[1].firstChild.style.setProperty('--w', it.p);
       r.classList.toggle('chosen', i === chosen);
     });
@@ -379,7 +382,7 @@
   // slide list. Everything is skipped or shown in its final state under reduced motion and in flow (phone) mode.
   const SVGNS = 'http://www.w3.org/2000/svg';
   const svgEl = (tag, attrs = {}) => { const n = document.createElementNS(SVGNS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); return n; };
-  const motionOn = () => !reduced && isDeck();
+  const motionOn = () => !reduced && !STILL && isDeck();
   const chain = (id, fn) => { const prev = hooks[id]; hooks[id] = () => fn(prev); };
   const frameOf = id => $(`#${id} > .frame`);
   // position of a node inside its slide's 1600 × 860 canvas, from layout offsets (unaffected by any transform)
@@ -447,7 +450,7 @@
     const b = el('button', 'pz-seg');
     b.type = 'button';
     b.style.flexGrow = p.to - p.from + 1;
-    b.setAttribute('aria-label', `Go to part ${k + 1} of ${PZ_PARTS.length}: ${p.name}, slides ${p.from + 1} to ${p.to + 1}`);
+    b.setAttribute('aria-label', `Go to part ${k + 1} of ${PZ_PARTS.length}: ${p.name}, ${p.from === p.to ? `slide ${p.from + 1}` : `slides ${p.from + 1} to ${p.to + 1}`}`);
     const track = el('span', 'pz-seg-bar');
     track.append(el('span', 'pz-seg-fill'));
     b.append(track);
@@ -584,11 +587,167 @@
   addEventListener('resize', () => { clearTimeout(pzResize); pzResize = setTimeout(remeasure, 200); });
   /* BUILD:polish END */
 
+  /* BUILD:teach START */
+  /* ------------------------------------------------------------------ shared teaching pieces (the 21-slide deck)
+     1. Trip map: <nav class="trip" data-here="norm"></nav> draws one character's trip (slide "model") as a row of
+        stops and lights the ones named in data-here (space separated). data-note adds a short note at the end;
+        data-back reverses the arrows (the backward pass). Stops: token tables norm attention ff scores softmax probs loss
+        ("loss" is only drawn when lit or when data-loss is set).
+     2. Pseudo code: <figure class="pseudo"><figcaption>…</figcaption><pre>plain lines</pre></figure>. Text after "#" turns
+        into a quiet comment; leading words repeat / for each / if / else / return / then are set in bold.
+     3. player(root, steps, opts): a step-by-step animation with Play / Pause / Replay, "Next step" and a clickable list
+        of the steps. steps: [{ cap: 'html', to(), ms } or { cap, to(), run: async ({ ok, tween }) => {} }]. Write cap as
+        '<b>Short title.</b> One or two plain sentences.': the list shows every title, and the open step's sentences.
+        to() puts the picture in the state at the END of that step (CSS transitions animate it); run() can animate by
+        hand and must stop when `await ok(ms)` returns false. opts.reset() puts the picture in its starting state.
+        It resets and plays once each time its slide comes on screen; with reduced motion it shows the end state. */
+  const STOPS = [['token', 'Token', 'tokens'], ['tables', 'Two table rows', 'tables'], ['norm', 'LayerNorm', 'norm'],
+    ['attention', 'Attention', 'attention'], ['ff', 'Feed-forward', 'ff'], ['scores', '90 scores', 'probs'],
+    ['softmax', 'Softmax', 'softmax'], ['probs', 'Probabilities', 'probs'], ['loss', 'Loss', 'loss']];
+  $$('.trip').forEach(nav => {
+    const here = (nav.dataset.here || '').split(/\s+/).filter(Boolean);
+    const back = 'back' in nav.dataset;
+    nav.setAttribute('aria-label', 'Where this slide sits on one character\'s trip through the model');
+    nav.classList.toggle('trip-back', back);
+    const chip = ([k, name, id]) => {
+      const a = el('a', 'trip-chip' + (here.includes(k) ? ' here' : ''), name);
+      a.href = '#' + id;
+      if (here.includes(k)) a.setAttribute('aria-current', 'step');
+      return a;
+    };
+    const arrow = () => el('span', 'trip-arr', back ? '←' : '→');
+    const layer = el('span', 'trip-layer');
+    layer.append(chip(STOPS[2]), arrow(), chip(STOPS[3]), arrow(), chip(STOPS[4]), el('span', 'trip-x5', '× 5 layers'));
+    const row = [chip(STOPS[0]), arrow(), chip(STOPS[1]), arrow(), layer, arrow(), chip(STOPS[5]), arrow(), chip(STOPS[6]), arrow(), chip(STOPS[7])];
+    if (here.includes('loss') || 'loss' in nav.dataset) row.push(arrow(), chip(STOPS[8]));
+    if (nav.dataset.note) row.push(el('span', 'trip-note', nav.dataset.note));
+    nav.replaceChildren(...row);
+  });
+
+  $$('.pseudo pre').forEach(pre => {
+    const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    pre.innerHTML = pre.textContent.split('\n').map(line => {
+      const h = line.indexOf('#');
+      let code = esc(h < 0 ? line : line.slice(0, h));
+      const note = h < 0 ? '' : `<span class="pc-c">${esc(line.slice(h))}</span>`;
+      code = code.replace(/^(\s*)(repeat|for each|if|else|return|then|while)\b/, '$1<b class="pc-k">$2</b>');
+      return code + note;
+    }).join('\n');
+  });
+
+  // runs fn with every transition inside root switched off, so a state is reached at once
+  const instant = (root, fn) => { root.classList.add('anim-instant'); fn(); void root.offsetWidth; root.classList.remove('anim-instant'); };
+  const ease = k => 1 - Math.pow(1 - k, 3);
+  const still = /[?&]still\b/.test(location.search);   // screenshots: every player shows its end state
+  function player(root, steps, { reset = () => {}, autoplay = true } = {}) {
+    const reduced = REDUCED || still;
+    const id = root.closest('.slide').id;
+    let ep = 0, at = -1, playing = false, paused = false;
+    const side = $('.anim-side', root) || root;
+    const ctl = el('div', 'anim-ctl');
+    const playB = el('button', 'btn btn-small btn-primary anim-play', 'Play');
+    const nextB = el('button', 'btn btn-small anim-next', 'Next step');
+    playB.type = nextB.type = 'button';
+    ctl.append(playB, nextB);
+    const list = el('ol', 'anim-steps');
+    const items = steps.map((s, k) => {
+      const li = el('li');
+      const b = el('button', 'anim-step');
+      b.type = 'button';
+      // cap '<b>Title.</b> detail': only the open step shows its detail, the rest show just the title
+      const m = /^\s*<b>(.*?)<\/b>\s*(.*)$/s.exec(s.cap);
+      b.innerHTML = `<span class="anim-n">${k + 1}</span><span class="anim-t">${m ? `<b>${m[1]}</b> <span class="anim-d">${m[2]}</span>` : s.cap}</span>`;
+      b.addEventListener('click', () => { stop(); jump(k - 1); runOne(k); });
+      li.append(b);
+      return li;
+    });
+    list.append(...items);
+    side.append(ctl, list);
+    const paint = (now = -1) => {
+      const open = now >= 0 ? now : at;
+      items.forEach((li, k) => { li.classList.toggle('done', k <= at && k !== now); li.classList.toggle('now', k === now); li.classList.toggle('open', k === open); });
+      playB.textContent = playing ? (paused ? 'Resume' : 'Pause') : at >= steps.length - 1 ? 'Replay' : at < 0 ? 'Play' : 'Play on';
+      nextB.disabled = at >= steps.length - 1 && !playing;
+    };
+    const stop = () => { ep++; playing = false; paused = false; };
+    const jump = k => { at = k; instant(root, () => { reset(); for (let i = 0; i <= k; i++) steps[i].to?.(); }); paint(); };
+    const ctx = mine => {
+      const alive = () => ep === mine;
+      const ok = async (ms = 0) => { await sleep(ms); while (alive() && (paused || !isActive(id) || document.hidden)) await sleep(120); return alive(); };
+      const tween = (ms, fn) => new Promise(res => {
+        if (reduced) { fn(1); res(); return; }
+        const t0 = performance.now();
+        const tick = now => { if (!alive()) return;   /* cancelled: never resolves, so the old step stops here */ if (paused) { requestAnimationFrame(tick); return; } const k = clamp((now - t0) / ms); fn(ease(k)); if (k < 1) requestAnimationFrame(tick); else res(); };
+        requestAnimationFrame(tick);
+      });
+      return { ok, tween, alive };
+    };
+    async function step(k, c) {
+      paint(k);
+      const s = steps[k];
+      if (reduced) s.to?.();
+      else if (s.run) await s.run(c);
+      else { s.to?.(); await c.ok(s.ms ?? 1400); }
+      if (!c.alive()) return false;
+      at = k; paint();
+      return true;
+    }
+    async function runOne(k) {
+      const mine = ++ep; playing = true; paused = false;
+      await step(k, ctx(mine));
+      if (ep === mine) { playing = false; paint(); }
+    }
+    async function playFrom(k) {
+      const mine = ++ep; playing = true; paused = false; paint(k);
+      const c = ctx(mine);
+      for (let i = k; i < steps.length; i++) {
+        if (!await step(i, c)) return;
+        if (i < steps.length - 1 && !await c.ok(500)) return;
+      }
+      if (ep === mine) { playing = false; paint(); }
+    }
+    playB.addEventListener('click', () => {
+      if (playing) { paused = !paused; paint(items.findIndex(li => li.classList.contains('now'))); return; }
+      if (at >= steps.length - 1) jump(-1);
+      playFrom(at + 1);
+    });
+    // Next step: a step that is running is finished at once, then the next one plays
+    nextB.addEventListener('click', () => {
+      const now = items.findIndex(li => li.classList.contains('now'));
+      if (playing) { stop(); jump(Math.max(at, now)); }
+      if (at < steps.length - 1) runOne(at + 1);
+    });
+    const start = () => { stop(); if (reduced) { jump(steps.length - 1); return; } jump(-1); if (autoplay) sleep(700).then(() => { if (isActive(id) && at < 0 && !playing) playFrom(0); }); };
+    chain(id, prev => { prev?.(); start(); });
+    jump(reduced ? steps.length - 1 : -1);
+    return { jump, play: () => playFrom(at + 1), stop: () => { stop(); paint(); } };
+  }
+  // ?measure: after loading, list every slide whose content is taller or wider than the 1600 × 860 canvas (tools/measure.sh)
+  if (/[?&]measure\b/.test(location.search)) setTimeout(() => {
+    const rows = slides.map((s, k) => { const p = $('.pad', s); return p ? [k + 1, s.id, p.scrollHeight, p.scrollWidth] : [k + 1, s.id, 0, 0]; });
+    const pre = el('pre', null, JSON.stringify(rows));
+    pre.id = 'measure';
+    document.body.append(pre);
+  }, 1500);
+  /* BUILD:teach END */
+
   /* ------------------------------------------------------------------ this deck's live parts (parts/p*.js)
      Each part file runs before this one and pushes a function onto window.DECK_PARTS; it gets the helpers below. */
   const DECK = { $, $$, el, html, reduced, clamp, sleep, fmt, softmax, HL, hooks, slides, isDeck, isActive, setBars,
-                 countUp, hbars, grow, growOn, sv, hoverChart, motionOn, chain, nf };
+                 countUp, hbars, grow, growOn, sv, hoverChart, motionOn, chain, nf, player, instant, ease };
   (window.DECK_PARTS || []).forEach(f => { try { f(DECK); } catch (err) { console.error('deck part failed:', err); } });
+  // Labels set in capitals (.trainer-k and friends) must not change quoted text: in this deck “m” and “M” are different
+  // tokens. Every “…” inside them keeps its own case.
+  $$('.trainer-k, .idea-k, .callout-title, .pseudo figcaption, .eyebrow').forEach(box => {
+    const walk = document.createTreeWalker(box, NodeFilter.SHOW_TEXT);
+    const texts = [];
+    while (walk.nextNode()) if (/“[^”]*”/.test(walk.currentNode.nodeValue)) texts.push(walk.currentNode);
+    texts.forEach(t => {
+      const frag = document.createDocumentFragment();
+      t.nodeValue.split(/(“[^”]*”)/).forEach((part, i) => frag.append(i % 2 ? el('span', 'asis', part) : document.createTextNode(part)));
+      t.replaceWith(frag);
+    });
+  });
 
   /* ------------------------------------------------------------------ start */
   function relayout() {

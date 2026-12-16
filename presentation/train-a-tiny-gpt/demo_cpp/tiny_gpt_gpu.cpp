@@ -7,8 +7,8 @@
 // match the processor version to about 2 decimals but the writing samples come out different.
 //
 //   build:   build.cmd
-//   train:   tiny_gpt_gpu train ..\data\books\tale.txt 1000
-//   write:   tiny_gpt_gpu write "It was the" 400
+//   train:   tiny_gpt_gpu train ..\data\hvac\trane_hvac.txt 1000
+//   write:   tiny_gpt_gpu write "Trane" 400
 //   check:   tiny_gpt_gpu check      (the GPU's results against the processor's, on the same numbers)
 //   device:  tiny_gpt_gpu device     (which graphics chip it would use; TINY_GPT_DEVICE=<part of a name> picks one)
 #define main tiny_gpt_cpu_main
@@ -533,7 +533,7 @@ void g_train(const char* path, int steps) {
     make_weights(1234);
     gpu_start();
     printf("Running on the graphics chip: %s\n", gpu.name.c_str());
-    printf("Book: %s characters, %d different ones. Learning from the first 90%%, testing on the last 10%%.\n",
+    printf("Text: %s characters, %d different ones. Learning from the first 90%%, testing on the last 10%%.\n",
            commas(book.size()).c_str(), V);
     printf("Model: %d layers, %d heads, width %d, looks back %d characters = %s weights.\n", LAYERS, HEADS, WIDTH,
            CONTEXT, commas(params.size()).c_str());
@@ -541,7 +541,7 @@ void g_train(const char* path, int steps) {
            "(%.2f = blind guessing, lower is better).\n\n", ROWS, CONTEXT, log((double)V));
 
     std::vector<int> in(MAXN), target(MAXN), starts(ROWS);
-    std::mt19937 dice(42), pen(7);
+    std::mt19937 dice(42), pen(61);
     std::uniform_int_distribution<int> anywhere(0, split - CONTEXT - 1);
     std::vector<int> test_starts(4 * ROWS);
     for (int i = 0; i < (int)test_starts.size(); i++)
@@ -557,7 +557,7 @@ void g_train(const char* path, int steps) {
     };
     auto show_writing = [&](int step) {
         printf("\n--- what it writes after %d steps ---\n", step);
-        g_write_text({id_of['\n'] >= 0 ? id_of['\n'] : 0}, 200, 0.8f, pen);
+        for (int k = 0; k < 5; k++) putchar(chars[book[k]]);   g_write_text({book.begin(), book.begin() + 5}, 200, 0.6f, pen);   // start from the text's first 5 characters
         printf("\n-------------------------------------\n\n");
         fflush(stdout);
     };
@@ -588,7 +588,7 @@ void g_train(const char* path, int steps) {
         }
         if (done % 100 == 0 || done == steps) show_writing(done);
     }
-    printf("Saved to %s. Try:  tiny_gpt_gpu write \"It was the\" 400\n", MODEL_FILE);
+    printf("Saved to %s. Try:  tiny_gpt_gpu write \"Trane\" 400\n", MODEL_FILE);
 }
 
 void g_write(const char* prompt, int count, float temperature) {
@@ -718,7 +718,7 @@ int main(int argc, char** argv) {
 #endif
     std::string command = argc > 1 ? argv[1] : "";
     if (command == "train" && argc >= 3) g_train(argv[2], argc > 3 ? atoi(argv[3]) : 1000);
-    else if (command == "write" && argc >= 3) g_write(argv[2], argc > 3 ? atoi(argv[3]) : 400, argc > 4 ? (float)atof(argv[4]) : 0.8f);
+    else if (command == "write" && argc >= 3) g_write(argv[2], argc > 3 ? atoi(argv[3]) : 400, argc > 4 ? (float)atof(argv[4]) : 0.6f);
     else if (command == "check") return g_check() ? 0 : 1;
     else if (command == "device") { gpu_pick(); printf("%s\n", gpu.name.c_str()); }
     else if (command == "profile" && argc >= 3) g_profile(argv[2]);

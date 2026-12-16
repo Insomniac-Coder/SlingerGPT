@@ -1,76 +1,178 @@
 [
   {
-    "id": "check",
-    "title": "Checking the maths",
-    "time": "1:15",
-    "screen": "Three steps on the left (ask the backward pass, measure, compare) worked with real numbers, the code that measures, and on the right the real 19-row output of tiny_gpt check with a bar for each difference against the 1% pass mark.",
+    "id": "loss",
+    "title": "Loss",
+    "time": "1:45",
+    "screen": "Trip map with Probabilities and Loss lit. Left: a chart of the loss rule, a dot moving along the curve (100% → 0, 50% → 0.69, blind guessing 1.1% → 4.50 with the untrained “s” at 1.0% → 4.56, the trained “s” at 90% → 0.11), then the 64 real guesses along the Trane text's opening line and their average 1.54. Right: the idea (−ln, worked twice), pseudo code, and a Try-it slider that puts a red ring on the curve.",
     "say": [
-      "The backward pass is about forty hand-written lines. How do we know they are right? We do not trust them: we test them.",
-      "For each part of the model, the backward pass makes a claim: if all this part's weights move together, one unit along their gradient, the loss rises by this much. For the letters table it says 0.524533.",
-      "Then we simply try it. Move those weights 0.01 forward and run the model, move them 0.01 back and run it again, and divide the change in the loss by 0.02. Measured: 0.524441. They differ by 0.018%.",
-      "The program does this for 19 parts, from the letters table to the output bias. The pass mark is 1%. The worst one, layer 1's o bias, is 0.367%, so every part is within 0.4%. The program ends with: all parts agree, the backward pass is right."
+      "Now we know how the model turns a character into 90 probabilities. Training needs one number that says how wrong that was. That number is the loss: how surprised the model was by the right character.",
+      "Watch the dot. If the model gave the right character 100%, no surprise: loss 0. A coin toss, 50%: 0.69. Blind guessing among 90 characters, 1.1%: 4.50. Our untrained model gave “s” about the same, 1.0%: 4.56. After training it gives “s” 90%: 0.11.",
+      "The rule is minus the natural log of that probability. You do not need to compute it: just see the shape. Near 100% it is flat and cheap; near 0% it shoots up. Being sure and wrong costs a lot.",
+      "One guess is not enough. Here are the 64 guesses along the opening line of the Trane text, “Trane Technologies plc is an American company…”, each a dot on the same curve; a few hard ones sit high up, and their average is 1.54. A training step averages 2,048 guesses like these, and that average is the number training tries to push down."
     ],
     "click": [
-      "Click a row in the table (for example layer 1 o bias, the largest difference) and the three steps on the left show that part's numbers.",
-      "Optional, outside the deck: .\\tiny_gpt.exe check in demo_cpp, in PowerShell (under a second)."
+      "The animation plays by itself; Next step walks it one step at a time.",
+      "Drag the probability slider down towards 1%: the red ring climbs the curve."
     ],
     "facts": [
       [
-        "letters table: backward pass 0.524533, measured 0.524441, differ 0.018%",
-        "tools/check.txt"
+        "blind guessing: ln 90 = 4.50",
+        "demo_cpp/expected_output.txt header; demo_cpp/tiny_gpt.cpp"
       ],
       [
-        "largest difference: layer 1 o bias, 0.651990 vs 0.649600, 0.367%",
-        "tools/check.txt"
+        "“s” after “Trane Technologie”: step 0 p 1.0494%, loss 4.5569; step 1,000 p 89.934%, loss 0.1061",
+        "tools/numbers.json: models.step0/step1000.p_answer, loss_answer"
       ],
       [
-        "measured = (loss_at(step) - loss_at(-step)) / (2 * step), step = 0.01",
-        "demo_cpp/tiny_gpt.cpp:606-611"
+        "the 64 guesses along “Trane Technologies plc is an American company domiciled in Ireland”: average loss 1.5438",
+        "tools/line.json: step1000.places, mean_loss_64"
       ],
       [
-        "pass mark: differ < 0.01 (1%)",
-        "demo_cpp/tiny_gpt.cpp:614"
+        "2,048 guesses per step = 32 snippets × 64",
+        "demo_cpp/tiny_gpt.cpp:30-31 (CONTEXT, ROWS)"
       ],
       [
-        "the check runs on a fresh random model (make_weights(1)) with 4 snippets of random tokens",
-        "demo_cpp/tiny_gpt.cpp:576-582"
+        "step 1 loss 4.559; at step 1,000: 1.54 on the text it learns from (last 50 steps), 1.59 on the text it never saw",
+        "tools/numbers.json train_loss_per_step[0]; demo_cpp/expected_output.txt"
       ],
       [
-        "weights per part, e.g. letters table 79 x 128 = 10,112",
-        "demo_cpp/tiny_gpt.cpp:588"
+        "the loss in code: loss_of, line 295",
+        "demo_cpp/tiny_gpt.cpp:286-300"
       ]
     ],
-    "next": "“So the blame is right. Now: how do we turn the blame into a nudge?”",
+    "next": "“So we know how wrong it was. Which way should each weight move to make it less wrong? That is the gradient.”",
     "questions": [
       [
-        "Why not check every weight on its own?",
-        "That would mean two runs of the model for each of 1,020,111 weights. Moving a whole part along its gradient checks all of its weights at once, with 2 runs per part."
+        "Why a logarithm, and not just 1 − p?",
+        "−ln(p) punishes confident mistakes hard, and its slope is very simple: probability − 1 for the right character (slide 14)."
       ],
       [
-        "Why are the differences not exactly zero?",
-        "The computer keeps about 7 digits per number, and 0.01 is a small but not infinitely small move. Differences far below 1% mean the maths is right."
+        "Can the loss go below 0?",
+        "No. A probability is at most 100%, and −ln(1) = 0."
       ],
       [
-        "Does PyTorch need this?",
-        "Rarely: PyTorch's loss.backward() is already tested. Here the backward pass is written by hand, so this check is how we know it is right."
+        "Why is step 1's loss (4.56) above blind guessing (4.50)?",
+        "The random model is not exactly even: on average it happens to give the right characters a bit less than 1 in 90."
+      ]
+    ]
+  },
+  {
+    "id": "gradient",
+    "title": "Gradient",
+    "time": "2:00",
+    "screen": "Trip map with Loss lit and “for every weight”. Left: one real weight, the bias of “s”’s score, on its loss curve. Fog first covers the curve except where the weight stands; the slope −0.101 appears as an arrow; the fog lifts to show the measured curve; a nudge of +0.1 lands close to where the slope predicted, +0.5 does not. Right: the idea (probability − 1), pseudo code and four nudge buttons.",
+    "say": [
+      "Picture standing on a hillside in thick fog. You cannot see the valley. But you can feel, under your feet, which way the ground slopes. That is all the model gets too, and it is enough.",
+      "Here is one real weight: the bias at the end of the weighted sum that makes “s”’s score, the answer after “Trane Technologie”. It is 0.03805, and on our example the loss is 0.1061. The model cannot see the whole curve; it can only feel the slope where it stands.",
+      "That slope is the gradient: −0.101. Negative means: make this weight a bit bigger and the loss goes down. For this weight it is simply the probability minus 1: 0.899 − 1. It is small because the model is already 90% sure.",
+      "For this slide we lifted the fog: we ran the model again with the weight at four other values. A nudge of +0.1 lowers the loss by 0.0096; the slope predicted 0.0101. Close. A nudge of +0.5 lowers it by 0.0404, not 0.0503: far away the slope is no longer right. That is why training takes many small nudges, not one big jump.",
+      "The model has 1,022,938 weights, and each one gets its own gradient, every step."
+    ],
+    "click": [
+      "Let the animation play: fog, slope, lift the fog, small nudge, big nudge.",
+      "Try it: +0.1 then +0.5 then −0.5 (the loss rises, as the sign said)."
+    ],
+    "facts": [
+      [
+        "output bias for “s”: value 0.03805, p 0.89934, loss 0.1061, gradient −0.10066",
+        "tools/numbers.json: one_weight"
+      ],
+      [
+        "nudges (model run again): −0.5 → 84.42%, 0.16935; −0.1 → 88.99%, 0.11663; +0.1 → 90.80%, 0.09647; +0.5 → 93.64%, 0.06568",
+        "tools/numbers.json: one_weight.nudges"
+      ],
+      [
+        "predicted change = gradient × nudge: −0.0101 for +0.1, −0.0503 for +0.5; measured −0.0096 and −0.0404",
+        "computed from one_weight.gradient"
+      ],
+      [
+        "the curve between the dots: softmax with only this bias changed; it passes through every measured dot",
+        "computed from one_weight (p and value)"
+      ]
+    ],
+    "next": "“That was one weight. The backward pass finds this slope for all 1,022,938 weights at once.”",
+    "questions": [
+      [
+        "Why exactly probability − 1?",
+        "For the right character's score, the slope of −ln(p) is p − 1; a bias adds itself to that score, so it has the same slope. The next slide uses this as its first link."
+      ],
+      [
+        "Why not take one big nudge, if bigger nudges lowered the loss more?",
+        "For this one guess, yes; but the same weight serves every guess in the text, and far from where it stood the slope is no longer right. The learning rate keeps nudges small (slide 16)."
+      ],
+      [
+        "Is this the real training?",
+        "Training averages the gradient over a step's 2,048 guesses; this slide shows one guess so the numbers stay readable."
+      ]
+    ]
+  },
+  {
+    "id": "backward",
+    "title": "Backward pass",
+    "time": "1:45",
+    "screen": "Trip map with Loss lit and the arrows pointing back. Left: the model as a column of stops from Loss down to the two tables; a green pulse walks down it while a panel shows the real numbers of link 1 (score blame = probability − 1 for “s”) and link 2 (weight gradient = blame × input). Right: the chain rule worked once, pseudo code, and one line on the check (all 19 parts within 0.4%).",
+    "say": [
+      "The backward pass is how the model finds all 1,022,938 gradients in one sweep. It starts at the loss and walks the trip backwards. Think of it as handing the blame back, stop by stop.",
+      "Link 1, the scores. The blame of each score is its probability, minus 1 for the right character. “s”: 0.899 − 1 = −0.101, so its score should go up. “t”, space, “n”: +0.0184, +0.0154, +0.0145, so theirs should go down a little.",
+      "Link 2, the output weights. A weight's gradient is the blame of its score times the input it multiplied on the way forward. “s”’s fourth weight multiplied 1.0406, so its gradient is −0.101 × 1.0406, about −0.105.",
+      "And on, through every stop: each one needs only the blame handed to it and what it saw on the way forward. Multiply, pass it on. That is the chain rule. At the end, every weight down to the two tables has its gradient.",
+      "Is it right? We checked: nudge the weights a tiny bit, run the model, measure. All 19 parts we tested agree with the backward pass within 0.4%."
+    ],
+    "click": [
+      "Let the animation play, or press Next step for each link.",
+      "The stops in the column are links: each jumps to the slide that explains it."
+    ],
+    "facts": [
+      [
+        "score slopes: s −0.10066, t 0.01837, space 0.01537, n 0.01452, d 0.01321",
+        "tools/numbers.json: one_weight.score_slopes_top5"
+      ],
+      [
+        "output weight gradients for “s”: −0.02736, 0.09359, −0.02964, −0.10474",
+        "tools/numbers.json: one_weight.output_weight_gradients_first4_for_answer"
+      ],
+      [
+        "the inputs they multiplied: 0.2718, −0.9297, 0.2945, 1.0406",
+        "tools/numbers.json: models.step1000.score_answer.inputs_first8"
+      ],
+      [
+        "p − 1 in code: line 371; weight gradient: line 153 (linear_backward)",
+        "demo_cpp/tiny_gpt.cpp:360-401, 134-158"
+      ],
+      [
+        "check: 19 parts, largest difference 0.367% (layer 1 o bias), pass mark 1%",
+        "tools/check.txt; demo_cpp/tiny_gpt.cpp check()"
+      ]
+    ],
+    "next": "“Now every weight knows which way is downhill. Next: how far to move it.”",
+    "questions": [
+      [
+        "Why backwards, and not each weight on its own?",
+        "Going backwards reuses each stop's blame for everything before it, so all 1,022,938 gradients cost about twice a forward pass. One at a time would mean a million forward passes."
+      ],
+      [
+        "Does PyTorch do something different?",
+        "No, the same chain rule. PyTorch writes these lines for you (loss.backward()); here they are written by hand, which is why we check them."
+      ],
+      [
+        "How does the check work?",
+        "For each part, move all its weights 0.01 along their gradient and back, run the model each time, and compare the measured change with what the backward pass said. 19 parts, all within 0.4%."
       ]
     ]
   },
   {
     "id": "adamw",
     "title": "The nudge",
-    "time": "2:00",
-    "screen": "Three definitions (learning rate, AdamW, gradient clipping) with real numbers, AdamW's formula with a worked first step, and two real charts of the run: the learning rate at each step and the gradient size at each step with the 1.0 clipping line. A readout under the charts.",
+    "time": "1:45",
+    "screen": "Trip map with Loss lit and “then nudge every weight”. Left: a drawing of a ball in a valley (labelled: drawing of the idea, not data) taking steps that are too small, too big and just right; under it the real learning rate of the run. Right: three ideas (learning rate, AdamW, clipping) in one sentence each, and pseudo code of the nudge.",
     "say": [
-      "After the backward pass every weight has a gradient: which way to move it so the loss falls. Three ideas turn that into the actual nudge.",
-      "First, the learning rate: how big each nudge is. Point at the top chart. It climbs from 0.00001 to 0.001 over the first 100 steps, the warm-up, so the random starting model is not shaken too hard, then eases down along a curve to 0.0001 at step 1,000, so the last steps fine-tune.",
-      "Second, AdamW, the nudging rule. For every weight it keeps two running averages: of its gradient, which way to go, and of its gradient squared, how jumpy it is. Each weight moves by its average gradient divided by how jumpy that gradient is, times the learning rate. Steady weights move boldly, jumpy ones carefully. It also pulls every weight a little toward zero, 1% of it times the learning rate: that is the weight decay, the W in AdamW.",
-      "A worked example from the formula: at step 1, the correction for starting at zero makes the average equal to the gradient and the jumpiness equal to its size, so every weight moves by exactly the learning rate, 0.00001, however big or small its gradient was.",
-      "Third, gradient clipping. Gradient size is the square root of the sum of every gradient squared. If that is bigger than 1.0, all gradients are shrunk to size 1.0. Point at the bottom chart: at step 1 it was 5.457, so every gradient was multiplied by 0.18. 859 of the 1,000 steps were above the line and shrunk. It is a seat belt: one odd step cannot throw the model off."
+      "Every weight now has a gradient: which way is downhill. The nudge moves each weight a small step that way. How big a step? That is the learning rate.",
+      "This is a drawing, not data. Too small a step: ten steps and the ball is still high up; training would take forever. Too big: it jumps past the bottom and lands higher each time. Just right: it settles, and the steps get smaller by themselves because the ground flattens near the bottom.",
+      "The real run's learning rate is the chart: it warms up from 0.00001 to 0.001 over the first 100 steps, so the random start is not shaken too hard, then slowly comes down to 0.0001, so the last steps fine-tune.",
+      "Two more ideas. AdamW gives every weight its own step size: weights whose gradient keeps pointing the same way move boldly, jumpy ones carefully, and every weight gets a small pull toward 0. Clipping is a seat belt: if all the gradients together are bigger than 1.0, they are shrunk to 1.0. At step 1 they were 4.69; 858 of the 1,000 steps were shrunk a little."
     ],
     "click": [
-      "Hover either chart: the readout shows that step's learning rate and gradient size, and whether it was shrunk.",
-      "Good points to hover: step 1 (5.457, shrunk), around step 132 (0.614, the smallest, not shrunk), step 1,000."
+      "Let the animation play; step 4 lights the real learning-rate chart."
     ],
     "facts": [
       [
@@ -78,202 +180,95 @@
         "tools/numbers.json: learning_rate_per_step; demo_cpp/tiny_gpt.cpp:430-434"
       ],
       [
-        "PEAK_RATE = 1e-3, WARMUP = 100",
-        "demo_cpp/tiny_gpt.cpp:32-33"
+        "AdamW: b1 0.9, b2 0.999, eps 1e-8, weight decay 0.01",
+        "demo_cpp/tiny_gpt.cpp:418-428"
       ],
       [
-        "AdamW settings: b1 0.9, b2 0.999, eps 1e-8, decay 0.01",
-        "demo_cpp/tiny_gpt.cpp:419"
+        "clipping at 1.0; gradient size 4.69 at step 1; 858 of 1,000 steps shrunk",
+        "tools/numbers.json: gradient_size_per_step, steps_clipped; demo_cpp/tiny_gpt.cpp:404-413"
       ],
       [
-        "the update line",
-        "demo_cpp/tiny_gpt.cpp:424-426"
-      ],
-      [
-        "gradient size at step 1: 5.457; smallest 0.614 at step 132",
-        "tools/numbers.json: gradient_size_per_step"
-      ],
-      [
-        "859 of 1,000 steps shrunk",
-        "tools/numbers.json: steps_clipped"
-      ],
-      [
-        "clip_gradients(1.0f)",
-        "demo_cpp/tiny_gpt.cpp:404-413, 541"
+        "the valley is a drawing (plain steps on a bowl), not data",
+        "parts/p3.js"
       ]
     ],
-    "next": "“Now we have every piece. Let us run one whole step from start to finish.”",
+    "next": "“We have every piece now. Let us put one whole step together, and run it 1,000 times.”",
     "questions": [
       [
         "Why not just subtract the gradient times the learning rate?",
-        "That is plain gradient descent and it works, but slowly: weights with tiny gradients barely move and weights with huge ones overshoot. AdamW scales each weight's step by how jumpy its own gradient is, so all of them move at a sensible pace."
+        "That is plain gradient descent and it works, slowly: weights with tiny gradients barely move and weights with huge ones overshoot. AdamW scales each weight's step by how steady its own gradient is."
       ],
       [
         "Why warm up?",
-        "At the start the weights are random and the gradients are big and unreliable (5.457 at step 1). Small nudges first stop the model being thrown far off before AdamW's averages have settled."
-      ],
-      [
-        "Why are most steps clipped? Is something wrong?",
-        "No. The gradient size settles around 1.2 to 1.4 here, just over the limit, so clipping keeps trimming a little. It mainly matters in the first steps, where it was 5."
+        "At the start the weights are random and the gradients big and unreliable (4.69 at step 1). Small steps first keep the model from being thrown far off."
       ],
       [
         "What is the W in AdamW?",
-        "Weight decay, done separately from the averages: every weight is pulled toward zero a little each step."
+        "Weight decay, done separately: every weight is pulled a little toward 0 each step."
       ]
     ]
   },
   {
     "id": "step",
-    "title": "One step, start to finish",
+    "title": "One step, then 1,000",
     "time": "1:30",
-    "screen": "Five cards in a row (cut 32 snippets, guess, blame, clip, nudge) with the work of each and that step's real numbers; a slider to pick any of the 1,000 steps; the four lines of train() that do it; one line on the processor's cores.",
+    "screen": "Pseudo code of the whole training run with its real sizes (32 snippets of 64, 2.1 billion multiply-adds forward, 4.2 billion backward, clipping, AdamW, 0.13 s a step, 131 s in all). Under it the real loss of every step, drawn by a player: step 1 at 4.56 next to blind guessing 4.50, a fast fall over 50 steps, a slow fall to 1.54, and the text-it-never-saw line close behind, ending at 1.59. Hover reads any step.",
     "say": [
-      "Here is everything together, once. A step cuts 32 snippets of 64 characters from the text it learns from: 2,048 guesses, each with its answer.",
-      "Guess: the forward pass. 2,048 characters times 1,034,752 multiply-adds each: 2.1 billion multiply-adds. Out come 79 scores for each of the 2,048 places, and the loss, the average of 2,048 losses. At step 1 the loss was 4.421.",
-      "Blame: the backward pass, counted as twice the forward pass, 4.2 billion multiply-adds. Out comes a gradient for every one of the 1,020,111 weights. Clip: the gradient size was 5.457, so everything was shrunk to 1.0. Nudge: AdamW moves every weight.",
-      "In total about 6.4 billion multiply-adds per step. The whole run took 138 seconds for 1,000 steps, so about 0.14 seconds a step, and that includes testing on text it never saw every 50 steps.",
-      "How can a laptop do 6 billion multiply-adds in a fraction of a second? Every core of the processor works at once: one line, #pragma omp parallel for, written before a loop, splits that loop's rounds between all the cores."
+      "Here is everything together. One step: cut 32 snippets of 64 characters, 2,048 guesses. Guess: the forward pass, 2.1 billion multiply-adds. Measure: the loss, the average of 2,048. Blame: the backward pass, 4.2 billion. Clip, then nudge all 1,022,938 weights. About 0.13 seconds. Then again, 1,000 times: 131 seconds on this laptop.",
+      "Watch the real run. Step 1: 4.56, right at blind guessing. The first 50 steps fall fast, to about 3: the easy patterns first, which characters are common, where spaces go.",
+      "Then slower: each step helps a little less, and the run ends at 1.54 on the text it learns from.",
+      "The dashed line is text it never saw, the last 10% of the Trane text, tested every 50 steps. It stays close and ends at 1.59, only a little above 1.54: the model learned patterns that carry over to new text. Three plain reasons for the small gap. The Trane articles appear 12 times in the text it learns from, to give them more weight, so part of that text is seen again. The test part covers other HVAC topics: evaporative coolers, dehumidifiers, district cooling, air filters. And any model scores a little better on text it has trained on."
     ],
     "click": [
-      "Drag the step slider: the numbers in the cards change to that step's real loss, gradient size, clipping and learning rate. Try 1, 500 and 1,000.",
-      "In deck mode a highlight walks through the five cards by itself while the slide is on screen."
+      "Let the player draw the curve; then hover the chart to read any step (try 1, 50, 1,000)."
     ],
     "facts": [
       [
-        "32 snippets x 64 = 2,048 guesses per step",
+        "32 snippets × 64 = 2,048 guesses per step",
         "demo_cpp/tiny_gpt.cpp:30-31"
       ],
       [
-        "forward pass 1,034,752 multiply-adds per character; x 2,048 = 2,119,172,096",
-        "tools/numbers.json: work.forward_multiply_adds_per_char (arithmetic)"
+        "forward 1,036,160 multiply-adds per character × 2,048 = 2,122,055,680; forward + backward 6,366,167,040",
+        "tools/numbers.json: work"
       ],
       [
-        "forward + backward 6,357,516,288 per step (counted as 3 x forward)",
-        "tools/numbers.json: work.step_multiply_adds_forward_plus_backward; tools/numbers.cpp:163-167"
+        "131 s for 1,000 steps (includes the tests every 50 steps and the samples every 100)",
+        "demo_cpp/expected_output.txt"
       ],
       [
-        "step 1: loss 4.421, gradient size 5.457, learning rate 0.00001",
-        "tools/numbers.json: train_loss_per_step, gradient_size_per_step, learning_rate_per_step"
-      ],
-      [
-        "138 s for 1,000 steps (includes 20 tests on text it never saw and the samples every 100 steps)",
-        "demo_cpp/expected_output.txt, time column"
-      ],
-      [
-        "the four lines",
-        "demo_cpp/tiny_gpt.cpp:539-542"
-      ]
-    ],
-    "next": "“Do that 1,000 times and watch the loss.”",
-    "questions": [
-      [
-        "Why 32 snippets and not one?",
-        "The average over 2,048 guesses is a much steadier signal than one guess, and the processor can work on all of them at once."
-      ],
-      [
-        "Why is the backward pass twice the work?",
-        "For every weighted sum it has to find two things: how the loss changes with each input, and how it changes with each weight. Each costs about one forward pass."
-      ],
-      [
-        "Would a graphics card be faster?",
-        "Yes, much, for big models. At one million weights the laptop processor is fast enough, and the code stays plain C++."
-      ]
-    ]
-  },
-  {
-    "id": "curve",
-    "title": "The loss curve",
-    "time": "1:30",
-    "screen": "One chart of the whole run: a thin grey line for each step's loss, a green line (text it learns from, average of 50 steps) and a dark dashed line (text it never saw) every 50 steps, a red dashed line for blind guessing at 4.37, with a legend, axis labels and a hover readout.",
-    "say": [
-      "This is the whole run on one chart. Up the side is the loss, lower is better. Along the bottom, the step.",
-      "The red dashed line is blind guessing among 79 characters: 4.37. The random model starts right there, 4.42 at step 1.",
-      "The thin grey line is every single step: noisy, because every step reads different snippets. It falls fast at first, then slowly.",
-      "The two thick lines are what the run prints every 50 steps: green, the text it learns from; dark dashed, text it never saw, the last 10% of the book. They stay on top of each other all the way down to 1.63 and 1.63. That means it learns patterns of English and of Dickens, not the book by heart. If it were memorising, the green line would keep falling and the dark one would stall."
-    ],
-    "click": [
-      "Hover the chart: the readout shows that step's loss and the nearest every-50 check on both kinds of text."
-    ],
-    "facts": [
-      [
-        "blind guessing: ln 79 = 4.37",
-        "demo_cpp/tiny_gpt.cpp:285; expected_output.txt header"
-      ],
-      [
-        "step 1 loss 4.421; lowest single step 1.549",
+        "step 1 loss 4.559; step 50 2.959",
         "tools/numbers.json: train_loss_per_step"
       ],
       [
-        "every 50 steps: 3.53 / 2.82 at 50; 2.58 / 2.46 at 100; 1.88 / 1.87 at 500; 1.63 / 1.63 at 1,000",
+        "every 50 steps: 3.64 / 2.86 at 50; 2.68 / 2.51 at 100; 1.54 / 1.59 at 1,000 (learns from / never saw)",
         "demo_cpp/expected_output.txt"
       ],
       [
-        "the per-step losses come from a replay of the run (tools/numbers.cpp); final weights within 0.000769 of the saved model",
-        "tools/numbers.json: replay_largest_weight_difference_from_saved"
+        "the learning part (first 90%) holds the Trane articles 12 times plus HVAC articles; sentences naming other companies were removed; the test part (last 10%) is 4 other HVAC articles (evaporative cooler, dehumidifier, district cooling, air filter), never trained on",
+        "data/hvac/SOURCES.md"
+      ],
+      [
+        "the four lines of train()",
+        "demo_cpp/tiny_gpt.cpp:539-542"
       ]
     ],
-    "next": "“Numbers are one thing. Here is what it actually writes.”",
+    "next": "“And what can it do after 1,000 steps? It can write.”",
     "questions": [
       [
-        "Why is the never-saw line lower than the learns-from line at step 50?",
-        "The learns-from number is the average of the last 50 steps, which includes the very first, worst steps. The never-saw number is measured at step 50 itself."
+        "Why is the green line above the grey one at step 50?",
+        "The green point is the average of steps 1-50, which includes the first, worst steps; the grey line is each single step."
+      ],
+      [
+        "Why does the never-saw line end higher (1.59 against 1.54)?",
+        "The text it learns from repeats the Trane articles 12 times, so part of it is seen again and again; the never-saw part is different HVAC articles it has never read; and any model does a little better on its own training text. Early on the never-saw line is even lower, because the green points average the 50 steps before them."
+      ],
+      [
+        "Why is the backward pass twice the work?",
+        "For every weighted sum it finds two things: the blame for each input and the gradient of each weight. Each costs about one forward pass."
       ],
       [
         "Would it keep going down with more steps?",
-        "For a while. The README says 3,000 steps take about 6 minutes; we have not measured how low it goes here."
-      ],
-      [
-        "What does a loss of 1.63 mean?",
-        "Loss = -ln(probability given to the right character), averaged. e^-1.63 is about 0.2: roughly, the model gives the right next character about a 20% chance on a typical guess, out of 79 characters (an average in the multiplying sense, so some guesses get far more and some far less)."
-      ]
-    ]
-  },
-  {
-    "id": "samples",
-    "title": "What it writes",
-    "time": "1:30",
-    "screen": "The eleven real samples the run wrote (after 0, 100, 200 … 1,000 steps) with step buttons and a line on what to notice; beside it, a small chart of the probability the model gives \"e\" after \"It was the best of tim\", every 50 steps.",
-    "say": [
-      "Every 100 steps the run stops for a moment and writes 200 characters, starting from a line break. These are the real ones from the rehearsal, and the live run on slide 23 writes exactly the same.",
-      "Step 0: noise. The question-mark diamonds are lone bytes of curly quotes and of é and è, which the console cannot show on their own.",
-      "Step 100: fragments, but spaces, line breaks and quote marks already sit in sensible places, and the first short words appear: What, he, the. Step 200: word-shaped clumps around real short words: a war he, his, hand. Step 400: a sentence-like start, I was. Step 600: longer runs of real words: and he can to be, the Miss, there to his. Step 900: speech the way Dickens ends it, a closing quote then said. Step 1,000: Dickens-like rhythm, with made-up words still in it, like windoughtley.",
-      "On the right, our running example. At step 0 the model gives \"e\" 0.9%, rank 74 of 79. By step 50 it is already its top guess, at 20%. It wobbles, because each step serves 2,048 guesses, not this one, and ends at 86%."
-    ],
-    "click": [
-      "Click the step buttons from 0 to 1,000; the ring on the chart moves to the same step.",
-      "Hover the chart to read p(\"e\") at any 50-step mark."
-    ],
-    "facts": [
-      [
-        "the eleven samples, one every 100 steps",
-        "demo_cpp/expected_output.txt"
-      ],
-      [
-        "samples: 200 characters from a line break, temperature 0.8, every 100 steps",
-        "demo_cpp/tiny_gpt.cpp: show_writing and the training loop"
-      ],
-      [
-        "p(\"e\"): 0.94% (rank 74) at step 0; 19.6% at 50; 30.5% at 500; 90.9% at 750; 86.1% at 1,000",
-        "tools/numbers.json: snapshots_every_50"
-      ],
-      [
-        "loss at 100 / 500 / 1,000: 2.58 / 1.88 / 1.63 (learns from)",
-        "demo_cpp/expected_output.txt"
-      ]
-    ],
-    "next": "“How does it actually choose each character when it writes? That is the last idea.”",
-    "questions": [
-      [
-        "Why does it invent words?",
-        "It only knows which character tends to follow the last 64. That gives word shapes and common words, but not a dictionary. More weights, more text and more steps make the words real."
-      ],
-      [
-        "Why does p(\"e\") go down sometimes?",
-        "Each step nudges every weight to help 2,048 different guesses. Our one example can get slightly worse while the average gets better."
-      ],
-      [
-        "Will it write the same thing every time?",
-        "In this run, yes: the random picks start from a fixed number (slide 23). The write command picks a new one each time."
+        "For a while; we have not measured how far here."
       ]
     ]
   },
@@ -281,106 +276,134 @@
     "id": "temperature",
     "title": "Writing",
     "time": "1:30",
-    "screen": "\"It was the best of tim_\" with temperature buttons (0.5, 0.8, 1.0, 1.2) and the trained model's real top-8 probabilities plus the other 71; Pick one and Pick 100 times buttons; a worked example at temperature 0.5; the four lines of write_text.",
+    "screen": "Left: “Trane Technologie” with the trained model's top 5 probabilities; a pin drops on a line of the probabilities laid end to end and picks “s”; “s” is added; new probabilities after “Technologies” (space 46%, comma 29%, full stop 12%); the next pin picks a space. Under it, three real samples of the run (steps 0, 300, 1,000), each 200 characters written after “Trane”, the last on two lines. Right: pseudo code and a Try it with temperature 0.5 / 0.8 / 1.0 / 1.2, Pick one and Pick 100 times.",
     "say": [
-      "Writing is the simplest part: run the model, get 79 probabilities, pick one character at random by those probabilities, add it to the text, and run again on the last 64 characters.",
-      "It does not always take the top guess. Press Pick 100 times at temperature 1.0: \"e\" comes up most, but not every time.",
-      "Temperature is a number you divide every score by before softmax. Below 1, the gaps between scores grow, so the likely characters get likelier: safer, more repetitive text. Above 1, the gaps shrink, so the unlikely ones get more chance: bolder, wilder text.",
-      "Worked: the scores for \"e\" and \"i\" are 6.90 and 3.74. Divided by 0.5 they become 13.79 and 7.48, so \"e\" goes from 86.1% to 99.7%. Click 0.5 and 1.2 to see it. The run's samples used 0.8."
+      "Writing is the simplest part. Run the model on the text so far, get 90 probabilities, pick one character at random by those probabilities, add it, and run again.",
+      "Picture laying the probabilities end to end on a line and dropping a pin anywhere. “s” covers 90% of the line, so it wins most of the time, but not always. Here the pin picks “s”. Run again: after “Technologies” the model wants a space, a comma or a full stop. The pin picks a space. Repeat 200 times and you have a sample.",
+      "Temperature divides every score before softmax. Below 1 the gaps grow and the top guess takes even more: safer, duller text. Above 1 the gaps shrink: bolder, wilder text. At 0.5, “s” goes from 89.9% to 99.87%; at 1.2 it drops to 79.4%. The run's own samples use 0.6: a little safe, so the text stays readable.",
+      "Below, what the run wrote as it learned. Every 100 steps it starts from “Trane”, the first word of the text, and writes 200 characters. Step 0: noise. Step 300: word shapes and a lot of “the the the”. Step 1,000: lines that sound like writing about Trane and HVAC: “Trane. The … company some of compressors are the …”, with heating, pump and refrigeration, and made-up words in between."
     ],
     "click": [
-      "Temperature 1.0, then Pick 100 times.",
-      "Temperature 0.5 (e 99.7%), then 1.2 (e 74.2%), Pick 100 times each.",
-      "Pick one shows a single draw in the blank."
+      "Try it: temperature 1.0, Pick 100 times; then 0.5 and 1.2, Pick 100 times each.",
+      "Pick one fills the blank after “…Technologie”."
     ],
     "facts": [
       [
-        "top 8 after the example at 0.5 / 0.8 / 1.0 / 1.2: e 99.7% / 94.7% / 86.1% / 74.2%",
+        "after “…Technologie”: s 89.9%, t 1.8%, space 1.5%, n 1.5%, d 1.3%",
+        "tools/line.json: step1000.places[16]"
+      ],
+      [
+        "after “…Technologies”: space 46.5%, comma 29.1%, full stop 11.7%, line break 7.9%, s 1.2%",
+        "tools/line.json: step1000.places[17]"
+      ],
+      [
+        "the pins in the animation are one example roll (42% and 31% along the line)",
+        "parts/p3.js"
+      ],
+      [
+        "temperature: s 99.87% / 96.7% / 89.9% / 79.4% at 0.5 / 0.8 / 1.0 / 1.2",
         "tools/numbers.json: temperature"
       ],
       [
-        "scores: e 6.8958, i 3.7402",
+        "scores at 1.0: s 7.43, t 3.54; at 0.5 they become 14.86 and 7.08",
         "tools/numbers.json: models.step1000.all_scores_top10"
       ],
       [
-        "chance[j] = exp((s[j] - top) / temperature)",
-        "demo_cpp/tiny_gpt.cpp:446-449"
+        "chance[j] = exp((s[j] − top) / temperature), then std::discrete_distribution",
+        "demo_cpp/tiny_gpt.cpp:438-453"
       ],
       [
-        "samples during training use 0.8; write defaults to 0.8",
-        "demo_cpp/tiny_gpt.cpp:525, 628"
+        "the samples: every 100 steps, 200 characters after the text's first 5 (“Trane”), temperature 0.6, seed pen 61; tiny_gpt write defaults to 0.6",
+        "demo_cpp/tiny_gpt.cpp:509, 525, 628"
       ],
       [
-        "the picks on the slide are drawn by the browser from these real probabilities; the slide picks among the top 8 and lumps the other 71 together",
-        "parts/p3.js"
+        "samples at steps 0, 300, 1,000, exactly as printed (step 1,000: “Trane. The deversick the the company some of compressors are the spities and heating of the pump …”)",
+        "demo_cpp/expected_output.txt"
       ]
     ],
-    "next": "“That is the whole thing. Now let us do it for real.”",
+    "next": "“That is the whole thing. Now let us do it for real, live.”",
     "questions": [
       [
         "Why not always take the top guess?",
-        "A small model that always takes its top guess quickly repeats itself, round in loops. A little randomness keeps the text moving."
+        "A small model that always takes its top guess soon repeats itself in loops. A little randomness keeps the text moving."
       ],
       [
         "What does temperature 0 do?",
         "Dividing by a number close to 0 makes the top score win almost always: the top guess every time. The program needs a number above 0."
       ],
       [
-        "Is this what chatbots do?",
-        "Yes, the same idea: they also pick by probability with a temperature, usually with extra rules that cut off the unlikely tail."
+        "Why does it invent words?",
+        "It only knows which character tends to follow the last 64. That gives word shapes and common words, but no dictionary."
       ]
     ]
   },
   {
     "id": "live",
-    "title": "Live demo: train it from the deck",
-    "time": "3:30",
+    "title": "Live demo",
+    "time": "6:00",
     "screen": "A dark slide. Left: Start training and Stop, the replay buttons, a Train on switch (Graphics chip or Processor, with the chip's name), a status line, the step, time and loss counters, and a loss chart that fills in as the run goes. Right: a big panel with what the model writes, step buttons 0, 100 … 1,000 that light up as each sample arrives, and a Write box.",
     "say": [
-      "Now we train it, here, for real, and 3 times bigger: 4 layers, 8 heads, width 256, 3,216,463 weights. Same code, same maths; only three numbers at the top change. When I press Start, this laptop trains it from random weights for 1,000 steps on its graphics chip, in a few minutes.",
-      "Watch three things. The counters: the step and the loss on text it never saw. The chart: both lines fall from blind guessing at 4.37; the bigger model goes further than the 1.63 we saw on slide 20, to about 1.45. And the panel on the right: every 100 steps the program stops for a moment and writes 200 characters.",
-      "Step 0 is noise. After 100 steps: spaces, line breaks, quote marks and a few short words. By 500: punctuation and phrases. By 1,000: Dickens's rhythm, still with made-up words. You can click any step button to go back and compare.",
-      "It will match the rehearsal exactly, because every random pick starts from a fixed seed: 1234 for the starting weights, 42 for picking snippets, 7 for the writing. The same seed gives the same run.",
-      "When it finishes, I type a start and the model we just trained continues it. That text is different every time, on purpose."
+      "Now we train it, here, for real, and 3 times bigger: 4 layers, 8 heads, width 256, 3,222,106 weights. Same code, same maths, same Trane text; only three numbers at the top change. When I press Start, this laptop trains it from random weights for 1,000 steps on its graphics chip, in under 3 minutes.",
+      "Watch three things. The counters: the step and the loss on text it never saw. The chart: both lines fall from blind guessing at 4.50; the bigger model goes further than the 1M on slide 17 (1.59 on text it never saw), to about 1.42. And the panel on the right: every 100 steps the program stops for a moment and writes 200 characters, always starting from “Trane”, the first word of the text.",
+      "Step 0 is noise after the word Trane. After 100 steps: spaces and pieces of words. By 300: HVAC words such as refrigerated and heat flow. By 900: “Trane's refrigeration compressors are air conditioning storage…”, and at 1,000 it writes about a chiller and a heat pump, still with made-up words in between. You can click any step button to go back and compare.",
+      "It will match the rehearsal exactly, because every random pick starts from a fixed seed: 1234 for the starting weights, 42 for picking snippets, 61 for the writing. The same seed gives the same run.",
+      "When it finishes, Trane is already in the Write box: I press Write and the model we just trained continues it. That text is different every time, on purpose."
     ],
     "click": [
       "Before the talk: open the deck with start_deck.cmd and come to this slide; the status line must say Ready and Train on must show the graphics chip's name.",
       "Press Start training. While it runs you can click the step buttons, or Program output to show the program's own text.",
-      "After the run: type a start (for example It was the) and press Write.",
+      "After the run: the Write box already holds Trane: press Write, or type another start (for example Trane Technologies or The chiller).",
       "If the graphics chip misbehaves, pick Processor and press Start again: same numbers, slower.",
-      "If the deck was opened by double-clicking (no server), Start stays grey: use Replay the rehearsal, real speed or 10× faster."
+      "If the deck was opened by double-clicking (no server), Start stays grey: use Replay the rehearsal, real speed or 10× faster.",
+      "On the processor the 3M run takes about 6 minutes (357 s on this laptop); on the graphics chip under 3."
     ],
     "facts": [
       [
-        "3M rehearsal: loss 2.44 / 2.37 at step 100, 1.71 / 1.71 at 500, 1.45 / 1.48 at 1,000 (the 1M: 1.63 / 1.63)",
+        "3M rehearsal: loss 2.55 / 2.44 at step 100, 1.60 / 1.63 at 500, 1.22 / 1.42 at 1,000 (learns from / never saw; the 1M: 1.54 / 1.59)",
         "demo_cpp/expected_output_3m.txt"
       ],
       [
-        "3M, 1,000 steps on the laptop it was built on: 155 s on its Intel graphics chip, 423 s on its processor; the two outputs identical character for character",
-        "test runs, 16 Dec"
+        "3M, 1,000 steps on the laptop it was built on: 162 s on its Intel graphics chip, 357 s on its processor; the two outputs identical character for character",
+        "rehearsals, 16 Dec"
       ],
       [
-        "3M: 4 layers, 8 heads, width 256 = 3,216,463 weights; built by build.cmd from tiny_gpt.cpp with those three sizes changed",
+        "3M: 4 layers, 8 heads, width 256 = 3,222,106 weights; built by build.cmd from tiny_gpt.cpp with those three sizes changed",
         "demo_cpp/build.cmd"
+      ],
+      [
+        "Its sample at step 900: “Trane's refrigeration compressors are air conditioning storage at this ammon or discharged in such as that they containing from the air cooling tower…”",
+        "demo_cpp/expected_output_3m.txt"
+      ],
+      [
+        "Samples start from the text's first 5 characters (“Trane”) at temperature 0.6; the Write box also uses 0.6",
+        "demo_cpp/tiny_gpt.cpp line 525; serve.py"
       ],
       [
         "tiny_gpt_gpu_3m check: the graphics chip agrees with the processor",
         "demo_cpp/tiny_gpt_gpu_3m.exe check"
       ],
       [
-        "Seeds: 1234 starting weights, 42 snippets, 7 samples",
-        "demo_cpp/tiny_gpt.cpp: make_weights, dice, pen"
+        "Seeds: 1234 starting weights, 42 snippets, 61 samples",
+        "demo_cpp/tiny_gpt.cpp line 509 and make_weights"
       ],
       [
         "serve.py listens on 127.0.0.1:8790 (this computer only), runs only the demo's own programs, one run at a time, in live_run/",
         "deck_train_tiny_gpt/serve.py"
       ]
     ],
-    "next": "“That was one million weights on a laptop. How does that compare with the big models?”",
+    "next": "“That was 3 million weights on a laptop, and 1 million on the slides. How does that compare with the big models?”",
     "questions": [
       [
         "Why train a bigger one live?",
-        "The 1M model is the one we took apart on the slides. Live, the 3 times bigger version shows what more weights buy: same steps, lower loss (1.45 against 1.63), more real words and names. Only three numbers change."
+        "The 1M model is the one we took apart on the slides. Live, the 3 times bigger version shows what more weights buy: same steps, lower loss (1.42 against 1.59 on text it never saw), more real words and sentences. Only three numbers change."
+      ],
+      [
+        "Why does it know Trane so well?",
+        "The Trane articles appear 12 times in the part it learns from, on purpose, and every sample starts from the word Trane. The text it never saw is other HVAC articles, which is partly why that loss stays higher (1.42 against 1.22)."
+      ],
+      [
+        "Why does every sample start with Trane?",
+        "We chose that: the run starts each sample from the first word of its text, which is Trane, and writes at temperature 0.6, a little safer than the model's own odds, so the samples read better. The model writes everything after that word itself."
       ],
       [
         "Why exactly the same numbers as the rehearsal?",
@@ -400,54 +423,33 @@
       ],
       [
         "Can I train it on my own text?",
-        "Yes, from PowerShell: .\\tiny_gpt.exe train path\\to\\your\\book.txt 1000 in demo_cpp (demo_cpp/README.md)."
+        "Yes, from PowerShell: .\\tiny_gpt.exe train path\\to\\your\\text.txt 1000 in demo_cpp (demo_cpp/README.md)."
       ]
     ]
   },
   {
     "id": "bigger",
     "title": "From 1M to big models",
-    "time": "1:30",
-    "screen": "A table: this model, SlingerGPT 1 nano and GPT-2 small, row by row (weights, layers and running numbers, heads, what a token is, how far it looks back, text read, trained on, after training). Two boxes: what changes and what stays the same.",
+    "time": "0:45",
+    "screen": "A table: this model, SlingerGPT 1 nano and GPT-2 small (weights, layers × running numbers, what a token is, text read, trained on), and two short boxes: what changes, what stays the same.",
     "say": [
-      "Our model has 1,020,111 weights. SlingerGPT 1 nano, my earlier model, has 201.5 million: about 200 times more. GPT-2 small, from OpenAI in 2019, has about 124 million; its row is public general knowledge.",
-      "What changes. Tokens become word pieces instead of single characters: a method called BPE starts from single characters and keeps joining the most common neighbouring pair into a new token, until it has a list of, say, 16,384. Graphics cards: chips that do thousands of multiply-adds at once. Far more text: nano read 30 billion tokens. And afterwards, chat tuning: practice on example conversations so it answers instead of carrying on the text.",
-      "What stays the same is everything on slide 3: guess with a forward pass, measure the loss, blame with a backward pass, nudge every weight. Read this one C++ file and you have read the core of them all."
+      "Our slide model has about a million weights, the live one about 3 million. SlingerGPT 1 nano, my earlier model, has 201.5 million; GPT-2 small, from 2019, about 124 million.",
+      "What changes: word pieces instead of characters, graphics cards instead of a laptop processor, far more text, and chat tuning afterwards so it answers questions. What stays the same is the four moves of every step: guess, measure, blame, nudge."
     ],
     "click": [
-      "The xrefs in the first column jump back to the slides that define layers, heads and tokens."
+      "The slide links in the first column jump back to the slides on layers and tokens."
     ],
     "facts": [
       [
-        "this model: 1,020,111 weights; 5 layers x 128; 4 heads; 79 characters; looks back 64; 1,000 steps x 2,048 = 2,048,000 characters; 138 s",
-        "demo_cpp/tiny_gpt.cpp:25-31; expected_output.txt (arithmetic for 2,048,000)"
+        "this model: 1,022,938 weights; 5 layers × 128; 90 characters; 1,000 × 2,048 = 2,048,000 characters of Trane text, about 2.8 passes over the 734,473 it learns from; 131 s",
+        "demo_cpp/tiny_gpt.cpp; demo_cpp/expected_output.txt; tools/numbers.json book"
       ],
       [
-        "nano: 201,535,752 weights",
-        "research/nano/PLAN.md:17, as cited in deck_build_your_own_llm/notes/make_notes.py"
+        "nano: 201,535,752 weights; 22 layers × 768; 16,384 tokens; 30B tokens; 13.2 h on 8 rented RTX 5090; about $98",
+        "research/nano/PLAN.md, RESUME.md, as cited in deck_build_your_own_llm/notes/make_notes.py"
       ],
       [
-        "nano: 16,384 tokens; 768 numbers per token; 22 layers",
-        "chat_server.py specs; research/nano/PLAN.md:11-17, as cited in make_notes.py"
-      ],
-      [
-        "nano: 30B tokens, 57,220 updates (steps) of 524,288 tokens, 13.2 h on 8 rented RTX 5090",
-        "research/nano/PLAN.md:46, as cited in make_notes.py; deck_build_your_own_llm/index.html slide 16"
-      ],
-      [
-        "nano: about $98",
-        "RESUME.md:9; PLAN.md:50, as cited in make_notes.py"
-      ],
-      [
-        "nano: reads at most 2,048 tokens; 12 heads of 64",
-        "deck_build_your_own_llm/index.html, attention slide"
-      ],
-      [
-        "nano after training: chat tuning, then a 25% v14 + 75% v11 blend",
-        "deck_build_your_own_llm/index.html, blending slide"
-      ],
-      [
-        "GPT-2 small: about 124M weights, 12 layers x 768, 12 heads, 50,257 tokens, looks back 1,024, about 40 GB of web text",
+        "GPT-2 small: about 124M weights, 12 × 768, 50,257 tokens, about 40 GB of web text",
         "public general knowledge (Radford et al., 2019), not measured here"
       ]
     ],
@@ -455,25 +457,21 @@
     "questions": [
       [
         "How big are the biggest models?",
-        "Frontier models have hundreds of billions of weights. The recipe is the same four moves; the cost is in the size."
+        "Frontier models have hundreds of billions of weights. Same four moves; the cost is in the size."
       ],
       [
         "Do big models also use AdamW?",
         "Many do, often with a variant. Nano used a newer rule, Muon, for most of its weight grids and AdamW for the rest."
-      ],
-      [
-        "Could I train nano on my laptop?",
-        "Nano took 13.2 hours on 8 rented graphics cards. Our earlier deck estimates about 9.6 days on the laptop's graphics card."
       ]
     ]
   },
   {
     "id": "end",
     "title": "Summary and questions",
-    "time": "0:30",
-    "screen": "Six part cards with Revisit links, and the Questions and answers banner with Restart.",
+    "time": "2:00",
+    "screen": "Six cards with Revisit links (the idea, text to numbers, the trip, how wrong it was, learning, the run) and the Questions and answers banner with Restart.",
     "say": [
-      "One line per part: a model guesses the next character; text becomes tokens and snippets; the model is two tables and five layers; scores become probabilities and a loss; the backward pass finds the gradients and AdamW nudges; 1,000 steps take it from noise to Dickens-like lines.",
+      "One line each. A model guesses the next character. Text becomes tokens and snippets. Every character takes the same trip through two tables and five layers. Scores become probabilities and a loss. The backward pass hands the blame back and AdamW nudges every weight. 1,000 steps take it from noise to lines that sound like writing about Trane and HVAC.",
       "Then open the floor."
     ],
     "click": [
@@ -482,16 +480,16 @@
     ],
     "facts": [
       [
-        "\"e\": 0.9% (loss 4.67) at step 0, 86% (loss 0.15) at step 1,000",
+        "“s” after “Trane Technologie”: 1.0% (loss 4.56) at step 0, 90% (loss 0.11) at step 1,000",
         "tools/numbers.json: models.step0, models.step1000"
       ],
       [
-        "backward pass within 0.4% on all 19 parts",
-        "tools/check.txt"
+        "loss 4.50 (blind guessing) to 1.54 on the text it learns from (1.59 on the text it never saw) in 1,000 steps, 131 s",
+        "demo_cpp/expected_output.txt"
       ],
       [
-        "loss 4.37 (blind guessing) to 1.63 in 1,000 steps, 138 s",
-        "demo_cpp/expected_output.txt"
+        "Live, 3 times bigger (3,222,106 weights): 1.42 on the text it never saw after 1,000 steps (1.22 on the text it learns from), 162 s on the graphics chip",
+        "demo_cpp/expected_output_3m.txt"
       ]
     ],
     "next": "",

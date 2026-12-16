@@ -1,34 +1,34 @@
-/* Builder A · slides 1-8. Every number is copied from the data files named in the comments (rounded as shown). */
+/* Builder A · slides 1-7 (top, guess, loop, tokens, model, tables, sum). Every number is copied from the data files
+   named in the comments (rounded as shown). */
 (window.DECK_PARTS ||= []).push(D => {
-  const { $, $$, el, reduced, sleep, isActive, setBars, hbars, growOn, chain, nf, sv } = D;
+  const { $, $$, el, reduced, sleep, isActive, setBars, hbars, growOn, chain, nf, sv, player } = D;
 
   /* ------------------------------------------------------------------ data */
   // tools/line.json step1000.places[k]: [character read, real next character, probability given to it, top 5]
-  const LINE = [["I","t",0.07219,[[" ",0.68286],["t",0.07219],["-",0.05656],["s",0.035],["\n",0.02501]]],["t"," ",0.81723,[[" ",0.81723],["\n",0.05005],["h",0.03123],[",",0.02261],["-",0.01581]]],[" ","w",0.13693,[["w",0.13693],["a",0.121],["t",0.11589],["o",0.10527],["h",0.08921]]],["w","a",0.32957,[["a",0.32957],["h",0.21029],["i",0.1894],["o",0.13349],["e",0.11104]]],["a","s",0.78855,[["s",0.78855],["y",0.09837],["r",0.01999],["m",0.0187],["l",0.01815]]],["s"," ",0.74874,[[" ",0.74874],["\n",0.12186],[",",0.02627],["t",0.02029],[".",0.01569]]],[" ","t",0.14855,[["t",0.14855],["a",0.12231],["s",0.0742],["i",0.06832],["h",0.06438]]],["t","h",0.53202,[["h",0.53202],["o",0.35211],["r",0.02937],["i",0.01946],["e",0.0193]]],["h","e",0.48912,[["e",0.48912],["a",0.31324],["i",0.08014],["o",0.05935],["r",0.04365]]],["e"," ",0.72201,[[" ",0.72201],["\n",0.10191],["y",0.05337],["r",0.02599],["m",0.02233]]],[" ","b",0.0446,[["w",0.09399],["s",0.08865],["p",0.08812],["h",0.07563],["c",0.06325]]],["b","e",0.24729,[["e",0.24729],["r",0.21785],["o",0.15217],["u",0.12748],["a",0.12745]]],["e","s",0.2103,[["s",0.2103],["e",0.1142],["f",0.09957],["t",0.08011],["n",0.0748]]],["s","t",0.65407,[["t",0.65407],["s",0.07959],["e",0.07312],["i",0.05855],["o",0.0235]]],["t"," ",0.6213,[[" ",0.6213],["\n",0.08265],[",",0.07072],["i",0.06919],["e",0.02968]]],[" ","o",0.17944,[["o",0.17944],["t",0.11247],["w",0.09092],["a",0.0864],["h",0.0667]]],["o","f",0.7192,[["f",0.7192],["n",0.13807],["u",0.0345],["w",0.0178],["t",0.01714]]],["f"," ",0.9057,[[" ",0.9057],["\n",0.06025],["f",0.01534],["t",0.00586],[",",0.00241]]],[" ","t",0.25438,[["t",0.25438],["h",0.10765],["a",0.08294],["s",0.06189],["m",0.04853]]],["t","i",0.02034,[["h",0.86298],["o",0.04258],["i",0.02034],["w",0.02002],["e",0.01353]]],["i","m",0.79822,[["m",0.79822],["l",0.06636],["s",0.03375],["g",0.02785],["r",0.01431]]],["m","e",0.86094,[["e",0.86094],["i",0.03669],["m",0.02008],["a",0.01824],["s",0.0102]]],["e","s",0.02853,[[" ",0.51964],[",",0.16651],[".",0.11957],["\n",0.03552],["-",0.0293]]],["s",",",0.16348,[[" ",0.49684],[",",0.16348],["s",0.0889],["t",0.07117],[".",0.06669]]],[","," ",0.87951,[[" ",0.87951],["\n",0.08348],["<E2>",0.02366],[",",0.0036],["-",0.00181]]],[" ","i",0.05646,[["a",0.30471],["w",0.11783],["t",0.108],["i",0.05646],["h",0.05011]]],["i","t",0.10396,[["n",0.72031],["f",0.1081],["t",0.10396],["s",0.02573],["m",0.0084]]],["t"," ",0.81896,[[" ",0.81896],["\n",0.06271],[",",0.04323],["s",0.02066],["<E2>",0.01265]]],[" ","w",0.20943,[["w",0.20943],["a",0.12125],["h",0.09789],["s",0.07358],["t",0.06846]]],["w","a",0.24989,[["i",0.25702],["a",0.24989],["h",0.2214],["e",0.12558],["o",0.12516]]],["a","s",0.84561,[["s",0.84561],["y",0.04289],["l",0.02581],["t",0.0218],["r",0.01509]]],["s"," ",0.7966,[[" ",0.7966],["\n",0.11523],[",",0.01674],["t",0.01217],[".",0.01017]]],[" ","t",0.1497,[["t",0.1497],["a",0.13513],["s",0.09355],["n",0.07737],["i",0.07345]]],["t","h",0.72774,[["h",0.72774],["o",0.17403],["r",0.02365],["e",0.01878],["i",0.01823]]],["h","e",0.68157,[["e",0.68157],["a",0.17701],["i",0.08143],["o",0.02735],["r",0.02065]]],["e"," ",0.71464,[[" ",0.71464],["\n",0.11475],["y",0.05348],["m",0.02841],["i",0.0201]]],[" ","w",0.07535,[["s",0.11136],["p",0.09628],["w",0.07535],["c",0.06966],["l",0.06932]]],["w","o",0.15688,[["a",0.35429],["i",0.27475],["o",0.15688],["e",0.12364],["h",0.06039]]],["o","r",0.39579,[["r",0.39579],["u",0.21705],["m",0.18925],["o",0.05709],["n",0.03574]]],["r","s",0.07523,[["d",0.52273],["l",0.12443],["k",0.10035],["s",0.07523],["t",0.03701]]],["s","t",0.41689,[["e",0.44045],["t",0.41689],["i",0.04912],["a",0.0153],["h",0.014]]],["t"," ",0.55456,[[" ",0.55456],["\n",0.1039],[",",0.085],["i",0.05913],[".",0.03174]]],[" ","o",0.13956,[["o",0.13956],["t",0.09983],["w",0.08584],["a",0.07132],["s",0.05943]]],["o","f",0.65968,[["f",0.65968],["n",0.13858],["u",0.04978],["t",0.02334],["r",0.02081]]],["f"," ",0.84041,[[" ",0.84041],["\n",0.12394],["f",0.01291],["t",0.00655],[",",0.00356]]],[" ","t",0.26258,[["t",0.26258],["h",0.10424],["a",0.0895],["s",0.06078],["i",0.04617]]],["t","i",0.01127,[["h",0.90427],["o",0.03914],["w",0.01389],["i",0.01127],["e",0.00769]]],["i","m",0.66699,[["m",0.66699],["l",0.17032],["r",0.04459],["s",0.02197],["g",0.01531]]],["m","e",0.73299,[["e",0.73299],["i",0.04433],["p",0.04248],["m",0.03904],["a",0.03313]]],["e","s",0.11123,[[" ",0.3641],[",",0.15209],["s",0.11123],[".",0.10604],["r",0.06395]]],["s",",",0.17425,[[" ",0.45082],[",",0.17425],["\n",0.08499],["t",0.08041],[".",0.07172]]],[","," ",0.6854,[[" ",0.6854],["\n",0.27962],["<E2>",0.02849],[",",0.00132],["-",0.00057]]],[" ","i",0.04719,[["a",0.28865],["t",0.13163],["w",0.12293],["s",0.04865],["i",0.04719]]],["i","t",0.14373,[["n",0.61669],["f",0.15628],["t",0.14373],["s",0.03006],["r",0.0102]]],["t"," ",0.75267,[[" ",0.75267],["\n",0.14336],[",",0.03719],["s",0.02439],[".",0.01074]]],[" ","w",0.17841,[["a",0.20079],["w",0.17841],["s",0.09072],["t",0.06482],["h",0.0614]]],["w","a",0.28197,[["a",0.28197],["i",0.25204],["h",0.15629],["e",0.14732],["o",0.1436]]],["a","s",0.82743,[["s",0.82743],["y",0.05531],["t",0.02504],["l",0.02212],["r",0.01587]]],["s"," ",0.45708,[[" ",0.45708],["\n",0.3392],["t",0.06198],[",",0.02546],["e",0.01818]]],[" ","t",0.17117,[["t",0.17117],["a",0.14615],["s",0.1003],["n",0.06779],["i",0.06263]]],["t","h",0.69999,[["h",0.69999],["o",0.21156],["r",0.02122],["i",0.01694],["e",0.01603]]],["h","e",0.7157,[["e",0.7157],["a",0.16691],["i",0.07065],["o",0.01939],["r",0.01663]]],["e"," ",0.56408,[[" ",0.56408],["\n",0.3124],["y",0.03226],["m",0.02244],["r",0.02093]]],[" ","a",0.02906,[["w",0.10142],["s",0.09723],["p",0.09283],["c",0.08498],["h",0.07701]]]];
-  // tools/line.json step0.places[k].p_next: the untrained model's probability for the same answers
-  const P0 = [0.01676,0.01389,0.0142,0.01135,0.00872,0.01384,0.01159,0.01138,0.00977,0.01316,0.01677,0.01177,0.00781,0.01708,0.01238,0.01295,0.01812,0.01156,0.00875,0.00935,0.01771,0.00937,0.00828,0.01158,0.01316,0.01396,0.016,0.01195,0.01422,0.01149,0.01103,0.01171,0.01233,0.01295,0.00842,0.00993,0.01443,0.01426,0.01165,0.00928,0.01304,0.01037,0.01417,0.01715,0.00959,0.00942,0.0096,0.01915,0.00991,0.00984,0.01062,0.01084,0.01541,0.01433,0.01052,0.01271,0.01052,0.01028,0.01215,0.00929,0.01346,0.00805,0.01151,0.01312];
-  const MEAN_LOSS = { 0: 4.4308, 1000: 1.2585 };   // tools/line.json step0/step1000.mean_loss_64
-  // tools/numbers.json models.step1000.top10 (after "It was the best of tim")
-  const TOP10 = [["e",0.86094],["i",0.03669],["m",0.02008],["a",0.01824],["s",0.0102],["p",0.00921],["b",0.00527],["o",0.0049],["n",0.00415],[" ",0.0037]];
-  // tools/numbers.json vocab (token k = VOCAB[k]; "<E2>" is a single byte) and example.ids
-  const VOCAB = ["\n"," ","!","(",")","*",",","-",".","1","2","5","6","7","9",":",";","?","A","B","C","D","E","F","G","H","I","J","K","L","M","N","O","P","Q","R","S","T","U","V","W","X","Y","_","a","b","c","d","e","f","g","h","i","j","k","l","m","n","o","p","q","r","s","t","u","v","w","x","y","z","<80>","<98>","<99>","<9C>","<9D>","<A8>","<A9>","<C3>","<E2>"];
-  const EX = [26,63,1,66,44,62,1,63,51,48,1,45,48,62,63,1,58,49,1,63,52,56];
+  const LINE = [["T","r",0.0721,[["h",0.64854],["r",0.0721],["e",0.06454],["a",0.05114],["o",0.04369]]],["r","a",0.69417,[["a",0.69417],["e",0.12003],["o",0.09996],["i",0.0568],["y",0.00736]]],["a","n",0.84116,[["n",0.84116],["l",0.02598],["d",0.02585],["i",0.01907],["t",0.01327]]],["n","e",0.84756,[["e",0.84756],["i",0.03157],[" ",0.01936],["g",0.0168],["a",0.01538]]],["e"," ",0.51602,[[" ",0.51602],[",",0.18096],["s",0.11106],[".",0.07379],["\n",0.03876]]],[" ","T",0.01993,[["a",0.11386],["o",0.09419],["i",0.07899],["t",0.06884],["s",0.05433]]],["T","e",0.05318,[["r",0.67658],["h",0.08676],["e",0.05318],["o",0.04789],["u",0.04233]]],["e","c",0.49375,[["c",0.49375],["n",0.13956],["r",0.08092],["x",0.07844],["g",0.04446]]],["c","h",0.75486,[["h",0.75486],["o",0.13015],["a",0.02904],["e",0.02383],["i",0.01871]]],["h","n",0.95335,[["n",0.95335],["i",0.00768],["r",0.00663],["o",0.00451],[" ",0.00433]]],["n","o",0.46842,[["o",0.46842],["i",0.28527],["e",0.09559],[" ",0.05686],["a",0.05017]]],["o","l",0.87837,[["l",0.87837],["m",0.03089],["u",0.01662],["o",0.01335],[" ",0.00831]]],["l","o",0.63711,[["o",0.63711],["e",0.10279],["a",0.0551],["u",0.04249],["l",0.04106]]],["o","g",0.95809,[["g",0.95809],["w",0.00843],["n",0.00252],["x",0.00229],["m",0.00215]]],["g","i",0.55985,[["i",0.55985],["y",0.31976],["e",0.04993],["a",0.01529],[" ",0.00675]]],["i","e",0.60421,[["e",0.60421],["a",0.24573],["o",0.08097],["i",0.02595],["u",0.01416]]],["e","s",0.89934,[["s",0.89934],["t",0.01837],[" ",0.01537],["n",0.01452],["d",0.01321]]],["s"," ",0.46459,[[" ",0.46459],[",",0.29101],[".",0.11745],["\n",0.0787],["s",0.01163]]],[" ","p",0.01687,[["a",0.20534],["o",0.14059],["i",0.12838],["t",0.0525],["w",0.0427]]],["p","l",0.07306,[["r",0.34739],["o",0.25114],["a",0.09431],["e",0.08355],["l",0.07306]]],["l","c",0.0012,[["a",0.6075],["i",0.10474],["o",0.09921],["u",0.0824],["e",0.07059]]],["c"," ",0.00147,[["o",0.52415],["i",0.26163],["e",0.12362],["h",0.02767],["a",0.02304]]],[" ","i",0.09523,[["a",0.12471],["o",0.11932],["i",0.09523],["c",0.06696],["t",0.06487]]],["i","s",0.28316,[["n",0.5213],["s",0.28316],["t",0.11297],["m",0.03228],["c",0.00949]]],["s"," ",0.83941,[[" ",0.83941],["s",0.04534],["c",0.03708],["t",0.01933],["e",0.01519]]],[" ","a",0.18782,[["a",0.18782],["o",0.08518],["t",0.07386],["c",0.07001],["i",0.06338]]],["a","n",0.13166,[[" ",0.48746],["n",0.13166],["r",0.06378],["l",0.06108],["s",0.05653]]],["n"," ",0.45918,[["d",0.48604],[" ",0.45918],["s",0.01324],["-",0.0055],["n",0.0053]]],[" ","A",0.01058,[["a",0.12701],["t",0.07433],["o",0.05246],["s",0.04789],["c",0.04765]]],["A","m",0.24337,[["m",0.24337],["C",0.09629],["u",0.09498],["S",0.09125],["l",0.06828]]],["m","e",0.83858,[["e",0.83858],["i",0.05096],["o",0.03811],["a",0.01956],["m",0.01394]]],["e","r",0.95032,[["r",0.95032],["n",0.02339],["u",0.00363],["t",0.00236],["i",0.00234]]],["r","i",0.78726,[["i",0.78726],["y",0.03103],["n",0.02623],[" ",0.02328],["t",0.01865]]],["i","c",0.70264,[["c",0.70264],["a",0.08437],["s",0.03982],["n",0.03786],["l",0.02814]]],["c","a",0.83058,[["a",0.83058],["i",0.05253],["e",0.03317],["u",0.02754],["t",0.01324]]],["a","n",0.79675,[["n",0.79675],["l",0.10543],["t",0.04058],["s",0.00955],["p",0.00593]]],["n"," ",0.87124,[[" ",0.87124],["c",0.02349],["s",0.01932],[".",0.01366],[",",0.01329]]],[" ","c",0.04794,[["a",0.14943],["o",0.06671],["i",0.06371],["t",0.05331],["c",0.04794]]],["c","o",0.69947,[["o",0.69947],["a",0.08922],["h",0.05937],["e",0.04321],["r",0.03163]]],["o","m",0.14951,[["n",0.62891],["m",0.14951],["o",0.05433],["s",0.04364],["u",0.02618]]],["m","p",0.51566,[["p",0.51566],["m",0.40261],["b",0.03047],["t",0.00809],["r",0.00659]]],["p","a",0.29094,[["r",0.57767],["a",0.29094],["o",0.0415],["l",0.03585],["e",0.01526]]],["a","n",0.85309,[["n",0.85309],["c",0.07284],["r",0.03679],["s",0.00516],["x",0.0044]]],["n","y",0.93995,[["y",0.93995],["u",0.01091],["c",0.00649],["i",0.00489],["e",0.00477]]],["y"," ",0.7582,[[" ",0.7582],[",",0.07194],[".",0.04481],["\n",0.03963],["'",0.01931]]],[" ","d",0.01686,[["a",0.14148],["o",0.09308],["i",0.09035],["c",0.06191],["t",0.05272]]],["d","o",0.08595,[["e",0.42297],["i",0.22091],["r",0.12031],["o",0.08595],["u",0.07039]]],["o","m",0.22329,[["m",0.22329],["o",0.19081],["u",0.14532],["n",0.09969],["w",0.07533]]],["m","i",0.06546,[["e",0.8958],["i",0.06546],["a",0.01154],["o",0.00641],[" ",0.00383]]],["i","c",0.14648,[["n",0.32374],["c",0.14648],["g",0.12431],["m",0.09033],["s",0.07264]]],["c","i",0.06024,[["a",0.55179],[" ",0.26987],["i",0.06024],["e",0.02631],["s",0.01832]]],["i","l",0.02614,[["a",0.18027],["p",0.15483],["e",0.14606],["r",0.13645],["u",0.1309]]],["l","e",0.03184,[["a",0.33959],["i",0.18683],["l",0.17264],[" ",0.14671],["u",0.04963]]],["e","d",0.49757,[["d",0.49757],["s",0.14825],[" ",0.14495],["r",0.06651],["t",0.04847]]],["d"," ",0.95152,[[" ",0.95152],[".",0.01911],[",",0.01007],["-",0.00377],["\n",0.00225]]],[" ","i",0.13363,[["a",0.13786],["i",0.13363],["t",0.09686],["c",0.07741],["o",0.0741]]],["i","n",0.79124,[["n",0.79124],["s",0.08623],["t",0.05986],["m",0.02625],["c",0.00566]]],["n"," ",0.58833,[[" ",0.58833],["c",0.14907],["s",0.0753],["t",0.05764],["d",0.05647]]],[" ","I",0.00278,[["t",0.15059],["a",0.09427],["i",0.05639],["o",0.0533],["p",0.04278]]],["I","r",0.03626,[["n",0.5328],["t",0.07081],["S",0.0551],["r",0.03626],["m",0.0233]]],["r","e",0.88763,[["e",0.88763],["o",0.05703],["a",0.03098],["i",0.01096],["u",0.00617]]],["e","l",0.18148,[["f",0.27692],["l",0.18148],["p",0.1101],["q",0.07586],["c",0.06562]]],["l","a",0.32637,[["y",0.35924],["a",0.32637],["i",0.1088],["u",0.08554],["e",0.04451]]],["a","n",0.12369,[["t",0.56395],["s",0.14039],["n",0.12369],["c",0.03724],["d",0.03087]]]];
+  // tools/numbers.json models.step1000.top10 (after "Trane Technologie")
+  const TOP10 = [["s",0.89934],["t",0.01837],[" ",0.01537],["n",0.01452],["d",0.01321],[",",0.00586],["i",0.0035],["r",0.00338],["e",0.00334],["a",0.00257]];
+  // tools/numbers.json vocab (token k = VOCAB[k]; plain ASCII, one character per token) and example.ids
+  const VOCAB = ["\n"," ","!","\"","#","$","%","&","'","(",")","*","+",",","-",".","/","0","1","2","3","4","5","6","7","8","9",":",";","<","=",">","?","A","B","C","D","E","F","G","H","I","J","K","L","M","N","O","P","Q","R","S","T","U","V","W","X","Y","Z","[","]","a","b","c","d","e","f","g","h","i","j","k","l","m","n","o","p","q","r","s","t","u","v","w","x","y","z","{","|","~"];
+  const EX = [52,78,61,74,65,1,52,65,63,68,74,75,72,75,67,69,65], ANSWER = 79, LAST = EX.length - 1;
+  // tools/numbers.json book
+  const BOOK = { all: 816082, learn: 734473, test: 81609 };
   // tools/numbers.json train_loss_per_step at steps 1, 50, 100 … 1,000 (the loss of that single step)
-  const LAPS = [[1,4.421],[50,2.836],[100,2.488],[150,2.346],[200,2.265],[250,2.204],[300,2.051],[350,2.04],[400,1.913],[450,1.907],[500,1.887],[550,1.747],[600,1.807],[650,1.757],[700,1.7],[750,1.763],[800,1.671],[850,1.683],[900,1.675],[950,1.626],[1000,1.65]];
+  const LAPS = [[1,4.559],[50,2.959],[100,2.602],[150,2.466],[200,2.488],[250,2.348],[300,2.153],[350,2.156],[400,2.052],[450,1.998],[500,1.824],[550,1.866],[600,1.662],[650,1.688],[700,1.698],[750,1.763],[800,1.567],[850,1.477],[900,1.553],[950,1.559],[1000,1.456]];
   // tools/numbers.json weights
-  const WT = { letters: 10112, positions: 8192, layer: 198272, norm: 256, output: 10191, total: 1020111 };
-  // tools/numbers.json models.step0.embed / models.step1000.embed ("m" at place 21, first 8 of 128)
+  const WT = { letters: 11520, positions: 8192, layer: 198272, norm: 256, output: 11610, total: 1022938 };
+  // tools/numbers.json models.step0.embed / models.step1000.embed ("e" at place 16, first 8 of 128)
   const EMBED = {
-    0: { l: [0.0065,-0.0053,-0.0285,-0.0174,-0.0067,0.003,-0.0308,0.0003], p: [0.0291,-0.0227,0.0344,-0.0023,0.0185,0.0003,0.0162,0.0209], s: [0.0356,-0.028,0.0059,-0.0197,0.0118,0.0033,-0.0145,0.0212] },
-    1000: { l: [-0.0099,-0.0094,-0.0614,-0.0407,-0.0057,0.0008,-0.046,0.0066], p: [0.045,-0.0784,0.063,-0.0078,0.0256,-0.0022,0.0193,0.017], s: [0.0351,-0.0878,0.0016,-0.0485,0.0198,-0.0013,-0.0267,0.0236] },
+    0: { l: [-0.0066,-0.022,-0.0176,-0.0145,0.0314,-0.0133,0.0278,-0.023], p: [-0.0052,-0.0036,0.0317,0.0199,0.0003,-0.0242,0.0056,0.0077], s: [-0.0118,-0.0256,0.0141,0.0054,0.0316,-0.0375,0.0334,-0.0153] },
+    1000: { l: [-0.0068,-0.0183,-0.0198,-0.0447,0.0531,-0.0066,0.0395,-0.0161], p: [-0.0034,0.0133,0.0148,0.0227,0.0038,-0.0407,-0.0009,0.0399], s: [-0.0102,-0.005,-0.005,-0.022,0.0569,-0.0474,0.0386,0.0238] },
   };
-  // tools/numbers.json models.step1000.score_answer (score for "e": first 4 inputs and weights, bias, total)
-  const SCORE = { x: [0.6588,-0.5515,-1.2603,-2.462], w: [0.0061,0.0494,-0.0223,-0.0707], bias: 0.04595, total: 6.89579 };
+  // tools/numbers.json models.step1000.score_answer (score for "s": first 8 inputs and weights, bias, total)
+  const SCORE = { x: [0.2718,-0.9297,0.2945,1.0406,1.2505,-0.1339,-2.6697,-0.3952], w: [-0.0268,-0.0947,0.0015,0.0772,0.0669,0.1107,-0.089,0.0417], bias: 0.03805, total: 7.42843 };
 
   /* ------------------------------------------------------------------ helpers */
-  const show = c => (c === ' ' ? '␣' : c === '\n' ? '⏎' : /^<..>$/.test(c) ? c.slice(1, 3) : c);
+  const show = c => (c === ' ' ? '␣' : c === '\n' ? '⏎' : c);
   const q = c => `“${show(c)}”`;
-  const pct = p => (p >= 0.1 ? Math.round(p * 100) : p >= 0.001 ? (p * 100).toFixed(1) : '<0.1') + '%';
+  const pct = p => (p >= 0.001 ? (p * 100).toFixed(1) : '<0.1') + '%';
   const f4 = v => (v < 0 ? '−' : '') + Math.abs(v).toFixed(4);
   const gate = async (id, paused) => { while (paused() || !isActive(id) || document.hidden) await sleep(150); };
   // Runs body(ok) over and over while slide `id` is on screen; re-entering the slide restarts it from the top.
@@ -53,6 +53,10 @@
     });
     return () => p;
   }
+  // absolutely placed piece of a player stage
+  const put = (n, x, y, w, h) => { Object.assign(n.style, { left: x + 'px', top: y + 'px', width: w + 'px' }); if (h != null) n.style.height = h + 'px'; return n; };
+  const piece = (stage, cls, text, x, y, w, h) => { const n = put(el('div', cls, text), x, y, w, h); stage.append(n); return n; };
+  const on = (nodes, yes = true) => [].concat(nodes).forEach(n => n.classList.toggle('in', yes));
 
   /* ------------------------------------------------------------------ 1 · title: the trained model reading */
   {
@@ -61,11 +65,11 @@
     const hit = k => LINE[k][3].findIndex(([c]) => c === LINE[k][1]);
     const tell = k => {
       const [, nx, p] = LINE[k];
-      real.replaceChildren(`The book has `, el('b', null, q(nx)), hit(k) < 0 ? ` (not in its top 5): the model gave it ${pct(p)}` : `: the model gave it ${pct(p)}`);
+      real.replaceChildren(`The text has `, el('b', null, q(nx)), hit(k) < 0 ? ` (not in its top 5): the model gave it ${pct(p)}` : `: the model gave it ${pct(p)}`);
     };
     const upTo = k => out.replaceChildren(LINE.slice(0, k + 1).map(r => r[0]).join(''));
     if (reduced) {
-      upTo(21); setBars(bars, items(21), hit(21)); tell(21); btn.hidden = true;
+      upTo(LAST); setBars(bars, items(LAST), hit(LAST)); tell(LAST); btn.hidden = true;
     } else {
       const paused = pauseBtn(btn);
       upTo(0); setBars(bars, items(0));
@@ -101,18 +105,18 @@
       return b;
     });
     function render(k, animate) {
-      const nx = LINE[k][1], rows = k === 21 ? TOP10 : LINE[k][3];
+      const nx = LINE[k][1], rows = k === LAST ? TOP10 : LINE[k][3];
       btns.forEach((b, j) => b.setAttribute('aria-pressed', String(j === k)));
       hbars(box, rows.map(([c, p]) => ({ label: q(c), value: p, shown: pct(p), ours: c === nx })), { max: 1 });
       if (!animate) $$('.hb-f', box).forEach(f => f.style.setProperty('--w', f.dataset.w));
-      cap.textContent = `After “${text.slice(0, k + 1)}”: the trained model's top ${rows.length} guesses for the next character`;
+      cap.textContent = `After “${text.slice(0, k + 1)}”: the trained model's top ${rows.length} guesses`;
       const inTop = rows.some(([c]) => c === nx);
-      foot.textContent = `Probability of each next character (0–100%), trained model, step 1,000. Green: ${q(nx)}, the book's real next character` +
+      foot.textContent = `Green: ${q(nx)}, the character the text really has next` +
         (inTop ? '.' : ` (not in the top ${rows.length}: ${pct(LINE[k][2])}).`) +
-        (k === 21 ? ' The other 69 characters share the last 2.7%.' : ' Source: tools/line.json.');
-      msg.textContent = k === 21 ? 'Our example: the whole of “It was the best of tim”.' : `Stopped after character ${k + 1}. The book's next character is ${q(nx)}.`;
+        (k === LAST ? ` The other 80 characters share the last ${pct(1 - TOP10.reduce((a, [, p]) => a + p, 0))}.` : '');
+      msg.textContent = k === LAST ? 'Our example: the whole of “Trane Technologie”.' : `Stopped after character ${k + 1}. The text's next character is ${q(nx)}.`;
     }
-    render(21, false);
+    render(LAST, false);
     growOn('guess', box);
   }
 
@@ -121,7 +125,7 @@
     const nodes = $$('#loop .p1-node'), stepEl = $('#p1LoopStep'), lossEl = $('#p1LoopLoss');
     const hot = k => nodes.forEach(n => n.classList.toggle('p1-hot', +n.dataset.k === k));
     if (reduced) {
-      stepEl.textContent = 'step 1,000'; lossEl.textContent = 'loss 1.65';
+      stepEl.textContent = 'step 1,000'; lossEl.textContent = `loss ${LAPS.at(-1)[1].toFixed(2)}`;
     } else {
       loopOn('loop', () => false, async ok => {
         lossEl.textContent = 'loss …';
@@ -139,85 +143,80 @@
     }
   }
 
-  /* ------------------------------------------------------------------ 4 · tokens: the vocabulary and a live tokenizer */
+  /* ------------------------------------------------------------------ 4 · tokens: player + a live tokenizer */
   {
-    const grid = $('#p1Vocab'), exBox = $('#p1ExToks'), inp = $('#p1TokIn'), outBox = $('#p1TokOut'), msg = $('#p1TokMsg');
-    const isByte = v => /^<..>$/.test(v);
+    const stage = $('#tkStage');
+    // the example in two lines, "Trane " and "Technologie": the character it reads, its token, the answer (the next token)
+    const cx = k => 62 + (k < 6 ? k : k - 6) * 38, ly = k => (k < 6 ? 0 : 92);
+    [0, 92].forEach(y => [['reads', 4], ['token', 34], ['answer', 60]].forEach(([t, dy]) => piece(stage, 'tk-lab', t, 0, y + dy, 58)));
+    const chars = EX.map((id, k) => piece(stage, 'tk-c', show(VOCAB[id]), cx(k), ly(k), 35, 30));
+    const toks = EX.map((id, k) => piece(stage, 'tk-n', String(id), cx(k), ly(k) + 33, 35, 22));
+    const answers = EX.map((id, k) => piece(stage, 'tk-a' + (k === LAST ? ' ours' : ''), String(k < LAST ? EX[k + 1] : ANSWER), cx(k), ly(k) + 58, 35, 24));
+    chars.forEach((n, k) => { n.style.transitionDelay = k * 40 + 'ms'; });
+    answers.forEach((n, k) => { n.style.transitionDelay = k * 70 + 'ms'; });
+    // the bottom of the stage shows one panel at a time
+    const panels = {};
+    const panel = (name, html) => { panels[name] = piece(stage, 'tk-panel', null, 0, 196, 480, 254); panels[name].innerHTML = html; return panels[name]; };
+    const vocab = panel('vocab', '<p class="tk-cap">The vocabulary: 90 tokens, each with its number (␣ is a space, ⏎ a line break)</p><div class="tk-vgrid"></div>');
     const cells = VOCAB.map((v, i) => {
-      const c = el('div', 'p1-v' + (isByte(v) ? ' byte' : ''));
+      const c = el('div', 'tk-v');
       c.append(el('b', null, show(v)), el('i', null, String(i)));
-      c.title = isByte(v) ? `byte ${v.slice(1, 3)}, token ${i}` : `token ${i}`;
-      grid.append(c);
+      $('.tk-vgrid', vocab).append(c);
       return c;
     });
-    const BYTE = new Map(VOCAB.map((v, i) => [isByte(v) ? parseInt(v.slice(1, 3), 16) : v.charCodeAt(0), i]));
-    const chip = (label, id, byte) => {
-      const t = el('span', 'p1-t' + (byte ? ' byte' : '') + (id == null ? ' x' : ''));
+    panel('qa', '<p class="tk-cap">At every place: what comes next?</p><p class="tk-big">reads <b>“e”</b> 65 <span>→</span> answer <b class="g">“s”</b> 79</p><p class="tk-small">The answer row is the token row moved one place to the left. No one has to label anything: the text is its own answer key.</p>');
+    const batch = panel('batch', '<p class="tk-cap">One snippet = 64 places = 64 questions</p><div class="tk-rows"></div><p class="tk-small"><b>32 snippets × 64 = 2,048 guesses</b> in every step. Green: our 17 places.</p>');
+    const rows = Array.from({ length: 32 }, (_, i) => { const r = el('div', 'tk-row' + (i === 0 ? ' first' : '')); r.style.transitionDelay = i * 30 + 'ms'; $('.tk-rows', batch).append(r); return r; });
+    panel('split', `<p class="tk-cap">The text: ${nf(BOOK.all)} characters, drawn to scale</p><div class="tk-bar"><span class="tk-learn">the text it learns from · ${nf(BOOK.learn)} · 90%</span><span class="tk-test"></span></div><p class="tk-small">Grey: the last 10%, ${nf(BOOK.test)} characters, the <b>text it never saw</b>. Kept aside to test it fairly: snippets come only from the green part.</p>`);
+    const show1 = name => Object.entries(panels).forEach(([k, p]) => p.classList.toggle('in', k === name));
+    const lit = (n, yes = true) => cells.forEach((c, i) => c.classList.toggle('hit', yes && EX.slice(0, n).includes(i)));
+    player($('#tokens .tk-anim'), [
+      { cap: '<b>The characters.</b> Our example, 17 characters. The model cannot read letters: it only does sums.',
+        to: () => on(chars), ms: 1600 },
+      { cap: '<b>Each gets its token.</b> Look each character up in the vocabulary; its number there is its token. “e” is 65.',
+        to: () => { show1('vocab'); on(toks); lit(EX.length); cells.forEach(c => c.classList.remove('now')); },
+        run: async ({ ok }) => {
+          show1('vocab');
+          for (let k = 0; k < EX.length; k++) {
+            cells.forEach((c, i) => c.classList.toggle('now', i === EX[k]));
+            lit(k + 1); on(toks[k]);
+            if (!await ok(170)) return;
+          }
+          if (!await ok(500)) return;
+          cells.forEach(c => c.classList.remove('now'));
+        } },
+      { cap: '<b>The answer: one place later.</b> At every place the question is “what comes next?”. The answer is the next token: after “e” (65) comes “s” (79).',
+        to: () => { show1('qa'); lit(0); on(answers); }, ms: 2600 },
+      { cap: '<b>A snippet: 64 questions.</b> A snippet is 64 characters in a row from the text. Each step cuts 32 of them: 2,048 guesses.',
+        to: () => { show1('batch'); on(rows); }, ms: 2200 },
+      { cap: '<b>Learn on 90%, test 10%.</b> Snippets come only from the first 90% of the text. The last 10% is never trained on.',
+        to: () => show1('split'), ms: 2000 },
+    ], { reset: () => { on([...chars, ...toks, ...answers, ...rows], false); show1(''); lit(0); cells.forEach(c => c.classList.remove('now')); } });
+
+    // Try it: type anything
+    const inp = $('#p1TokIn'), outBox = $('#p1TokOut'), msg = $('#p1TokMsg');
+    const ID = new Map(VOCAB.map((v, i) => [v, i]));
+    const chip = (label, id) => {
+      const t = el('span', 'p1-t' + (id == null ? ' x' : ''));
       t.append(el('b', null, label), el('i', null, id == null ? '?' : String(id)));
       return t;
     };
-    exBox.append(...EX.map(id => chip(show(VOCAB[id]), id)));
-    const enc = new TextEncoder();
     function tokenize() {
-      const chars = [...inp.value.replace(/\r?\n/g, '\n')];
-      const toks = [], missing = new Set();
-      for (const ch of chars) {
-        const bytes = [...enc.encode(ch)];
-        for (const b of bytes) {
-          const id = BYTE.get(b);
-          if (id == null) missing.add(ch);
-          toks.push(chip(bytes.length > 1 ? b.toString(16).toUpperCase() : show(ch), id, bytes.length > 1));
-        }
-      }
-      outBox.replaceChildren(...toks);
-      const used = new Set(toks.map(t => t.lastChild.textContent));
-      cells.forEach((c, i) => c.classList.toggle('hit', used.has(String(i))));
-      msg.replaceChildren(`${chars.length} characters → ${toks.length} tokens.`);
-      if (missing.size) msg.append(' Not in the book: ', el('b', null, [...missing].map(c => `“${c}”`).join(' ')), ' (red: the model has no token for it).');
-      else if (toks.length > chars.length) msg.append(' Some characters take 2 or 3 tokens (one per byte).');
+      const chs = [...inp.value.replace(/\r?\n/g, '\n')];
+      const missing = new Set();
+      outBox.replaceChildren(...chs.map(ch => { const id = ID.get(ch); if (id == null) missing.add(ch); return chip(show(ch), id); }));
+      const known = chs.filter(ch => ID.has(ch)).length;
+      msg.replaceChildren(`${chs.length} characters → ${known} tokens, one each.`);
+      if (missing.size) msg.append(' Not in the text: ', el('b', null, [...missing].join(' ')), ' (red: no token).');
     }
     inp.addEventListener('input', tokenize);
     tokenize();
   }
 
-  /* ------------------------------------------------------------------ 5 · snippets: 64 questions, one heat strip */
-  {
-    const cols = $('#p1Cols'), read = $('#p1StripRead'), avg = $('#p1StripAvg');
-    let step = 1000, sel = 21;
-    const btns = LINE.map(([c, nx], k) => {
-      const b = el('button', 'p1-sc');
-      b.type = 'button';
-      b.append(el('span', 'r', show(c)), el('span', 'a', show(nx)), el('span', 'h'));
-      b.setAttribute('aria-label', `Place ${k}: reads ${c === ' ' ? 'a space' : c}, answer ${nx === ' ' ? 'a space' : nx}`);
-      const pick = () => { sel = k; paint(); };
-      b.addEventListener('click', pick);
-      b.addEventListener('pointerenter', pick);
-      b.addEventListener('focus', pick);
-      cols.append(b);
-      return b;
-    });
-    function paint() {
-      btns.forEach((b, k) => {
-        b.lastChild.style.setProperty('--p', step ? LINE[k][2] : P0[k]);
-        b.classList.toggle('sel', k === sel);
-      });
-      const [c, nx, p, top] = LINE[sel];
-      read.replaceChildren(`Place ${sel}: reads ${q(c)}, answer ${q(nx)}. `, el('b', null, `${step ? 'Trained' : 'Untrained'}: ${pct(step ? p : P0[sel])}`), ` for ${q(nx)}` +
-        (step && top[0][0] !== nx ? `; its top guess was ${q(top[0][0])} (${pct(top[0][1])}).` : '.'));
-      avg.textContent = `Average loss over these 64 answers: ${MEAN_LOSS[0].toFixed(2)} at step 0, ${MEAN_LOSS[1000].toFixed(2)} at step 1,000 (now showing step ${nf(step)}). Lower is better; blind guessing among 79 is 4.37.`;
-    }
-    $$('#snippets [data-p1step]').forEach(b => b.addEventListener('click', () => {
-      step = +b.dataset.p1step;
-      $$('#snippets [data-p1step]').forEach(x => x.setAttribute('aria-checked', String(x === b)));
-      paint();
-    }));
-    paint();
-  }
-
-  /* ------------------------------------------------------------------ 6 · the whole model: pulse + to-scale weight bar */
+  /* ------------------------------------------------------------------ 5 · the whole model: pulse + to-scale weight bar */
   {
     const svg = $('#p1WSvg'), boxes = $$('#p1Flow .p1-box'), lnEl = $('#p1LayerN');
-    // the bar: 340 units tall for 1,020,111 weights, every part at its true height
+    // the bar: 340 units tall for 1,022,938 weights, every part at its true height
     const X = 40, BW = 52, Y0 = 48, H = 340, k = H / WT.total;
     const parts = [['letters', WT.letters, 'var(--hl1)'], ['positions', WT.positions, 'var(--hl3)'],
       ...[1, 2, 3, 4, 5].map(n => ['layer' + n, WT.layer, 'var(--hl2)']), ['norm', WT.norm, 'var(--hl4)'], ['output', WT.output, 'var(--hl5)']];
@@ -274,63 +273,112 @@
     }
   }
 
-  /* ------------------------------------------------------------------ 7 · tables: step 0 vs step 1,000 */
+  /* ------------------------------------------------------------------ 6 · tables: player + step 0 / step 1,000 */
   {
-    const body = $('#p1Nums'), cap = $('#p1NumsCap');
-    const ROWS = [['l', 'Letters table, row 56 (“m”)'], ['p', '+ positions table, row 21'], ['s', '= running numbers, start']];
-    function paint(step, animate) {
-      const E = EMBED[step];
-      body.replaceChildren(...ROWS.map(([key, name]) => {
-        const tr = el('tr', key === 's' ? 'sum' : '');
-        tr.append(el('td', null, name), ...E[key].map(v => el('td', animate ? 'new' : '', f4(v))), el('td', null, '… 120 more'));
-        return tr;
-      }));
-      cap.textContent = step
-        ? 'Step 1,000 (trained): the rows have been nudged 1,000 times. Source: tools/numbers.json models.step1000.embed.'
-        : 'Step 0 (untrained): small random numbers, spread 0.02, from seed 1234 (tiny_gpt.cpp line 106). Source: tools/numbers.json models.step0.embed.';
-    }
+    const stage = $('#tbStage');
+    let step = 1000;
+    // left: the two tables, every row 2 px tall (90 and 64 rows)
+    const TW = 168;
+    const tagL = piece(stage, 'tb-tag', '“e” → token 65', 0, 0, TW, 26);
+    piece(stage, 'tb-table', null, 0, 30, TW, 90 * 2);
+    const rowL = piece(stage, 'tb-row', null, -4, 30 + 65 * 2 - 1, TW + 8, 4);
+    piece(stage, 'tb-tlab', 'letters table · 90 rows × 128 weights', 0, 213, TW);
+    const tagP = piece(stage, 'tb-tag', 'place 16', 0, 252, TW, 26);
+    piece(stage, 'tb-table', null, 0, 282, TW, 64 * 2);
+    const rowP = piece(stage, 'tb-row', null, -4, 282 + 16 * 2 - 1, TW + 8, 4);
+    piece(stage, 'tb-tlab', 'positions table · 64 rows × 128 weights', 0, 413, TW);
+    // right: the first 8 numbers of each row, added line by line
+    const COL = { l: 192, p: 286, s: 384 }, NY = i => 36 + i * 30;
+    const sumBox = piece(stage, 'tb-sumbox', null, COL.s - 4, 28, 80, 8 * 30 + 6);
+    const heads = { l: piece(stage, 'tb-h', 'row 65', COL.l, 0, 72), p: piece(stage, 'tb-h', 'row 16', COL.p, 0, 72), s: piece(stage, 'tb-h', 'sum', COL.s, 0, 72) };
+    const cols = {}, plus = [], eq = [];
+    for (const key of 'lps') cols[key] = Array.from({ length: 8 }, (_, i) => piece(stage, 'tb-n', '', COL[key], NY(i), 72, 26));
+    for (let i = 0; i < 8; i++) { plus.push(piece(stage, 'tb-op', '+', COL.l + 72, NY(i), 22, 26)); eq.push(piece(stage, 'tb-op', '=', COL.p + 72, NY(i), 26, 26)); }
+    cols.l.forEach((n, i) => { n.style.transitionDelay = i * 60 + 'ms'; });
+    cols.p.forEach((n, i) => { n.style.transitionDelay = i * 60 + 'ms'; });
+    const more = piece(stage, 'tb-more', '… 120 more in each row', COL.l, NY(8) + 4, 280, 22);
+    const result = piece(stage, 'tb-result', null, COL.l, 318, 284);
+    result.innerHTML = 'The sum column: the first 8 <b>running numbers</b> of “e”. All 128 go on into layer 1.';
+    const fill = () => { for (const key of 'lps') cols[key].forEach((n, i) => { n.textContent = f4(EMBED[step][key][i]); }); };
+    fill();
+    const hiHead = key => Object.entries(heads).forEach(([k, h]) => h.classList.toggle('now', k === key));
+    player($('#tables .tb-anim'), [
+      { cap: '<b>Token 65 picks a row.</b> “e” is token 65, so it takes row 65 of the letters table: 128 weights. Here are the first 8.',
+        to: () => { on([tagL, rowL, heads.l, ...cols.l]); rowL.classList.add('now'); hiHead('l'); }, ms: 2000 },
+      { cap: '<b>Place 16 picks a row.</b> “e” sits at place 16 of the snippet (counting from 0), so it also takes row 16 of the positions table.',
+        to: () => { on([tagP, rowP, heads.p, ...cols.p, more]); rowL.classList.remove('now'); rowP.classList.add('now'); hiHead('p'); }, ms: 2000 },
+      { cap: '<b>Add them, number by number.</b> First with first, second with second, all 128. Trained, fifth: 0.0531 + 0.0038 = 0.0569.',
+        to: () => { rowP.classList.remove('now'); hiHead('s'); on([heads.s, ...cols.s, ...plus, ...eq]); stage.querySelectorAll('.tb-n.line').forEach(n => n.classList.remove('line')); },
+        run: async ({ ok }) => {
+          rowP.classList.remove('now'); hiHead('s'); on(heads.s);
+          for (let i = 0; i < 8; i++) {
+            [cols.l[i], cols.p[i], cols.s[i]].forEach(n => n.classList.add('line'));
+            on([plus[i], eq[i], cols.s[i]]);
+            if (!await ok(380)) return;
+            [cols.l[i], cols.p[i], cols.s[i]].forEach(n => n.classList.remove('line'));
+          }
+        } },
+      { cap: '<b>The running numbers.</b> These 128 sums are where “e” starts its trip. Every layer will read them and add to them.',
+        to: () => { hiHead(''); on([sumBox, result]); }, ms: 2000 },
+    ], { reset: () => { on([tagL, tagP, rowL, rowP, more, sumBox, result, ...Object.values(heads), ...cols.l, ...cols.p, ...cols.s, ...plus, ...eq], false); rowL.classList.remove('now'); rowP.classList.remove('now'); hiHead(''); stage.querySelectorAll('.tb-n.line').forEach(n => n.classList.remove('line')); } });
+
+    const cap = $('#p1NumsCap');
+    const say = () => { cap.textContent = step ? 'Trained: the rows have been nudged 1,000 times.' : 'Untrained: small random numbers (spread 0.02). Training starts from these.'; };
     $$('#tables [data-p1tab]').forEach(b => b.addEventListener('click', () => {
       $$('#tables [data-p1tab]').forEach(x => x.setAttribute('aria-checked', String(x === b)));
-      paint(+b.dataset.p1tab, !reduced);
+      step = +b.dataset.p1tab;
+      fill(); say();
+      $$('.tb-n', stage).forEach(n => { n.classList.remove('flash'); void n.offsetWidth; n.classList.add('flash'); });
     }));
-    paint(1000, false);
+    say();
   }
 
-  /* ------------------------------------------------------------------ 8 · the weighted sum, one multiply-add at a time */
+  /* ------------------------------------------------------------------ 7 · the weighted sum, one multiply-add at a time */
   {
-    const list = $('#p1Terms');
+    const stage = $('#smStage');
+    const C = { x: 0, t: 74, w: 92, e: 164, p: 182, r: 290 }, RY = i => 30 + i * 28, SCALE = 8, BARW = 470;
+    const heads = [['input', C.x, 72], ['weight', C.w, 72], ['product', C.p, 80], ['running total', C.r, 110]].map(([t, x, w]) => piece(stage, 'sm-h', t, x, 0, w));
     let run = 0;
-    const rows = SCORE.x.map((x, i) => {
-      run += x * SCORE.w[i];
-      return [`${f4(x)} × ${f4(SCORE.w[i])} = ${f4(x * SCORE.w[i])}`, `total ${f4(run)}`];
+    const totals = [];
+    const lines = SCORE.x.map((x, i) => {
+      const p = x * SCORE.w[i];
+      run += +p.toFixed(4); totals.push(run);   // add the products as shown, so the column adds up on screen
+      return {
+        x: piece(stage, 'sm-n', f4(x), C.x, RY(i), 72, 24), t: piece(stage, 'sm-op', '×', C.t, RY(i), 18, 24),
+        w: piece(stage, 'sm-n', f4(SCORE.w[i]), C.w, RY(i), 72, 24), e: piece(stage, 'sm-op', '=', C.e, RY(i), 18, 24),
+        p: piece(stage, 'sm-n sm-p', (p >= 0 ? '+' : '') + f4(p), C.p, RY(i), 80, 24), r: piece(stage, 'sm-n sm-r', f4(run), C.r, RY(i), 110, 24),
+      };
     });
-    const before = SCORE.total - SCORE.bias;   // the sum of all 128 products, without the bias
-    rows.push(['… 124 more multiply-adds', `total ${f4(before)}`]);
-    rows.push([`+ bias ${SCORE.bias.toFixed(5)}`, `total ${f4(SCORE.total)}`]);
-    const lis = rows.map(([a, t]) => { const li = el('li'); li.append(el('span', null, a), el('span', 't', t)); return li; });
-    const last = el('li', 'total');
-    last.append(el('span', null, `= score for “e”: ${SCORE.total.toFixed(4)}`), el('span', 't', 'top of all 79'));
-    lis.push(last);
-    list.replaceChildren(...lis);
-    const next = $('#p1SumNext');
-    let n = 0;
-    const paint = () => { lis.forEach((li, i) => li.classList.toggle('on', i < n)); next.disabled = n >= lis.length; };
-    next.addEventListener('click', () => { n++; paint(); });
-    $('#p1SumAll').addEventListener('click', () => { n = lis.length; paint(); });
-    $('#p1SumReset').addEventListener('click', () => { n = 0; paint(); });
-    n = reduced ? lis.length : 0;
-    paint();
-
-    // multiply-adds per character, forward pass, from the code's sizes (5 layers); total = numbers.json work
-    const box = $('#p1Work');
-    hbars(box, [
-      { label: 'Feed-forward 1', sub: '128 → 512 · 5 × 65,536', value: 327680, shown: '327,680', ours: true },
-      { label: 'Feed-forward 2', sub: '512 → 128 · 5 × 65,536', value: 327680, shown: '327,680', ours: true },
-      { label: 'q, k, v', sub: 'query, key, value · 5 × 49,152', value: 245760, shown: '245,760', ours: true },
-      { label: 'o', sub: 'mixes the heads · 5 × 16,384', value: 81920, shown: '81,920', ours: true },
-      { label: 'Output', sub: '128 → 79 scores · 10,112', value: 10112, shown: '10,112', ours: true },
-      { label: 'Attention matching', sub: 'not weighted sums', value: 41600, shown: '41,600' },
-    ]);
-    growOn('sum', box);
+    const before = SCORE.total - SCORE.bias;   // all 128 products added up, without the bias
+    const more = piece(stage, 'sm-line', '', C.x, RY(8) + 4, 400, 26);
+    more.innerHTML = `<span>… 120 more pairs</span><span class="sm-r">${f4(before)}</span>`;
+    const bias = piece(stage, 'sm-line', '', C.x, RY(9) + 8, 400, 26);
+    bias.innerHTML = `<span>+ bias ${SCORE.bias.toFixed(5)}</span><span class="sm-r">${f4(SCORE.total)}</span>`;
+    const score = piece(stage, 'sm-score', '', C.x, RY(10) + 18, 400, 34);
+    score.innerHTML = `<span>= the score for “s”</span><span class="sm-r">${SCORE.total.toFixed(4)}</span>`;
+    // the running total as a bar, 0 to 8
+    piece(stage, 'sm-track', null, 0, 396, BARW, 18);
+    const bar = piece(stage, 'sm-bar', null, 0, 396, 0, 18);
+    for (let v = 0; v <= SCALE; v++) piece(stage, 'sm-tick', String(v), v / SCALE * BARW - 10, 418, 20);
+    const setBar = v => { bar.style.width = Math.max(0, v) / SCALE * BARW + 'px'; };
+    const all = k => lines.flatMap(l => k.map(key => l[key]));
+    player($('#sum .sm-anim'), [
+      { cap: '<b>Inputs and weights.</b> 128 inputs: the running numbers of “e” after the last LayerNorm. 128 weights: the ones that belong to “s”. The first 8 shown.',
+        to: () => on([...heads, ...all(['x', 't', 'w'])]), ms: 2000 },
+      { cap: '<b>Multiply each pair.</b> A big weight makes its input count. Minus times minus gives plus: −2.6697 × −0.0890 = +0.2376.',
+        to: () => on(all(['e', 'p'])),
+        run: async ({ ok }) => { for (const l of lines) { on([l.e, l.p]); if (!await ok(260)) return; } } },
+      { cap: '<b>Add as you go.</b> Keep a running total. After 8 pairs it is only 0.45; the other 120 pairs bring it to 7.3904.',
+        to: () => { on([...all(['r']), more]); setBar(before); },
+        run: async ({ ok }) => {
+          for (let i = 0; i < 8; i++) { on(lines[i].r); setBar(totals[i]); if (!await ok(320)) return; }
+          on(more); setBar(before);
+          if (!await ok(1300)) return;
+        } },
+      { cap: '<b>Add the bias.</b> One extra weight, added at the end: 7.3904 + 0.03805 = 7.4284.',
+        to: () => { on(bias); setBar(SCORE.total); }, ms: 1600 },
+      { cap: '<b>The score for “s”.</b> 7.4284, the highest of the 90 scores. Softmax will turn it into 89.9%.',
+        to: () => on(score), ms: 1600 },
+    ], { reset: () => { on([...heads, ...all(['x', 't', 'w', 'e', 'p', 'r']), more, bias, score], false); setBar(0); } });
   }
 });

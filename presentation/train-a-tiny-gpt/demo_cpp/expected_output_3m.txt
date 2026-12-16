@@ -1,128 +1,86 @@
 Running on the graphics chip: Intel(R) Graphics
-Book: 771,503 characters, 79 different ones. Learning from the first 90%, testing on the last 10%.
-Model: 4 layers, 8 heads, width 256, looks back 64 characters = 3,216,463 weights.
+Text: 816,082 characters, 90 different ones. Learning from the first 90%, testing on the last 10%.
+Model: 4 layers, 8 heads, width 256, looks back 64 characters = 3,222,106 weights.
 Each step reads 32 snippets of 64 characters. Loss = how surprised it is by each next character
-(4.37 = blind guessing, lower is better).
+(4.50 = blind guessing, lower is better).
 
 
 --- what it writes after 0 steps ---
-BJ√RID*S aòKPmkmKùFsEò:uùVNM;-_f√KIV©:5,_HHùSP‚uLIXdjEPjTulpV©7jby9Tkhx_!.vKmVLt®DYòT.vT?òFBJMB9PyujXUV©r!rX:O®BvOc;wdTwaR!mVCbWVEa‚iiú√c7N©LpTOYxjÄj‚aJ-cB I!‚b)JD.tM;úzMaToBJq9m_?jYndqN√‚CWs2zB®x(
-:a
+Traneo$KIM4[uGu0r$SNDY8{(fhn9-b&g[3!nV]I{5+X8agc5[G=jr1r,hcb3{muo<Q+snu~>Vw(g1s"Wrlf/E30!"':GX:9bx{dK;FWKP&[VVZ<Bc!9s'901AIJn{)#n~JW(NVJxV96B*YNTM+-
+|5|s[oC$Is]cs0KN("l[ibAlR.|Ml/hJ|uaEd
+h]B
+7&1DZo1{E$Sn|o
 -------------------------------------
 
   step   loss on text it learns from   loss on text it never saw   time
-    50                 3.13                         2.53        7 s
-   100                 2.44                         2.37       15 s
+    50                 3.24                         2.57        9 s
+   100                 2.55                         2.44       17 s
 
 --- what it writes after 100 steps ---
-ot .‚Äù
-
-
-
-The don thase s fousfook h ry sadin ulenger rengasun hed thar, whe winokend wampy ad wonofof
-Dorur th sted k he heandaghatheene, o thererme w. m wen t the weshis biwan
-hey out wreris omo
-m 
+Trane tred con intowatsiol an the al menindin the tane treretind werantheco al and e alithe 2 frod ontheren atise l th perormalespomes Corstanged ting tompo icold athererouthertonsor tin ul he thele wer th
 -------------------------------------
 
-   150                 2.32                         2.23       23 s
-   200                 2.17                         2.09       30 s
+   150                 2.43                         2.33       26 s
+   200                 2.25                         2.12       35 s
 
 --- what it writes after 200 steps ---
-T was k  ourtiouty hervif the hat him and he cither way freadghat hee and toot rant themopertios, but andenter bour the
-bare me, in‚Äù che my his way, the wigh soo. En‚Äù mones id to susare the of din
+Tranes the magre typerfo the and the ante of the of the eand she t the an warnt set and neer and thion und the repation of the on and the the of ot the te semperatte sor enmate the eat and a of the ust enc
 -------------------------------------
 
-   250                 2.04                         2.00       39 s
-   300                 1.95                         1.92       46 s
+   250                 2.07                         2.00       44 s
+   300                 1.93                         1.89       53 s
 
 --- what it writes after 300 steps ---
-und shopiting
-ated ome had evilr as wish was
-the of-lace abeling a refure!‚Äù
-
-Anry, intide tlay rample care? Ibut in to havery s_me, to sto the stoone a she vell ounarge, was he the been the parlosed
+Trane soment is in pandition the perfor is weereantion a econtrant than the dig refrigerated a the trom the cooller. Heat flow of and seatter is the of the the condition is deto the a perfougater and feat 
 -------------------------------------
 
-   350                 1.87                         1.87       54 s
-   400                 1.82                         1.80       62 s
+   350                 1.83                         1.81       61 s
+   400                 1.75                         1.74       68 s
 
 --- what it writes after 400 steps ---
-the dight was seept looked ound in the spris, fain solienter frisising up to specteress the whis prase iffime otsterre own it wisnese its
-he na was for man and priss.
-
-That to cronserved and a corusal
+Trane and The company temperature. The composing and the the low place and of the and stor contreal compressors in resporated - is and heat filuen the to was were time contrical to requipment and the and t
 -------------------------------------
 
-   450                 1.76                         1.75       70 s
-   500                 1.71                         1.71       77 s
+   450                 1.66                         1.68       77 s
+   500                 1.60                         1.63       84 s
 
 --- what it writes after 500 steps ---
-Husk were the belice for thought, as him all sudden of the proadertance, with hoper openthin stry, and a a ply
-expres.
-
-‚ÄòI will wild bettlement. It have you with it.‚Äù
-
-‚ÄúMr.‚Äôt, strear feen had 
+Trane for the temperature and a many heat the conternal engineer control refrigerative. The control commercy of the conditioning of the the the operating towers use and to imetically a sepible and or the o
 -------------------------------------
 
-   550                 1.67                         1.66       85 s
-   600                 1.64                         1.64       93 s
+   550                 1.55                         1.60       92 s
+   600                 1.48                         1.56      100 s
 
 --- what it writes after 600 steps ---
-deside bed to be don‚Äôt we and that father wall cominst ever in to deat its sublic now, on, I am fold time--ssecor anything in and faise.
-
-‚ÄúFor you without mabe, but to marking they,‚Äù said Mr. Lo
+Trane with to being to states and the counted in the furnace are often the cool company from states and in the cost air conditioning the states buildings. This a control in other air cooling cooling and co
 -------------------------------------
 
-   650                 1.59                         1.60      101 s
-   700                 1.57                         1.58      108 s
+   650                 1.44                         1.52      108 s
+   700                 1.39                         1.50      116 s
 
 --- what it writes after 700 steps ---
-
-
-
-
-CHAPTER XX V Knowing years as Tusides the Carton, which his to had
-neversent on that altered a rust, the parts, in the rad when horse in this hour sustire
-my that turned a door.
-
-‚ÄúI have made st
+Trane variable solar compression are conditions and shell the lower the striple such as is a stall heat exchanger and evaporator electric system Fracture and the increase stand that the industrial and the 
 -------------------------------------
 
-   750                 1.54                         1.55      116 s
-   800                 1.52                         1.53      124 s
+   750                 1.35                         1.47      124 s
+   800                 1.32                         1.47      131 s
 
 --- what it writes after 800 steps ---
-‚ÄúI constrance. ‚ÄúFather was not the two of Manette!‚Äù
-
-‚ÄúWhen?‚Äù
-
-‚ÄúI monsider I
-was a then?‚Äù
-
-‚ÄúAh!‚Äù
-
-‚ÄúNot peation French the Bank of the conse a man, Mr. Loorry, and Mr. Lorry; think i
+Trane Trane Company device of Trane. The COP is considered to the frel industrial and transfer from the installed nearators or to under source heat pumps are of heat pump system, and a similar expanded to 
 -------------------------------------
 
-   850                 1.49                         1.52      132 s
-   900                 1.47                         1.50      140 s
+   850                 1.29                         1.45      139 s
+   900                 1.25                         1.43      147 s
 
 --- what it writes after 900 steps ---
-shake a ristered the call should rife was the sal becan one side slow him, and the
-lighter, was soung forfected the first to they was goversed, that
-the ect of the hote no struck of attened over resol
+Trane's refrigeration compressors are air conditioning storage at this ammon or discharged in such as that they containing from the air cooling tower and heat more heat space pressure than electrical energ
 -------------------------------------
 
-   950                 1.46                         1.49      148 s
-  1000                 1.45                         1.48      155 s
+   950                 1.26                         1.43      155 s
+  1000                 1.22                         1.42      162 s
 
 --- what it writes after 1000 steps ---
-interrossed to with a jarters, or mouths hold neHing a prisoner head,
-said and delighter to her carriots in the setting-house, and it of the prisoner
-back, in the unup
-another man, ‚Äúthat he purches 
+Trane. The chiller which the contack to the heat pump is an is a sinroducation of the construction and operating the air conditioning would air heat in 1916. The company company focused on manufactured to 
 -------------------------------------
 
-Saved to tiny_gpt.bin. Try:  tiny_gpt_gpu write "It was the" 400
+Saved to tiny_gpt.bin. Try:  tiny_gpt_gpu write "Trane" 400

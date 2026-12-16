@@ -1,5 +1,5 @@
 @echo off
-rem Opens the deck with live training (slide 23 runs the real C++ trainer on this computer).
+rem Opens the deck with live training (the live slide runs the real C++ trainer on this computer).
 rem Keep this window open while presenting; close it to stop. If something is missing it says so and waits.
 cd /d "%~dp0"
 
@@ -14,8 +14,8 @@ if not exist "..\demo_cpp\tiny_gpt.exe" (
   echo The trainer demo_cpp\tiny_gpt.exe is missing. Build it with demo_cpp\build.cmd, or pull the repository again.
   goto fail
 )
-if not exist "..\data\books\tale.txt" (
-  echo The book data\books\tale.txt is missing. Pull the repository again.
+if not exist "..\data\hvac\trane_hvac.txt" (
+  echo The training text data\hvac\trane_hvac.txt is missing. Pull the repository again.
   goto fail
 )
 
@@ -27,7 +27,7 @@ exit /b 0
 :nopython
 echo Python 3.8 or newer was not found on this computer.
 echo Install it from https://www.python.org/downloads/ (tick "Add python.exe to PATH"), then run this again.
-echo Meanwhile you can double-click index.html: slide 23 then replays the recorded run instead of training live.
+echo Meanwhile you can double-click index.html: the live slide then replays the recorded run instead of training live.
 
 :fail
 echo.

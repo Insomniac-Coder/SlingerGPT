@@ -1,11 +1,11 @@
-// line.cpp - the model's real guesses along the book's opening line, for the untrained model (step 0) and the
+// line.cpp - the model's real guesses along the text's opening line, for the untrained model (step 0) and the
 // trained one (demo_cpp/tiny_gpt.bin). Writes line.json. Run from demo_cpp:  ..\deck_train_tiny_gpt\tools\line.exe
 #define main tiny_gpt_main
 #include "../../demo_cpp/tiny_gpt.cpp"
 #undef main
 #include <algorithm>
 
-static const char* LINE = "It was the best of times, it was the worst of times, it was the age of";   // 64 in + 1 answer
+static const char* LINE = "Trane Technologies plc is an American company domiciled in Irelan";   // 64 in + 1 answer: the opening of trane_hvac.txt
 
 std::string label(int id) {
     unsigned char c = chars[id];
@@ -43,7 +43,7 @@ void guesses(FILE* J, const char* name) {
 
 int main() {
     FILE* J = fopen("../deck_train_tiny_gpt/tools/line.json", "wb");
-    read_book("../data/books/tale.txt");
+    read_book("../data/hvac/trane_hvac.txt");
     make_weights(1234);   // exactly the weights train() starts from
     make_buffers();
     fprintf(J, "{\"line\":\"%s\",", LINE);
@@ -53,7 +53,7 @@ int main() {
     fputc(',', J);
     guesses(J, "step1000");
     // attention shares of the trained model over the running example: [layer][head][place][earlier place]
-    const char* EX = "It was the best of tim";
+    const char* EX = "Trane Technologie";
     std::vector<int> ex;
     for (const char* p = EX; *p; p++) ex.push_back(id_of[(unsigned char)*p]);
     const int T = (int)ex.size();

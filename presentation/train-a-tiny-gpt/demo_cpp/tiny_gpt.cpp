@@ -1,8 +1,8 @@
-// tiny_gpt.cpp - train a 1-million-weight GPT on a book, in plain C++. One file, no libraries.
+// tiny_gpt.cpp - train a 1-million-weight GPT on a text, in plain C++. One file, no libraries.
 //
 //   build:   build.cmd
-//   train:   tiny_gpt train ..\data\books\tale.txt 1000    (1,000 steps, a few minutes on a laptop processor)
-//   write:   tiny_gpt write "It was the" 400                (uses the model that train saved)
+//   train:   tiny_gpt train ..\data\hvac\trane_hvac.txt 1000   (1,000 steps, a few minutes on a laptop processor)
+//   write:   tiny_gpt write "Trane" 400                     (uses the model that train saved)
 //   check:   tiny_gpt check                                 (proves the hand-written maths is right)
 //
 // The whole idea: show the model some text and make it guess every next character. Measure how wrong
@@ -17,7 +17,7 @@
 #include <random>
 #include <string>
 #include <vector>
-#ifdef _WIN32   // only to let the Windows console print Dickens's curly quotes
+#ifdef _WIN32   // only to let the Windows console print any non-English characters a text uses
 extern "C" __declspec(dllimport) int __stdcall SetConsoleOutputCP(unsigned int code_page);
 #endif
 
@@ -34,12 +34,12 @@ constexpr int WARMUP = 100;            // steps to ramp the learning rate up fro
 constexpr const char* MODEL_FILE = "tiny_gpt.bin";
 
 // ===== 2. Text -> numbers =====
-// Every different character in the book gets a number (its "token"). The model only ever sees numbers.
+// Every different character in the text gets a number (its "token"). The model only ever sees numbers.
 // (Characters outside plain English, like curly quotes, are stored as 2-3 bytes; each byte counts as one here.)
 int V = 0;                    // how many different characters: the vocabulary size
 unsigned char chars[256];     // number -> character
-int id_of[256];               // character -> number (-1 if the book never uses it)
-std::vector<int> book;        // the whole book, as numbers
+int id_of[256];               // character -> number (-1 if the text never uses it)
+std::vector<int> book;        // the whole training text, as numbers
 
 void read_book(const char* path) {
     FILE* f = fopen(path, "rb");
@@ -282,7 +282,7 @@ void gelu_backward(float* d, const float* x, int count) {   // in place: d *= sl
 }
 
 // The loss: turn each row of scores into probabilities (softmax) and take -log(probability it gave the
-// right next character). 0 = certain and right. ln(79) = 4.37 = guessing evenly among 79 characters.
+// right next character). 0 = certain and right. ln(90) = 4.50 = guessing evenly among 90 characters.
 double loss_of(const float* logits, const int* target, int N) {
     std::vector<double> each(N);
 #pragma omp parallel for
@@ -479,7 +479,7 @@ void load_model() {
 }
 
 // ===== 10. Training =====
-std::string commas(long long n) {   // 1020111 -> "1,020,111"
+std::string commas(long long n) {   // 1022938 -> "1,022,938"
     std::string s = std::to_string(n);
     for (int i = (int)s.size() - 3; i > 0; i -= 3) s.insert(i, ",");
     return s;
@@ -498,7 +498,7 @@ void train(const char* path, int steps) {
     const int split = (int)(book.size() * 0.9);   // learn from the first 90%; the last 10% is never trained on
     make_weights(1234);
     make_buffers();
-    printf("Book: %s characters, %d different ones. Learning from the first 90%%, testing on the last 10%%.\n",
+    printf("Text: %s characters, %d different ones. Learning from the first 90%%, testing on the last 10%%.\n",
            commas(book.size()).c_str(), V);
     printf("Model: %d layers, %d heads, width %d, looks back %d characters = %s weights.\n", LAYERS, HEADS, WIDTH,
            CONTEXT, commas(params.size()).c_str());
@@ -506,7 +506,7 @@ void train(const char* path, int steps) {
            "(%.2f = blind guessing, lower is better).\n\n", ROWS, CONTEXT, log((double)V));
 
     std::vector<int> in(MAXN), target(MAXN), starts(ROWS);
-    std::mt19937 dice(42), pen(7);   // dice picks the snippets; pen makes the choices when it writes
+    std::mt19937 dice(42), pen(61);   // dice picks the snippets; pen makes the choices when it writes
     std::uniform_int_distribution<int> anywhere(0, split - CONTEXT - 1);
     // The test snippets are fixed, so every check measures the same thing.
     std::vector<int> test_starts(4 * ROWS);
@@ -522,7 +522,7 @@ void train(const char* path, int steps) {
     };
     auto show_writing = [&](int step) {
         printf("\n--- what it writes after %d steps ---\n", step);
-        write_text({id_of['\n'] >= 0 ? id_of['\n'] : 0}, 200, 0.8f, pen);
+        for (int k = 0; k < 5; k++) putchar(chars[book[k]]);   write_text({book.begin(), book.begin() + 5}, 200, 0.6f, pen);   // start from the text's first 5 characters
         printf("\n-------------------------------------\n\n");
         fflush(stdout);   // show it at once, also when the deck reads the output through a pipe
     };
@@ -553,7 +553,7 @@ void train(const char* path, int steps) {
         }
         if (done % 100 == 0 || done == steps) show_writing(done);   // every 100 steps: see what it writes now
     }
-    printf("Saved to %s. Try:  tiny_gpt write \"It was the\" 400\n", MODEL_FILE);
+    printf("Saved to %s. Try:  tiny_gpt write \"Trane\" 400\n", MODEL_FILE);
 }
 
 void write(const char* prompt, int count, float temperature) {
@@ -625,7 +625,7 @@ int main(int argc, char** argv) {
 #endif
     std::string command = argc > 1 ? argv[1] : "";
     if (command == "train" && argc >= 3) train(argv[2], argc > 3 ? atoi(argv[3]) : 1000);
-    else if (command == "write" && argc >= 3) write(argv[2], argc > 3 ? atoi(argv[3]) : 400, argc > 4 ? (float)atof(argv[4]) : 0.8f);
+    else if (command == "write" && argc >= 3) write(argv[2], argc > 3 ? atoi(argv[3]) : 400, argc > 4 ? (float)atof(argv[4]) : 0.6f);
     else if (command == "check") return check() ? 0 : 1;
     else {
         printf("tiny_gpt train <book.txt> [steps]                     learn from a text file (default 1000 steps)\n"

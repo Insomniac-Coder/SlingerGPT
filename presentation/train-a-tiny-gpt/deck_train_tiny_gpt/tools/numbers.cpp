@@ -10,8 +10,8 @@
 #include <cstring>
 
 static FILE* J;
-static const char ANSWER = 'e';
-static const char* EX = "It was the best of tim";   // the running example; the right next character is 'e'
+static const char ANSWER = 's';
+static const char* EX = "Trane Technologie";   // the running example; the right next character is 's'
 
 std::string label(int id) {   // a character as JSON text; bytes of curly quotes etc. shown as <E2>
     unsigned char c = chars[id];
@@ -141,7 +141,7 @@ void model_section(const char* name) {
 
 int main() {
     J = fopen("numbers.json", "wb");
-    read_book("../../data/books/tale.txt");
+    read_book("../../data/hvac/trane_hvac.txt");
     const int split = (int)(book.size() * 0.9);
     make_weights(1234);
     make_buffers();
@@ -151,7 +151,7 @@ int main() {
             split, book.size() - split);
     fprintf(J, "\"vocab\":[");
     for (int i = 0; i < V; i++) fprintf(J, "%s\"%s\"", i ? "," : "", label(i).c_str());
-    fprintf(J, "],\n\"example\":{\"text\":\"%s\",\"answer\":\"e\",\"answer_id\":%d,\"ids\":[", EX, ans);
+    fprintf(J, "],\n\"example\":{\"text\":\"%s\",\"answer\":\"%c\",\"answer_id\":%d,\"ids\":[", EX, ANSWER, ans);
     for (size_t i = 0; i < ids.size(); i++) fprintf(J, "%s%d", i ? "," : "", ids[i]);
     fprintf(J, "]},\n\"book_start_ids\":[");   // the first 64 characters as numbers (the first snippet of the book)
     for (int i = 0; i < 64; i++) fprintf(J, "%s%d", i ? "," : "", book[i]);
@@ -243,8 +243,8 @@ int main() {
         forward(ids.data(), nullptr, 1, T);
         double p0 = probs_last(T)[ans], loss0 = -log(p0);
         float keep = W.out_b[ans];
-        fprintf(J, ",\n\"one_weight\":{\"weight\":\"output bias for e\",\"value\":%.5f,\"p\":%.5f,\"loss\":%.5f,\"gradient\":%.5f,\"nudges\":[",
-                keep, p0, loss0, p0 - 1);
+        fprintf(J, ",\n\"one_weight\":{\"weight\":\"output bias for %c\",\"value\":%.5f,\"p\":%.5f,\"loss\":%.5f,\"gradient\":%.5f,\"nudges\":[",
+                ANSWER, keep, p0, loss0, p0 - 1);
         const float moves[] = {-0.5f, -0.1f, 0.1f, 0.5f};
         for (int k = 0; k < 4; k++) {
             W.out_b[ans] = keep + moves[k];
