@@ -1,0 +1,39 @@
+</main>
+</div>
+
+<nav class="bar" id="bar" aria-label="Slide navigation">
+  <p class="bar-left"><span class="bar-brand">Train a tiny GPT</span><span class="bar-label" id="barLabel">Welcome</span></p>
+  <div class="bar-track" id="barTrack" aria-hidden="true"><div class="bar-fill" id="barFill"></div></div>
+  <div class="bar-right">
+    <button class="pill back" id="backBtn" type="button" hidden>Back</button>
+    <button class="pill" id="engBtn" type="button" hidden aria-expanded="false" aria-controls="drawer">Engineer's note</button>
+    <button class="icon-btn" id="prevBtn" type="button" aria-label="Previous slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+    <span class="bar-count" id="barCount">01 / 25</span>
+    <button class="icon-btn" id="nextBtn" type="button" aria-label="Next slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+  </div>
+</nav>
+
+<aside class="drawer" id="drawer" hidden aria-label="Engineer's note">
+  <div class="drawer-head"><p class="callout-title">Engineer's note</p><button class="icon-btn" id="drawerClose" type="button" aria-label="Close the note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="drawer-body" id="drawerBody"></div>
+</aside>
+
+<div class="pz-nav" id="pzNav" hidden>
+  <div class="pz-nav-scrim" data-pz-close></div>
+  <div class="pz-nav-panel" role="dialog" aria-modal="true" aria-labelledby="pzNavTitle">
+    <div class="pz-nav-head">
+      <div>
+        <p class="pz-nav-kicker">Train a tiny GPT</p>
+        <p class="pz-nav-title" id="pzNavTitle">All slides</p>
+      </div>
+      <p class="pz-nav-keys"><span class="kbd">G</span> opens and closes this list · <span class="kbd">Esc</span> closes it</p>
+      <button class="icon-btn pz-nav-x" type="button" data-pz-close aria-label="Close the slide list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="pz-nav-grid" id="pzNavGrid"></div>
+  </div>
+</div>
+
+@@PART_JS@@
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+Book: 771,503 characters, 79 different ones. Learning from the first 90%, testing on the last 10%.
+Model: 5 layers, 4 heads, width 128, looks back 64 characters = 1,020,111 weights.
+Each step reads 32 snippets of 64 characters. Loss = how surprised it is by each next character
+(4.37 = blind guessing, lower is better).
+
+
+--- what it writes after 0 steps ---
+?H©RGE,O YyJNkhjIôEpCx7rúSNM9.Sc®KES®95*aHEúRQ√rKFVhhDQiRskoW®7haz2ShjxY(-vQmXOu®EYzU1uX;zECNNB7QywiXTWùq(rX9N®AwOf9vdTv_Q mW?aXUEY√fhô®d7O®KnUOauizh‚YJ-b? G(©a*JB.sK:ôzPbTn?Iq9m_;iXlctO®√;Uv1wAùx)
+9_
+-------------------------------------
+
+  step   loss on text it learns from   loss on text it never saw   time
+    50                 3.53                         2.82        7 s
+   100                 2.58                         2.46       13 s
+
+--- what it writes after 100 steps ---
+or  thon
+b.
+
+‚ÄúWhat as, s ditheoncha. y s ar de fosis oren tth heare bonerd buthollll, f tus aruter s Dathpinot st ind he he hen pathe. the Mre wisther on we. t
+‚Äù
+‚Äù
+‚Äômiy h
+
+
+‚Äù‚Äôyuprer nda n 
+-------------------------------------
+
+   150                 2.41                         2.36       20 s
+   200                 2.34                         2.28       26 s
+
+--- what it writes after 200 steps ---
+a war he overistox ghits arer, as fomad he rames donl winn catilld or an-inthe ochs thasse tourt anit ande ond aror
+the
+acind he oow mikand y his wathas cith hared
+rary ly reat hand fout thas can har 
+-------------------------------------
+
+   250                 2.24                         2.18       33 s
+   300                 2.14                         2.11       40 s
+
+--- what it writes after 300 steps ---
+‚ÄúCorle; the To minis fe sers ticlesce, ‚Äú
+to bintice ice ton of seaved rast Indought marded the
+musbe aper lows in to if ore t sun to toe the sunrosaced erte of the hin theim is stanead,
+the her?‚Ä
+-------------------------------------
+
+   350                 2.05                         2.02       47 s
+   400                 1.99                         1.95       54 s
+
+--- what it writes after 400 steps ---
+‚ÄúI mare wale. I was hirre the mader sroven in a hing gether selly to the shise now to the wits oode he were proy lookets it to was helvaling
+ive becteran and oup------i poust to this he she damowace
+-------------------------------------
+
+   450                 1.93                         1.92       61 s
+   500                 1.88                         1.87       68 s
+
+--- what it writes after 500 steps ---
+C‚ÄúCreschome! Houck and though stere shace, suld of litterest
+anded in it, where was bearmeareds; and a Meneties)shicener
+day, nowerand were to the seethey? It the whe beary ques I with of me goad
+an
+-------------------------------------
+
+   550                 1.83                         1.82       75 s
+   600                 1.81                         1.80       82 s
+
+--- what it writes after 600 steps ---
+and he can to be dille--would the Miss to pet all sal was seencher‚Äôs there to his
+isspercurated him dreamed the nacknowerded the thank the near his
+must to rea comemplise and would would souch have 
+-------------------------------------
+
+   650                 1.76                         1.75       89 s
+   700                 1.74                         1.74       96 s
+
+--- what it writes after 700 steps ---
+
+
+
+
+I orefence the whomeny desed of, of which a reft nothat his to in A dowith strong Monseteried
+apwionderming from of Mr. Deawh a fore shad it is the with nevot, as
+twere that stray was it stract ou
+-------------------------------------
+
+   750                 1.71                         1.70      103 s
+   800                 1.69                         1.68      110 s
+
+--- what it writes after 800 steps ---
+grouble of a ampater areep the looked or, and a cleates glity the to theigge of
+the unaaw nothing). ‚ÄúWell ampenows what peatinHe which the Bland, the
+air of a lettle, were by fathing offully meres, 
+-------------------------------------
+
+   850                 1.66                         1.67      117 s
+   900                 1.65                         1.65      124 s
+
+--- what it writes after 900 steps ---
+of him courtion, who be efore the teeple at of a ben, on wing an there
+poor it, and red to praced your the countook in she woulding him,‚Äù said MarKe
+What, and withder he strong of away makerned of t
+-------------------------------------
+
+   950                 1.64                         1.64      131 s
+  1000                 1.63                         1.63      138 s
+
+--- what it writes after 1000 steps ---
+agiation, and trutined anything to the was and a heir and forter in the
+mike scall of the windoughtley had him in the nothing about to his brought the
+all) of roumper,
+Miss for defty breating out his 
+-------------------------------------
+
+Saved to tiny_gpt.bin. Try:  tiny_gpt write "It was the" 400

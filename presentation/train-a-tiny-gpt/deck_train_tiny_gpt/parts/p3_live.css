@@ -1,0 +1,59 @@
+/* Slide 23: the live training view (dark slide). Colours from the slide's own variables (styles.css .slide.dark). */
+#live .lt-wrap { display: grid; grid-template-columns: 600px minmax(0, 1fr); gap: 26px; align-items: stretch; }
+#live .lt-left { display: grid; gap: 14px; align-content: start; }
+#live .lt-ctl { padding: 14px 20px; display: grid; gap: 10px; }
+#live .lt-btns { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+#live .lt-btns .btn { padding: 8px 16px; font-size: 15px; }
+#live .lt-rep { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); }
+#live .lt-rep .btn { padding: 6px 10px; font-size: 13px; }
+#live .lt-btns .btn:not(.btn-primary), #live .lt-raw, #live .lt-write .btn { background: transparent; color: var(--ink); border-color: var(--line-2); }
+#live .lt-btns .btn:not(.btn-primary):hover:not(:disabled), #live .lt-raw:hover, #live .lt-write .btn:hover:not(:disabled) { border-color: var(--ours); }
+#live .btn:disabled { opacity: 0.42; cursor: default; }
+#live .lt-status { font-size: 15px; line-height: 1.45; color: var(--ink-2); min-height: 2.9em; }
+#live .lt-stats { display: grid; grid-template-columns: 120px 96px minmax(0, 1fr); gap: 18px; }
+#live .lt-stats p { display: grid; gap: 3px; align-content: start; }
+#live .lt-stats b { font: 600 30px/1.05 var(--mono); color: var(--ours-ink); font-variant-numeric: tabular-nums; }
+#live .lt-stats span { font-size: 13px; line-height: 1.3; color: var(--muted); }
+#live .lt-prog { height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
+#live .lt-prog i { display: block; height: 100%; width: calc(var(--p, 0) * 100%); background: var(--ours); transition: width 0.3s; }
+#live .lt-chart { padding: 10px 16px 10px; margin: 0; display: grid; gap: 2px; }
+#live .lt-chart svg { width: 100%; height: auto; display: block; }
+#live .lt-axis { font: 500 13px var(--mono); fill: var(--muted); }
+#live .lt-learn { fill: none; stroke: var(--ours); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+#live .lt-never { fill: none; stroke: var(--ink-2); stroke-width: 2.5; stroke-dasharray: 7 5; stroke-linejoin: round; }
+#live .lt-blind { stroke: var(--warn, #f59e0b); stroke-width: 1.5; stroke-dasharray: 5 5; }
+#live .lt-dot { fill: var(--ours); }
+#live .lt-legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 13px; }
+#live .lt-sw { display: inline-block; width: 22px; height: 0; vertical-align: middle; margin-right: 7px; border-top: 3px solid var(--ours); }
+#live .lt-sw.never { border-top: 3px dashed var(--ink-2); }
+#live .lt-sw.blind { border-top: 2px dashed var(--warn, #f59e0b); }
+#live .lt-right { padding: 14px 22px 16px; display: grid; grid-template-rows: auto 1fr auto auto; gap: 12px; min-height: 0; }
+#live .lt-head { display: flex; align-items: center; gap: 12px; }
+#live .lt-head .trainer-k { margin: 0; }
+#live .lt-raw { margin-left: auto; padding: 6px 12px; font-size: 13px; }
+#live .lt-raw[aria-pressed="true"] { border-color: var(--ours); color: var(--ours-ink); }
+#live .lt-text { margin: 0; min-height: 0; height: 100%; max-height: 330px; overflow: auto; padding: 16px 20px; border-radius: 12px; background: #06111e; border: 1px solid var(--line-2); font: 400 20px/1.5 var(--mono); color: #eef3f8; white-space: pre-wrap; overflow-wrap: anywhere; }
+#live .lt-text.raw { font-size: 12.5px; line-height: 1.42; color: #d7e0ea; }
+#live .lt-text .prompt { color: var(--ours-ink); }
+#live .lt-text .cur { display: inline-block; width: 0.55em; height: 1.05em; vertical-align: text-bottom; background: var(--ours); animation: lt-blink 1s steps(1) infinite; }
+@keyframes lt-blink { 50% { opacity: 0; } }
+#live .lt-chips { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+#live .lt-chips-k { font-size: 13px; color: var(--muted); margin-right: 4px; }
+#live .lt-chip { font: 500 14px/1 var(--mono); padding: 8px 10px; border-radius: 9px; border: 1px solid var(--line); background: transparent; color: var(--faint); cursor: default; }
+#live .lt-chip.has { color: var(--ink); border-color: var(--line-2); cursor: pointer; }
+#live .lt-chip.has:hover { border-color: var(--ours); }
+#live .lt-chip.on { background: var(--ours-soft); border-color: var(--ours); color: var(--ours-ink); }
+#live .lt-write { display: flex; align-items: center; gap: 10px; }
+#live .lt-write label { font-size: 14.5px; color: var(--ink-2); white-space: nowrap; }
+#live .lt-write input { flex: 1; min-width: 0; font: 500 16px/1.2 var(--mono); padding: 8px 12px; border-radius: 9px; border: 1px solid var(--line-2); background: var(--wash); color: var(--ink); }
+#live .lt-write input:focus-visible, #live .lt-chip:focus-visible { outline: 2px solid var(--ours); outline-offset: 2px; }
+#live .lt-write .btn { padding: 8px 16px; font-size: 15px; }
+#live code { font-family: var(--mono); font-size: 0.92em; }
+
+.flow #live .lt-wrap { grid-template-columns: minmax(0, 1fr); }
+.flow #live .lt-text { max-height: none; height: 260px; font-size: 16px; }
+.flow #live .lt-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.flow #live .lt-stats b { font-size: 22px; }
+.flow #live .lt-rep { margin-left: 0; }
+.flow #live .lt-write { flex-wrap: wrap; }
+.flow #live .lt-write label { white-space: normal; }

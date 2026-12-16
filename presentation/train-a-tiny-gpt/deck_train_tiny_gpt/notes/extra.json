@@ -1,0 +1,195 @@
+{
+  "SETUP": [
+    "Build the demo once, the day before: in demo_cpp run  cmd /c build.cmd  then  .\\tiny_gpt.exe check  (it should end with “All parts agree”).",
+    "Open the deck with deck_train_tiny_gpt\\start_deck.cmd (double-click). It starts a small server on this computer only and opens the deck in the browser. Keep its window open. Double-clicking index.html also works, but then slide 23 can only replay the rehearsal.",
+    "Press F11 for full screen, zoom 100%. Go to slide 23 once: its status line must say Ready.",
+    "Rehearse the live run once (Start training on slide 23, 2 to 3 minutes). It repeats exactly (same seeds), so demo_cpp/expected_output.txt is what the audience will see. Then close and reopen start_deck.cmd, so the talk starts without a trained model.",
+    "Plug the laptop in and close heavy programs: training uses every processor core.",
+    "Be online if you can: the fonts come from Google Fonts (the deck falls back to system fonts offline).",
+    "Click through the interactive slides once so you know where the buttons are."
+  ],
+  "QA": [
+    [
+      "Why characters and not whole words?",
+      "Characters are the simplest tokens: 79 of them cover the whole book. Real models use word pieces (SlingerGPT 1 nano has 16,384), which is slide 24."
+    ],
+    [
+      "Why C++ and not Python with PyTorch?",
+      "To show every step by hand. PyTorch would do the backward pass for you with one call (loss.backward()); here you can read all of it. A similar small model in PyTorch (not identical: 4 layers, with dropout) is tiny_gpt.py in the project."
+    ],
+    [
+      "Can it answer questions?",
+      "No. It only continues text in the style of the book. Answering needs chat tuning after this training, which slide 24 mentions."
+    ],
+    [
+      "Why does it make up words?",
+      "It has 1,020,111 weights and read about 2 million characters in 2 minutes. Spelling and short words come first; longer training and a bigger model get further."
+    ],
+    [
+      "Does it just copy the book?",
+      "No: its loss on text it never saw stays as low as on text it learns from (slide 20), and its sentences are new combinations."
+    ],
+    [
+      "Why start from random numbers?",
+      "If every weight started the same, they would all get the same gradient and stay the same. Small random starting values let each weight learn something different."
+    ],
+    [
+      "Could it run on a graphics card?",
+      "Yes, much faster. This demo uses the processor so anyone can run it and the code stays readable."
+    ]
+  ],
+  "GLOSSARY": [
+    [
+      "Character",
+      "One letter, digit, space, punctuation mark or line break of the book (slide 2)."
+    ],
+    [
+      "Model",
+      "One big calculation: characters in, a score for every possible next character out (slide 2)."
+    ],
+    [
+      "Probability",
+      "How likely, from 0% to 100%; the 79 probabilities always add up to 100% (slide 2)."
+    ],
+    [
+      "Step",
+      "One round of guess, measure how wrong, find who to blame, nudge every weight (slide 3)."
+    ],
+    [
+      "Weight",
+      "One of the model's 1,020,111 adjustable numbers; also called a parameter (slide 3)."
+    ],
+    [
+      "Forward pass",
+      "Running the model: characters in, scores out (slide 3)."
+    ],
+    [
+      "Loss",
+      "How surprised the model is by the real next character: −ln(the probability it gave it) (slides 3 and 14)."
+    ],
+    [
+      "Backward pass",
+      "Working back from the loss to find each weight's gradient (slides 3 and 16)."
+    ],
+    [
+      "Token",
+      "The number a character is given, 0 to 78; the model only ever sees tokens (slide 4)."
+    ],
+    [
+      "Vocabulary",
+      "The list of the 79 different characters (slide 4)."
+    ],
+    [
+      "Snippet",
+      "64 characters in a row, cut from the book (slide 5)."
+    ],
+    [
+      "Text it learns from / never saw",
+      "The first 90% of the book / the last 10%, kept aside to test (slide 5)."
+    ],
+    [
+      "Layer",
+      "One round of attention then feed-forward, adding to every character's running numbers; there are 5 (slide 6)."
+    ],
+    [
+      "Running numbers",
+      "Each character's list of 128 numbers that every layer reads and adds to (slide 6)."
+    ],
+    [
+      "Letters table",
+      "79 rows of 128 weights: the starting numbers for each token (slide 7)."
+    ],
+    [
+      "Positions table",
+      "64 rows of 128 weights: numbers added for each place in the snippet (slide 7)."
+    ],
+    [
+      "Weighted sum",
+      "Multiply each input by its own weight, add them up, add a bias (slide 8)."
+    ],
+    [
+      "Bias",
+      "One extra weight added at the end of a weighted sum (slide 8)."
+    ],
+    [
+      "Multiply-add",
+      "One multiplication plus one addition: the unit of work (slide 8)."
+    ],
+    [
+      "LayerNorm",
+      "Shift and scale 128 numbers to average 0 and spread 1, then a learned scale and shift (slide 9)."
+    ],
+    [
+      "Average / spread",
+      "The mean / how far numbers typically sit from it (slide 9)."
+    ],
+    [
+      "Attention",
+      "Each character looks back at earlier characters and takes a share of their content (slide 10)."
+    ],
+    [
+      "Query / key / value",
+      "The question a character asks / the label each earlier character offers / the content it hands over (slide 10)."
+    ],
+    [
+      "Share",
+      "How much of an earlier character's value is taken; shares add up to 100% (slide 10)."
+    ],
+    [
+      "Softmax",
+      "The rule that turns scores into probabilities or shares: e^score ÷ the sum of all e^score (slide 10)."
+    ],
+    [
+      "Head",
+      "One of 4 attentions side by side in a layer, each with its own 32 numbers (slide 11)."
+    ],
+    [
+      "No peeking",
+      "A character may only look at itself and earlier characters, never later ones (slide 11)."
+    ],
+    [
+      "Feed-forward",
+      "For each character on its own: 128 numbers → 512 → GELU → 128 (slide 12)."
+    ],
+    [
+      "GELU",
+      "A smooth switch: big positive numbers pass, negative ones are mostly turned off (slide 12)."
+    ],
+    [
+      "Score",
+      "The raw number the model gives each possible next character; bigger = likelier (slide 13)."
+    ],
+    [
+      "Gradient",
+      "For one weight: how much the loss changes if the weight grows a tiny bit; the sign gives the direction (slide 15)."
+    ],
+    [
+      "Learning rate",
+      "How big each nudge is; it peaks at 0.001 (slide 18)."
+    ],
+    [
+      "AdamW",
+      "The nudging rule: each weight steps by its average gradient ÷ how jumpy that gradient is, plus a small pull toward zero (slide 18)."
+    ],
+    [
+      "Gradient clipping",
+      "If all gradients together are bigger than 1.0, shrink them all to size 1.0 (slide 18)."
+    ],
+    [
+      "Temperature",
+      "Divide the scores by it before softmax: below 1 safer, above 1 bolder (slide 22)."
+    ],
+    [
+      "Seed",
+      "The number that starts the random picks; the same seed gives the same run (slide 23)."
+    ]
+  ],
+  "SOURCES": [
+    "The model and its maths: demo_cpp/tiny_gpt.cpp (one file, no libraries).",
+    "The run: demo_cpp/expected_output.txt (1,000 steps; repeats exactly on this laptop).",
+    "Every other number on the slides: deck_train_tiny_gpt/tools/numbers.json, line.json and check.txt, made by tools/numbers.cpp and line.cpp, which include tiny_gpt.cpp itself.",
+    "The book: A Tale of Two Cities by Charles Dickens (1859, public domain), data/books/tale.txt.",
+    "SlingerGPT 1 nano facts: deck_build_your_own_llm (presenter notes, with their project sources).",
+    "GPT-2: Radford et al. 2019, “Language Models are Unsupervised Multitask Learners” (OpenAI). AdamW: Loshchilov and Hutter 2019, arXiv 1711.05101. GELU: Hendrycks and Gimpel 2016, arXiv 1606.08415. LayerNorm: Ba et al. 2016, arXiv 1607.06450. Attention: Vaswani et al. 2017, arXiv 1706.03762."
+  ]
+}

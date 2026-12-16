@@ -1,0 +1,29 @@
+# Train a tiny GPT, from zero
+
+A presentation for beginners, with a live demo. It's 25 slides (about 40 minutes) on how a language model learns, told through one real model: a 1,020,111-weight GPT in one C++ file (`demo_cpp/tiny_gpt.cpp`, no libraries). The model learns to write like Charles Dickens from *A Tale of Two Cities* on a laptop processor. Slide 23 trains it live from inside the deck and shows what it writes every 100 steps.
+
+## Run it on another Windows laptop
+
+You need **Python 3** (for the small local server) and **Chrome or Edge**. No compiler is needed: `demo_cpp/tiny_gpt.exe` is prebuilt for 64-bit Windows and any processor with AVX2. It comes with `vcomp140.dll`, Microsoft's redistributable OpenMP runtime, which spreads the work over every core.
+
+1. Double-click `deck_train_tiny_gpt\start_deck.cmd`. The deck opens in your browser. Keep the black window open.
+2. Press F11. On **slide 23**, press **Start training**. Its status line must first say "Ready".
+3. After the run, type a start in the Write box and press **Write**.
+
+To measure this laptop's speed first, run 50 steps in PowerShell, in `demo_cpp`, and multiply the time by 20:
+
+```powershell
+.\tiny_gpt.exe train ..\data\books\tale.txt 50
+```
+
+On the laptop it was made on (Core Ultra 9 275HX, 24 cores), 1,000 steps take 2 to 3 minutes. A 15 W laptop processor will take several times longer.
+
+## What is where
+
+| Folder | What it holds |
+|---|---|
+| `deck_train_tiny_gpt/` | The deck: open `index.html`, or `start_deck.cmd` for live training. It also has the presenter notes (`presenter-notes.pdf`) and the tools that pulled every number from the model. See its README |
+| `demo_cpp/` | The model and trainer in one C++ file, a guide (`README.md`), the rehearsal's output (`expected_output.txt`), a trained model (`tiny_gpt.bin`) and the prebuilt program |
+| `data/books/tale.txt` | The book it learns from: Charles Dickens, *A Tale of Two Cities* (1859, public domain) |
+
+To rebuild the program from source, you need Microsoft's C++ Build Tools: run `demo_cpp\build.cmd`.

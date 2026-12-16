@@ -1,0 +1,223 @@
+[
+  {
+    "id": "norm",
+    "title": "LayerNorm",
+    "time": "1:15",
+    "screen": "A number line: the first 8 of the 128 numbers of “m” going into layer 1's LayerNorm (grey, all bunched at 0) fan out to where they come out (green, from about −2 to +0.8), with both rows of numbers below. On the right: what average and spread mean, the rule worked for the first number, and why LayerNorm is needed.",
+    "say": [
+      "Each layer starts with a tidy-up called LayerNorm. It takes one character's row of 128 running numbers and shifts and scales it so the numbers average 0 and have a spread of 1. Then two learned weights per place, a scale and a shift, adjust each one.",
+      "Two words to define. The average is the mean: add up all 128 numbers and divide by 128. The spread is the standard deviation: how far the numbers typically sit from their average.",
+      "Point at the chart. These are real: “m”, the last character of our example, going into layer 1 of the trained model. Going in, the numbers are tiny, between −0.09 and +0.04, all bunched together. Coming out, they are spread over about −2 to +0.8. Same numbers, same order, new size.",
+      "Walk the first number through the green box: 0.0351 minus the average (−0.00157) is 0.0367; divided by the spread 0.04606 gives 0.796; times the learned scale 0.9888, minus the shift 0.0140, gives 0.773. The model's own answer is 0.7727; the tiny gap is rounding in what we show.",
+      "Why bother? Every layer adds to the running numbers, so without it they could grow layer after layer. LayerNorm hands attention and feed-forward a copy of the same steady size each time. The running numbers themselves are not changed."
+    ],
+    "click": ["Nothing to click. The green dots spread out from the grey ones as the slide arrives (in the deck view)."],
+    "facts": [
+      ["Input first 8: 0.0351, −0.0878, 0.0016, −0.0485, 0.0198, −0.0013, −0.0267, 0.0236", "tools/numbers.json: models.step1000.layernorm.input_first8"],
+      ["Average −0.00157, spread 0.04606", "tools/numbers.json: models.step1000.layernorm.mean, .spread"],
+      ["Output first 8: 0.7727, −1.9968, 0.0881, −1.0099, 0.4821, 0.0157, −0.5701, 0.579", "tools/numbers.json: models.step1000.layernorm.output_first8"],
+      ["Learned scale 0.9888 and shift −0.014 for the first place", "tools/numbers.json: models.step1000.layernorm.scale_first8[0], shift_first8[0]"],
+      ["The rule in code: out = (x − m) × r × w + b, with r = 1 ÷ √(var/128 + 0.00001)", "demo_cpp/tiny_gpt.cpp:161-174 (layernorm_forward)"],
+      ["256 weights per LayerNorm; 11 of them (2 per layer + 1 last) = 2,816", "tools/numbers.json: weights.layer_parts.norm1, norm2, weights.last_norm"]
+    ],
+    "next": "“Now the numbers are tidy, the character can look back at the others. That is attention.”",
+    "questions": [
+      ["Does LayerNorm change the running numbers?", "No. It makes a tidy copy for attention or feed-forward to read; what they find is then added to the untouched running numbers."],
+      ["Why learn a scale and shift if we just made everything average 0 and spread 1?", "So the model can choose a different size for each of the 128 places if that helps. They start at scale 1 and shift 0; after training the first is 0.9888 and −0.014."],
+      ["What was it like before training?", "The same row had a spread of 0.02648 and came out with scale 1 and shift 0, as set at the start (models.step0.layernorm)."]
+    ]
+  },
+  {
+    "id": "attention",
+    "title": "Attention",
+    "time": "2:30",
+    "screen": "Three cards on the left: Ask (query), Match (key, score), Take (value, softmax, shares). On the right, a Try-it chart: for the last “m” of “It was the best of tim”, the share of attention it gives each of the 22 characters, with buttons for layer 1-5, head 1-4 and trained or step 0, and a worked softmax line under the chart.",
+    "say": [
+      "This is the hardest idea of the talk, so first in plain words. To guess what follows “tim”, the last “m” needs to know what came before it. Attention lets each character look back at the earlier characters and take a share of their content.",
+      "Picture a room. Each character asks a question: that is its query, 32 numbers. Every earlier character, and the character itself, wears a label: its key, also 32 numbers. And each holds some content: its value, 32 numbers. All three are made by weighted sums of the character's running numbers, so they are learned.",
+      "Match: multiply the query and a key number by number and add up. Divide by the square root of 32, 5.66, to keep it modest. That is the score: the bigger, the better the label fits the question.",
+      "Take: softmax turns the scores into shares that add up to 100%. Softmax means: take e to the power of each score, then divide by the sum of them all. e is about 2.718; e to a score is always above 0, and it grows fast, so the best matches get most of the share. The character then takes that share of every value and adds them up.",
+      "Now the real numbers. Layer 1, head 2 of the trained model, at “m”: the biggest share, 52.6%, goes to the “i” just before it. Its score is 3.073; e to the 3.073 is 21.61; all 22 e-to-the-scores add up to 41.07; 21.61 divided by 41.07 is 52.6%. So this head mostly reads the previous character: “im” points strongly at “time”.",
+      "Click step 0: the untrained model gives every character about the same share, near 1 in 22, 4.5%. Looking back in a useful way is learned."
+    ],
+    "click": [
+      "Start on layer 1, head 2 (trained): 53% to “i”.",
+      "Layer 4, head 2: 91% on “m” itself.",
+      "Layer 2, head 3: 51% to the space before “tim”, where the word starts.",
+      "Step 0: every share near 5%."
+    ],
+    "facts": [
+      ["Layer 1, head 2 at “m”: shares “i” 52.6%, “t” 15.5%, “m” 14.4%; score for “i” 3.073", "tools/numbers.json: models.step1000.attention[0][1]"],
+      ["Sum of the 22 e^score for that head: 41.07 (computed from the 22 scores)", "tools/numbers.json: models.step1000.attention[0][1].scores"],
+      ["Layer 4, head 2: 91.3% on “m” itself; layer 2, head 3: 50.7% on the space at place 18", "tools/numbers.json: models.step1000.attention[3][1], [1][2]"],
+      ["Query, key and value: 32 numbers each per head (128 ÷ 4); √32 = 5.66", "demo_cpp/tiny_gpt.cpp:26-28, 210"],
+      ["q, k, v weighted sums: 49,536 weights per layer", "tools/numbers.json: weights.layer_parts.qkv"],
+      ["Score, share and take in code", "demo_cpp/tiny_gpt.cpp:218-233 (attention_forward)"]
+    ],
+    "next": "“That was one head. Each layer has four, and none of them may peek ahead.”",
+    "questions": [
+      ["Who decides what the query, key and value are?", "Nobody: they are weighted sums with learned weights. Training nudges those weights until the questions and labels become useful."],
+      ["Is a share a probability?", "We call it a share: it says how much of each value is taken. The shares use the same softmax rule as the probabilities on slide 13, and they also add up to 100%."],
+      ["Why divide by √32?", "Adding 32 products makes scores that grow with the number of products; dividing keeps them modest so softmax does not put almost everything on one character from the start."],
+      ["Why does the chart look flat at step 0?", "With random weights every score is near 0, so every e^score is near 1 and every share is near 1/22."]
+    ]
+  },
+  {
+    "id": "heads",
+    "title": "Heads and no peeking",
+    "time": "1:30",
+    "screen": "A triangle grid for one head over the whole example: each row is a character doing the looking, each column a character looked at, colour = share; the upper right is empty. Buttons switch between layer 1 head 2 and layer 2 head 3. On the right: the two patterns in words, a hover readout, the three “add back” steps and two quoted code lines.",
+    "say": [
+      "Each layer runs four attentions side by side. Each one is called a head, and each has its own query, key and value of 32 numbers, so each can ask its own question.",
+      "This triangle is one head reading our whole example, place by place. Each row is the character doing the looking; each square is the share it gives an earlier character. Layer 1, head 2: the bright squares sit just left of the diagonal. Every row from place 1 on gives its biggest share to the character just before it; on average 63%.",
+      "Switch to layer 2, head 3: now the bright columns are under the spaces. From place 2 on, every row gives more than half its share to spaces, 84% on average: it keeps track of where the current word started.",
+      "The empty upper half is the second rule: no peeking. A character may only look at itself and earlier characters, never later ones, because in training the later characters are the answers. In the code that whole rule is one comparison, t2 <= t.",
+      "Then add back: the four heads' 32 numbers are joined side by side into 128, mixed by one more weighted sum called o, and added to the character's running numbers."
+    ],
+    "click": ["Hover a few squares in the triangle to read them.", "Switch to “layer 2 · head 3”."],
+    "facts": [
+      ["Layer 1, head 2: biggest share always on the previous character (21 of 21 rows), 63% on average", "tools/line.json: example_attention[0][1] (averaged over places 1-21)"],
+      ["Layer 2, head 3: 84% of its share on spaces, averaged over places 2-21; every row above 50%", "tools/line.json: example_attention[1][2]"],
+      ["The no-peeking loop", "demo_cpp/tiny_gpt.cpp:218 (for (int t2 = 0; t2 <= t; t2++))"],
+      ["Add back: a.x2[i] = a.x[i] + tmp[i]", "demo_cpp/tiny_gpt.cpp:343-344"],
+      ["o weighted sum: 16,512 weights per layer", "tools/numbers.json: weights.layer_parts.o"]
+    ],
+    "next": "“Attention moved information between characters. Next, each character works on what it gathered, on its own.”",
+    "questions": [
+      ["Why four heads and not one big one?", "Each head can look for something different at the same time, as these two do. Four heads of 32 cost about the same as one of 128."],
+      ["What would happen if it could peek?", "In training it would just copy the next character, the answer, and learn nothing it could use when writing, where the next character does not exist yet."],
+      ["Do we choose what each head looks for?", "No. The patterns appear by themselves during training; we only measured them afterwards."]
+    ]
+  },
+  {
+    "id": "ff",
+    "title": "Feed-forward",
+    "time": "1:15",
+    "screen": "Bars for 128 → 512 → 512 after GELU → 128 with the weight counts; a bar chart of how many of the 512 middle numbers are switched on for “m” in each layer; on the right a GELU curve you can hover, with 8 real numbers marked on it and listed before and after.",
+    "say": [
+      "After attention, each character works on its own. That is feed-forward: its 128 numbers are widened to 512 by weighted sums, passed through GELU, and narrowed back to 128, which are added to its running numbers. Two thirds of every layer's weights are here.",
+      "GELU is a smooth switch. Hover the curve: big positive numbers pass almost unchanged; negative numbers are mostly turned off, squeezed towards 0.",
+      "The green dots are real: the first 8 of the 512 middle numbers for “m” in layer 1. Only one of them, 0.5069, passes, as 0.3517; the other seven were negative and are squeezed to between −0.17 and 0.",
+      "The bars count, for “m”, how many of the 512 are switched on, meaning GELU gives more than 0.1: 101 in layer 1, down to 32 in layer 3, up to 115 in layer 5. Each character switches on its own small set."
+    ],
+    "click": ["Hover the GELU curve: try −2, 0 and +2."],
+    "facts": [
+      ["Switched on (GELU output above 0.1) for “m”, layers 1-5: 101, 53, 32, 82, 115 of 512 (step 0: 122, 111, 101, 119, 111)", "tools/numbers.json: models.step1000.ff_on_of_512, models.step0.ff_on_of_512; definition in tools/numbers.cpp"],
+      ["First 8 before GELU: −0.1089, 0.5069, −0.6574, −0.8628, −0.1654, −0.0568, −0.9044, −0.5154", "tools/numbers.json: models.step1000.ff_pre_first8_layer1"],
+      ["First 8 after GELU: −0.0497, 0.3517, −0.1679, −0.1675, −0.0719, −0.0271, −0.1654, −0.1562", "tools/numbers.json: models.step1000.ff_act_first8_layer1"],
+      ["Feed-forward 1: 66,048 weights; feed-forward 2: 65,664; a layer: 198,272", "tools/numbers.json: weights.layer_parts.ff1, ff2, weights.per_layer"],
+      ["GELU in code: 0.5 · x · (1 + erf(x ÷ √2))", "demo_cpp/tiny_gpt.cpp:272"]
+    ],
+    "next": "“After five layers of this, the model has to give its answer: a score for every possible next character.”",
+    "questions": [
+      ["Why widen to 512 and come back?", "The wider middle gives room for many different switches; each character turns on only some of them. The narrowing brings it back to the 128 running numbers."],
+      ["Why not just cut negatives to exactly 0?", "That rule (ReLU) also works. GELU is the smooth version GPT-2 uses; being smooth gives a gradient everywhere."],
+      ["Where is the knowledge stored?", "Spread over all the weights; the feed-forward holds two thirds of each layer's weights."]
+    ]
+  },
+  {
+    "id": "probs",
+    "title": "Scores to probabilities",
+    "time": "1:30",
+    "screen": "A Try-it table of the top 10 next characters after “It was the best of tim”, each with its score and a 0-100% probability bar, with buttons for step 0 and step 1,000. On the right: softmax worked for “e”, why step 0 is nearly flat, and why e^score is used.",
+    "say": [
+      "At the very end, the model's last weighted sums give a score for every possible next character. A score is just a raw number: bigger means likelier. Engineers call it a logit.",
+      "Softmax, the same rule as in attention, turns the 79 scores into 79 probabilities that add up to 100%. Worked for “e” after training: its score 6.90; e to the 6.90 is 988; all 79 of those add up to 1,148; 988 divided by 1,148 is 86%.",
+      "Click step 0. With random weights every score is close to 0, the top one only 0.42, so every e^score is close to 1 and they add up to about 80. Every character gets close to 1 in 79, 1.3%: the top ten get between 1.6% and 1.9%, and “e” gets 0.9%, rank 74 of 79.",
+      "Why e to the score? It is never below 0, and each +1 on a score multiplies it by 2.7, so a clear lead in score becomes a big lead in probability: 6.90 against 3.74 becomes 86% against 3.7%."
+    ],
+    "click": ["Toggle step 0 and step 1,000 and watch the bars."],
+    "facts": [
+      ["Step 1,000 top scores: e 6.8958, i 3.7402, m 3.1377, a 3.0414, s 2.4597", "tools/numbers.json: models.step1000.all_scores_top10"],
+      ["Step 1,000 probabilities: e 86.1%, i 3.7%, m 2.0%, a 1.8%, s 1.0%", "tools/numbers.json: models.step1000.top10"],
+      ["e^6.8958 = 988; the 79 e^score add up to 1,148 (worked back as 988 ÷ 0.86094; every row agrees within rounding)", "computed from tools/numbers.json: models.step1000"],
+      ["Step 0: top score 0.4247, top ten 1.6%-1.9%; “e” 0.9%, rank 74", "tools/numbers.json: models.step0.all_scores_top10, top10, p_answer, rank_answer"],
+      ["Output weighted sums: 10,191 weights", "tools/numbers.json: weights.output"]
+    ],
+    "next": "“86% is good. But training needs one number for how good: the loss.”",
+    "questions": [
+      ["What are <98> and <A8>?", "Single bytes: <98> of the curly quote ‘, <A8> of è. The book stores curly quotes as 3 bytes and é, è as 2 and the model sees each byte as a character (slide 4)."],
+      ["Why subtract the biggest score in the code?", "e to a big score can overflow; subtracting the same number from every score gives exactly the same probabilities."],
+      ["Does the model always pick the top one?", "No, when writing it picks at random by these probabilities; temperature (slide 22) makes it bolder or safer."]
+    ]
+  },
+  {
+    "id": "loss",
+    "title": "Loss",
+    "time": "1:45",
+    "screen": "A table from probability to loss (100% → 0, 50% → 0.69, 1/79 → 4.37, “e” at step 0 0.9% → 4.67, “e” at step 1,000 86% → 0.15), a callout on the training loss, and a Try-it slider that moves a dot along the curve −ln(p).",
+    "say": [
+      "We met the loss on slide 3. Here it is exactly: the loss is minus ln of the probability the model gave the right character. ln is the natural logarithm, a button on any scientific calculator. ln of 1 is 0, and the smaller the number, the further below 0 it goes. The minus sign turns that into a cost.",
+      "Read the table. Sure and right, 100%: loss 0. A coin toss, 50%: 0.69. Blind guessing among 79 characters: 4.37. Our untrained model gave “e” 0.9%: loss 4.67, worse than blind. The trained model gave it 86%: 0.15.",
+      "Drag the slider down towards 0% and watch the curve shoot up. Halving a small probability always adds the same 0.69, so being confidently wrong costs a lot.",
+      "In training, each step averages this over its 2,048 guesses: 32 snippets of 64 places. The real run started at 4.42 at step 1, about blind guessing, and its last 50 steps averaged 1.63."
+    ],
+    "click": ["Drag the probability slider from 100% down to about 1%."],
+    "facts": [
+      ["ln(79) = 4.37, printed by the program as blind guessing", "demo_cpp/tiny_gpt.cpp:285, 505-506; demo_cpp/expected_output.txt"],
+      ["“e”: step 0 p 0.9371%, loss 4.6701; step 1,000 p 86.09%, loss 0.1497", "tools/numbers.json: models.step0/step1000.p_answer, loss_answer"],
+      ["Step 1 training loss 4.421", "tools/numbers.json: train_loss_per_step[0]"],
+      ["1.63 average over steps 951-1,000 (both columns)", "demo_cpp/expected_output.txt (last row)"],
+      ["2,048 guesses per step = 32 snippets × 64", "demo_cpp/tiny_gpt.cpp:30-31"],
+      ["The loss in code: log(sum) − (s[target] − top)", "demo_cpp/tiny_gpt.cpp:286-300 (loss_of)"]
+    ],
+    "next": "“So we know how wrong it was. Which way should each weight move to make it less wrong? That is the gradient.”",
+    "questions": [
+      ["Why a logarithm, not just 1 − p?", "−ln(p) punishes confident mistakes hard, and it makes the gradient very simple (slide 16: probability − 1)."],
+      ["Can the loss be below 0?", "No: a probability is at most 100%, and −ln(1) = 0."],
+      ["Why is step 1's loss above 4.37?", "The random model is not exactly even: it happens to give the right characters a bit less than 1/79 on average."]
+    ]
+  },
+  {
+    "id": "gradient",
+    "title": "Gradient",
+    "time": "1:45",
+    "screen": "One real weight, the bias of “e”'s score: value 0.04595, p(“e”) 86.09%, loss 0.1497, gradient −0.139. Four nudge buttons show the measured new p, loss and change against the change the gradient predicts; a chart plots the five measured losses against the weight's value with the gradient's dashed straight line.",
+    "say": [
+      "A gradient tells us, for one weight, how much the loss changes if that weight grows a tiny bit: its slope. The sign is the direction. Negative means: make this weight bigger and the loss falls. The size says how much it matters right now.",
+      "Here is one real weight: the bias at the end of the weighted sum that makes “e”'s score. It is 0.04595. With it the model gives “e” 86.09%, loss 0.1497. Its gradient is −0.139: simply the probability minus 1, 0.861 − 1. The next slide shows why.",
+      "Press +0.1. We ran the model again with the weight changed: “e” goes to 87.25% and the loss falls by 0.0133. The gradient predicted 0.0139: −0.139 × 0.1. Close.",
+      "Press +0.5: the loss falls by 0.0563, the gradient predicted 0.0695. Further out the real curve bends away from the straight line, which is why training takes many small nudges, not one big one. Press −0.5: the loss rises, as the sign said."
+    ],
+    "click": ["+0.1 (start here), then +0.5, then −0.5."],
+    "facts": [
+      ["Output bias for “e”: value 0.04595, p 0.86094, loss 0.14973, gradient −0.13906", "tools/numbers.json: one_weight"],
+      ["Nudges: −0.5 → p 78.97%, loss 0.2361; −0.1 → 84.85%, 0.16425; +0.1 → 87.25%, 0.13641; +0.5 → 91.08%, 0.09346 (each measured by running the model again)", "tools/numbers.json: one_weight.nudges; how: tools/numbers.cpp"],
+      ["Predicted change = gradient × nudge: ±0.0139 for 0.1, ±0.0695 for 0.5", "computed from one_weight.gradient"]
+    ],
+    "next": "“That was one weight. The backward pass finds this slope for all 1,020,111 weights at once.”",
+    "questions": [
+      ["Why is the gradient exactly p − 1?", "For the right character's score, the slope of −ln(p) is p − 1; a bias adds itself to that score, so it has the same slope. Slide 16 uses this as its first link."],
+      ["Why not nudge by a lot, since bigger nudges lowered the loss more?", "For one guess, yes; but the same weight serves every guess in the book, and far from where it was measured the slope is no longer accurate. The learning rate keeps nudges small (slide 18)."],
+      ["Is this one example the real training?", "Training averages the gradient over a step's 2,048 guesses; this slide shows one guess so the numbers stay readable."]
+    ]
+  },
+  {
+    "id": "backward",
+    "title": "Backward pass",
+    "time": "2:00",
+    "screen": "The model as a row of boxes from the tables to the loss, with a green pulse running from the loss back to the tables (Replay button). Below: link 1, the score slopes (p − 1 for “e”, p for the others); link 2, output weight gradients = slope × input; link 3, on through the layers to the tables, with the PyTorch comparison and two quoted code lines.",
+    "say": [
+      "The backward pass starts at the loss and walks the model in reverse to find every weight's gradient. Watch the pulse: loss, probabilities, scores, output weighted sums, last LayerNorm, layers 5 down to 1, and finally the two tables.",
+      "The trick is that each part needs only two things: the blame handed back by the part after it, and the numbers it saw on the way forward. Multiply, and pass it on. That is the chain rule, in plain words.",
+      "Link 1, real numbers. Each score's slope is its probability minus 1 for the right character, and just its probability for the others. “e”: 0.861 − 1 = −0.139, so raise its score. “i”, “m”, “a”: +0.037, +0.020, +0.018, so lower theirs.",
+      "Link 2. Each output weight's gradient is the slope of its score times the input it multiplied on the way forward. “e”'s first weight multiplied 0.6588, so its gradient is −0.139 × 0.6588 = −0.0916. The next three: +0.0767, +0.1753, +0.3424.",
+      "Link 3. The inputs get their blame the same way, slope times weight, and pass it on, through every layer, to the letters and positions tables. At the end all 1,020,111 weights have a gradient, ready for the nudge. In PyTorch this whole slide is one line, loss.backward(). Here it is about 40 lines you can read."
+    ],
+    "click": ["Replay, to run the pulse again.", "Any box jumps to the slide that explains that part; Back returns here."],
+    "facts": [
+      ["Score slopes: e −0.13906, i 0.03669, m 0.02008, a 0.01824, s 0.0102", "tools/numbers.json: one_weight.score_slopes_top5"],
+      ["Output weight gradients for “e”: −0.09161, 0.07669, 0.17527, 0.34237", "tools/numbers.json: one_weight.output_weight_gradients_first4_for_answer"],
+      ["The inputs they multiplied: 0.6588, −0.5515, −1.2603, −2.462", "tools/numbers.json: models.step1000.score_answer.inputs_first8"],
+      ["Slope line: d[j] = (p − (1 if right)) ÷ N", "demo_cpp/tiny_gpt.cpp:363, 371"],
+      ["Weight gradient line: dwo[i] += g * x[i]", "demo_cpp/tiny_gpt.cpp:153 (linear_backward)"],
+      ["The whole backward pass", "demo_cpp/tiny_gpt.cpp:360-401 (backward, 42 lines)"]
+    ],
+    "next": "“How do we know these 40 hand-written lines are right? We can check them, by measuring.”",
+    "questions": [
+      ["Why go backwards and not work out each weight's gradient on its own?", "Going backwards reuses each part's blame for everything before it, so all 1,020,111 gradients cost about twice a forward pass; one at a time would mean a million forward passes."],
+      ["What does “÷ N” in the code do?", "The loss is the average over the step's 2,048 guesses, so each guess's slope is divided by 2,048. The slide's numbers are for one guess."],
+      ["Does PyTorch do something different?", "No, the same chain rule; it writes these lines for you from the forward pass (autograd)."]
+    ]
+  }
+]
