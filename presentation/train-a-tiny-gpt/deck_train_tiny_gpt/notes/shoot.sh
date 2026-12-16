@@ -2,7 +2,7 @@
 # Screenshots of every slide at presentation size (1600 x 920 window) into notes/shots/, for the presenter notes.
 # The slide ids are read from index.html, in order.
 cd "$(dirname "$0")/.."
-C="/c/Program Files/Google/Chrome/Application/chrome.exe"
+C="$(python notes/browser.py)" || exit 1   # Chrome or Edge, wherever it is installed
 U="file:///$(cygpath -m "$PWD")/index.html"
 mkdir -p notes/shots && rm -f notes/shots/*.png
 i=0

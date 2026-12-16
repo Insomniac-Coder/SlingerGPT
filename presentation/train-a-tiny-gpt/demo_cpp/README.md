@@ -134,7 +134,7 @@ The sections are numbered, so you can scroll through them in order.
 - **Steps.** 300 steps take about 40 s; 3,000 take about 6–7 min.
 - **Another text.** Any `.txt` file works:
   ```powershell
-  .\tiny_gpt.exe train C:\path\to\book.txt 1000
+  .\tiny_gpt.exe train path\to\your\book.txt 1000
   ```
 - **Model size.** Edit section 1, then rebuild with `cmd /c build.cmd`.
 

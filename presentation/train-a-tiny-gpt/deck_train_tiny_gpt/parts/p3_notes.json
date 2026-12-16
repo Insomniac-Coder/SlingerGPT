@@ -392,7 +392,7 @@
       ],
       [
         "Can I train it on my own text?",
-        "Yes, from PowerShell: .\\tiny_gpt.exe train C:\\path\\to\\book.txt 1000 in demo_cpp (demo_cpp/README.md)."
+        "Yes, from PowerShell: .\\tiny_gpt.exe train path\\to\\your\\book.txt 1000 in demo_cpp (demo_cpp/README.md)."
       ]
     ]
   },

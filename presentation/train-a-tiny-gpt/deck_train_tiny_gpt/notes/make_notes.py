@@ -3,11 +3,12 @@ presenter-notes.pdf (one folder up) with headless Chrome. Same layout as the Bui
 Per-slide notes come from parts/p1_notes.json, p2_notes.json, p3_notes.json (one object per slide, in slide order);
 slide screenshots from notes/shots/ (shoot.sh).
     python -P deck_train_tiny_gpt/notes/make_notes.py"""
-import html, json, subprocess
+import html, json, subprocess, sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-CHROME = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
+sys.path.insert(0, str(HERE))
+from browser import find_browser   # Chrome or Edge, wherever Windows installed it
 E = html.escape
 
 # (id, title, minutes, on screen, say [paragraphs], click [items], facts [(fact, source)], next line, [(question, answer)])
@@ -70,7 +71,7 @@ def build():
     out.append("<h2>Glossary</h2><table>" + "".join(f"<tr><td><b>{E(a)}</b></td><td>{E(b)}</td></tr>" for a, b in GLOSSARY) + "</table></div>")
     out.append("<div><h2>Sources</h2><ul>" + "".join(f"<li>{E(s)}</li>" for s in SOURCES) + "</ul></div></body></html>")
     (HERE / "notes.html").write_text("".join(out), encoding="utf-8")
-    subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--no-pdf-header-footer",
+    subprocess.run([find_browser(), "--headless=new", "--disable-gpu", "--no-pdf-header-footer",
                     f"--print-to-pdf={HERE.parent / 'presenter-notes.pdf'}", (HERE / "notes.html").as_uri()], check=True, capture_output=True)
     print("notes:", len(SLIDES), "slides,", f"{total // 60}:{total % 60:02d} total")
 
