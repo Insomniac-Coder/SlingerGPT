@@ -25,7 +25,7 @@ Every number on the slides is real. Each comes from the demo's own code and mode
 
 **To present, double-click `start_deck.cmd`.** It starts a small server on this computer only (`serve.py`, port 8790) and opens the deck in your browser. Keep its window open while you present. Then:
 - Press F11 for full screen.
-- On **slide 23**, press **Start training**. The laptop runs the real program for 1,000 steps: on its graphics chip (`demo_cpp/tiny_gpt_gpu.exe`, about a minute on the laptop it was built on) or, if you switch **Train on** to Processor, on its processor (`demo_cpp/tiny_gpt.exe`, 2 to 3 minutes). The slide shows:
+- On **slide 23**, press **Start training**. The laptop trains a 3 times bigger version of the slides' model (3,216,463 weights) for 1,000 steps. By default it runs on the graphics chip (`demo_cpp/tiny_gpt_gpu_3m.exe`, 155 s on the laptop it was built on). Set **Train on** to Processor to use `demo_cpp/tiny_gpt_3m.exe` instead (about 7 minutes there). The slide shows:
   - the step, the time and the loss as they're printed;
   - a loss chart that fills in;
   - what the model writes after 0, 100, 200 … 1,000 steps, typed out as it's produced.

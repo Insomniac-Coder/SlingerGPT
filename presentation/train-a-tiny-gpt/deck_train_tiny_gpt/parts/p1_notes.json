@@ -6,7 +6,7 @@
     "screen": "Dark title slide: the title, a one-paragraph promise, the six parts as links, and a live card in which the trained model reads the book's opening line one character at a time, showing its top 5 guesses for each next character.",
     "say": [
       "Today we train a language model from nothing, live. It is a GPT, the same kind of model as the ones behind ChatGPT, only tiny: 1,020,111 adjustable numbers instead of billions. It learns to write like Charles Dickens from one book, A Tale of Two Cities.",
-      "Everything is in one C++ file and runs on this laptop's processor. At the end, on slide 23, we press Start and watch it learn, in 2 to 3 minutes.",
+      "Everything is in one C++ file and runs on this laptop's processor. At the end, on slide 23, we press Start and watch a 3 times bigger version of it learn, in a few minutes.",
       "Point at the card: this is the finished model reading the first line of the book. The bars are its top 5 guesses for the next character; green is the one the book really has. It is not choosing the text: it is shown the real next character every time. Notice how often green is the top bar. Every number in this talk comes from this model and its real run."
     ],
     "click": [

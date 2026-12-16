@@ -4,7 +4,7 @@
     python -P serve.py --no-browser      (just serve, for previews)
 
 Open http://localhost:8790/ . Only this computer can reach it (it listens on 127.0.0.1). The live run works in
-deck_train_tiny_gpt/live_run/, so it never touches demo_cpp/tiny_gpt.bin. It only ever runs tiny_gpt.exe or tiny_gpt_gpu.exe,
+deck_train_tiny_gpt/live_run/, so it never touches demo_cpp/tiny_gpt.bin. It only ever runs the demo's own programs (tiny_gpt*.exe),
 one run at a time, and streams its output to the page as it is printed.
 """
 import codecs, json, os, subprocess, sys, threading, webbrowser
@@ -16,6 +16,9 @@ DECK = Path(__file__).resolve().parent
 ROOT = DECK.parent
 EXE = ROOT / "demo_cpp" / "tiny_gpt.exe"            # trains on the processor
 GPU_EXE = ROOT / "demo_cpp" / "tiny_gpt_gpu.exe"    # the same, on the graphics chip (OpenCL)
+# model=3m: the live demo's 3x bigger model (4 layers, 8 heads, width 256), built by build.cmd from the same source
+EXE_3M = ROOT / "demo_cpp" / "tiny_gpt_3m.exe"
+GPU_EXE_3M = ROOT / "demo_cpp" / "tiny_gpt_gpu_3m.exe"
 BOOK = ROOT / "data" / "books" / "tale.txt"
 RUN = DECK / "live_run"
 PORT = 8790
@@ -85,7 +88,10 @@ class Handler(SimpleHTTPRequestHandler):
         return super().do_GET()
 
     def exe(self, q):
-        return GPU_EXE if q.get("device", ["cpu"])[0] == "gpu" and GPU_NAME else EXE
+        gpu = q.get("device", ["cpu"])[0] == "gpu" and GPU_NAME
+        if q.get("model", ["1m"])[0] == "3m":
+            return GPU_EXE_3M if gpu else EXE_3M
+        return GPU_EXE if gpu else EXE
 
     def run(self, args, exe):
         """Start tiny_gpt(_gpu).exe and send its output to the page as it comes (plain text, until the program ends)."""

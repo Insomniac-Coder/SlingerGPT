@@ -87,6 +87,18 @@ Run these in PowerShell, inside `demo_cpp`.
 - **The deck uses it automatically:** slide 23's Start uses the graphics chip whenever it finds one, and you can switch to the processor there.
 - **Picking a chip:** `$env:TINY_GPT_DEVICE = "NVIDIA"` (any part of a chip's name) chooses another graphics chip; `.\tiny_gpt_gpu.exe device` shows which one it will use.
 
+## The live demo's bigger model (3M)
+
+Slide 23 trains a 3 times bigger version of the same model: 4 layers, 8 heads and width 256, for **3,216,463 weights**. `build.cmd` makes `tiny_gpt_3m.exe` and `tiny_gpt_gpu_3m.exe` from `tiny_gpt.cpp` with only those three sizes changed. It creates the two changed sources, builds them, then deletes them, so `tiny_gpt.cpp` stays the file to read.
+
+```powershell
+.\tiny_gpt_gpu_3m.exe train ..\data\books\tale.txt 1000
+```
+
+- **Speed:** 1,000 steps take 155 s on the Intel graphics chip of the laptop it was built on, and 423 s on that laptop's processor.
+- **Result:** the loss ends at 1.45 / 1.48, against 1.63 / 1.63 for the 1M model.
+- **Rehearsal:** `expected_output_3m.txt`. The graphics chip and the processor give identical output, apart from the seconds.
+
 ## Words to define on the way
 
 | Word | Plain meaning |

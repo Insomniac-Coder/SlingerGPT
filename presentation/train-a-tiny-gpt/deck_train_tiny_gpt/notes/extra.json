@@ -3,7 +3,7 @@
     "Build the demo once, the day before: in demo_cpp run  cmd /c build.cmd  then  .\\tiny_gpt.exe check  (it should end with “All parts agree”).",
     "Open the deck with deck_train_tiny_gpt\\start_deck.cmd (double-click). It starts a small server on this computer only and opens the deck in the browser. Keep its window open. Double-clicking index.html also works, but then slide 23 can only replay the rehearsal.",
     "Press F11 for full screen, zoom 100%. Go to slide 23 once: its status line must say Ready, and Train on should show the graphics chip's name.",
-    "Rehearse the live run once (Start training on slide 23, 2 to 3 minutes). It repeats exactly (same seeds), so demo_cpp/expected_output.txt is what the audience will see. Then close and reopen start_deck.cmd, so the talk starts without a trained model.",
+    "Rehearse the live run once (Start training on slide 23: the 3M model, a few minutes). It repeats exactly (same seeds), so demo_cpp/expected_output_3m.txt is what the audience will see. Then close and reopen start_deck.cmd, so the talk starts without a trained model.",
     "Plug the laptop in and close heavy programs: training uses every processor core.",
     "Be online if you can: the fonts come from Google Fonts (the deck falls back to system fonts offline).",
     "Click through the interactive slides once so you know where the buttons are."

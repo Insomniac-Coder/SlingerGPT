@@ -337,8 +337,8 @@
     "time": "3:30",
     "screen": "A dark slide. Left: Start training and Stop, the replay buttons, a Train on switch (Graphics chip or Processor, with the chip's name), a status line, the step, time and loss counters, and a loss chart that fills in as the run goes. Right: a big panel with what the model writes, step buttons 0, 100 … 1,000 that light up as each sample arrives, and a Write box.",
     "say": [
-      "Now we train it, here, for real. When I press Start, this laptop runs the same C++ program we have been reading, from random weights, for 1,000 steps. It runs on the graphics chip: the same maths, just many more multiply-adds at once. On the laptop it was built on that takes about a minute; the processor alone takes two to three.",
-      "Watch three things. The counters: the step and the loss on text it never saw. The chart: both lines fall from blind guessing at 4.37 toward 1.6. And the panel on the right: every 100 steps the program stops for a moment and writes 200 characters.",
+      "Now we train it, here, for real, and 3 times bigger: 4 layers, 8 heads, width 256, 3,216,463 weights. Same code, same maths; only three numbers at the top change. When I press Start, this laptop trains it from random weights for 1,000 steps on its graphics chip, in a few minutes.",
+      "Watch three things. The counters: the step and the loss on text it never saw. The chart: both lines fall from blind guessing at 4.37; the bigger model goes further than the 1.63 we saw on slide 20, to about 1.45. And the panel on the right: every 100 steps the program stops for a moment and writes 200 characters.",
       "Step 0 is noise. After 100 steps: spaces, line breaks, quote marks and a few short words. By 500: punctuation and phrases. By 1,000: Dickens's rhythm, still with made-up words. You can click any step button to go back and compare.",
       "It will match the rehearsal exactly, because every random pick starts from a fixed seed: 1234 for the starting weights, 42 for picking snippets, 7 for the writing. The same seed gives the same run.",
       "When it finishes, I type a start and the model we just trained continues it. That text is different every time, on purpose."
@@ -352,28 +352,36 @@
     ],
     "facts": [
       [
-        "Rehearsal: loss 2.58 / 2.46 at step 100, 1.88 / 1.87 at 500, 1.63 / 1.63 at 1,000",
-        "demo_cpp/expected_output.txt"
+        "3M rehearsal: loss 2.44 / 2.37 at step 100, 1.71 / 1.71 at 500, 1.45 / 1.48 at 1,000 (the 1M: 1.63 / 1.63)",
+        "demo_cpp/expected_output_3m.txt"
       ],
       [
-        "On the Intel graphics chip (64 units, 1.9 GHz) of the laptop it was built on: 1,000 steps in 64 s, against 138 s on its processor; the whole output matched the processor rehearsal character for character",
+        "3M, 1,000 steps on the laptop it was built on: 155 s on its Intel graphics chip, 423 s on its processor; the two outputs identical character for character",
         "test runs, 16 Dec"
       ],
       [
-        "tiny_gpt_gpu check: every gradient within 0.0001% of the processor's; the loss equal to 6 decimals",
-        "demo_cpp/tiny_gpt_gpu.exe check"
+        "3M: 4 layers, 8 heads, width 256 = 3,216,463 weights; built by build.cmd from tiny_gpt.cpp with those three sizes changed",
+        "demo_cpp/build.cmd"
+      ],
+      [
+        "tiny_gpt_gpu_3m check: the graphics chip agrees with the processor",
+        "demo_cpp/tiny_gpt_gpu_3m.exe check"
       ],
       [
         "Seeds: 1234 starting weights, 42 snippets, 7 samples",
         "demo_cpp/tiny_gpt.cpp: make_weights, dice, pen"
       ],
       [
-        "serve.py listens on 127.0.0.1:8790 (this computer only), runs only tiny_gpt.exe or tiny_gpt_gpu.exe, one run at a time, in live_run/",
+        "serve.py listens on 127.0.0.1:8790 (this computer only), runs only the demo's own programs, one run at a time, in live_run/",
         "deck_train_tiny_gpt/serve.py"
       ]
     ],
     "next": "“That was one million weights on a laptop. How does that compare with the big models?”",
     "questions": [
+      [
+        "Why train a bigger one live?",
+        "The 1M model is the one we took apart on the slides. Live, the 3 times bigger version shows what more weights buy: same steps, lower loss (1.45 against 1.63), more real words and names. Only three numbers change."
+      ],
       [
         "Why exactly the same numbers as the rehearsal?",
         "Every random choice comes from a fixed seed, and every sum is done the same way each run, so the weights come out bit for bit the same. Only the time changes."
