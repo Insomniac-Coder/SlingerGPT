@@ -9,6 +9,13 @@
 #live .lt-btns .btn:not(.btn-primary), #live .lt-raw, #live .lt-write .btn { background: transparent; color: var(--ink); border-color: var(--line-2); }
 #live .lt-btns .btn:not(.btn-primary):hover:not(:disabled), #live .lt-raw:hover, #live .lt-write .btn:hover:not(:disabled) { border-color: var(--ours); }
 #live .btn:disabled { opacity: 0.42; cursor: default; }
+#live .lt-dev { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+#live .lt-dev-k { font-size: 13px; color: var(--muted); margin-right: 4px; }
+#live .lt-devb { font: 500 14px/1 var(--sans); padding: 7px 12px; border-radius: 9px; border: 1px solid var(--line-2); background: transparent; color: var(--ink); cursor: pointer; }
+#live .lt-devb[aria-checked="true"] { background: var(--ours-soft); border-color: var(--ours); color: var(--ours-ink); }
+#live .lt-devb:disabled { opacity: 0.42; cursor: default; }
+#live .lt-devb:focus-visible { outline: 2px solid var(--ours); outline-offset: 2px; }
+#live .lt-dev-name { font: 500 12.5px/1.3 var(--mono); color: var(--muted); margin-left: 4px; }
 #live .lt-status { font-size: 15px; line-height: 1.45; color: var(--ink-2); min-height: 2.9em; }
 #live .lt-stats { display: grid; grid-template-columns: 120px 96px minmax(0, 1fr); gap: 18px; }
 #live .lt-stats p { display: grid; gap: 3px; align-content: start; }

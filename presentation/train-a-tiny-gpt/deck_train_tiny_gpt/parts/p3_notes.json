@@ -335,35 +335,40 @@
     "id": "live",
     "title": "Live demo: train it from the deck",
     "time": "3:30",
-    "screen": "A dark slide. Left: Start training and Stop, the replay buttons, a status line, the step, time and loss counters, and a loss chart that fills in as the run goes. Right: a big panel with what the model writes, step buttons 0, 100 … 1,000 that light up as each sample arrives, and a Write box.",
+    "screen": "A dark slide. Left: Start training and Stop, the replay buttons, a Train on switch (Graphics chip or Processor, with the chip's name), a status line, the step, time and loss counters, and a loss chart that fills in as the run goes. Right: a big panel with what the model writes, step buttons 0, 100 … 1,000 that light up as each sample arrives, and a Write box.",
     "say": [
-      "Now we train it, here, for real. When I press Start, this laptop's processor runs the same C++ program we have been reading, from random weights, for 1,000 steps. It takes 2 to 3 minutes.",
+      "Now we train it, here, for real. When I press Start, this laptop runs the same C++ program we have been reading, from random weights, for 1,000 steps. It runs on the graphics chip: the same maths, just many more multiply-adds at once. On the laptop it was built on that takes about a minute; the processor alone takes two to three.",
       "Watch three things. The counters: the step and the loss on text it never saw. The chart: both lines fall from blind guessing at 4.37 toward 1.6. And the panel on the right: every 100 steps the program stops for a moment and writes 200 characters.",
       "Step 0 is noise. After 100 steps: spaces, line breaks, quote marks and a few short words. By 500: punctuation and phrases. By 1,000: Dickens's rhythm, still with made-up words. You can click any step button to go back and compare.",
       "It will match the rehearsal exactly, because every random pick starts from a fixed seed: 1234 for the starting weights, 42 for picking snippets, 7 for the writing. The same seed gives the same run.",
       "When it finishes, I type a start and the model we just trained continues it. That text is different every time, on purpose."
     ],
     "click": [
-      "Before the talk: open the deck with start_deck.cmd and come to this slide; the status line must say Ready.",
+      "Before the talk: open the deck with start_deck.cmd and come to this slide; the status line must say Ready and Train on must show the graphics chip's name.",
       "Press Start training. While it runs you can click the step buttons, or Program output to show the program's own text.",
       "After the run: type a start (for example It was the) and press Write.",
+      "If the graphics chip misbehaves, pick Processor and press Start again: same numbers, slower.",
       "If the deck was opened by double-clicking (no server), Start stays grey: use Replay the rehearsal, real speed or 10× faster."
     ],
     "facts": [
       [
-        "Rehearsal: loss 2.58 / 2.46 at step 100 (13 s), 1.88 / 1.87 at 500 (68 s), 1.63 / 1.63 at 1,000 (138 s)",
+        "Rehearsal: loss 2.58 / 2.46 at step 100, 1.88 / 1.87 at 500, 1.63 / 1.63 at 1,000",
         "demo_cpp/expected_output.txt"
       ],
       [
-        "A full run from this slide on 16 Dec: 1,000 steps in 152 s on a warm laptop, the same losses and the same samples as the rehearsal",
-        "test run through serve.py"
+        "On the Intel graphics chip (64 units, 1.9 GHz) of the laptop it was built on: 1,000 steps in 64 s, against 138 s on its processor; the whole output matched the processor rehearsal character for character",
+        "test runs, 16 Dec"
+      ],
+      [
+        "tiny_gpt_gpu check: every gradient within 0.0001% of the processor's; the loss equal to 6 decimals",
+        "demo_cpp/tiny_gpt_gpu.exe check"
       ],
       [
         "Seeds: 1234 starting weights, 42 snippets, 7 samples",
         "demo_cpp/tiny_gpt.cpp: make_weights, dice, pen"
       ],
       [
-        "serve.py listens on 127.0.0.1:8790 (this computer only), runs only tiny_gpt.exe, one run at a time, in live_run/",
+        "serve.py listens on 127.0.0.1:8790 (this computer only), runs only tiny_gpt.exe or tiny_gpt_gpu.exe, one run at a time, in live_run/",
         "deck_train_tiny_gpt/serve.py"
       ]
     ],
@@ -372,6 +377,10 @@
       [
         "Why exactly the same numbers as the rehearsal?",
         "Every random choice comes from a fixed seed, and every sum is done the same way each run, so the weights come out bit for bit the same. Only the time changes."
+      ],
+      [
+        "Why is the graphics chip faster?",
+        "Training is mostly weighted sums, millions of independent multiply-adds. A processor core does a handful at a time; the graphics chip runs hundreds at once. tiny_gpt_gpu.cpp moves exactly those parts to the chip and keeps everything else the same."
       ],
       [
         "What if it is slower than in the rehearsal?",

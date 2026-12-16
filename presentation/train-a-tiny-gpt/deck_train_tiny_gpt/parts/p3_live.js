@@ -2,7 +2,7 @@
    passes its output here as it is printed; this reads the table rows and the samples out of that text. Opened any other
    way, the same view replays the rehearsal (demo_cpp/expected_output.txt) at the second each line appeared. */
 (window.DECK_PARTS ||= []).push(D => {
-  const { $, el, sv, nf, reduced } = D;
+  const { $, $$, el, sv, nf, reduced } = D;
   if (!$('#live')) return;
 
   // demo_cpp/expected_output.txt, the rehearsal (a byte the console cannot show alone is written as U+FFFD)
@@ -18,6 +18,11 @@
   let out = '';            // everything the program has printed so far (live), or the rehearsal so far (replay)
   let source = 'none';     // 'live' | 'replay' | 'none'
   let server = false, trained = false, running = null, replayTimer = 0, clock = 0, t0 = 0;
+  let device = 'cpu', gpuName = null;   // where to train: 'gpu' (tiny_gpt_gpu.exe) or 'cpu' (tiny_gpt.exe)
+  const $devs = $$('.lt-devb');
+  const where = () => (device === 'gpu' ? `the graphics chip (${gpuName})` : 'the processor');
+  function setDevice(d) { device = d; $devs.forEach(b => b.setAttribute('aria-checked', String(b.dataset.dev === d))); }
+  $devs.forEach(b => b.addEventListener('click', () => { if (!b.disabled) setDevice(b.dataset.dev); }));
   let mode = 'sample';     // 'sample' | 'raw' | 'write'
   let picked = -1;         // a sample picked with a chip; -1 = follow the newest
   let writing = null;      // { prompt, text } while writing with the trained model
@@ -36,7 +41,7 @@
   }
 
   /* 2. the chart: loss every 50 steps, both columns, against blind guessing */
-  const W = 600, H = 300, P = { l: 54, r: 30, t: 30, b: 44 }, YMIN = 1.4, YMAX = 4.6;
+  const W = 600, H = 268, P = { l: 54, r: 30, t: 28, b: 42 }, YMIN = 1.4, YMAX = 4.6;
   const X = s => P.l + s / 1000 * (W - P.l - P.r), Y = v => H - P.b - (v - YMIN) / (YMAX - YMIN) * (H - P.t - P.b);
   const chart = $('#ltChart');
   [1.5, 2, 2.5, 3, 3.5, 4, 4.5].forEach(v => chart.append(
@@ -135,6 +140,7 @@
     $stop.disabled = !busy;
     $real.disabled = $fast.disabled = !!running;
     $writeBtn.disabled = !server || !trained || busy;
+    $devs.forEach(b => { b.disabled = !server || busy || (b.dataset.dev === 'gpu' && !gpuName); });
   }
   function stopReplay() { clearInterval(replayTimer); replayTimer = 0; }
 
@@ -144,9 +150,9 @@
     t0 = performance.now();
     running = new AbortController();
     setButtons();
-    say('Training: the real program is running on this laptop\'s processor. The table rows and the writing appear as it prints them.');
+    say(`Training on ${where()}: the real program is running. The table rows and the writing appear as it prints them.`);
     try {
-      const r = await fetch('api/train?steps=1000', { signal: running.signal, cache: 'no-store' });
+      const r = await fetch(`api/train?steps=1000&device=${device}`, { signal: running.signal, cache: 'no-store' });
       if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error || r.statusText);
       const reader = r.body.getReader(), dec = new TextDecoder();
       for (;;) {
@@ -157,7 +163,7 @@
       const { rows, saved } = parse(out), last = rows[rows.length - 1];
       if (saved) {
         trained = true;
-        say(`Done: 1,000 steps in ${last[3]} s, loss ${last[1].toFixed(2)} / ${last[2].toFixed(2)}. Click a step to compare, or type a start below and press Write.`);
+        say(`Done on ${where()}: 1,000 steps in ${last[3]} s, loss ${last[1].toFixed(2)} / ${last[2].toFixed(2)}. Click a step to compare, or type a start below and press Write.`);
       } else say('The run stopped before the end.');
     } catch (e) {
       say(e.name === 'AbortError' ? 'Stopped. Press Start training to begin again from step 0.' : 'Could not run the trainer: ' + e.message);
@@ -202,7 +208,7 @@
     running = new AbortController();
     setButtons();
     try {
-      const q = new URLSearchParams({ prompt, length: 300, temperature: 0.8 });
+      const q = new URLSearchParams({ prompt, length: 300, temperature: 0.8, device });
       const r = await fetch('api/write?' + q, { signal: running.signal, cache: 'no-store' });
       if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error || r.statusText);
       const reader = r.body.getReader(), dec = new TextDecoder();
@@ -237,9 +243,13 @@
       const j = await r.json();
       server = !!(j.ok && j.trainer && j.book);
       trained = !!j.trained;
+      gpuName = j.gpu || null;
     } catch { server = false; }
+    $('#ltDevName').textContent = server ? (gpuName ? gpuName : 'no graphics chip found: training uses the processor') : '';
+    setDevice(server && gpuName ? 'gpu' : 'cpu');
     if (server) {
-      say('Ready. Press Start training: it runs demo_cpp\\tiny_gpt.exe on this laptop, 1,000 steps from random weights, in 2 to 3 minutes.');
+      say(gpuName ? 'Ready. Press Start training: 1,000 steps from random weights, on the graphics chip (or pick the processor).'
+                  : 'Ready. Press Start training: it runs demo_cpp\\tiny_gpt.exe on this laptop\'s processor, 1,000 steps from random weights.');
     } else {
       out = REC; source = 'replay';   // show the finished rehearsal, so every expected number is on screen
       say('Live training needs the deck opened with start_deck.cmd (it runs the program on this laptop). Shown: the rehearsal. Replay it at real speed or 10× faster.');

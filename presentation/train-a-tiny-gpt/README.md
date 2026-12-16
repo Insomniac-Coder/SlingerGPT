@@ -4,10 +4,10 @@ A presentation for beginners, with a live demo. It's 25 slides (about 40 minutes
 
 ## Run it on another Windows laptop
 
-You need **Python 3** (for the small local server) and **Chrome or Edge**. No compiler is needed: `demo_cpp/tiny_gpt.exe` is prebuilt for 64-bit Windows and any processor with AVX2. It comes with `vcomp140.dll`, Microsoft's redistributable OpenMP runtime, which spreads the work over every core.
+You need **Python 3.8 or newer** (for the small local server) and **Chrome or Edge**. No compiler is needed: `demo_cpp/tiny_gpt.exe` is prebuilt for 64-bit Windows and any processor with AVX2. It comes with `vcomp140.dll`, Microsoft's redistributable OpenMP runtime, which spreads the work over every core.
 
 1. Double-click `deck_train_tiny_gpt\start_deck.cmd`. The deck opens in your browser. Keep the black window open.
-2. Press F11. On **slide 23**, press **Start training**. Its status line must first say "Ready".
+2. Press F11. On **slide 23**, press **Start training**. Its status line must first say "Ready", and **Train on** shows the graphics chip it found. Training runs on that chip (`demo_cpp/tiny_gpt_gpu.exe`, OpenCL, which comes with the graphics driver); switch Train on to Processor to use `tiny_gpt.exe` instead.
 3. After the run, type a start in the Write box and press **Write**.
 
 To measure this laptop's speed first, run 50 steps in PowerShell, in `demo_cpp`, and multiply the time by 20:
@@ -16,7 +16,13 @@ To measure this laptop's speed first, run 50 steps in PowerShell, in `demo_cpp`,
 .\tiny_gpt.exe train ..\data\books\tale.txt 50
 ```
 
-On the laptop it was made on (Core Ultra 9 275HX, 24 cores), 1,000 steps take 2 to 3 minutes. A 15 W laptop processor will take several times longer.
+On the laptop it was made on, 1,000 steps take 64 s on its Intel graphics chip and 2 to 3 minutes on its processor (Core Ultra 9 275HX, 24 cores). To time the graphics chip:
+
+```powershell
+.\tiny_gpt_gpu.exe train ..\data\books\tale.txt 50
+```
+
+If `start_deck.cmd` stops with a message, it says what is missing (usually Python 3.8 or newer).
 
 ## What is where
 

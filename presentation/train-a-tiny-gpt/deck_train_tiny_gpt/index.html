@@ -860,8 +860,8 @@ putchar(chars[next]);</pre></div>
   <div class="frame"><div class="pad">
     <header class="s-head">
       <p class="eyebrow rv"><span class="ch">23</span> Live demo</p>
-      <h2 data-gen>Now train it, right here: 1,000 steps in 2 to 3 minutes</h2>
-      <p class="sub rv" style="--d:2">Press Start and this laptop's processor runs the real C++ program, <code>tiny_gpt.exe</code>, from step 0. Every 50 steps the loss appears; every 100 steps it writes 200 characters. It will match the rehearsal exactly, because every random pick starts from a fixed <b>seed</b>: the number that starts the random picks. The same seed gives the same run.</p>
+      <h2 data-gen>Now train it, right here: 1,000 steps in a few minutes</h2>
+      <p class="sub rv" style="--d:2">Press Start and this laptop runs the real C++ program from step 0, on its graphics chip (<code>tiny_gpt_gpu.exe</code>) or its processor (<code>tiny_gpt.exe</code>): the same model and the same numbers either way. Every 50 steps the loss appears; every 100 steps it writes 200 characters. It will match the rehearsal exactly, because every random pick starts from a fixed <b>seed</b>: the number that starts the random picks. The same seed gives the same run.</p>
     </header>
     <div class="lt-wrap">
       <div class="lt-left">
@@ -870,6 +870,12 @@ putchar(chars[next]);</pre></div>
             <button class="btn btn-primary" id="ltStart" type="button">Start training</button>
             <button class="btn" id="ltStop" type="button" disabled>Stop</button>
             <span class="lt-rep">Replay the rehearsal <button class="btn btn-small" id="ltReal" type="button">real speed</button><button class="btn btn-small" id="ltFast" type="button">10× faster</button></span>
+          </div>
+          <div class="lt-dev" role="radiogroup" aria-label="Where to train">
+            <span class="lt-dev-k">Train on</span>
+            <button class="lt-devb" type="button" role="radio" data-dev="gpu" aria-checked="false" disabled>Graphics chip</button>
+            <button class="lt-devb" type="button" role="radio" data-dev="cpu" aria-checked="true" disabled>Processor</button>
+            <span class="lt-dev-name" id="ltDevName"></span>
           </div>
           <p class="lt-status" id="ltStatus" aria-live="polite">Checking whether the trainer is available…</p>
           <div class="lt-stats">
@@ -880,7 +886,7 @@ putchar(chars[next]);</pre></div>
           <div class="lt-prog" aria-hidden="true"><i id="ltProg"></i></div>
         </div>
         <figure class="lt-chart card rv" style="--d:4" aria-label="Live loss chart">
-          <svg id="ltChart" viewBox="0 0 600 300" role="img" aria-label="Loss every 50 steps, filling in as the run goes"></svg>
+          <svg id="ltChart" viewBox="0 0 600 268" role="img" aria-label="Loss every 50 steps, filling in as the run goes"></svg>
           <figcaption class="lt-legend caption"><span><i class="lt-sw learn"></i>loss on text it learns from</span><span><i class="lt-sw never"></i>loss on text it never saw</span><span><i class="lt-sw blind"></i>blind guessing, 4.37</span></figcaption>
         </figure>
       </div>
@@ -898,7 +904,7 @@ putchar(chars[next]);</pre></div>
         </form>
       </div>
     </div>
-    <details class="eng-note"><summary>Engineer's note</summary><p>Open the deck with <code>start_deck.cmd</code>: it starts <code>serve.py</code>, a small Python server on this computer only (127.0.0.1:8790). Start asks it for <code>/api/train</code>; it runs <code>demo_cpp\tiny_gpt.exe train data\books\tale.txt 1000</code> in <code>deck_train_tiny_gpt\live_run\</code> (so the demo's own <code>tiny_gpt.bin</code> is never touched) and passes the program's output to this slide as it is printed. The slide reads the table rows and the samples out of that text. Write runs <code>tiny_gpt.exe write "…" 300 0.8</code> on the model the run just saved. Opened any other way (double-click), the slide can only replay the rehearsal (<code>demo_cpp/expected_output.txt</code>, at the second each line appeared).</p><p>The same run in PowerShell, without the deck: <code>.\tiny_gpt.exe train ..\data\books\tale.txt 1000</code> in <code>demo_cpp</code>. Three random streams, all <code>std::mt19937</code>: <code>make_weights(1234)</code>, <code>dice(42)</code> for the snippets, <code>pen(7)</code> for the samples; <code>write</code> seeds its pen from <code>std::random_device</code>, so its text differs each time, on purpose. Every parallel loop writes its own outputs; the one sum that adds across cores, the gradient size, is rounded to a float before it is used, so repeated runs end with bit-identical weights (checked). If the laptop is on battery or busy the run takes longer; the numbers do not change.</p></details>
+    <details class="eng-note"><summary>Engineer's note</summary><p>Open the deck with <code>start_deck.cmd</code>: it starts <code>serve.py</code>, a small Python server on this computer only (127.0.0.1:8790). Start asks it for <code>/api/train</code>; it runs <code>demo_cpp\tiny_gpt.exe train data\books\tale.txt 1000</code> in <code>deck_train_tiny_gpt\live_run\</code> (so the demo's own <code>tiny_gpt.bin</code> is never touched) and passes the program's output to this slide as it is printed. With Graphics chip chosen it runs <code>tiny_gpt_gpu.exe</code> instead: the same program with the forward pass, the backward pass, clipping and AdamW as OpenCL kernels, compiled by the graphics driver when it starts (<code>tiny_gpt_gpu check</code> compares every gradient with the processor's). On the Intel graphics it was built on, 1,000 steps took 64 s against 138 s on the processor, and the output matched the rehearsal character for character. The slide reads the table rows and the samples out of that text. Write runs <code>tiny_gpt.exe write "…" 300 0.8</code> on the model the run just saved. Opened any other way (double-click), the slide can only replay the rehearsal (<code>demo_cpp/expected_output.txt</code>, at the second each line appeared).</p><p>The same run in PowerShell, without the deck: <code>.\tiny_gpt.exe train ..\data\books\tale.txt 1000</code> in <code>demo_cpp</code>. Three random streams, all <code>std::mt19937</code>: <code>make_weights(1234)</code>, <code>dice(42)</code> for the snippets, <code>pen(7)</code> for the samples; <code>write</code> seeds its pen from <code>std::random_device</code>, so its text differs each time, on purpose. Every parallel loop writes its own outputs; the one sum that adds across cores, the gradient size, is rounded to a float before it is used, so repeated runs end with bit-identical weights (checked). If the laptop is on battery or busy the run takes longer; the numbers do not change.</p></details>
   </div></div>
 </section>
 

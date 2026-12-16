@@ -1,11 +1,11 @@
 """Serves the deck and lets its live slide train the real model (demo_cpp/tiny_gpt.exe) on this computer.
 
-    start_deck.cmd                       (double-click; or: python -P serve.py)
+    start_deck.cmd                       (double-click; or: python serve.py)
     python -P serve.py --no-browser      (just serve, for previews)
 
 Open http://localhost:8790/ . Only this computer can reach it (it listens on 127.0.0.1). The live run works in
-deck_train_tiny_gpt/live_run/, so it never touches demo_cpp/tiny_gpt.bin. It only ever runs tiny_gpt.exe, one run at
-a time, and streams its output to the page as it is printed.
+deck_train_tiny_gpt/live_run/, so it never touches demo_cpp/tiny_gpt.bin. It only ever runs tiny_gpt.exe or tiny_gpt_gpu.exe,
+one run at a time, and streams its output to the page as it is printed.
 """
 import codecs, json, os, subprocess, sys, threading, webbrowser
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -14,13 +14,27 @@ from urllib.parse import parse_qs, urlparse
 
 DECK = Path(__file__).resolve().parent
 ROOT = DECK.parent
-EXE = ROOT / "demo_cpp" / "tiny_gpt.exe"
+EXE = ROOT / "demo_cpp" / "tiny_gpt.exe"            # trains on the processor
+GPU_EXE = ROOT / "demo_cpp" / "tiny_gpt_gpu.exe"    # the same, on the graphics chip (OpenCL)
 BOOK = ROOT / "data" / "books" / "tale.txt"
 RUN = DECK / "live_run"
 PORT = 8790
 
 busy = threading.Lock()   # one tiny_gpt run at a time
 current = {"proc": None}
+GPU_NAME = None           # the graphics chip tiny_gpt_gpu.exe found at start, or None
+
+
+def find_gpu():
+    """Ask tiny_gpt_gpu.exe which graphics chip it would use (None if it has none, or the program is missing)."""
+    if not GPU_EXE.exists():
+        return None
+    try:
+        r = subprocess.run([str(GPU_EXE), "device"], capture_output=True, timeout=30)
+        name = r.stdout.decode("utf-8", "replace").strip()
+        return name if r.returncode == 0 and name else None
+    except (OSError, subprocess.SubprocessError):
+        return None
 
 
 def number(q, key, default, lo, hi, kind=int):
@@ -53,16 +67,16 @@ class Handler(SimpleHTTPRequestHandler):
         url = urlparse(self.path)
         q = parse_qs(url.query)
         if url.path == "/api/ping":
-            return self.send_json({"ok": True, "trainer": EXE.exists(), "book": BOOK.exists(),
+            return self.send_json({"ok": True, "trainer": EXE.exists(), "gpu": GPU_NAME, "book": BOOK.exists(),
                                    "trained": (RUN / "tiny_gpt.bin").exists(), "busy": busy.locked()})
         if url.path == "/api/train":
             steps = number(q, "steps", 1000, 1, 5000)
-            return self.run(["train", str(BOOK), str(steps)])
+            return self.run(["train", str(BOOK), str(steps)], self.exe(q))
         if url.path == "/api/write":
             prompt = "".join(c for c in q.get("prompt", ["It was the"])[0] if 32 <= ord(c) < 127)[:80] or "It was the"
             length = number(q, "length", 300, 1, 1000)
             temperature = number(q, "temperature", 0.8, 0.1, 2.0, float)
-            return self.run(["write", prompt, str(length), f"{temperature:.2f}"])
+            return self.run(["write", prompt, str(length), f"{temperature:.2f}"], self.exe(q))
         if url.path == "/api/stop":
             p = current["proc"]
             if p and p.poll() is None:
@@ -70,16 +84,19 @@ class Handler(SimpleHTTPRequestHandler):
             return self.send_json({"stopped": bool(p)})
         return super().do_GET()
 
-    def run(self, args):
-        """Start tiny_gpt.exe and send its output to the page as it comes (plain text, until the program ends)."""
-        if not EXE.exists():
-            return self.send_json({"error": "demo_cpp/tiny_gpt.exe is missing: run demo_cpp/build.cmd"}, 500)
+    def exe(self, q):
+        return GPU_EXE if q.get("device", ["cpu"])[0] == "gpu" and GPU_NAME else EXE
+
+    def run(self, args, exe):
+        """Start tiny_gpt(_gpu).exe and send its output to the page as it comes (plain text, until the program ends)."""
+        if not exe.exists():
+            return self.send_json({"error": f"demo_cpp/{exe.name} is missing: run demo_cpp/build.cmd"}, 500)
         if not busy.acquire(blocking=False):
             return self.send_json({"error": "a run is already going"}, 409)
         p = None
         try:
             RUN.mkdir(exist_ok=True)
-            p = subprocess.Popen([str(EXE), *args], cwd=RUN, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)
+            p = subprocess.Popen([str(exe), *args], cwd=RUN, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)
             current["proc"] = p
             self.send_response(200)
             self.send_header("Content-Type", "text/plain; charset=utf-8")
@@ -102,9 +119,14 @@ class Handler(SimpleHTTPRequestHandler):
 
 if __name__ == "__main__":
     (RUN / "tiny_gpt.bin").unlink(missing_ok=True)   # each session starts without a model: Write wakes up after today's run
-    server = ThreadingHTTPServer(("127.0.0.1", PORT), Handler)
+    GPU_NAME = find_gpu()
+    try:
+        server = ThreadingHTTPServer(("127.0.0.1", PORT), Handler)
+    except OSError as e:
+        sys.exit(f"Cannot use port {PORT} ({e}). Is the deck already open in another window? Close it and try again.")
     url = f"http://localhost:{PORT}/"
     print(f"Deck with live training: {url}   (close this window, or Ctrl+C, to stop)")
+    print(f"Graphics chip for training: {GPU_NAME or 'none found (slide 23 trains on the processor)'}")
     if "--no-browser" not in sys.argv:
         webbrowser.open(url)
     try:

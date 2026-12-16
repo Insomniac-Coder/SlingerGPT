@@ -1,2 +1,4 @@
 # bash scripts need Unix line ends, also when checked out on Windows
 *.sh text eol=lf
+# batch files need Windows line ends (cmd misreads labels in files with Unix ones)
+*.cmd text eol=crlf

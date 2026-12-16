@@ -25,7 +25,7 @@ Every number on the slides is real. Each comes from the demo's own code and mode
 
 **To present, double-click `start_deck.cmd`.** It starts a small server on this computer only (`serve.py`, port 8790) and opens the deck in your browser. Keep its window open while you present. Then:
 - Press F11 for full screen.
-- On **slide 23**, press **Start training**. The laptop's processor runs the real `demo_cpp/tiny_gpt.exe` for 1,000 steps (2 to 3 minutes). The slide shows:
+- On **slide 23**, press **Start training**. The laptop runs the real program for 1,000 steps: on its graphics chip (`demo_cpp/tiny_gpt_gpu.exe`, about a minute on the laptop it was built on) or, if you switch **Train on** to Processor, on its processor (`demo_cpp/tiny_gpt.exe`, 2 to 3 minutes). The slide shows:
   - the step, the time and the loss as they're printed;
   - a loss chart that fills in;
   - what the model writes after 0, 100, 200 … 1,000 steps, typed out as it's produced.
@@ -47,7 +47,7 @@ On a phone, the slides scroll as one page.
 
 | File | What it is |
 |---|---|
-| `start_deck.cmd`, `serve.py` | Open the deck with live training. `serve.py` serves the deck and, when slide 23 asks, runs `tiny_gpt.exe` in `live_run/` and streams its output to the slide. It only listens on this computer and only runs that program |
+| `start_deck.cmd`, `serve.py` | Open the deck with live training. `serve.py` serves the deck and, when slide 23 asks, runs `tiny_gpt_gpu.exe` or `tiny_gpt.exe` in `live_run/` and streams its output to the slide. It only listens on this computer and only runs those two programs |
 | `index.html` | The deck. It's built by `tools/assemble.py` from `tools/head.html`, `parts/p1.html`, `p2.html`, `p3.html` and `tools/tail.html` |
 | `parts/p*.css`, `parts/p*.js` | Each part's own styles and live widgets (`p3_live.*` is slide 23's live training) |
 | `styles.css`, `llm.css`, `app.js` | The engine and look, copied from the earlier decks |

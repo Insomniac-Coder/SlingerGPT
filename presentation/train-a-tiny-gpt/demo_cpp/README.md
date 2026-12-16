@@ -70,6 +70,23 @@ Run these in PowerShell, inside `demo_cpp`.
   .\tiny_gpt.exe write "It was the" 400 1.2
   ```
 
+## On the graphics chip
+
+`tiny_gpt_gpu.exe` is the same model, trained on the laptop's graphics chip. It includes `tiny_gpt.cpp` and moves only the forward pass, the backward pass, clipping and AdamW onto the chip, as small OpenCL programs that the graphics driver compiles when it starts. Nothing extra needs installing.
+
+```powershell
+.\tiny_gpt_gpu.exe check
+```
+```powershell
+.\tiny_gpt_gpu.exe train ..\data\books\tale.txt 1000
+```
+
+- **`check`** compares every gradient with the processor version on the same numbers. It should end with "The graphics chip agrees with the processor".
+- **Speed:** on the Intel graphics chip of the laptop it was built on (64 units, 1.9 GHz), 1,000 steps took 64 s, against 138 s on its processor.
+- **Same output:** the whole output matched `expected_output.txt` character for character, apart from the seconds.
+- **The deck uses it automatically:** slide 23's Start uses the graphics chip whenever it finds one, and you can switch to the processor there.
+- **Picking a chip:** `$env:TINY_GPT_DEVICE = "NVIDIA"` (any part of a chip's name) chooses another graphics chip; `.\tiny_gpt_gpu.exe device` shows which one it will use.
+
 ## Words to define on the way
 
 | Word | Plain meaning |
