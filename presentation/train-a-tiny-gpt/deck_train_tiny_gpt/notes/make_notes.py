@@ -13,7 +13,7 @@ E = html.escape
 
 # (id, title, minutes, on screen, say [paragraphs], click [items], facts [(fact, source)], next line, [(question, answer)])
 SLIDES = []
-for part in ("p1", "p2", "p3"):
+for part in ("p1", "p2", "pm", "p3"):
     for n in json.loads((HERE.parent / "parts" / f"{part}_notes.json").read_text(encoding="utf-8")):
         SLIDES.append((n["id"], n["title"], n["time"], n["screen"], n["say"], n.get("click", []),
                        [tuple(f) for f in n.get("facts", [])], n.get("next", ""), [tuple(q) for q in n.get("questions", [])]))
@@ -49,7 +49,7 @@ def build():
                "<h3>Controls</h3><table><tr><td>\u2192 \u2193 Page Down Space, scroll</td><td>next slide</td></tr>"
                "<tr><td>\u2190 \u2191 Page Up</td><td>previous slide</td></tr><tr><td>G, or click the counter</td><td>slide list; Esc closes</td></tr>"
                "<tr><td>Engineer's note</td><td>bottom bar, on slides with a deeper note</td></tr>"
-               "<tr><td>Green dotted link (\u201cslide 16\u201d)</td><td>jumps to the slide that explains a word; a Back button then appears in the bottom bar</td></tr></table>"
+               "<tr><td>Green dotted link (\u201cslide 17\u201d)</td><td>jumps to the slide that explains a word; a Back button then appears in the bottom bar</td></tr></table>"
                "<h3>Running order</h3><table><tr><th>#</th><th>Slide</th><th>Time</th></tr>")
     for k, (sid, title, t, *_ ) in enumerate(SLIDES, 1):
         out.append(f"<tr><td>{k}</td><td>{E(title)}</td><td>{t}</td></tr>")

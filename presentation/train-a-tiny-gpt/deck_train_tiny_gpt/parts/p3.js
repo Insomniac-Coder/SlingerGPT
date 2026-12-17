@@ -1,4 +1,4 @@
-/* Part 3 (slides 13-21): loss, gradient, backward pass, the nudge, one step, writing (+ live in p3_live.js).
+/* Part 3 (slides 14-22): loss, gradient, backward pass, the nudge, one step, writing (+ live in p3_live.js).
    Every number is copied from tools/numbers.json, tools/line.json or demo_cpp/expected_output.txt (named beside it),
    or computed from those by a rule the slide states (-ln, softmax). The valley on the nudge slide is a drawing. */
 (window.DECK_PARTS ||= []).push(D => {

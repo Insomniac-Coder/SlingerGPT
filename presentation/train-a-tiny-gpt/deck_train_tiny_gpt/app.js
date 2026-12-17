@@ -592,7 +592,7 @@
      1. Trip map: <nav class="trip" data-here="norm"></nav> draws one character's trip (slide "model") as a row of
         stops and lights the ones named in data-here (space separated). data-note adds a short note at the end;
         data-back reverses the arrows (the backward pass). Stops: token tables norm attention ff scores softmax probs loss
-        ("loss" is only drawn when lit or when data-loss is set).
+        (stops: token tables attention ff layers probs loss; "loss" is drawn only when lit or with data-loss).
      2. Pseudo code: <figure class="pseudo"><figcaption>…</figcaption><pre>plain lines</pre></figure>. Text after "#" turns
         into a quiet comment; leading words repeat / for each / if / else / return / then are set in bold.
      3. player(root, steps, opts): a step-by-step animation with Play / Pause / Replay, "Next step" and a clickable list
@@ -601,25 +601,29 @@
         to() puts the picture in the state at the END of that step (CSS transitions animate it); run() can animate by
         hand and must stop when `await ok(ms)` returns false. opts.reset() puts the picture in its starting state.
         It resets and plays once each time its slide comes on screen; with reduced motion it shows the end state. */
-  const STOPS = [['token', 'Token', 'tokens'], ['tables', 'Two table rows', 'tables'], ['norm', 'LayerNorm', 'norm'],
-    ['attention', 'Attention', 'attention'], ['ff', 'Feed-forward', 'ff'], ['scores', '90 scores', 'probs'],
-    ['softmax', 'Softmax', 'softmax'], ['probs', 'Probabilities', 'probs'], ['loss', 'Loss', 'loss']];
+  // the story's stages (slides 5-12): Token -> Start numbers -> [Look back -> Think] x 5 layers -> Score -> (Loss).
+  // data-here keys: token tables attention ff layers probs loss ("layers" lights the whole x 5 group).
+  const STOPS = [['token', 'Token', 'tokens'], ['tables', 'Start numbers', 'tables'], ['attention', 'Look back', 'attention'],
+    ['ff', 'Think', 'ff'], ['probs', 'Score', 'probs'], ['loss', 'Loss', 'loss']];
   $$('.trip').forEach(nav => {
     const here = (nav.dataset.here || '').split(/\s+/).filter(Boolean);
     const back = 'back' in nav.dataset;
-    nav.setAttribute('aria-label', 'Where this slide sits on one character\'s trip through the model');
+    nav.setAttribute('aria-label', 'Where this slide sits in the story: one character\'s trip through the model');
     nav.classList.toggle('trip-back', back);
+    const lit = k => here.includes(k) || (here.includes('layers') && (k === 'attention' || k === 'ff'));
     const chip = ([k, name, id]) => {
-      const a = el('a', 'trip-chip' + (here.includes(k) ? ' here' : ''), name);
+      const a = el('a', 'trip-chip' + (lit(k) ? ' here' : ''), name);
       a.href = '#' + id;
-      if (here.includes(k)) a.setAttribute('aria-current', 'step');
+      if (lit(k)) a.setAttribute('aria-current', 'step');
       return a;
     };
     const arrow = () => el('span', 'trip-arr', back ? '←' : '→');
-    const layer = el('span', 'trip-layer');
-    layer.append(chip(STOPS[2]), arrow(), chip(STOPS[3]), arrow(), chip(STOPS[4]), el('span', 'trip-x5', '× 5 layers'));
-    const row = [chip(STOPS[0]), arrow(), chip(STOPS[1]), arrow(), layer, arrow(), chip(STOPS[5]), arrow(), chip(STOPS[6]), arrow(), chip(STOPS[7])];
-    if (here.includes('loss') || 'loss' in nav.dataset) row.push(arrow(), chip(STOPS[8]));
+    const layer = el('span', 'trip-layer' + (here.includes('layers') ? ' here' : ''));
+    const x5 = el('a', 'trip-x5', '× 5 layers');
+    x5.href = '#norm';
+    layer.append(chip(STOPS[2]), arrow(), chip(STOPS[3]), x5);
+    const row = [chip(STOPS[0]), arrow(), chip(STOPS[1]), arrow(), layer, arrow(), chip(STOPS[4])];
+    if (here.includes('loss') || 'loss' in nav.dataset) row.push(arrow(), chip(STOPS[5]));
     if (nav.dataset.note) row.push(el('span', 'trip-note', nav.dataset.note));
     nav.replaceChildren(...row);
   });

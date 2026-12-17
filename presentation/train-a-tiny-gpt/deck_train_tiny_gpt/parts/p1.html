@@ -146,65 +146,65 @@ repeat 32 times:                    # one step
   </div></div>
 </section>
 
-<!-- ================================================================ 5 · MODEL -->
-<section class="slide" id="model" data-label="05 · The whole model">
+<!-- ================================================================ 5 · THE PLAN (the whole trip, the goal) -->
+<section class="slide" id="model" data-label="05 · The plan">
   <div class="frame"><div class="pad">
     <header class="s-head">
-      <p class="eyebrow rv"><span class="ch">05</span> The whole model</p>
-      <h2 data-gen>Every character takes the same trip</h2>
-      <p class="sub rv" style="--d:2">Every character carries 128 <b>running numbers</b>. A <b>layer</b> is one round of attention, then feed-forward, each adding what it found to those numbers; there are 5. Follow “e” until the model gives “s” 89.9%. <b>The next slides follow this trip one stop at a time; the small map at the top shows where we are.</b></p>
+      <p class="eyebrow rv"><span class="ch">05</span> The plan</p>
+      <h2 data-gen>The plan: follow the last “e” until it says “s”</h2>
+      <div class="story3 rv" style="--d:2">
+        <div class="s3"><p class="s3-k">What we have</p><p>The 17 tokens of “Trane Technologie” <a class="xref" href="#tokens"></a>. The right next character is “s”. The model's 1,022,938 weights decide what it guesses.</p></div>
+        <div class="s3"><p class="s3-k">Why this step</p><p>The whole route once, before the details. Every character takes it; we follow the last “e”: the guess for what comes next is made from its 128 numbers, the <b>e's numbers</b>.</p></div>
+        <div class="s3 out"><p class="s3-k">What comes out</p><p>A <b>score</b> for each of the 90 possible next characters: the higher, the more likely. “s” should win. First stage: start numbers <a class="xref" href="#tables"></a></p></div>
+      </div>
     </header>
-    <div class="p1-modelwrap">
-      <div class="p1-flow rv" style="--d:3" id="p1Flow">
-        <div class="p1-col">
-          <p class="p1-col-h">In</p>
-          <div class="p1-box" data-b="1" data-seg="none"><p><span class="p1-bn">1</span><b>Token</b></p><p class="p1-bd">“e” → 65 <a class="xref" href="#tokens"></a></p></div>
-          <div class="p1-box" data-b="2" data-seg="tables"><p><span class="p1-bn">2</span><b>Two table rows</b></p><p class="p1-bd">row 65 of the letters table + row 16 of the positions table <a class="xref" href="#tables"></a></p></div>
-          <div class="p1-box p1-key" data-b="3" data-seg="none"><p><span class="p1-bn">3</span><b>Running numbers</b></p><p class="p1-bd">128 numbers for “e”; every layer reads them and adds to them</p></div>
-        </div>
-        <p class="p1-colarrow" aria-hidden="true">→</p>
-        <div class="p1-col p1-layer">
-          <p class="p1-col-h">Layer <span class="p1-ln" id="p1LayerN">× 5</span></p>
-          <div class="p1-box" data-b="4" data-seg="layer"><p><span class="p1-bn">4</span><b>LayerNorm</b></p><p class="p1-bd">keeps the numbers a steady size <a class="xref" href="#norm"></a></p></div>
-          <div class="p1-box" data-b="5" data-seg="layer"><p><span class="p1-bn">5</span><b>Attention</b></p><p class="p1-bd">looks back at earlier characters <a class="xref" href="#attention"></a></p></div>
-          <div class="p1-box p1-add" data-b="6" data-seg="layer"><p><span class="p1-bn">6</span><b>Add back</b></p><p class="p1-bd">+ to the running numbers <a class="xref" href="#attention"></a></p></div>
-          <div class="p1-box" data-b="7" data-seg="layer"><p><span class="p1-bn">7</span><b>LayerNorm</b></p><p class="p1-bd">steady size again <a class="xref" href="#norm"></a></p></div>
-          <div class="p1-box" data-b="8" data-seg="layer"><p><span class="p1-bn">8</span><b>Feed-forward</b></p><p class="p1-bd">each character thinks on its own <a class="xref" href="#ff"></a></p></div>
-          <div class="p1-box p1-add" data-b="9" data-seg="layer"><p><span class="p1-bn">9</span><b>Add back</b></p><p class="p1-bd">+ to the running numbers <a class="xref" href="#ff"></a></p></div>
-        </div>
-        <p class="p1-colarrow" aria-hidden="true">→</p>
-        <div class="p1-col">
-          <p class="p1-col-h">Out</p>
-          <div class="p1-box" data-b="10" data-seg="norm"><p><span class="p1-bn">10</span><b>Last LayerNorm</b></p><p class="p1-bd">steady size, one last time <a class="xref" href="#norm"></a></p></div>
-          <div class="p1-box" data-b="11" data-seg="output"><p><span class="p1-bn">11</span><b>90 weighted sums</b></p><p class="p1-bd">128 numbers in, 90 out <a class="xref" href="#sum"></a></p></div>
-          <div class="p1-box" data-b="12" data-seg="none"><p><span class="p1-bn">12</span><b>90 scores</b></p><p class="p1-bd">one per possible next character <a class="xref" href="#probs"></a></p></div>
-          <div class="p1-box" data-b="13" data-seg="none"><p><span class="p1-bn">13</span><b>Softmax</b></p><p class="p1-bd">turns scores into probabilities <a class="xref" href="#softmax"></a></p></div>
-          <div class="p1-box p1-key" data-b="14" data-seg="none"><p><span class="p1-bn">14</span><b>90 probabilities</b></p><p class="p1-bd">“s” 89.9% <a class="xref" href="#probs"></a></p></div>
+    <div class="pl-route rv" style="--d:3" id="plRoute" aria-label="The route of the e through the model, stage by stage">
+      <div class="pl-box pl-io" data-k="in"><p class="pl-k">In</p><p class="pl-t">“e” · token 65</p><p class="pl-d">the last of the 17 tokens, at place 16</p></div>
+      <span class="pl-arr" aria-hidden="true">→</span>
+      <div class="pl-box" data-k="start"><p class="pl-k">Stage 1 <a class="xref" href="#tables"></a></p><p class="pl-t">Start numbers</p><p class="pl-d">two table rows, added: the e's first 128 numbers</p><p class="pl-w">19,712 weights</p></div>
+      <span class="pl-arr" aria-hidden="true">→</span>
+      <div class="pl-layer">
+        <p class="pl-lh"><b id="plLayerN">× 5 layers</b> · a <b>layer</b> = one look back + one think</p>
+        <div class="pl-pair">
+          <div class="pl-box" data-k="look"><p class="pl-k">Stage 2 <a class="xref" href="#attention"></a></p><p class="pl-t">Look back</p><p class="pl-d">the e takes what it needs from the characters before it</p><p class="pl-w">66,304 weights a layer</p></div>
+          <span class="pl-arr" aria-hidden="true">→</span>
+          <div class="pl-box" data-k="think"><p class="pl-k">Stage 3 <a class="xref" href="#ff"></a></p><p class="pl-t">Think</p><p class="pl-d">the e works on what it gathered, on its own</p><p class="pl-w">131,968 weights a layer</p></div>
         </div>
       </div>
-      <figure class="card p1-wbar rv" style="--d:4" aria-label="The 1,022,938 weights by part, drawn to scale">
-        <div class="p1-wbar-head">
-          <p class="caption">Where the 1,022,938 weights live, to scale</p>
-          <button class="btn btn-small" id="p1FlowPause" type="button" aria-pressed="false">Pause</button>
-        </div>
-        <svg id="p1WSvg" viewBox="0 0 400 450" role="img" aria-label="A bar drawn to scale: the 5 layers fill 96.9% of it; the letters table, positions table, last LayerNorm and output are thin slivers"></svg>
-        <p class="p1-wsum">11,520 + 8,192 + 5 × 198,272 + 256 + 11,610 = <b>1,022,938</b></p>
-      </figure>
+      <span class="pl-arr" aria-hidden="true">→</span>
+      <div class="pl-box" data-k="score"><p class="pl-k">Stage 4 <a class="xref" href="#probs"></a></p><p class="pl-t">Score</p><p class="pl-d">90 scores, turned into 90 probabilities</p><p class="pl-w">11,866 weights</p></div>
+      <span class="pl-arr" aria-hidden="true">→</span>
+      <div class="pl-box pl-io pl-goal" data-k="out"><p class="pl-k">Out</p><p class="pl-t">“s” 89.9%</p><p class="pl-d">trained; untrained only 1.0%</p></div>
     </div>
-    <details class="eng-note"><summary>Engineer's note</summary><p>GPT-2's design at a tiny size: width 128, 5 layers, 4 heads of 32, feed-forward 512, 64 places (tiny_gpt.cpp lines 25–30). Pre-LayerNorm: x = x + attention(LN(x)), then x = x + FF(LN(x)); the running numbers are the “residual stream”. One layer's 198,272 weights: LayerNorm 256, q,k,v 49,536, o 16,512, LayerNorm 256, feed-forward 66,048 + 65,664. The output has its own 90 × 128 + 90 weights (not shared with the letters table); no dropout. Sources: tools/numbers.json weights; <code>carve</code> (lines 78–94), <code>forward</code> (line 327).</p></details>
+    <p class="pl-tool rv" style="--d:4">Look back and think never replace the e's numbers: each <b>adds back</b> what it found. Inside every stage one small calculation runs again and again: the <b>weighted sum</b> <a class="xref" href="#sum"></a>.</p>
+    <figure class="card anim pl-anim rv" style="--d:5" aria-label="Animation: the chance of s if the model stopped after each stage, trained against untrained">
+      <div class="pl-grid">
+        <div>
+          <p class="trainer-k">Watch it · how likely “s” is if the model stopped after each stage</p>
+          <p class="pl-how">After each stage we run the score stage early, on the e's numbers as they are at that point.</p>
+          <div class="anim-stage pl-stage" id="plStage" aria-hidden="true"></div>
+        </div>
+        <div class="anim-side"></div>
+      </div>
+    </figure>
+    <details class="eng-note"><summary>Engineer's note</summary><p>GPT-2's design at a tiny size: width 128, 5 layers, 4 heads of 32, feed-forward 512, 64 places (tiny_gpt.cpp lines 25–30). Pre-LayerNorm: x = x + attention(LN(x)), then x = x + FF(LN(x)); “the e's numbers” is the residual stream. Weights: 19,712 + 5 × (66,304 + 131,968) + 11,866 = 1,022,938, with look back = LayerNorm 256 + q,k,v 49,536 + o 16,512 = 66,304; think = LayerNorm 256 + 66,048 + 65,664 = 131,968; score = last LayerNorm 256 + output 11,610 (tools/numbers.json weights). The chart is a “logit lens”: after each stage, the last LayerNorm and the output layer are applied to the residual stream as it is then (tools/story.json stages; untrained = the seed-1234 starting weights).</p></details>
   </div></div>
 </section>
 
-<!-- ================================================================ 6 · TABLES -->
-<section class="slide" id="tables" data-label="06 · Two table rows">
+<!-- ================================================================ 6 · START NUMBERS (the two tables) -->
+<section class="slide" id="tables" data-label="06 · Start numbers">
   <div class="frame"><div class="pad">
     <header class="s-head">
-      <div class="s-top"><p class="eyebrow rv"><span class="ch">06</span> Two table rows</p><nav class="trip rv" data-here="tables"></nav></div>
-      <h2 data-gen>Stop 1: look up two rows and add them</h2>
-      <p class="sub rv" style="--d:2">A <b>table</b> here is a grid of weights with one row of 128 per item. The <b>letters table</b> has a row for each token: what the character is. The <b>positions table</b> has a row for each place in the snippet: where it is. Both are learned, like every other weight.</p>
+      <div class="s-top"><p class="eyebrow rv"><span class="ch">06</span> Start numbers</p><nav class="trip rv" data-here="tables"></nav></div>
+      <h2 data-gen>Start numbers: two table rows, added</h2>
+      <div class="story3 rv" style="--d:2">
+        <div class="s3"><p class="s3-k">What we have</p><p>17 tokens <a class="xref" href="#tokens"></a>. Our “e” is token 65 and sits at <b>place</b> 16 (places count 0 to 63 along a snippet). Just two whole numbers: 65 and 16.</p></div>
+        <div class="s3"><p class="s3-k">Why this step</p><p>65 is only a name: nothing useful can be calculated from it. And the same letter at another place must not look the same. Each character needs a list of numbers saying what it is and where it is.</p></div>
+        <div class="s3 out"><p class="s3-k">What comes out</p><p>128 numbers per character. For our “e”: the <b>e's numbers</b>, which every later step reads and adds to. Next: before any calculation they are resized, the tidy-up <a class="xref" href="#tidy"></a></p></div>
+      </div>
     </header>
     <div class="p1-wrap">
-      <figure class="card anim tb-anim rv" style="--d:3" aria-label="Animation: token 65 picks row 65 of the letters table, place 16 picks row 16 of the positions table, and the two rows are added number by number into the running numbers of e">
+      <figure class="card anim tb-anim rv" style="--d:3" aria-label="Animation: token 65 picks row 65 of the letters table, place 16 picks row 16 of the positions table, and the two rows are added number by number into the e's start numbers">
         <div class="p1-grid">
           <div class="anim-stage tb-stage" id="tbStage" aria-hidden="true"></div>
           <div class="anim-side"><p class="trainer-k">Watch it · “e”, token 65, at place 16</p></div>
@@ -212,62 +212,138 @@ repeat 32 times:                    # one step
       </figure>
       <div class="p1-right">
         <div class="idea rv" style="--d:4">
-          <p class="idea-k">The idea behind the maths</p>
-          <p>No calculation yet, just two lookups and an addition. One row says what the character is, the other says where it sits; the sum carries both.</p>
-          <p class="mono">trained, fifth number: 0.0531 + 0.0038 = <b>0.0569</b></p>
+          <p class="idea-k">Where these numbers come from</p>
+          <p>A <b>table</b> is a grid with a row of 128 numbers per item: the <b>letters table</b> a row per token (90), the <b>positions table</b> a row per place (64). Every number in them is a <b>weight</b>: one of the model's 1,022,938 adjustable numbers. It starts small and random; training changes it a little at every step <a class="xref" href="#gradient"></a>.</p>
         </div>
         <figure class="pseudo rv" style="--d:5">
-          <figcaption>Pseudo code · the two tables</figcaption>
+          <figcaption>Pseudo code · start numbers</figcaption>
 <pre>for each character in the snippet:
     a = letters[its token]     # “e” → row 65
     b = positions[its place]   # place 16 → row 16
-    running = a + b            # all 128, one by one</pre>
+    start = a + b              # 128 numbers, one by one</pre>
         </figure>
         <div class="card tb-try rv" style="--d:6">
-          <p class="trainer-k">Try it · before and after training</p>
-          <div class="seg" role="radiogroup" aria-label="Which model">
+          <p class="trainer-k">Untrained against trained</p>
+          <div class="seg" role="radiogroup" aria-label="Which weights the animation shows">
             <button type="button" role="radio" class="seg-b" data-p1tab="0" aria-checked="false">Step 0 · untrained</button>
             <button type="button" role="radio" class="seg-b" data-p1tab="1000" aria-checked="true">Step 1,000 · trained</button>
           </div>
-          <p class="caption" id="p1NumsCap" aria-live="polite"></p>
+          <table class="p1-vs">
+            <thead><tr><th></th><th>untrained</th><th>trained</th></tr></thead>
+            <tbody>
+              <tr><th>5th start number</th><td>0.03164</td><td><b>0.05689</b></td></tr>
+              <tr><th>“s” if it stopped here</th><td>1.0% · top guess “f”</td><td><b>1.9%</b> · top guess “a”</td></tr>
+            </tbody>
+          </table>
         </div>
       </div>
     </div>
-    <details class="eng-note"><summary>Engineer's note</summary><p>GPT-2's token embedding (wte, 90 × 128 = 11,520 weights) and position embedding (wpe, 64 × 128 = 8,192). <code>forward</code>, tiny_gpt.cpp line 333: <code>x[n*WIDTH+c] = W.tok[in[n]*WIDTH+c] + W.pos[(n % T)*WIDTH+c]</code>. Both start random with spread 0.02 (seed 1234, lines 104–107). In the backward pass each place hands its blame straight back to the two rows it used (lines 396–400). The sums are as stored; adding the rounded rows can differ in the last digit. Source: tools/numbers.json models.step0.embed and models.step1000.embed.</p></details>
+    <details class="eng-note"><summary>Engineer's note</summary><p>GPT-2's token embedding (wte, 90 × 128 = 11,520 weights) and position embedding (wpe, 64 × 128 = 8,192). <code>forward</code>, tiny_gpt.cpp line 333: <code>x[n*WIDTH+c] = W.tok[in[n]*WIDTH+c] + W.pos[(n % T)*WIDTH+c]</code>. Both tables start random with spread 0.02 (seed 1234), like every weight except the biases, which start at 0, and the tidy-up scales, which start at 1 (<code>make_weights</code>, lines 109–113). In the backward pass each place hands its blame straight back to the two rows it used. “s if it stopped here”: the last LayerNorm and output layer applied to these start numbers (tools/story.json stages[0]). The sums shown are the shown rows added; the stored sums can differ in the 5th digit. Source: tools/story.json step0/step1000 start.</p></details>
   </div></div>
 </section>
 
-<!-- ================================================================ 7 · SUM -->
-<section class="slide" id="sum" data-label="07 · The weighted sum">
+<!-- ================================================================ 7 · THE TIDY-UP (start numbers become inputs) -->
+<section class="slide" id="tidy" data-label="07 · The tidy-up">
   <div class="frame"><div class="pad">
     <header class="s-head">
-      <div class="s-top"><p class="eyebrow rv"><span class="ch">07</span> The weighted sum</p><nav class="trip rv" data-here="attention ff scores" data-note="weighted sums inside"></nav></div>
-      <h2 data-gen>The weighted sum: the tool inside most stops</h2>
-      <p class="sub rv" style="--d:2">A <b>weighted sum</b> multiplies each input by its own weight, adds it all up, then adds one more weight, the <b>bias</b>. One multiply plus one add is a <b>multiply-add</b>. Attention, feed-forward and the 90 scores are all built from these.</p>
+      <div class="s-top"><p class="eyebrow rv"><span class="ch">07</span> The tidy-up</p><nav class="trip rv" data-here="attention ff probs" data-note="a tidy-up before each"></nav></div>
+      <h2 data-gen>The tidy-up: start numbers become inputs</h2>
+      <div class="story3 rv" style="--d:2">
+        <div class="s3"><p class="s3-k">What we have</p><p>The e's 128 start numbers <a class="xref" href="#tables"></a>. They are tiny: all between −0.09 and 0.13.</p></div>
+        <div class="s3"><p class="s3-k">Why this step</p><p>Next come weighted sums. They should always get numbers of the same size, however small the numbers start and however much later steps add. So before every weighted-sum step the list is resized: around 0, typical size about 1.</p></div>
+        <div class="s3 out"><p class="s3-k">What comes out</p><p>128 <b>inputs</b>, one for each start number: the 5th, 0.05689, becomes 1.3084. The weighted sum takes them next <a class="xref" href="#sum"></a>.</p></div>
+      </div>
     </header>
     <div class="p1-wrap">
-      <figure class="card anim sm-anim rv" style="--d:3" aria-label="Animation: the score for s is built from 128 inputs times 128 weights, added up, plus the bias, giving 7.4284">
+      <figure class="card anim td-anim rv" style="--d:3" aria-label="Animation: the e's 128 start numbers as dots; their average is subtracted, they are divided by their spread and opened up, then each gets its own two learned weights; a table follows the first 8 numbers through each move">
         <div class="p1-grid">
-          <div class="anim-stage sm-stage" id="smStage" aria-hidden="true"></div>
-          <div class="anim-side"><p class="trainer-k">Watch it · the score for “s” after “Trane Technologie”</p></div>
+          <div class="anim-stage td-stage" id="tdStage" aria-hidden="true"></div>
+          <div class="anim-side"><p class="trainer-k">Watch it · all 128 of the e's start numbers</p></div>
         </div>
       </figure>
       <div class="p1-right">
         <div class="idea rv" style="--d:4">
-          <p class="idea-k">The idea behind the maths</p>
-          <p>Each weight says how much its input counts: a big weight, a lot; near 0, hardly at all; below 0, against. Training only ever changes these weights.</p>
-          <p class="mono">0.2718 × −0.0268 + … (128 pairs) = 7.3904<br>7.3904 + bias 0.03805 = <b>7.4284</b></p>
+          <p class="idea-k">The words</p>
+          <p><b>Average</b>: the numbers added up ÷ how many there are. <b>Spread</b>: how far the numbers typically sit from their average (√ of their average squared distance from it). Each of the 128 is resized on its own, but all with the same average and spread, taken from all 128.</p>
+          <p>Then 2 <b>learned weights</b> per number, × w + b: they start at × 1 + 0 and training sets them. It runs before every look back, think and score: 11 times per character.</p>
+        </div>
+        <figure class="pseudo rv" style="--d:5">
+          <figcaption>Pseudo code · the tidy-up</figcaption>
+<pre>average = (add up all 128) ÷ 128
+spread  = √(add up (each − average)² ÷ 128 + 0.00001)
+for each of the 128 numbers:
+    input = (number − average) ÷ spread × w + b</pre>
+        </figure>
+        <div class="card tb-try td-try rv" style="--d:6">
+          <p class="trainer-k">Before and after training</p>
+          <div class="seg" role="radiogroup" aria-label="Which model the animation shows">
+            <button type="button" role="radio" class="seg-b" data-p1tidy="0" aria-checked="false">Step 0 · untrained</button>
+            <button type="button" role="radio" class="seg-b" data-p1tidy="1000" aria-checked="true">Step 1,000 · trained</button>
+          </div>
+          <table class="p1-vs">
+            <thead><tr><th></th><th>untrained</th><th>trained</th></tr></thead>
+            <tbody>
+              <tr><th>average · spread</th><td>0.00071 · 0.02740</td><td>0.00103 · 0.04243</td></tr>
+              <tr><th>5th number: w, b</th><td>1, 0 (their start)</td><td>0.98846, 0.00706</td></tr>
+              <tr><th>5th input</th><td>1.1292</td><td><b>1.3084</b></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <details class="eng-note"><summary>Engineer's note</summary><p>This is LayerNorm: <code>layernorm_forward</code>, tiny_gpt.cpp lines 161–174 (mean, variance ÷ 128, eps 1e-5 at line 169, then × <code>ln_w</code> + <code>ln_b</code>). The one shown is LayerNorm 1 of layer 1 (<code>ln1_w</code>, <code>ln1_b</code>, 256 weights). Each layer has two, before attention and before the feed-forward, plus a last one before the output: 11 in all, 2,816 weights. PyTorch: <code>nn.LayerNorm(128)</code>. Sources: tools/story.json <code>weighted_sum.start_numbers</code> and <code>tidied_inputs</code> (all 128, both models); the learned scale and shift read from demo_cpp/tiny_gpt.bin. The table shows rounded numbers, so a calculator can differ in the last digit.</p></details>
+  </div></div>
+</section>
+
+<!-- ================================================================ 8 · THE WEIGHTED SUM (the e's first calculation) -->
+<section class="slide" id="sum" data-label="08 · The weighted sum">
+  <div class="frame"><div class="pad">
+    <header class="s-head">
+      <div class="s-top"><p class="eyebrow rv"><span class="ch">08</span> The weighted sum</p><nav class="trip rv" data-here="attention ff probs" data-note="weighted sums inside all three"></nav></div>
+      <h2 data-gen>The weighted sum: how a step makes a number</h2>
+      <div class="story3 rv" style="--d:2">
+        <div class="s3"><p class="s3-k">What we have</p><p>The e's 128 inputs from the tidy-up <a class="xref" href="#tidy"></a>: its start numbers, resized. Nothing has used them yet.</p></div>
+        <div class="s3"><p class="s3-k">Why this step</p><p>Look back, think and score all make new numbers out of a list of numbers, always with one calculation: the weighted sum. Here it is once, on the very first number the e makes.</p></div>
+        <div class="s3 out"><p class="s3-k">What comes out</p><p>One number, −1.997: the first of the e's <b>question</b> numbers in layer 1 (what the e looks for in earlier characters). Hundreds of these at once → question, label, content <a class="xref" href="#attention"></a></p></div>
+      </div>
+    </header>
+    <div class="p1-wrap">
+      <figure class="card anim sm-anim rv" style="--d:3" aria-label="Animation: the e's 128 inputs from the tidy-up, each is multiplied by its weight, the products are added up, the bias is added, and out comes one number, minus 1.997">
+        <div class="p1-grid">
+          <div class="anim-stage sm-stage" id="smStage" aria-hidden="true"></div>
+          <div class="anim-side"><p class="trainer-k">Watch it · the e's first number in layer 1</p></div>
+        </div>
+      </figure>
+      <div class="p1-right">
+        <div class="idea rv" style="--d:4">
+          <p class="idea-k">The words</p>
+          <p><b>Input</b>: a number going into one calculation; <b>output</b>: the number coming out. Each input has its own <b>weight</b>: how much it counts (big: a lot; near 0: hardly; below 0: against). The <b>bias</b>: one extra weight added at the end. All 129 are the model's own: random at step 0, set by 1,000 training steps (how: <a class="xref" href="#gradient"></a>).</p>
         </div>
         <figure class="pseudo rv" style="--d:5">
           <figcaption>Pseudo code · one weighted sum</figcaption>
-<pre>score = bias                       # one extra weight
-for each input:                    # 128 running numbers
-    score = score + input × weight # one multiply-add
-return score                       # 7.4284 for “s”</pre>
+<pre>inputs = tidy-up of the e's 128 numbers  # slide 7
+output = bias                    # one extra weight
+for each of the 128 inputs:
+    output = output + input × its weight
+return output                    # −1.997</pre>
         </figure>
-        <div class="sm-fact rv" style="--d:6"><p class="f-n">96%</p><p>of all the multiply-adds in the model are weighted sums like this one.</p></div>
+        <div class="card tb-try sm-try rv" style="--d:6">
+          <p class="trainer-k">The same 128 weights, before and after training</p>
+          <div class="seg" role="radiogroup" aria-label="Which weights the animation shows">
+            <button type="button" role="radio" class="seg-b" data-p1sum="0" aria-checked="false">Step 0 · untrained</button>
+            <button type="button" role="radio" class="seg-b" data-p1sum="1000" aria-checked="true">Step 1,000 · trained</button>
+          </div>
+          <table class="p1-vs">
+            <thead><tr><th></th><th>untrained</th><th>trained</th></tr></thead>
+            <tbody>
+              <tr><th>largest in size</th><td>−0.060 (random)</td><td>0.145 (set by training)</td></tr>
+              <tr><th>bias</th><td>0</td><td>−0.1328</td></tr>
+              <tr><th>output</th><td>−0.129</td><td><b>−1.997</b></td></tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
-    <details class="eng-note"><summary>Engineer's note</summary><p>Many weighted sums at once are a matrix-vector product, y = Wx + b: <code>linear_forward</code>, tiny_gpt.cpp lines 120–130 (<code>float s = b[o]; for (…) s += x[i] * wo[i];</code>), run for every character in parallel. The output layer is 90 such sums of 128 inputs: 11,610 weights. A forward pass costs 1,036,160 multiply-adds per character (tools/numbers.json work); all but the 41,600 of attention matching and mixing, 994,560 (96%), are weighted sums. The shown products use the stored 4-digit numbers, so they are rounded; 7.4284 is the model's own (models.step1000.score_answer).</p></details>
+    <details class="eng-note"><summary>Engineer's note</summary><p>Many weighted sums at once are a matrix-vector product, y = Wx + b: <code>linear_forward</code>, tiny_gpt.cpp lines 120–130 (<code>float s = b[o]; for (…) s += x[i] * wo[i];</code>). This one is output 32 of the q,k,v layer of layer 1 (head 2's first query number), after LayerNorm 1 (mean 0, variance 1, then the learned scale and shift; eps 1e-5, line 169). Weights start from a normal spread of 0.02, biases at 0 and LayerNorm scales at 1 (<code>make_weights</code>, lines 106–113). Of the 1,036,160 multiply-adds per character, 994,560 (96%) are weighted sums (tools/numbers.json work). The shown products use 4-digit numbers, so they are rounded; −1.99739 is the model's own. Source: tools/story.json weighted_sum.</p></details>
   </div></div>
 </section>

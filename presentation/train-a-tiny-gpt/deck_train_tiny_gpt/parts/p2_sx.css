@@ -1,30 +1,56 @@
-/* Softmax slide (reference slide) */
-#softmax .pad { gap: 20px; }
-#softmax .sx-wrap { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 24px; align-items: start; }
-#softmax .sx-grid { display: grid; grid-template-columns: 466px minmax(0, 1fr); gap: 18px; align-items: start; }
+/* Slide 10 (#softmax, look back part 2: shares and the mix). Same pattern as slide 9 (p2.css). */
+#softmax .pad { gap: 14px; }
 #softmax .anim-side { display: grid; gap: 10px; align-content: start; }
-#softmax .sx-right { display: grid; gap: 14px; align-content: start; }
-#softmax .sx-stage { position: relative; width: 466px; height: 450px; }
+#softmax .is-hidden { opacity: 0 !important; }
+#softmax .sx-wrap { display: grid; grid-template-columns: 790px minmax(0, 1fr); gap: 24px; align-items: start; }
+#softmax .sx-grid { display: grid; grid-template-columns: 500px minmax(0, 1fr); gap: 18px; align-items: start; }
+#softmax .sx-left { display: grid; gap: 8px; align-content: start; }
+#softmax .sx-right { display: grid; gap: 12px; align-content: start; }
+#softmax .idea .mono b { color: var(--ours-ink); }
+
+#softmax .sx-stage { position: relative; width: 500px; height: 352px; }
 #softmax .sx-stage > * { position: absolute; }
-#softmax .sx-bar { background: var(--faint); border-radius: 4px 4px 0 0;
-  transition: left 0.9s cubic-bezier(0.2, 0.7, 0.2, 1), top 0.9s cubic-bezier(0.2, 0.7, 0.2, 1), width 0.9s cubic-bezier(0.2, 0.7, 0.2, 1), height 0.9s cubic-bezier(0.2, 0.7, 0.2, 1), border-radius 0.9s; }
-#softmax .sx-bar.ans { background: var(--ours); }
-#softmax .sx-bar.rest { background: var(--line-2); }
-#softmax .is-strip .sx-bar { border-radius: 0; box-shadow: inset -2px 0 0 var(--paper); }
-#softmax .is-strip .sx-bar.ans { border-radius: 4px 0 0 4px; }
-#softmax .is-strip .sx-bar.rest { border-radius: 0 4px 4px 0; box-shadow: none; }
-#softmax .sx-v { text-align: center; font: 600 14px/20px var(--mono); color: var(--ink); white-space: nowrap; transition: left 0.9s, top 0.9s, width 0.9s, opacity 0.5s; }
-#softmax .sx-v.in { color: #fff; }
-#softmax .sx-ch { text-align: center; font: 600 17px/1.25 var(--mono); color: var(--ink); transition: opacity 0.5s; }
-#softmax .sx-ch.sx-rest { font: 500 13px/1.25 var(--sans); color: var(--muted); }
-#softmax .sx-base { background: var(--line-2); transition: opacity 0.5s; }
-#softmax .sx-axis { text-align: right; font: 600 13px/20px var(--mono); letter-spacing: 0.08em; color: var(--muted); }
+#softmax .sx-say { font: 600 13px/20px var(--mono); color: var(--muted); }
+#softmax .sx-zero { height: 0; border-top: 1.5px dashed var(--line-2); transition: opacity 0.5s; }
+#softmax .sx-even { height: 0; border-top: 1.5px dashed var(--ours); opacity: 0.7; transition: top 0.9s, opacity 0.5s; }
+#softmax .sx-evt { font: 600 13px/18px var(--mono); color: var(--ours-ink); transition: opacity 0.5s; }
+#softmax .sx-bar { background: var(--line-2); border-radius: 3px;
+  transition: left 0.9s cubic-bezier(0.2, 0.7, 0.2, 1), top 0.9s cubic-bezier(0.2, 0.7, 0.2, 1), width 0.9s cubic-bezier(0.2, 0.7, 0.2, 1), height 0.9s cubic-bezier(0.2, 0.7, 0.2, 1), background-color 0.4s, opacity 0.4s; }
+#softmax .sx-bar.top { background: var(--ours); }
+#softmax .is-strip .sx-bar { border-radius: 0; box-shadow: inset -1.5px 0 0 var(--paper); }
+#softmax .sx-bv { text-align: center; font: 600 13px/18px var(--mono); color: var(--ink); transition: top 0.9s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.4s; }
 #softmax .sx-total { font: 600 15px/22px var(--mono); color: var(--ink); transition: opacity 0.5s; }
-#softmax .sx-key { font: 400 13.5px/20px var(--mono); color: var(--ink-2); transition: opacity 0.5s; }
-#softmax .sx-try { padding: 14px 18px 16px; display: grid; gap: 8px; }
-#softmax .sx-try .rd-in { grid-template-columns: auto 1fr 70px; }
-#softmax .sx-bars { gap: 6px; }
-#softmax .sx-bars .bar-row { grid-template-columns: 112px 1fr 48px; font-size: 15px; }
-#softmax .sx-try .caption { font-size: 14px; }
-.flow #softmax .sx-wrap, .flow #softmax .sx-grid { grid-template-columns: minmax(0, 1fr); }
+#softmax .sx-key { font: 500 15px/22px var(--mono); color: var(--ink-2); transition: opacity 0.5s; }
+#softmax .sx-key b { color: var(--ours-ink); }
+#softmax .sx-tile { display: grid; place-items: center; border-radius: 6px; font: 600 17px/1 var(--mono); color: var(--ink); transition: opacity 0.4s, background-color 0.4s; }
+#softmax .sx-tile.ask { background: var(--ours); color: #fff; }
+/* the mix */
+#softmax .sx-tab { display: grid; gap: 1px; transition: opacity 0.5s; }
+#softmax .sx-row { display: grid; grid-template-columns: 66px 120px repeat(3, 60px) minmax(0, 1fr); gap: 6px; align-items: center; height: 21px; font: 500 15px/1 var(--mono); color: var(--ink); font-variant-numeric: tabular-nums; }
+#softmax .sx-row .sx-sh, #softmax .sx-row .sx-v { text-align: right; }
+#softmax .sx-nm { white-space: nowrap; color: var(--ink-2); }
+#softmax .sx-more { padding-left: 8px; font: 400 13px/1 var(--mono); color: var(--muted); white-space: nowrap; }
+#softmax .sx-row.sx-h { font: 500 13px/1 var(--mono); color: var(--muted); }
+#softmax .sx-row.sx-h .sx-nm { color: var(--muted); }
+#softmax .sx-row.i { color: var(--ours-ink); font-weight: 600; }
+#softmax .sx-row.rest { color: var(--muted); }
+#softmax .sx-row.sx-mix { height: 26px; margin-top: 3px; border-top: 1.5px solid var(--line-2); padding-top: 3px; font-weight: 700; }
+#softmax .sx-row.sx-mix .sx-nm { color: var(--ours-ink); }
+#softmax .sx-try { display: flex; align-items: center; gap: 14px; }
+#softmax .sx-try > * { flex: none; }
+#softmax .seg-b { padding: 6px 14px; font-size: 15px; }
+#softmax .sx-cap { min-height: 3em; font: 400 15px/1.5 var(--sans); color: var(--ink-2); }
+#softmax .sx-cap b { color: var(--ink); }
+/* the 4 heads */
+#softmax .sx-hl { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 4px 18px; }
+#softmax .sx-hl li { display: grid; grid-template-columns: 54px 30px minmax(0, 1fr); gap: 8px; align-items: center; font: 500 15px/1.35 var(--mono); white-space: nowrap; color: var(--ink-2); }
+#softmax .sx-hl li.this { color: var(--ours-ink); font-weight: 600; }
+#softmax .sx-hn { color: var(--muted); }
+#softmax .sx-hb { height: 10px; border-radius: 5px; background: var(--paper); overflow: hidden; }
+#softmax .sx-hb i { display: block; height: 100%; background: var(--line-2); border-radius: 5px; transition: width 0.9s cubic-bezier(0.2, 0.7, 0.2, 1); }
+#softmax .sx-hl li.this .sx-hb i { background: var(--ours); }
+
+.flow :is(#softmax .sx-wrap, #softmax .sx-grid) { grid-template-columns: minmax(0, 1fr); }
 .flow #softmax .sx-stage { transform-origin: 0 0; }
+.flow #softmax code { overflow-wrap: anywhere; }
+#softmax .idea p:not(.idea-k):not(.mono) { font-size: 16px; }

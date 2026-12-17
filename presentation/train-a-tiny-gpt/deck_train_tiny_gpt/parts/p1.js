@@ -1,4 +1,4 @@
-/* Builder A · slides 1-7 (top, guess, loop, tokens, model, tables, sum). Every number is copied from the data files
+/* Builder A · slides 1-8 (top, guess, loop, tokens, model, tables, sum). Every number is copied from the data files
    named in the comments (rounded as shown). */
 (window.DECK_PARTS ||= []).push(D => {
   const { $, $$, el, reduced, sleep, isActive, setBars, hbars, growOn, chain, nf, sv, player } = D;
@@ -15,21 +15,34 @@
   const BOOK = { all: 816082, learn: 734473, test: 81609 };
   // tools/numbers.json train_loss_per_step at steps 1, 50, 100 … 1,000 (the loss of that single step)
   const LAPS = [[1,4.559],[50,2.959],[100,2.602],[150,2.466],[200,2.488],[250,2.348],[300,2.153],[350,2.156],[400,2.052],[450,1.998],[500,1.824],[550,1.866],[600,1.662],[650,1.688],[700,1.698],[750,1.763],[800,1.567],[850,1.477],[900,1.553],[950,1.559],[1000,1.456]];
-  // tools/numbers.json weights
-  const WT = { letters: 11520, positions: 8192, layer: 198272, norm: 256, output: 11610, total: 1022938 };
-  // tools/numbers.json models.step0.embed / models.step1000.embed ("e" at place 16, first 8 of 128)
-  const EMBED = {
-    0: { l: [-0.0066,-0.022,-0.0176,-0.0145,0.0314,-0.0133,0.0278,-0.023], p: [-0.0052,-0.0036,0.0317,0.0199,0.0003,-0.0242,0.0056,0.0077], s: [-0.0118,-0.0256,0.0141,0.0054,0.0316,-0.0375,0.0334,-0.0153] },
-    1000: { l: [-0.0068,-0.0183,-0.0198,-0.0447,0.0531,-0.0066,0.0395,-0.0161], p: [-0.0034,0.0133,0.0148,0.0227,0.0038,-0.0407,-0.0009,0.0399], s: [-0.0102,-0.005,-0.005,-0.022,0.0569,-0.0474,0.0386,0.0238] },
+  // tools/story.json step1000.stages / step0.stages: chance of "s" and the top guess if the model stopped after each
+  // stage (start numbers, then look back and think of layers 1-5)
+  const TRIP = {
+    trained: [[0.01945,"a"],[0.0733,"m"],[0.16833,"n"],[0.12952,"d"],[0.12587,"d"],[0.20932,"s"],[0.67859,"s"],[0.62814,"s"],[0.79538,"s"],[0.80366,"s"],[0.89934,"s"]],
+    untrained: [[0.01025,"f"],[0.01161,"L"],[0.01128,"j"],[0.01139,"L"],[0.00995,"L"],[0.00816,"L"],[0.00958,"L"],[0.00947,"L"],[0.01139,"L"],[0.01134,"L"],[0.01049,"L"]],
   };
-  // tools/numbers.json models.step1000.score_answer (score for "s": first 8 inputs and weights, bias, total)
-  const SCORE = { x: [0.2718,-0.9297,0.2945,1.0406,1.2505,-0.1339,-2.6697,-0.3952], w: [-0.0268,-0.0947,0.0015,0.0772,0.0669,0.1107,-0.089,0.0417], bias: 0.03805, total: 7.42843 };
+  // tools/story.json step0.start / step1000.start: "e" at place 16, first 8 of 128 (5 digits): letters row 65,
+  // positions row 16. Their sum is added on screen from these, so every line adds up on a calculator (the stored sums
+  // can differ in the 5th digit).
+  const START = {
+    0: { l: [-0.00661,-0.02199,-0.01758,-0.01452,0.03136,-0.0133,0.02781,-0.02304], p: [-0.00522,-0.00357,0.03171,0.01994,0.00028,-0.02418,0.00557,0.0077] },
+    1000: { l: [-0.00685,-0.01834,-0.01979,-0.0447,0.05311,-0.00664,0.03949,-0.01606], p: [-0.00338,0.0133,0.0148,0.02273,0.00378,-0.04075,-0.00088,0.03991] },
+  };
+  for (const m of Object.values(START)) m.s = m.l.map((v, i) => +(v + m.p[i]).toFixed(5));
+  // tools/story.json step0.weighted_sum / step1000.weighted_sum: layer 1, head 2, the first of the e's 32 question numbers.
+  // First 8 of 128: t = tidied inputs (4 digits, = tools/numbers.json models.*.layernorm output_first8), w = weights
+  // (5 digits); then the bias and the model's own output. Products are worked from the shown t and w.
+  const SUM = {
+    0: { t: [-0.4574,-0.9587,0.4898,0.1723,1.1292,-1.3938,1.1926,-0.5856], w: [0.01637,0.01159,-0.01825,-0.02051,-0.00928,0.00018,0.02226,0.01], bias: 0, out: -0.12899 },
+    1000: { t: [-0.2749,-0.1711,-0.1633,-0.5495,1.3084,-1.1215,0.8818,0.5604], w: [0.03399,0.08254,-0.0691,0.00077,-0.05173,0.05372,0.01245,0.02634], bias: -0.1328, out: -1.99739 },
+  };
 
   /* ------------------------------------------------------------------ helpers */
   const show = c => (c === ' ' ? '␣' : c === '\n' ? '⏎' : c);
   const q = c => `“${show(c)}”`;
   const pct = p => (p >= 0.001 ? (p * 100).toFixed(1) : '<0.1') + '%';
   const f4 = v => (v < 0 ? '−' : '') + Math.abs(v).toFixed(4);
+  const f5 = v => (v < 0 ? '−' : '') + Math.abs(v).toFixed(5);
   const gate = async (id, paused) => { while (paused() || !isActive(id) || document.hidden) await sleep(150); };
   // Runs body(ok) over and over while slide `id` is on screen; re-entering the slide restarts it from the top.
   function loopOn(id, paused, body) {
@@ -57,6 +70,11 @@
   const put = (n, x, y, w, h) => { Object.assign(n.style, { left: x + 'px', top: y + 'px', width: w + 'px' }); if (h != null) n.style.height = h + 'px'; return n; };
   const piece = (stage, cls, text, x, y, w, h) => { const n = put(el('div', cls, text), x, y, w, h); stage.append(n); return n; };
   const on = (nodes, yes = true) => [].concat(nodes).forEach(n => n.classList.toggle('in', yes));
+  // a step 0 / step 1,000 switch: radio buttons whose data value (0 or 1000) is handed to pick()
+  const seg = (sel, pick) => $$(sel).forEach(b => b.addEventListener('click', () => {
+    $$(sel).forEach(x => x.setAttribute('aria-checked', String(x === b)));
+    pick(+Object.values(b.dataset)[0]);
+  }));
 
   /* ------------------------------------------------------------------ 1 · title: the trained model reading */
   {
@@ -213,72 +231,77 @@
     tokenize();
   }
 
-  /* ------------------------------------------------------------------ 5 · the whole model: pulse + to-scale weight bar */
-  {
-    const svg = $('#p1WSvg'), boxes = $$('#p1Flow .p1-box'), lnEl = $('#p1LayerN');
-    // the bar: 340 units tall for 1,022,938 weights, every part at its true height
-    const X = 40, BW = 52, Y0 = 48, H = 340, k = H / WT.total;
-    const parts = [['letters', WT.letters, 'var(--hl1)'], ['positions', WT.positions, 'var(--hl3)'],
-      ...[1, 2, 3, 4, 5].map(n => ['layer' + n, WT.layer, 'var(--hl2)']), ['norm', WT.norm, 'var(--hl4)'], ['output', WT.output, 'var(--hl5)']];
-    const segs = {};
-    let y = Y0;
-    const mid = {};
-    for (const [id, n, fill] of parts) {
-      const h = n * k;
-      segs[id] = sv('rect', { class: 'p1-seg', x: X, y: y.toFixed(2), width: BW, height: h.toFixed(3), style: `fill:${fill}` });
-      svg.append(segs[id]);
-      mid[id] = y + h / 2;
-      y += h;
-    }
-    const share = n => (n / WT.total * 100).toFixed(n < 1000 ? 2 : 1) + '%';
-    const label = (id, ty, name, n) => {
-      svg.append(sv('polyline', { class: 'p1-wlead', points: `${X + BW},${mid[id].toFixed(2)} ${X + BW + 14},${mid[id].toFixed(2)} ${X + BW + 26},${ty - 4}`, fill: 'none' }));
-      const t = sv('text', { class: 'p1-wl', x: X + BW + 32, y: ty });
-      t.append(sv('tspan', { class: 'n' }, name), sv('tspan', {}, `  ${nf(n)} · ${share(n)}`));
-      svg.append(t);
-    };
-    label('letters', 18, 'Letters table', WT.letters);
-    label('positions', 38, 'Positions table', WT.positions);
-    for (let n = 1; n <= 5; n++) label('layer' + n, mid['layer' + n] + 5, `Layer ${n}`, WT.layer);
-    label('norm', Y0 + H + 34, 'Last LayerNorm', WT.norm);
-    label('output', Y0 + H + 56, 'Output', WT.output);
-    // bracket for the 5 layers
-    const ly0 = mid.layer1 - WT.layer * k / 2, ly1 = mid.layer5 + WT.layer * k / 2;
-    svg.append(sv('polyline', { class: 'p1-wbr', points: `${X - 6},${ly0.toFixed(1)} ${X - 12},${ly0.toFixed(1)} ${X - 12},${ly1.toFixed(1)} ${X - 6},${ly1.toFixed(1)}` }));
-    const bt = sv('text', { class: 'p1-wl', x: 0, y: 0, transform: `translate(${X - 20},${((ly0 + ly1) / 2).toFixed(1)}) rotate(-90)`, 'text-anchor': 'middle' });
-    bt.append(sv('tspan', { class: 'n' }, '5 layers'), sv('tspan', {}, `  ${nf(5 * WT.layer)} · ${share(5 * WT.layer)}`));
-    svg.append(bt);
 
-    const lit = ids => Object.entries(segs).forEach(([id, r]) => r.classList.toggle('p1-lit', ids.includes(id)));
-    const segFor = (b, layer) => ({ tables: ['letters', 'positions'], layer: ['layer' + layer], norm: ['norm'], output: ['output'] })[b.dataset.seg] || [];
-    const hot = (b, layer) => { boxes.forEach(x => x.classList.toggle('p1-hot', x === b)); lit(b ? segFor(b, layer) : []); };
-    const byNo = n => boxes.find(b => +b.dataset.b === n);
-    const btn = $('#p1FlowPause');
-    if (reduced) {
-      btn.hidden = true;
-    } else {
-      const paused = pauseBtn(btn);
-      loopOn('model', paused, async ok => {
-        lnEl.textContent = '× 5';
-        for (const n of [1, 2, 3]) { hot(byNo(n)); if (!await ok(n === 1 ? 1400 : 750)) return; }
-        for (let layer = 1; layer <= 5; layer++) {
-          lnEl.textContent = `${layer} of 5`;
-          for (let n = 4; n <= 9; n++) { hot(byNo(n), layer); if (!await ok(layer === 1 ? 600 : 300)) return; }
-        }
-        lnEl.textContent = '× 5';
-        for (let n = 10; n <= 14; n++) { hot(byNo(n)); if (!await ok(n === 14 ? 2600 : 750)) return; }
-        hot(null);
-        await ok(1200);
-      });
+  // a player caption list whose details depend on the picked model: steps = [[title, {0: detail, 1000: detail}], ...]
+  const capsOf = (steps, m) => steps.map(([t, d]) => `<b>${t}</b> ${typeof d === 'string' ? d : d[m]}`);
+  const recap = (root, steps, m) => $$('.anim-d', root).forEach((n, k) => { const d = steps[k][1]; n.innerHTML = typeof d === 'string' ? d : d[m]; });
+
+  /* ------------------------------------------------------------------ 5 · the plan: the e's trip, and how likely "s" is after each stage */
+  {
+    const stage = $('#plStage'), boxes = $$('#plRoute .pl-box'), lnEl = $('#plLayerN');
+    const N = TRIP.trained.length, X0 = 120, CW = 66, TOP = 34, PH = 150, BASE = TOP + PH;
+    // grid lines and the axis
+    for (const v of [0, 0.5, 1]) {
+      piece(stage, 'pl-gl' + (v ? '' : ' zero'), null, X0 - 6, BASE - v * PH, N * CW + 6, 1);
+      piece(stage, 'pl-ax', v * 100 + '%', X0 - 62, BASE - v * PH - 10, 50);
     }
+    // same colours as slide 12: grey bar = trained, green bar = trained with "s" on top, dashed line = untrained
+    piece(stage, 'pl-legend', null, X0, 0, N * CW).innerHTML = '<span></span>trained (step 1,000) <span class="g"></span>“s” on top <span class="u"></span>untrained (step 0): about 1% at every stage';
+    // under the bars: which stage, which layer, and two rows of facts
+    [['top guess', 'trained'], ['“s”', 'untrained']].forEach(([a, b], r) => { piece(stage, 'pl-rowk', null, 0, BASE + 50 + r * 26, X0 - 10).innerHTML = `${a} <i>${b}</i>`; });
+    for (let L = 1; L <= 5; L++) piece(stage, 'pl-lay', `layer ${L}`, X0 + (2 * L - 1) * CW, BASE + 26, 2 * CW - 4);
+    const cx = i => X0 + i * CW + 30;
+    const cols = TRIP.trained.map(([p, c], i) => {
+      const x = X0 + i * CW, top = c === 's' ? ' s' : '';
+      piece(stage, 'pl-name', i ? (i % 2 ? 'look back' : 'think') : 'start', x, BASE + 4, CW - 4);
+      return {
+        bar: piece(stage, 'pl-bar' + top, null, x + 16, BASE - p * PH, 28, p * PH),
+        val: piece(stage, 'pl-val' + top, pct(p), x + 8, BASE - p * PH - 22, 44),
+        top: piece(stage, 'pl-top' + top, q(c), x, BASE + 50, CW - 4),
+        un: piece(stage, 'pl-un', pct(TRIP.untrained[i][0]), x, BASE + 76, CW - 4),
+      };
+    });
+    // the untrained line: one point per stage, at its real height
+    const svg = sv('svg', { class: 'pl-usvg', width: N * CW + X0, height: BASE + 4 });
+    const uy = i => (BASE - TRIP.untrained[i][0] * PH).toFixed(1);
+    svg.append(sv('polyline', { class: 'pl-uline', points: TRIP.untrained.map((_, i) => `${cx(i)},${uy(i)}`).join(' ') }),
+      ...TRIP.untrained.map((_, i) => sv('circle', { class: 'pl-udot', cx: cx(i), cy: uy(i), r: 3 })));
+    stage.append(svg);
+    const upTo = n => cols.forEach((c, i) => on(Object.values(c), i < n));
+    const hot = (...ks) => boxes.forEach(b => b.classList.toggle('p1-hot', ks.includes(b.dataset.k)));
+    const kOf = i => (i ? (i % 2 ? 'look' : 'think') : 'start');
+    const layerOf = i => Math.ceil(i / 2);
+    // walks stages a..b one at a time, lighting the box it belongs to
+    const walk = (a, b) => async ({ ok }) => {
+      for (let i = a; i <= b; i++) {
+        hot(kOf(i)); lnEl.textContent = i ? `layer ${layerOf(i)} of 5` : '× 5 layers';
+        upTo(i + 1);
+        if (!await ok(i === a ? 900 : 550)) return;
+      }
+      await ok(600);
+    };
+    const end = (a, b) => () => { hot(kOf(b), ...(a < b ? [kOf(b - 1)] : [])); lnEl.textContent = b ? `layer ${layerOf(b)} of 5` : '× 5 layers'; upTo(b + 1); };
+    player($('#model .pl-anim'), [
+      { cap: '<b>The goal.</b> 17 characters in; the right next character is “s”. Trained, the model gives it 89.9%; untrained, 1.0%. Where does that come from?',
+        to: () => { hot('in', 'out'); upTo(0); lnEl.textContent = '× 5 layers'; }, ms: 2600 },
+      { cap: '<b>Start numbers: 1.9%.</b> The e gets its 128 numbers. Scored right away they give “s” 1.9%; the top guess is “a”.',
+        to: end(0, 0), run: walk(0, 0) },
+      { cap: '<b>Layer 3: “s” on top.</b> Look back and think, layer after layer. In layer 3 “s” becomes the top guess for the first time (green bars). Slide 12 goes stage by stage.',
+        to: end(1, 6), run: walk(1, 6) },
+      { cap: '<b>After 5 layers: 89.9%.</b> Layers 4 and 5 lift “s” to 89.9%, and the score stage hands that on.',
+        to: () => { upTo(N); hot('score', 'out'); lnEl.textContent = '× 5 layers'; },
+        run: async c => { await walk(7, 10)(c); hot('score', 'out'); lnEl.textContent = '× 5 layers'; } },
+      { cap: '<b>Untrained: flat.</b> The same stages with the random starting weights (dashed line): “s” stays at about 1% (0.8% to 1.2%) at every stage.',
+        to: () => { hot('out'); lnEl.textContent = '× 5 layers'; upTo(N); stage.classList.add('pl-unhot'); }, ms: 2600 },
+    ], { reset: () => { hot(); upTo(0); lnEl.textContent = '× 5 layers'; stage.classList.remove('pl-unhot'); } });
   }
 
-  /* ------------------------------------------------------------------ 6 · tables: player + step 0 / step 1,000 */
+  /* ------------------------------------------------------------------ 6 · start numbers: player + step 0 / step 1,000 */
   {
-    const stage = $('#tbStage');
+    const stage = $('#tbStage'), fig = $('#tables .tb-anim');
     let step = 1000;
     // left: the two tables, every row 2 px tall (90 and 64 rows)
-    const TW = 168;
+    const TW = 160;
     const tagL = piece(stage, 'tb-tag', '“e” → token 65', 0, 0, TW, 26);
     piece(stage, 'tb-table', null, 0, 30, TW, 90 * 2);
     const rowL = piece(stage, 'tb-row', null, -4, 30 + 65 * 2 - 1, TW + 8, 4);
@@ -288,26 +311,33 @@
     const rowP = piece(stage, 'tb-row', null, -4, 282 + 16 * 2 - 1, TW + 8, 4);
     piece(stage, 'tb-tlab', 'positions table · 64 rows × 128 weights', 0, 413, TW);
     // right: the first 8 numbers of each row, added line by line
-    const COL = { l: 192, p: 286, s: 384 }, NY = i => 36 + i * 30;
-    const sumBox = piece(stage, 'tb-sumbox', null, COL.s - 4, 28, 80, 8 * 30 + 6);
-    const heads = { l: piece(stage, 'tb-h', 'row 65', COL.l, 0, 72), p: piece(stage, 'tb-h', 'row 16', COL.p, 0, 72), s: piece(stage, 'tb-h', 'sum', COL.s, 0, 72) };
+    const COL = { l: 176, p: 280, s: 388 }, CWD = 82, NY = i => 36 + i * 30;
+    const sumBox = piece(stage, 'tb-sumbox', null, COL.s - 6, 28, CWD + 14, 8 * 30 + 6);
+    const heads = { l: piece(stage, 'tb-h', 'row 65', COL.l, 0, CWD), p: piece(stage, 'tb-h', 'row 16', COL.p, 0, CWD), s: piece(stage, 'tb-h', 'start', COL.s, 0, CWD) };
     const cols = {}, plus = [], eq = [];
-    for (const key of 'lps') cols[key] = Array.from({ length: 8 }, (_, i) => piece(stage, 'tb-n', '', COL[key], NY(i), 72, 26));
-    for (let i = 0; i < 8; i++) { plus.push(piece(stage, 'tb-op', '+', COL.l + 72, NY(i), 22, 26)); eq.push(piece(stage, 'tb-op', '=', COL.p + 72, NY(i), 26, 26)); }
+    for (const key of 'lps') cols[key] = Array.from({ length: 8 }, (_, i) => piece(stage, 'tb-n', '', COL[key], NY(i), CWD, 26));
+    for (let i = 0; i < 8; i++) { plus.push(piece(stage, 'tb-op', '+', COL.l + CWD, NY(i), 22, 26)); eq.push(piece(stage, 'tb-op', '=', COL.p + CWD, NY(i), 26, 26)); }
     cols.l.forEach((n, i) => { n.style.transitionDelay = i * 60 + 'ms'; });
     cols.p.forEach((n, i) => { n.style.transitionDelay = i * 60 + 'ms'; });
-    const more = piece(stage, 'tb-more', '… 120 more in each row', COL.l, NY(8) + 4, 280, 22);
-    const result = piece(stage, 'tb-result', null, COL.l, 318, 284);
-    result.innerHTML = 'The sum column: the first 8 <b>running numbers</b> of “e”. All 128 go on into layer 1.';
-    const fill = () => { for (const key of 'lps') cols[key].forEach((n, i) => { n.textContent = f4(EMBED[step][key][i]); }); };
+    const more = piece(stage, 'tb-more', '… 120 more in each row', COL.l, NY(8) + 4, 290, 22);
+    const result = piece(stage, 'tb-result', null, COL.l, 318, 296);
+    result.innerHTML = 'The <b>start</b> column: the first 8 of the <b>e\'s numbers</b>. All 128 go on into layer 1.';
+    const fill = () => { for (const key of 'lps') cols[key].forEach((n, i) => { n.textContent = f5(START[step][key][i]); }); };
     fill();
     const hiHead = key => Object.entries(heads).forEach(([k, h]) => h.classList.toggle('now', k === key));
-    player($('#tables .tb-anim'), [
-      { cap: '<b>Token 65 picks a row.</b> “e” is token 65, so it takes row 65 of the letters table: 128 weights. Here are the first 8.',
-        to: () => { on([tagL, rowL, heads.l, ...cols.l]); rowL.classList.add('now'); hiHead('l'); }, ms: 2000 },
-      { cap: '<b>Place 16 picks a row.</b> “e” sits at place 16 of the snippet (counting from 0), so it also takes row 16 of the positions table.',
-        to: () => { on([tagP, rowP, heads.p, ...cols.p, more]); rowL.classList.remove('now'); rowP.classList.add('now'); hiHead('p'); }, ms: 2000 },
-      { cap: '<b>Add them, number by number.</b> First with first, second with second, all 128. Trained, fifth: 0.0531 + 0.0038 = 0.0569.',
+    const CAPS = [
+      ['Token 65 picks a row.', '“e” is token 65, so it takes row 65 of the letters table: 128 weights. The first 8 are shown.'],
+      ['Place 16 picks a row.', 'It sits at place 16, so it also takes row 16 of the positions table. The “e” at place 7 takes row 7 instead.'],
+      ['Add them, number by number.', { 1000: 'First with first, second with second, all 128. Trained, the fifth: 0.05311 + 0.00378 = 0.05689.',
+        0: 'First with first, second with second, all 128. Untrained, the fifth: 0.03136 + 0.00028 = 0.03164.' }],
+      ['The e\'s start numbers.', { 1000: '128 numbers saying “an e, at place 16”. Every later step reads them and adds to them; they are never replaced.',
+        0: 'Untrained they are random: they say nothing yet about “e” or place 16. Training will shape them.' }],
+    ];
+    const caps = capsOf(CAPS, step);
+    player(fig, [
+      { cap: caps[0], to: () => { on([tagL, rowL, heads.l, ...cols.l]); rowL.classList.add('now'); hiHead('l'); }, ms: 2000 },
+      { cap: caps[1], to: () => { on([tagP, rowP, heads.p, ...cols.p, more]); rowL.classList.remove('now'); rowP.classList.add('now'); hiHead('p'); }, ms: 2400 },
+      { cap: caps[2],
         to: () => { rowP.classList.remove('now'); hiHead('s'); on([heads.s, ...cols.s, ...plus, ...eq]); stage.querySelectorAll('.tb-n.line').forEach(n => n.classList.remove('line')); },
         run: async ({ ok }) => {
           rowP.classList.remove('now'); hiHead('s'); on(heads.s);
@@ -318,67 +348,155 @@
             [cols.l[i], cols.p[i], cols.s[i]].forEach(n => n.classList.remove('line'));
           }
         } },
-      { cap: '<b>The running numbers.</b> These 128 sums are where “e” starts its trip. Every layer will read them and add to them.',
-        to: () => { hiHead(''); on([sumBox, result]); }, ms: 2000 },
+      { cap: caps[3], to: () => { hiHead(''); on([sumBox, result]); }, ms: 2000 },
     ], { reset: () => { on([tagL, tagP, rowL, rowP, more, sumBox, result, ...Object.values(heads), ...cols.l, ...cols.p, ...cols.s, ...plus, ...eq], false); rowL.classList.remove('now'); rowP.classList.remove('now'); hiHead(''); stage.querySelectorAll('.tb-n.line').forEach(n => n.classList.remove('line')); } });
 
-    const cap = $('#p1NumsCap');
-    const say = () => { cap.textContent = step ? 'Trained: the rows have been nudged 1,000 times.' : 'Untrained: small random numbers (spread 0.02). Training starts from these.'; };
-    $$('#tables [data-p1tab]').forEach(b => b.addEventListener('click', () => {
-      $$('#tables [data-p1tab]').forEach(x => x.setAttribute('aria-checked', String(x === b)));
-      step = +b.dataset.p1tab;
-      fill(); say();
-      $$('.tb-n', stage).forEach(n => { n.classList.remove('flash'); void n.offsetWidth; n.classList.add('flash'); });
-    }));
-    say();
+    seg('#tables [data-p1tab]', v => { step = v; fill(); recap(fig, CAPS, v); $$('.tb-n', stage).forEach(n => { n.classList.remove('flash'); void n.offsetWidth; n.classList.add('flash'); }); });
   }
 
-  /* ------------------------------------------------------------------ 7 · the weighted sum, one multiply-add at a time */
+  /* ------------------------------------------------------------------ 7 · the tidy-up: start numbers become inputs */
   {
-    const stage = $('#smStage');
-    const C = { x: 0, t: 74, w: 92, e: 164, p: 182, r: 290 }, RY = i => 30 + i * 28, SCALE = 8, BARW = 470;
-    const heads = [['input', C.x, 72], ['weight', C.w, 72], ['product', C.p, 80], ['running total', C.r, 110]].map(([t, x, w]) => piece(stage, 'sm-h', t, x, 0, w));
-    let run = 0;
-    const totals = [];
-    const lines = SCORE.x.map((x, i) => {
-      const p = x * SCORE.w[i];
-      run += +p.toFixed(4); totals.push(run);   // add the products as shown, so the column adds up on screen
-      return {
-        x: piece(stage, 'sm-n', f4(x), C.x, RY(i), 72, 24), t: piece(stage, 'sm-op', '×', C.t, RY(i), 18, 24),
-        w: piece(stage, 'sm-n', f4(SCORE.w[i]), C.w, RY(i), 72, 24), e: piece(stage, 'sm-op', '=', C.e, RY(i), 18, 24),
-        p: piece(stage, 'sm-n sm-p', (p >= 0 ? '+' : '') + f4(p), C.p, RY(i), 80, 24), r: piece(stage, 'sm-n sm-r', f4(run), C.r, RY(i), 110, 24),
-      };
-    });
-    const before = SCORE.total - SCORE.bias;   // all 128 products added up, without the bias
-    const more = piece(stage, 'sm-line', '', C.x, RY(8) + 4, 400, 26);
-    more.innerHTML = `<span>… 120 more pairs</span><span class="sm-r">${f4(before)}</span>`;
-    const bias = piece(stage, 'sm-line', '', C.x, RY(9) + 8, 400, 26);
-    bias.innerHTML = `<span>+ bias ${SCORE.bias.toFixed(5)}</span><span class="sm-r">${f4(SCORE.total)}</span>`;
-    const score = piece(stage, 'sm-score', '', C.x, RY(10) + 18, 400, 34);
-    score.innerHTML = `<span>= the score for “s”</span><span class="sm-r">${SCORE.total.toFixed(4)}</span>`;
-    // the running total as a bar, 0 to 8
-    piece(stage, 'sm-track', null, 0, 396, BARW, 18);
-    const bar = piece(stage, 'sm-bar', null, 0, 396, 0, 18);
-    for (let v = 0; v <= SCALE; v++) piece(stage, 'sm-tick', String(v), v / SCALE * BARW - 10, 418, 20);
-    const setBar = v => { bar.style.width = Math.max(0, v) / SCALE * BARW + 'px'; };
-    const all = k => lines.flatMap(l => k.map(key => l[key]));
-    player($('#sum .sm-anim'), [
-      { cap: '<b>Inputs and weights.</b> 128 inputs: the running numbers of “e” after the last LayerNorm. 128 weights: the ones that belong to “s”. The first 8 shown.',
-        to: () => on([...heads, ...all(['x', 't', 'w'])]), ms: 2000 },
-      { cap: '<b>Multiply each pair.</b> A big weight makes its input count. Minus times minus gives plus: −2.6697 × −0.0890 = +0.2376.',
-        to: () => on(all(['e', 'p'])),
-        run: async ({ ok }) => { for (const l of lines) { on([l.e, l.p]); if (!await ok(260)) return; } } },
-      { cap: '<b>Add as you go.</b> Keep a running total. After 8 pairs it is only 0.45; the other 120 pairs bring it to 7.3904.',
-        to: () => { on([...all(['r']), more]); setBar(before); },
-        run: async ({ ok }) => {
-          for (let i = 0; i < 8; i++) { on(lines[i].r); setBar(totals[i]); if (!await ok(320)) return; }
-          on(more); setBar(before);
-          if (!await ok(1300)) return;
-        } },
-      { cap: '<b>Add the bias.</b> One extra weight, added at the end: 7.3904 + 0.03805 = 7.4284.',
-        to: () => { on(bias); setBar(SCORE.total); }, ms: 1600 },
-      { cap: '<b>The score for “s”.</b> 7.4284, the highest of the 90 scores. Softmax will turn it into 89.9%.',
-        to: () => on(score), ms: 1600 },
-    ], { reset: () => { on([...heads, ...all(['x', 't', 'w', 'e', 'p', 'r']), more, bias, score], false); setBar(0); } });
+    const stage = $('#tdStage'), fig = $('#tidy .td-anim');
+    // tools/story.json <step>.weighted_sum.start_numbers (all 128, 5 digits) and tidied_inputs (the model's own, 4 digits);
+    // the first 8 inputs from tools/numbers.json models.<step>.layernorm.output_first8, as on slide 8
+    const RAW = {"t":{"x":[-0.01023,-0.00503,-0.00498,-0.02197,0.05689,-0.04739,0.03861,0.02385,-0.02655,-0.05864,-0.02609,0.04955,-0.06338,0.12719,0.02687,-0.00364,-0.01441,0.02038,-0.04024,-0.07177,-0.04187,0.02264,0.04269,0.00293,-0.04519,-0.01642,-0.00454,-0.05384,-0.01329,0.07666,-0.01903,0.03738,0.07745,-0.03277,0.05787,0.04683,-0.00109,0.06588,0.0347,0.01697,0.01156,-0.03641,-0.0413,0.05397,-0.01054,-0.00253,-0.00881,-0.08297,-0.02241,0.03167,-0.01667,0.04115,-0.01337,-0.01916,-0.02324,0.03354,-0.06438,0.00339,-0.01631,-0.0602,-0.04678,0.01476,0.03257,-0.08349,-0.02895,-0.07955,0.00584,0.07465,0.04392,0.00702,0.05435,-0.00298,0.03879,0.02521,0.07243,-0.02683,0.07798,-0.00477,-0.01905,-0.00687,-0.05353,-0.06375,0.07089,0.01334,-0.05151,-0.03972,0.02597,0.00466,-0.02504,-0.00242,0.03623,0.01512,0.0194,0.09769,0.04547,0.00261,-0.0042,0.00489,-0.03778,-0.01872,0.00216,-0.00278,-0.05995,0.0451,-0.02504,0.03212,-0.05189,0.02058,-0.05708,0.041,0.05368,0.02584,0.0171,-0.02777,-0.0281,0.01269,0.00981,0.0539,0.02617,-0.08887,0.01711,0.02192,0.00218,-0.01099,-0.00374,-0.03847,0.0771,-0.08],"t":[-0.2749,-0.1711,-0.1633,-0.5495,1.3084,-1.1215,0.8818,0.5604,-0.6486,-1.4089,-0.6919,1.1377,-1.5579,3.0318,0.6233,-0.1312,-0.3931,0.4747,-1.0083,-1.7893,-1.0292,0.5341,0.9874,0.0228,-1.0949,-0.4106,-0.1284,-1.3279,-0.3433,1.7819,-0.498,0.893,1.7941,-0.7913,1.3725,1.1181,-0.0597,1.5537,0.8013,0.3728,0.2517,-0.8979,-1.0209,1.3921,-0.2768,-0.1262,-0.257,-2.176,-0.587,0.7524,-0.4518,0.9476,-0.337,-0.4694,-0.5529,0.7899,-1.6583,0.0517,-0.4609,-1.4449,-1.1235,0.3383,0.7954,-2.0013,-0.6995,-1.9791,0.1357,1.9005,1.0226,0.147,1.3063,-0.093,0.9087,0.5652,1.7338,-0.6458,1.9423,-0.1166,-0.4893,-0.1702,-1.3234,-1.5352,1.6447,0.2753,-1.2534,-0.971,0.583,0.0483,-0.6179,-0.0744,0.8942,0.3417,0.4685,2.4918,1.0255,0.0336,-0.1375,0.1066,-0.9175,-0.4576,0.0361,-0.0761,-1.4866,1.0621,-0.659,0.7872,-1.3263,0.4645,-1.3978,0.9541,1.2162,0.5938,0.3964,-0.6844,-0.6706,0.2811,0.1864,1.2691,0.6035,-2.2758,0.3829,0.4552,0.027,-0.2795,-0.123,-1.0435,1.8287,-1.9374]},"u":{"x":[-0.01183,-0.02556,0.01412,0.00542,0.03164,-0.03748,0.03338,-0.01534,-0.02606,-0.03833,-0.01942,0.03369,-0.02628,0.06918,0.03129,-0.00822,-0.01664,0.0181,-0.0204,-0.03758,0.00648,0.00541,0.02838,-0.01088,-0.01527,-0.02264,0.0111,-0.02374,-0.00822,0.05963,-0.00965,0.02511,0.04528,-0.00348,0.01562,0.00968,-0.00046,0.03471,0.00644,0.01311,0.01015,-0.00082,-0.04566,0.02232,0.01719,-0.01478,-0.01236,-0.01583,-0.01323,0.03808,0.00675,0.03341,-0.00593,-0.01608,-0.00786,0.02306,-0.05807,-0.04699,-0.0005,-0.03244,-0.05417,-0.03914,0.01404,-0.03421,-0.01363,-0.06048,0.01707,0.03652,0.03177,0.00888,0.01554,-0.01853,0.02265,0.00587,0.04909,-0.02212,0.02898,-0.0168,-0.02674,0.00774,-0.02552,-0.03889,0.03326,-0.00683,-0.03196,-0.02213,0.0221,0.01057,-0.02382,0.00686,0.01394,-0.01577,0.01524,0.04748,0.02423,-0.00635,-0.00302,0.00702,0.0189,-0.04509,0.00392,-0.00247,-0.0294,0.03929,-0.00885,-0.00015,-0.02892,0.01777,-0.03275,0.00682,0.03645,0.02536,0.00402,-0.00768,-0.02157,0.02977,0.01819,0.01737,0.04782,-0.03479,0.0263,0.05348,0.01618,0.01218,-0.01866,-0.03657,0.05861,-0.03469],"t":[-0.4574,-0.9587,0.4898,0.1723,1.1292,-1.3938,1.1926,-0.5856,-0.9769,-1.4247,-0.7344,1.2038,-0.9852,2.4995,1.1164,-0.3256,-0.6331,0.635,-0.7705,-1.3974,0.2107,0.1719,1.0101,-0.4229,-0.5831,-0.852,0.3794,-0.8922,-0.3258,2.1507,-0.3781,0.8906,1.6269,-0.1528,0.5445,0.3276,-0.0426,1.2413,0.2092,0.4527,0.3448,-0.0556,-1.6924,0.7888,0.6016,-0.5653,-0.4769,-0.6036,-0.5087,1.3642,0.2205,1.1938,-0.2422,-0.6127,-0.3127,0.8161,-2.1453,-1.7408,-0.0438,-1.2098,-2.003,-1.4544,0.4866,-1.2744,-0.5231,-2.2334,0.5974,1.3072,1.1337,0.2983,0.5413,-0.7021,0.8011,0.1885,1.7662,-0.833,1.0321,-0.639,-1.0019,0.2569,-0.9571,-1.4454,1.1884,-0.2749,-1.1923,-0.8334,0.7808,0.3602,-0.8953,0.2245,0.483,-0.6015,0.5305,1.7074,0.8586,-0.2574,-0.1361,0.2306,0.6642,-1.6717,0.1175,-0.1158,-1.0987,1.4082,-0.3489,-0.0313,-1.0814,0.623,-1.221,0.223,1.3046,0.8999,0.121,-0.306,-0.8129,1.0609,0.6382,0.6084,1.7196,-1.2955,0.9342,1.9264,0.5649,0.4187,-0.707,-1.3607,2.1136,-1.2919]}};
+    const MODEL = {};
+    for (const [k, key] of [[1000, 't'], [0, 'u']]) {
+      const x = RAW[key].x, n = x.length;
+      const total = x.reduce((a, b) => a + b, 0), avg = total / n;
+      const sq = x.reduce((a, v) => a + (v - avg) ** 2, 0) / n, sd = Math.sqrt(sq + 1e-5);
+      // untrained: w = 1 and b = 0, so the model's own inputs are the divided numbers
+      const nrm = key === 'u' ? RAW.u.t : x.map(v => (v - avg) / sd);
+      MODEL[k] = { x, m: x.map(v => v - avg), nrm, t: RAW[key].t, total, avg, sd };
+    }
+    let step = 1000;
+    const X = v => 240 + v * 70, AX = 112;
+    const say = piece(stage, 'td-say', '', 0, 0, 480);
+    const axis = piece(stage, 'td-axis', '', 8, AX, 464);
+    const ticks = [-3, -2, -1, 0, 1, 2, 3].map(v => piece(stage, 'td-tick', v < 0 ? '−' + -v : String(v), X(v) - 15, AX + 4, 30));
+    const dots = MODEL[1000].x.map((_, i) => piece(stage, 'td-dot' + (i === 4 ? ' five' : ''), '', 0, 42 + ((i * 37) % 9) * 5, 8, 8));
+    const lab5 = piece(stage, 'td-lab5', '', 0, 22, 90);
+    const span = piece(stage, 'td-span', '', X(-1), AX - 8, 140, 8);
+    const spanT = piece(stage, 'td-spanT', 'spread is now 1', X(-1), AX - 24, 140);
+    const calc = piece(stage, 'td-calc', '', 0, 140, 480);
+    const COLS = [['start', 0, 76], ['', 96, 84], ['', 196, 80], ['', 300, 150]];
+    const heads = COLS.map(([t, x, w]) => piece(stage, 'td-h', t, x, 172, w));
+    const arrows = [80, 182, 280].map(x => piece(stage, 'td-op', '→', x, 172, 14));
+    const rows = Array.from({ length: 8 }, (_, i) => COLS.map(([, x, w]) => piece(stage, 'td-n' + (i === 4 ? ' r5' : ''), '', x, 196 + i * 25, w, 24)));
+    const work = piece(stage, 'td-work', '', 0, 400, 480);
+    const posDots = vals => dots.forEach((d, i) => { d.style.left = (X(vals[i]) - 4) + 'px'; });
+    const fill = () => {
+      const M = MODEL[step];
+      heads[1].textContent = '− ' + f5(M.avg).replace('−', '');
+      heads[2].textContent = '÷ ' + M.sd.toFixed(5);
+      heads[3].textContent = step ? '× w + b = input' : '× 1 + 0 = input';
+      rows.forEach((r, i) => { r[0].textContent = f5(M.x[i]); r[1].textContent = f5(M.m[i]); r[2].textContent = f4(M.nrm[i]); r[3].textContent = f4(M.t[i]); });
+      work.innerHTML = step
+        ? 'row 5: (0.05689 − 0.00103) ÷ 0.04243 = 1.3165<br>       × 0.98846 + 0.00706 = <b>1.3084</b>'
+        : 'row 5: (0.03164 − 0.00071) ÷ 0.02740 = 1.129<br>       × 1 + 0 = <b>1.129</b> (1.1292 before rounding)';
+    };
+    const CALC = {
+      1000: ['', 'average: all 128 added = 0.13159; ÷ 128 = <b>0.00103</b>', 'each number − 0.00103: their average is now 0',
+        'spread: √(average square 0.00179 + 0.00001) = <b>0.04243</b>', 'each number ÷ 0.04243: their spread is now 1',
+        'each number × its own w + b (learned)'],
+      0: ['', 'average: all 128 added = 0.09028; ÷ 128 = <b>0.00071</b>', 'each number − 0.00071: their average is now 0',
+        'spread: √(average square 0.000741 + 0.00001) = <b>0.02740</b>', 'each number ÷ 0.02740: their spread is now 1',
+        'each number × 1 + 0 (the learned weights’ start)'],
+    };
+    let at = 0;
+    const paint = () => {
+      const M = MODEL[step];
+      posDots(at >= 6 ? M.t : at >= 5 ? M.nrm : at >= 3 ? M.m : M.x);
+      const v5 = at >= 6 ? M.t[4] : at >= 5 ? M.nrm[4] : at >= 3 ? M.m[4] : M.x[4];
+      lab5.textContent = '5th: ' + (at >= 5 ? f4(v5) : f5(v5));
+      lab5.style.left = (X(v5) - 45) + 'px';
+      calc.innerHTML = CALC[step][Math.max(0, at - 1)] || '';
+      say.textContent = ['', 'one dot for each of the 128 start numbers', 'their average', 'minus the average', 'their spread', 'divided by the spread', 'the 128 inputs'][at];
+    };
+    fill();
+    const show = k => () => { at = k; paint(); };
+    const CAPS = [
+      ['The 128 start numbers.', { 1000: 'One dot for each of the e\'s 128 start numbers (slide 6); the first 8 are in the table. All sit between −0.09 and 0.13: a tight bunch around 0.',
+        0: 'One dot for each of the e\'s 128 start numbers (slide 6), with the random starting weights. All sit between −0.06 and 0.07: a tight bunch around 0.' }],
+      ['Their average.', { 1000: 'Add up all 128: 0.13159. Divide by 128: the average is 0.00103.', 0: 'Add up all 128: 0.09028. Divide by 128: the average is 0.00071.' }],
+      ['Subtract it.', { 1000: 'Every number − 0.00103. Now their average is exactly 0. The average was tiny, so the dots barely move.',
+        0: 'Every number − 0.00071. Now their average is exactly 0. The average was tiny, so the dots barely move.' }],
+      ['Their spread.', { 1000: 'How far they typically sit from 0 now: square each one, average the 128 squares (0.00179), take the square root. The program adds 0.00001 first so it never divides by 0: √0.00180 = 0.04243.',
+        0: 'How far they typically sit from 0 now: square each one, average the 128 squares (0.000741), take the square root. The program adds 0.00001 first so it never divides by 0: √0.000751 = 0.02740.' }],
+      ['Divide by it.', { 1000: 'Every number ÷ 0.04243. Now they typically sit 1 from 0: the bunch opens up, from −2.1 to 3.0. The 5th: 0.05586 ÷ 0.04243 = 1.3165.',
+        0: 'Every number ÷ 0.02740. Now they typically sit 1 from 0: the bunch opens up, from −2.2 to 2.5. The 5th: 0.03093 ÷ 0.02740 = 1.129.' }],
+      ['Two learned weights each.', { 1000: 'Every number has its own pair, × w + b, set by training (here w from 0.97 to 1.13, b from −0.05 to 0.06). The 5th: 1.3165 × 0.98846 + 0.00706 = 1.3084. These 128 are the inputs of slide 8.',
+        0: 'At step 0 every pair is × 1 + 0, so nothing changes: the 5th input stays 1.129. These 128 are the inputs of slide 8.' }],
+    ];
+    const caps = capsOf(CAPS, step);
+    player(fig, [
+      { cap: caps[0], to: () => { on([say, axis, ...ticks, ...dots, lab5, heads[0], ...rows.map(r => r[0])]); show(1)(); }, ms: 2600 },
+      { cap: caps[1], to: () => { on(calc); show(2)(); }, ms: 2400 },
+      { cap: caps[2], to: () => { on([heads[1], arrows[0], ...rows.map(r => r[1])]); show(3)(); }, ms: 2400 },
+      { cap: caps[3], to: () => { show(4)(); }, ms: 3000 },
+      { cap: caps[4], to: () => { on([heads[2], arrows[1], ...rows.map(r => r[2]), span, spanT]); show(5)(); }, ms: 3000 },
+      { cap: caps[5], to: () => { on([heads[3], arrows[2], ...rows.map(r => r[3]), work]); on([span, spanT], false); show(6)(); }, ms: 3000 },
+    ], { reset: () => { on([say, axis, ...ticks, ...dots, lab5, calc, span, spanT, work, ...heads, ...arrows, ...rows.flat()], false); show(0)(); } });
+
+    seg('#tidy [data-p1tidy]', v => { step = v; fill(); paint(); recap(fig, CAPS, v); });
+  }
+
+  /* ------------------------------------------------------------------ 7 · the weighted sum: the e's first question number */
+  {
+    const stage = $('#smStage'), fig = $('#sum .sm-anim');
+    let step = 1000;
+    const C = { s: 0, a: 74, x: 90, t: 162, w: 178, e: 254, p: 268, r: 350 }, RY = i => 30 + i * 25;
+    const hs = [['start', C.s, 72], ['input', C.x, 72], ['weight', C.w, 76], ['product', C.p, 80], ['total', C.r, 112]].map(([t, x, w]) => piece(stage, 'sm-h', t, x, 0, w));
+    const rows = Array.from({ length: 8 }, (_, i) => ({
+      s: piece(stage, 'sm-n sm-s', '', C.s, RY(i), 72, 24), a: piece(stage, 'sm-op', '→', C.a, RY(i), 16, 24),
+      x: piece(stage, 'sm-n', '', C.x, RY(i), 72, 24), t: piece(stage, 'sm-op', '×', C.t, RY(i), 16, 24),
+      w: piece(stage, 'sm-n', '', C.w, RY(i), 76, 24), e: piece(stage, 'sm-op', '=', C.e, RY(i), 14, 24),
+      p: piece(stage, 'sm-n sm-p', '', C.p, RY(i), 80, 24), r: piece(stage, 'sm-n sm-r', '', C.r, RY(i), 112, 24),
+    }));
+    const W = 462;
+    const more = piece(stage, 'sm-line', '', 0, RY(8) + 4, W, 26);
+    const bias = piece(stage, 'sm-line', '', 0, RY(9) + 6, W, 26);
+    const out = piece(stage, 'sm-score', '', 0, RY(10) + 12, W, 34);
+    const fill = () => {
+      const d = SUM[step], st = START[step].s;
+      let run = 0;
+      rows.forEach((r, i) => {
+        const p = +(d.t[i] * d.w[i]).toFixed(4);
+        run += p;   // add the products as shown, so the column adds up on screen
+        r.s.textContent = f5(st[i]); r.x.textContent = f4(d.t[i]); r.w.textContent = f5(d.w[i]);
+        r.p.textContent = (p >= 0 ? '+' : '') + f4(p); r.r.textContent = f4(run);
+      });
+      more.innerHTML = `<span>… 120 more pairs: all 128 added</span><span class="sm-r">${f4(d.out - d.bias)}</span>`;
+      bias.innerHTML = `<span>+ bias ${f4(d.bias)}</span><span class="sm-r">${f4(d.out)}</span>`;
+      out.innerHTML = `<span>= output</span><span class="sm-r">${f4(d.out)}</span>`;
+    };
+    fill();
+    const all = ks => rows.flatMap(r => ks.map(k => r[k]));
+    const CAPS = [
+      ['The inputs.', 'The 128 inputs from the tidy-up (slide 7), each next to the start number it came from; the first 8 shown.'],
+      ['A weight for each input.', { 1000: '128 weights that belong to this one output, set by 1,000 training steps. Nobody chose them by hand.',
+        0: '128 weights that belong to this one output. At step 0 they are the random starting weights, and the bias is 0.' }],
+      ['Multiply each pair.', { 1000: 'Input × its weight. The fifth pair: 1.3084 × −0.05173 = −0.0677, a big input counted against.',
+        0: 'Input × its weight. The fifth pair: 1.1292 × −0.00928 = −0.0105. Random weights, so small random products.' }],
+      ['Add them up.', { 1000: 'Keep a running total. The 8 pairs shown give −0.1146; all 128 pairs give −1.8646.',
+        0: 'Keep a running total. The 8 pairs shown give −0.0212; all 128 pairs give −0.1290.' }],
+      ['Add the bias.', { 1000: 'One extra weight, added at the end: −1.8646 + (−0.1328) = −1.9974.',
+        0: 'One extra weight, added at the end. At step 0 every bias is 0: −0.1290 + 0 = −0.1290.' }],
+      ['One number out.', { 1000: '−1.997, the first number of the e\'s question: what it looks for in earlier characters (slide 9 rounds it to −2.00). 31 other rows of weights make the other 31.',
+        0: '−0.129: a small number that means nothing yet. Training turns the same calculation into −1.997.' }],
+    ];
+    const caps = capsOf(CAPS, step);
+    player(fig, [
+      { cap: caps[0], to: () => on([hs[0], hs[1], ...all(['s', 'a', 'x'])]), ms: 2400 },
+      { cap: caps[1], to: () => on([hs[2], ...all(['t', 'w'])]), ms: 2400 },
+      { cap: caps[2], to: () => on([hs[3], ...all(['e', 'p'])]),
+        run: async ({ ok }) => { on(hs[3]); for (const r of rows) { on([r.e, r.p]); if (!await ok(280)) return; } await ok(600); } },
+      { cap: caps[3], to: () => on([hs[4], ...all(['r']), more]),
+        run: async ({ ok }) => { on(hs[4]); for (const r of rows) { on(r.r); if (!await ok(300)) return; } on(more); await ok(1400); } },
+      { cap: caps[4], to: () => on(bias), ms: 1800 },
+      { cap: caps[5], to: () => on(out), ms: 2000 },
+    ], { reset: () => { on([...hs, ...all(['s', 'a', 'x', 't', 'w', 'e', 'p', 'r']), more, bias, out], false); } });
+
+    seg('#sum [data-p1sum]', v => { step = v; fill(); recap(fig, CAPS, v); $$('.sm-n, .sm-line .sm-r, .sm-score .sm-r', stage).forEach(n => { n.classList.remove('flash'); void n.offsetWidth; n.classList.add('flash'); }); });
   }
 });

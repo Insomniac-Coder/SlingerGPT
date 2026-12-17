@@ -334,7 +334,9 @@ a.xref:hover, a.xref:focus-visible { text-decoration-style: solid; }
 .trip-arr { color: var(--faint); font-size: 12px; }
 .trip-back .trip-arr { color: var(--ours-ink); font-weight: 600; }
 .trip-layer { display: inline-flex; align-items: center; gap: 5px; padding: 3px 8px 3px 4px; border: 1.5px dashed var(--line-2); border-radius: 999px; }
-.trip-x5 { font: 600 11.5px/1 var(--mono); color: var(--muted); margin-left: 2px; white-space: nowrap; }
+.trip-x5 { font: 600 13px/1 var(--mono); color: var(--muted); margin-left: 2px; white-space: nowrap; text-decoration: none; }
+.trip-layer.here { border-color: var(--ours); }
+.trip-layer.here .trip-x5 { color: var(--ours-ink); }
 .trip-note { margin-left: 6px; font-size: 12.5px; color: var(--ours-ink); white-space: nowrap; }
 
 /* pseudo code */
@@ -369,6 +371,14 @@ a.xref:hover, a.xref:focus-visible { text-decoration-style: solid; }
 .flow .trip { flex-wrap: wrap; row-gap: 6px; }
 .flow .trip-layer { flex-wrap: wrap; }
 .asis { text-transform: none; letter-spacing: 0.02em; }
+/* the story slides (5-12): three boxes under the headline, read left to right on every slide */
+.story3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.s3 { padding: 10px 14px 12px; border-radius: 12px; background: var(--wash); display: grid; gap: 4px; align-content: start; }
+.s3 .s3-k { font: 600 13px/1.3 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ours-ink); }
+.s3 p { font-size: 16px; line-height: 1.45; color: var(--ink-2); }
+.s3.out { background: var(--ours-soft); }
+.flow .story3 { grid-template-columns: minmax(0, 1fr); }
 /* ?still (screenshots): everything in its final place at once */
 html.still *, html.still *::before, html.still *::after { transition: none !important; animation: none !important; }
+html.still .rv { transform: none !important; } /* fit check and screenshots measure slides as shown, not mid slide-in */
 /* BUILD:teach END */

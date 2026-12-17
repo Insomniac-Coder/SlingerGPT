@@ -1,4 +1,4 @@
-/* Slide 23: the live training view (dark slide). Colours from the slide's own variables (styles.css .slide.dark). */
+/* Slide 20: the live training view (dark slide). Colours from the slide's own variables (styles.css .slide.dark). */
 #live .lt-wrap { display: grid; grid-template-columns: 600px minmax(0, 1fr); gap: 26px; align-items: stretch; }
 #live .lt-left { display: grid; gap: 14px; align-content: start; }
 #live .lt-ctl { padding: 14px 20px; display: grid; gap: 10px; }

@@ -1,0 +1,98 @@
+[
+  {
+    "id": "ff",
+    "title": "Think",
+    "time": "1:45",
+    "screen": "Three boxes under the headline (what we have, why this step, what comes out). Left: the animation card. Top: a size row 128 → 512 → 128, + the e’s numbers. Middle: the switch (GELU) curve with 8 real numbers as green dots, the count “107 of 512 switched on”, and “chance of s: 7.3% → 16.8%”. Bottom: the first 8 of the e’s numbers, + think’s result, = the new numbers. Beside it the 6 steps and an untrained / trained switch. Right: the switch explained, and 5 lines of pseudo code.",
+    "say": [
+      "What we have: the e’s 128 numbers, and the look back has just added its mix to them. So the “e” now also carries what came before it.",
+      "Why this step: gathering is not using. The look back only copied contents from earlier characters and added them up. Think tests the e’s numbers, for this character alone, for 512 combinations, and passes on the ones it finds as numbers that help the guess.",
+      "How: a tidied copy goes into 512 weighted sums, each with its own 128 weights and a bias. Multiply pair by pair and add: a sum comes out big and positive only when the e’s numbers line up with its 128 weights, so each of the 512 tests for one combination. Each then goes through the switch: big positive numbers pass almost whole, negative ones shrink toward 0. So mainly the combinations that were found get through: here 107 of the 512 come out above 0.1. The 128 sums that follow turn what got through into the numbers added back. Those 128 weighted sums, each with 512 weights, narrow it back to 128 numbers, and those are added to the e’s numbers. Added, never replaced.",
+      "Why the switch: without it, 512 sums and then 128 sums would be no better than 128 sums, because a weighted sum of weighted sums is just one weighted sum. With it, the result depends on which of the 512 came out positive for this “e”.",
+      "What comes out: the chance of “s” goes from 7.3% to 16.8%. Untrained, 128 of the 512 come out above 0.1, but the weights are random, so what gets through does not help: the same think moves “s” from 1.2% to 1.1%. Widen and narrow hold 131,712 weights a layer, 131,968 with the tidy-up as on slide 5; × 5 = 658,560, almost two thirds of the model’s weights."
+    ],
+    "click": [
+      "The animation plays once on arrival; Next step walks it by hand. Click “untrained” to show the same think with the starting random weights: 128 of 512 switched on, much smaller results, and the chance of “s” 1.2% → 1.1%. Click “trained” to come back."
+    ],
+    "facts": [
+      ["Chance of “s” after layer 1 look back / think: 7.3% / 16.8% (top guess “m” / “n”); untrained 1.2% / 1.1%", "tools/story.json: step1000.stages[1..2], step0.stages[1..2]"],
+      ["Switched on (switch output above 0.1) in layer 1: 107 of 512 trained, 128 untrained", "tools/story.json: think.switched_on_of_512; tools/story.cpp line 99"],
+      ["The first 8 numbers: e’s numbers 0.101 −0.032 …, + think 0.202 0.314 …, = 0.303 0.282 …", "tools/story.json: step1000.think before_add, ff_out, after_add"],
+      ["8 of the 512 sums through the switch: 0.424 → 0.281, −0.397 → −0.137 (untrained 0.222 → 0.131, −0.263 → −0.104)", "tools/numbers.json: models.*.ff_pre_first8_layer1, ff_act_first8_layer1"],
+      ["Widen + narrow weights: 66,048 + 65,664 = 131,712 per layer; × 5 = 658,560 of 1,022,938 (64%)", "tools/numbers.json: weights.layer_parts ff1, ff2; weights.total"],
+      ["Feed-forward in code: LayerNorm, 128 → 512, GELU, 512 → 128, add back", "demo_cpp/tiny_gpt.cpp:346-350"]
+    ],
+    "next": "“One look back and one think got “s” to 16.8%. Not enough: so the model does the round again, 5 times.”",
+    "questions": [
+      ["Why 512 and not 128?", "More room: 512 separate weighted sums can each come out positive or not. 4 × the width is the usual choice (GPT-2 uses the same ratio)."],
+      ["Does the switch have weights?", "No. It is a fixed rule, the same before and after training. Training changes the weights of the 512 sums and the 128 sums around it."],
+      ["What does “switched on” mean exactly?", "That one of the 512 numbers came out of the switch above 0.1. Below that it adds very little to the 128 sums that follow."]
+    ]
+  },
+  {
+    "id": "norm",
+    "title": "Repeat 5 times",
+    "time": "2:00",
+    "screen": "Three boxes under the headline. Left: a bar chart of the chance of “s” after every stage: start, then look back and think for each of 5 layers (bars turn green once “s” is the top guess), the top guess under each bar, and a dashed line for the untrained model at about 1%. Beside it the 6 steps. Right: the tidy-up (LayerNorm) defined, with 8 real numbers bunched near 0 going in and spread out after, the worked first number, and pseudo code of the 5 layers.",
+    "say": [
+      "What we have: the e’s numbers after one round, one look back and one think. The chance of “s” is 16.8%, but the top guess is still “n”. The chart is the one from slide 5, now taken stage by stage: what each look back and each think adds.",
+      "Why this step: one round is not enough. After it, every character’s numbers hold more than their own letter, so a second look back can gather more, and a second think can use it. So the model repeats the round 5 times. One round is called a layer, and each layer has its own weights, 198,272 of them.",
+      "Watch the chance of “s”: each bar is how sure the model would be of “s” if it stopped right after that stage (each look back and each think) and scored straight away. Start numbers: 1.9%, top guess “a”. Layer 1: 7.3%, then 16.8%. Layer 2 dips a little, 13.0% and 12.6%: training only judges the final guess, not each stage. Layer 3’s look back puts “s” on top for the first time, 20.9%, and its think lifts it to 67.9%. Layers 4 and 5 finish at 89.9%.",
+      "Untrained, the same 11 stages stay flat, between 0.8% and 1.2%. Nothing builds up.",
+      "The tidy-up: every look back and think adds to the e’s numbers, so their size drifts. Before every look back and every think, the weighted sums get a tidied copy: subtract the average of the 128 numbers, divide by their spread, how far they typically sit from the average, so they have average 0 and spread 1. Then each number gets a scale and a shift, 2 weights. On the right: going in, the first 8 numbers sit between −0.05 and 0.06; tidied, they spread from −1.12 to 1.31. The first: minus the average 0.00103, divided by the spread 0.04243, is −0.265; times 0.9801 minus 0.0149 is −0.275. Untrained, the scale is 1 and the shift 0.",
+      "What comes out: the e’s final 128 numbers, after 5 layers."
+    ],
+    "click": [
+      "The animation plays once on arrival; Next step or a click on a step walks it by hand. Step 6 adds the untrained line."
+    ],
+    "facts": [
+      ["Chance of “s” after start / L1 look back, think / L2 / L3 / L4 / L5: 1.9 / 7.3, 16.8 / 13.0, 12.6 / 20.9, 67.9 / 62.8, 79.5 / 80.4, 89.9 (%)", "tools/story.json: step1000.stages p_s"],
+      ["Top guess: a, m, n, d, d, then s from layer 3 look back on", "tools/story.json: step1000.stages top3[0]"],
+      ["Untrained: 0.8% to 1.2% at all 11 steps; “s” rank 35 at best", "tools/story.json: step0.stages p_s, rank_s"],
+      ["Each bar = the last LayerNorm and the 90 output sums applied to the e’s numbers at that point", "tools/story.cpp: stop_here"],
+      ["Tidy-up worked: average 0.00103, spread 0.04243, scale 0.9801, shift −0.0149: −0.0102 → −0.275 (untrained: 0.00071, 0.0274, 1, 0)", "tools/numbers.json: models.step1000.layernorm, models.step0.layernorm"],
+      ["The first 8 of the e’s numbers: −0.05 to 0.06 at the start, −0.29 to 0.57 after layer 1", "tools/story.json: step1000.start.sum, think.after_add"],
+      ["Weights per layer 198,272; 5 layers 991,360 of 1,022,938", "tools/numbers.json: weights"],
+      ["LayerNorm in code", "demo_cpp/tiny_gpt.cpp:161-174"]
+    ],
+    "next": "“After 5 layers the e’s 128 numbers are final. Now they have to become one answer per possible next character.”",
+    "questions": [
+      ["Why does “s” dip in layer 2?", "Training only scores the final guess. A middle stage is free to do things that do not raise “s” on their own; the bars are a look inside, not a goal the model was set."],
+      ["Why 5 layers?", "A choice for a small model that trains in about two minutes. Bigger models use more: GPT-2 small has 12."],
+      ["Do the layers share weights?", "No. Each layer has its own 198,272 weights; the 5 layers hold 97% of the model."],
+      ["Why tidy a copy and not the e’s numbers themselves?", "The e’s numbers keep everything added so far. Only the copy handed to the weighted sums is tidied, so nothing is lost."]
+    ]
+  },
+  {
+    "id": "probs",
+    "title": "Score",
+    "time": "1:45",
+    "screen": "Three boxes under the headline. Left: three chips (last tidy-up → 90 weighted sums → softmax) light in turn above the top 10 next characters after “Trane Technologie”: their scores, then probability bars (“s” 89.9% in green). Beside it 3 steps and an untrained / trained switch. Right: the score of “s” worked as a weighted sum, softmax worked as on slide 10, the untrained line, and 4 lines of pseudo code.",
+    "say": [
+      "What we have: the e’s final 128 numbers, after 5 layers. They hold everything the model worked out about “Trane Technologie”.",
+      "Why this step: we need one answer for each of the 90 possible next characters, the 90 different characters in the text, as chances that add up to 100%.",
+      "How: one last tidy-up. Then 90 weighted sums, one for each character, each with its own 128 weights and a bias. That is the score: bigger means likelier. For “s”: 0.038 plus 0.272 times −0.027 plus −0.930 times −0.095, and so on for 128 pairs: 7.43. The next best, “t”, gets 3.54.",
+      "Then the same softmax as on slide 10: 2.718 to the power 7.43 is 1,683; all 90 added up give 1,872; 1,683 divided by 1,872 is 89.9%. That is the model’s guess: “s”, and it is right.",
+      "Now click untrained. With the starting random weights every score is close to 0, so every character gets close to 1 in 90, 1.1%. “s” gets 1.0%, rank 51 of 90. Training pushed it to 89.9%.",
+      "What comes out: 90 probabilities. Next we measure how wrong the guess was."
+    ],
+    "click": [
+      "The animation plays once on arrival. Click “untrained” to see the starting model’s top 10 (1.4% to 2.0%) and “s” at rank 51 (1.0%); “trained” comes back."
+    ],
+    "facts": [
+      ["Trained top scores: s 7.43, t 3.54, space 3.36, n 3.30, d 3.21", "tools/numbers.json: models.step1000.all_scores_top10"],
+      ["Trained probabilities: s 89.9%, t 1.8%, space 1.5%, n 1.5%, d 1.3%", "tools/numbers.json: models.step1000.top10"],
+      ["Score of “s”: bias 0.03805, first pairs 0.2718 × −0.0268, −0.9297 × −0.0947, total 7.42843", "tools/numbers.json: models.step1000.score_answer"],
+      ["2.718^7.43 = 1,683.16; total 1,683.16 ÷ 0.899339 = 1,871.56, shown as 1,872 (by the softmax rule; 2.718 is the number e)", "computed from models.step1000 all_scores_top10 and p_answer"],
+      ["Untrained: top 10 at 1.4%-2.0%; “s” score −0.004, 1.0%, rank 51", "tools/numbers.json: models.step0.top10, score_answer.total, p_answer, rank_answer"],
+      ["Output sums: 11,610 weights (90 × 128 + 90)", "tools/numbers.json: weights.output"],
+      ["Last LayerNorm and output in code", "demo_cpp/tiny_gpt.cpp:353-354"]
+    ],
+    "next": "“89.9% is good, but not 100%. Training needs one number for how wrong a guess is: the loss.”",
+    "questions": [
+      ["Why are the untrained favourites odd characters like “L”, “J” and “Q”?", "Chance: the weights start random, so some characters happen to get slightly bigger scores. All ten sit between 1.4% and 2.0%, close to the flat 1.1%."],
+      ["Does the model always pick the top one?", "No: when writing it picks at random by these probabilities; temperature (slide 19) makes it bolder or safer."],
+      ["Why is “Technologie” → “s” so sure?", "In the text it learns from, “Technologie” appears 48 times, always followed by “s” (the Trane articles are in it 12 times)."]
+    ]
+  }
+]

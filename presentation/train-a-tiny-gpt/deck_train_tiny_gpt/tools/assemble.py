@@ -6,7 +6,7 @@ from pathlib import Path
 
 DECK = Path(__file__).resolve().parent.parent
 only = sys.argv[sys.argv.index("--only") + 1] if "--only" in sys.argv else None
-parts = [only] if only else ["p1", "p2", "p3"]
+parts = [only] if only else ["p1", "p2", "pm", "p3"]   # pm: story slides 10-12
 parts = [p for p in parts if (DECK / "parts" / f"{p}.html").exists()]
 head = (DECK / "tools" / "head.html").read_text(encoding="utf-8")
 tail = (DECK / "tools" / "tail.html").read_text(encoding="utf-8")

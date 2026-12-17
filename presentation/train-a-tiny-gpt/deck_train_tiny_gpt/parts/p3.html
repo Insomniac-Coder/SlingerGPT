@@ -1,9 +1,9 @@
 
 <!-- ================================================================ 13 · LOSS -->
-<section class="slide" id="loss" data-label="13 · Loss">
+<section class="slide" id="loss" data-label="14 · Loss">
   <div class="frame"><div class="pad">
     <header class="s-head">
-      <div class="s-top"><p class="eyebrow rv"><span class="ch">13</span> Loss</p><nav class="trip rv" data-here="probs loss"></nav></div>
+      <div class="s-top"><p class="eyebrow rv"><span class="ch">14</span> Loss</p><nav class="trip rv" data-here="probs loss"></nav></div>
       <h2 data-gen>The loss measures how surprised the model was</h2>
       <p class="sub rv" style="--d:2">The <b>loss</b> is one number for one guess: how surprised the model was by the right character. Sure and right costs 0; a tiny probability for the right character costs a lot. Training has one goal: make the loss small.</p>
     </header>
@@ -39,10 +39,10 @@ step loss = average of the 2,048 losses</pre>
 </section>
 
 <!-- ================================================================ 14 · GRADIENT -->
-<section class="slide" id="gradient" data-label="14 · Gradient">
+<section class="slide" id="gradient" data-label="15 · Gradient">
   <div class="frame"><div class="pad">
     <header class="s-head">
-      <div class="s-top"><p class="eyebrow rv"><span class="ch">14</span> Gradient</p><nav class="trip rv" data-here="loss" data-note="for every weight"></nav></div>
+      <div class="s-top"><p class="eyebrow rv"><span class="ch">15</span> Gradient</p><nav class="trip rv" data-here="loss" data-note="for every weight"></nav></div>
       <h2 data-gen>A gradient: which way to move a weight</h2>
       <p class="sub rv" style="--d:2">Picture standing on a hillside in fog: you cannot see the valley, but you can feel which way the ground slopes under your feet. A <b>gradient</b> is that slope for one weight: how much the loss changes when the weight grows a tiny bit. Its sign says which way is downhill; its size, how steep.</p>
     </header>
@@ -83,15 +83,15 @@ step loss = average of the 2,048 losses</pre>
 </section>
 
 <!-- ================================================================ 15 · BACKWARD -->
-<section class="slide" id="backward" data-label="15 · Backward pass">
+<section class="slide" id="backward" data-label="16 · Backward pass">
   <div class="frame"><div class="pad">
     <header class="s-head">
-      <div class="s-top"><p class="eyebrow rv"><span class="ch">15</span> Backward pass</p><nav class="trip rv" data-here="loss" data-back></nav></div>
+      <div class="s-top"><p class="eyebrow rv"><span class="ch">16</span> Backward pass</p><nav class="trip rv" data-here="loss" data-back></nav></div>
       <h2 data-gen>The backward pass hands the blame back</h2>
       <p class="sub rv" style="--d:2">The <b>backward pass</b> finds every weight's gradient in one sweep. It starts at the loss and walks the trip in reverse. Each stop takes the <b>blame</b> handed to it (the gradient of what it produced), uses it with what it saw on the way forward to find its weights' gradients, and passes it on.</p>
     </header>
     <div class="bk-wrap">
-      <figure class="card anim bk-anim rv" style="--d:3" aria-label="Animation: a pulse of blame starts at the loss and runs back through the probabilities, the 90 scores, the output weights, the last LayerNorm, layers 5 to 1 and the two tables, with the real numbers of the first two links">
+      <figure class="card anim bk-anim rv" style="--d:3" aria-label="Animation: a pulse of blame starts at the loss and runs back through the probabilities, the 90 scores, the output weights, the last tidy-up, layers 5 to 1 and the two tables, with the real numbers of the first two links">
         <div class="bk-grid">
           <div class="anim-stage bk-stage" aria-hidden="true">
             <ol class="bk-flow" id="bkFlow">
@@ -99,8 +99,8 @@ step loss = average of the 2,048 losses</pre>
               <li data-k="1"><a href="#probs" tabindex="-1"><b>Probabilities</b><span>“s” 90%</span></a></li>
               <li data-k="2"><a href="#probs" tabindex="-1"><b>90 scores</b><span>link 1</span></a></li>
               <li data-k="3"><a href="#sum" tabindex="-1"><b>Output weights</b><span>link 2</span></a></li>
-              <li data-k="4"><a href="#norm" tabindex="-1"><b>Last LayerNorm</b></a></li>
-              <li data-k="5"><a href="#model" tabindex="-1"><b>Layer 5</b><span>ff, attention</span></a></li>
+              <li data-k="4"><a href="#norm" tabindex="-1"><b>Last tidy-up</b></a></li>
+              <li data-k="5"><a href="#model" tabindex="-1"><b>Layer 5</b><span>think, look back</span></a></li>
               <li data-k="6"><a href="#model" tabindex="-1"><b>Layer 4</b></a></li>
               <li data-k="7"><a href="#model" tabindex="-1"><b>Layer 3</b></a></li>
               <li data-k="8"><a href="#model" tabindex="-1"><b>Layer 2</b></a></li>
@@ -135,10 +135,10 @@ then every weight has a gradient</pre>
 </section>
 
 <!-- ================================================================ 16 · ADAMW -->
-<section class="slide" id="adamw" data-label="16 · The nudge">
+<section class="slide" id="adamw" data-label="17 · The nudge">
   <div class="frame"><div class="pad">
     <header class="s-head">
-      <div class="s-top"><p class="eyebrow rv"><span class="ch">16</span> The nudge</p><nav class="trip rv" data-here="loss" data-note="then nudge every weight"></nav></div>
+      <div class="s-top"><p class="eyebrow rv"><span class="ch">17</span> The nudge</p><nav class="trip rv" data-here="loss" data-note="then nudge every weight"></nav></div>
       <h2 data-gen>The nudge: every weight moves a little downhill</h2>
       <p class="sub rv" style="--d:2">After the backward pass every weight has a gradient. The <b>nudge</b> moves each weight a small step against it, downhill, so the loss falls. The size of that step is the <b>learning rate</b>: too small and training crawls, too big and it overshoots.</p>
     </header>
@@ -175,10 +175,10 @@ for each weight:
 </section>
 
 <!-- ================================================================ 17 · STEP -->
-<section class="slide" id="step" data-label="17 · One step, then 1,000">
+<section class="slide" id="step" data-label="18 · One step, then 1,000">
   <div class="frame"><div class="pad">
     <header class="s-head">
-      <p class="eyebrow rv"><span class="ch">17</span> One step, then 1,000</p>
+      <p class="eyebrow rv"><span class="ch">18</span> One step, then 1,000</p>
       <h2 data-gen>Put together: one step, then 1,000 of them</h2>
       <p class="sub rv" style="--d:2">Every idea so far happens once per <b>step</b>, in this order, on 2,048 guesses at a time. The run repeats it 1,000 times: 131 seconds on a laptop.</p>
     </header>
@@ -186,7 +186,7 @@ for each weight:
       <figcaption>Pseudo code · the whole training run, with its real sizes</figcaption>
 <pre>repeat 1,000 times:                             # about 0.13 s each, 131 s in all
     cut 32 snippets of 64 characters            # 2,048 guesses, each with its answer
-    guess: run the model forward                # 2.1 billion multiply-adds
+    guess: run the model forward                # 2.1 billion multiply-adds (one × and one + inside a weighted sum)
     loss = average −ln(p) of the 2,048 guesses  # how surprised it was
     blame: run the backward pass                # 4.2 billion multiply-adds
     if size of all gradients > 1.0: shrink to 1.0
@@ -206,10 +206,10 @@ for each weight:
 </section>
 
 <!-- ================================================================ 18 · TEMPERATURE -->
-<section class="slide" id="temperature" data-label="18 · Writing">
+<section class="slide" id="temperature" data-label="19 · Writing">
   <div class="frame"><div class="pad">
     <header class="s-head">
-      <p class="eyebrow rv"><span class="ch">18</span> Writing</p>
+      <p class="eyebrow rv"><span class="ch">19</span> Writing</p>
       <h2 data-gen>Writing: pick a character, add it, repeat</h2>
       <p class="sub rv" style="--d:2">To write, the model runs on the text so far and gets 90 probabilities. It <b>picks</b> one character at random by those probabilities: likely ones come up often, unlikely ones now and then. <b>Temperature</b> divides every score before softmax (<a class="xref" href="#softmax"></a>): below 1 safer, above 1 bolder.</p>
     </header>
@@ -252,10 +252,10 @@ repeat 200 times:
 </section>
 
 <!-- ================================================================ 19 · LIVE -->
-<section class="slide dark" id="live" data-label="19 · Live demo">
+<section class="slide dark" id="live" data-label="20 · Live demo">
   <div class="frame"><div class="pad">
     <header class="s-head">
-      <p class="eyebrow rv"><span class="ch">19</span> Live demo</p>
+      <p class="eyebrow rv"><span class="ch">20</span> Live demo</p>
       <h2 data-gen>Now train it live, 3 times bigger</h2>
       <p class="sub rv" style="--d:2">Live, the model has 4 layers, 8 heads and width 256: <b>3,222,106 weights</b> (the slides' model: 5, 4 and 128). Same code, same maths; only three numbers change. Press Start: this laptop trains it from step 0 on its graphics chip or its processor, and it repeats its rehearsal exactly, because every random pick starts from a fixed <b>seed</b>: the number that starts the random picks.</p>
     </header>
@@ -305,10 +305,10 @@ repeat 200 times:
 </section>
 
 <!-- ================================================================ 20 · BIGGER -->
-<section class="slide" id="bigger" data-label="20 · From 1M to big models">
+<section class="slide" id="bigger" data-label="21 · From 1M to big models">
   <div class="frame"><div class="pad">
     <header class="s-head">
-      <p class="eyebrow rv"><span class="ch">20</span> From 1M to big models</p>
+      <p class="eyebrow rv"><span class="ch">21</span> From 1M to big models</p>
       <h2 data-gen>Big models: same recipe, more of everything</h2>
       <p class="sub rv" style="--d:2">The same four moves as <a class="xref" href="#loop"></a>; only the sizes change. This model and SlingerGPT 1 nano are from our own files; GPT-2 small is public knowledge.</p>
     </header>
@@ -316,7 +316,7 @@ repeat 200 times:
       <thead><tr><th></th><th class="ours">This model</th><th>SlingerGPT 1 nano<small>our 201.5M model, from its own records</small></th><th>GPT-2 small<small>2019 · public general knowledge</small></th></tr></thead>
       <tbody>
         <tr><td>Weights</td><td class="ours">1,022,938</td><td>201,535,752</td><td>about 124 million</td></tr>
-        <tr><td>Layers × running numbers (<a class="xref" href="#model"></a>)</td><td class="ours">5 × 128</td><td>22 × 768</td><td>12 × 768</td></tr>
+        <tr><td>Layers × numbers per character (<a class="xref" href="#model"></a>)</td><td class="ours">5 × 128</td><td>22 × 768</td><td>12 × 768</td></tr>
         <tr><td>One token is (<a class="xref" href="#tokens"></a>)</td><td class="ours">one character · 90 of them</td><td>a word piece · 16,384 of them</td><td>a word piece · 50,257 of them</td></tr>
         <tr><td>Text read in training</td><td class="ours">2,048,000 characters of Trane text</td><td>30 billion tokens</td><td>about 40 GB of web pages</td></tr>
         <tr><td>Trained on</td><td class="ours">a laptop processor, 131 s</td><td>8 rented graphics cards, 13.2 hours, about $98</td><td>not covered here</td></tr>
@@ -342,7 +342,7 @@ repeat 200 times:
     <ol class="end-parts six">
       <li class="end-part card rv" style="--d:2"><p class="end-n">1</p><h3>The idea</h3><p>A model guesses the next character, measures how wrong it was, and nudges its weights. Then again.</p><a class="end-back" href="#guess"><span class="callout-title">Revisit →</span></a></li>
       <li class="end-part card rv" style="--d:3"><p class="end-n">2</p><h3>Text to numbers</h3><p>Each of 90 characters gets a number, its token. 32 snippets of 64 give 2,048 guesses a step.</p><a class="end-back" href="#tokens"><span class="callout-title">Revisit →</span></a></li>
-      <li class="end-part card rv" style="--d:4"><p class="end-n">3</p><h3>The trip</h3><p>Every character takes the same trip: two tables, then 5 layers of attention and feed-forward.</p><a class="end-back" href="#model"><span class="callout-title">Revisit →</span></a></li>
+      <li class="end-part card rv" style="--d:4"><p class="end-n">3</p><h3>The trip</h3><p>Every character takes the same trip: start numbers from two tables, then 5 layers of look back and think, then the score.</p><a class="end-back" href="#model"><span class="callout-title">Revisit →</span></a></li>
       <li class="end-part card rv" style="--d:5"><p class="end-n">4</p><h3>How wrong it was</h3><p>90 scores, softmax, probabilities, loss: “s” went from 1.0% (loss 4.56) to 90% (loss 0.11).</p><a class="end-back" href="#probs"><span class="callout-title">Revisit →</span></a></li>
       <li class="end-part card rv" style="--d:6"><p class="end-n">5</p><h3>Learning</h3><p>The backward pass hands the blame back and finds every gradient; AdamW nudges every weight downhill.</p><a class="end-back" href="#gradient"><span class="callout-title">Revisit →</span></a></li>
       <li class="end-part card rv" style="--d:7"><p class="end-n">6</p><h3>The run</h3><p>1,000 steps on a laptop: loss from blind guessing (4.50) to 1.54, noise → HVAC-sounding lines, made-up words and all. Live, 3 times bigger: 1.42 on text it never saw.</p><a class="end-back" href="#step"><span class="callout-title">Revisit →</span></a></li>

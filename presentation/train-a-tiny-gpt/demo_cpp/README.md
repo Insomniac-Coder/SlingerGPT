@@ -1,6 +1,6 @@
 # Tiny GPT in C++: presenter guide
 
-The presentation that goes with this demo, which can run the training from its own slide 19, is `deck_train_tiny_gpt/` (open it with `start_deck.cmd`).
+The presentation that goes with this demo, which can run the training from its own slide 20, is `deck_train_tiny_gpt/` (open it with `start_deck.cmd`).
 
 `tiny_gpt.cpp` is one C++ file that builds a small GPT with 1,022,938 weights and teaches it to write like public text about Trane and HVAC: `data/hvac/trane_hvac.txt`, built from 33 Wikipedia articles, with every sentence that names another company removed (sources and licence in `data/hvac/SOURCES.md`).
 
@@ -86,12 +86,12 @@ Every sample starts from "Trane" (the text's first 5 characters) and is written 
 - **`check`** compares every gradient with the processor version on the same numbers. It should end with "The graphics chip agrees with the processor".
 - **Speed:** on the Intel graphics chip of the laptop it was built on (64 units, 1.9 GHz), 1,000 steps took 64 s, against 131 s on its processor.
 - **Same output:** the whole output matched `expected_output.txt` character for character, apart from the seconds.
-- **The deck uses it automatically:** slide 19's Start uses the graphics chip whenever it finds one, and you can switch to the processor there.
+- **The deck uses it automatically:** slide 20's Start uses the graphics chip whenever it finds one, and you can switch to the processor there.
 - **Picking a chip:** `$env:TINY_GPT_DEVICE = "NVIDIA"` (any part of a chip's name) chooses another graphics chip; `.\tiny_gpt_gpu.exe device` shows which one it will use.
 
 ## The live demo's bigger model (3M)
 
-Slide 19 trains a 3 times bigger version of the same model: 4 layers, 8 heads and width 256, for **3,222,106 weights**. `build.cmd` makes `tiny_gpt_3m.exe` and `tiny_gpt_gpu_3m.exe` from `tiny_gpt.cpp` with only those three sizes changed. It creates the two changed sources, builds them, then deletes them, so `tiny_gpt.cpp` stays the file to read.
+Slide 20 trains a 3 times bigger version of the same model: 4 layers, 8 heads and width 256, for **3,222,106 weights**. `build.cmd` makes `tiny_gpt_3m.exe` and `tiny_gpt_gpu_3m.exe` from `tiny_gpt.cpp` with only those three sizes changed. It creates the two changed sources, builds them, then deletes them, so `tiny_gpt.cpp` stays the file to read.
 
 ```powershell
 .\tiny_gpt_gpu_3m.exe train ..\data\hvac\trane_hvac.txt 1000

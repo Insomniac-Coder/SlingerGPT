@@ -44,7 +44,7 @@
     "questions": [
       [
         "Why a logarithm, and not just 1 − p?",
-        "−ln(p) punishes confident mistakes hard, and its slope is very simple: probability − 1 for the right character (slide 14)."
+        "−ln(p) punishes confident mistakes hard, and its slope is very simple: probability − 1 for the right character (slide 15)."
       ],
       [
         "Can the loss go below 0?",
@@ -98,7 +98,7 @@
       ],
       [
         "Why not take one big nudge, if bigger nudges lowered the loss more?",
-        "For this one guess, yes; but the same weight serves every guess in the text, and far from where it stood the slope is no longer right. The learning rate keeps nudges small (slide 16)."
+        "For this one guess, yes; but the same weight serves every guess in the text, and far from where it stood the slope is no longer right. The learning rate keeps nudges small (slide 17)."
       ],
       [
         "Is this the real training?",
@@ -344,7 +344,7 @@
     "screen": "A dark slide. Left: Start training and Stop, the replay buttons, a Train on switch (Graphics chip or Processor, with the chip's name), a status line, the step, time and loss counters, and a loss chart that fills in as the run goes. Right: a big panel with what the model writes, step buttons 0, 100 … 1,000 that light up as each sample arrives, and a Write box.",
     "say": [
       "Now we train it, here, for real, and 3 times bigger: 4 layers, 8 heads, width 256, 3,222,106 weights. Same code, same maths, same Trane text; only three numbers at the top change. When I press Start, this laptop trains it from random weights for 1,000 steps on its graphics chip, in under 3 minutes.",
-      "Watch three things. The counters: the step and the loss on text it never saw. The chart: both lines fall from blind guessing at 4.50; the bigger model goes further than the 1M on slide 17 (1.59 on text it never saw), to about 1.42. And the panel on the right: every 100 steps the program stops for a moment and writes 200 characters, always starting from “Trane”, the first word of the text.",
+      "Watch three things. The counters: the step and the loss on text it never saw. The chart: both lines fall from blind guessing at 4.50; the bigger model goes further than the 1M on slide 18 (1.59 on text it never saw), to about 1.42. And the panel on the right: every 100 steps the program stops for a moment and writes 200 characters, always starting from “Trane”, the first word of the text.",
       "Step 0 is noise after the word Trane. After 100 steps: spaces and pieces of words. By 300: HVAC words such as refrigerated and heat flow. By 900: “Trane's refrigeration compressors are air conditioning storage…”, and at 1,000 it writes about a chiller and a heat pump, still with made-up words in between. You can click any step button to go back and compare.",
       "It will match the rehearsal exactly, because every random pick starts from a fixed seed: 1234 for the starting weights, 42 for picking snippets, 61 for the writing. The same seed gives the same run.",
       "When it finishes, Trane is already in the Write box: I press Write and the model we just trained continues it. That text is different every time, on purpose."

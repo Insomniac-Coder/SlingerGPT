@@ -1,4 +1,4 @@
-/* Slide 19: train the real model from the deck. serve.py (opened with start_deck.cmd) runs demo_cpp/tiny_gpt_gpu_3m.exe (or tiny_gpt_3m.exe) and
+/* Slide 20: train the real model from the deck. serve.py (opened with start_deck.cmd) runs demo_cpp/tiny_gpt_gpu_3m.exe (or tiny_gpt_3m.exe) and
    passes its output here as it is printed; this reads the table rows and the samples out of that text. Opened any other
    way, the same view replays the rehearsal (demo_cpp/expected_output_3m.txt) at the second each line appeared. */
 (window.DECK_PARTS ||= []).push(D => {

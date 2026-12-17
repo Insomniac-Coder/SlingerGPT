@@ -2,11 +2,11 @@
 
 A step-by-step presentation for beginners on how a language model learns, told through one real model: the 1,022,938-weight GPT in `demo_cpp/tiny_gpt.cpp`, which learns to write like public text about Trane and HVAC (33 Wikipedia articles, `data/hvac/`) in just over 2 minutes on a laptop processor.
 
-It has **21 slides in six parts** and runs about 40 minutes, including a live training run. It is written for people who have never trained a model: every idea is said in plain words, with the idea behind its maths worked once on real numbers, a few lines of pseudo code instead of C++, and a step-by-step animation you can play, pause and step through.
+It has **22 slides in six parts** and runs about 42 minutes, including a live training run. It is written for people who have never trained a model: every idea is said in plain words, with the idea behind its maths worked once on real numbers, a few lines of pseudo code instead of C++, and a step-by-step animation you can play, pause and step through.
 
 1. **The idea:** a model guesses the next character, and training is guess, measure, blame, nudge, repeat.
 2. **Text to numbers:** tokens, and snippets whose answers are the next character.
-3. **The model:** one character's trip through it (slide 5), then one slide per stop: the two tables, the weighted sum, LayerNorm, softmax, attention and feed-forward. A small map at the top of each slide shows where on the trip it is.
+3. **The model:** one character's trip through it (slide 5), then one slide per stop, told as one story that follows the last “e” of “Trane Technologie” until it says “s”: the start numbers, the tidy-up, the weighted sum, look back (matching, then shares and the mix), think, repeating 5 times, and the score. A small map at the top of each slide shows where on the trip it is.
 4. **Probabilities and loss:** 90 scores become probabilities, and the loss measures the surprise.
 5. **Learning:** the gradient, the backward pass and the nudge (AdamW).
 6. **The run:** one step and the loss curve, writing with a temperature, the live demo, and the road to big models.
@@ -29,13 +29,13 @@ Every number on the slides is real. Each comes from the demo's own code and mode
 
 **To present, double-click `start_deck.cmd`.** It starts a small server on this computer only (`serve.py`, port 8790) and opens the deck in your browser. Keep its window open while you present. Then:
 - Press F11 for full screen.
-- On **slide 19**, press **Start training**. The laptop trains a 3 times bigger version of the slides' model (3,222,106 weights) for 1,000 steps. By default it runs on the graphics chip (`demo_cpp/tiny_gpt_gpu_3m.exe`, 162 s on the laptop it was built on). Set **Train on** to Processor to use `demo_cpp/tiny_gpt_3m.exe` instead (about 7 minutes there). The slide shows:
+- On **slide 20**, press **Start training**. The laptop trains a 3 times bigger version of the slides' model (3,222,106 weights) for 1,000 steps. By default it runs on the graphics chip (`demo_cpp/tiny_gpt_gpu_3m.exe`, 162 s on the laptop it was built on). Set **Train on** to Processor to use `demo_cpp/tiny_gpt_3m.exe` instead (about 7 minutes there). The slide shows:
   - the step, the time and the loss as they're printed;
   - a loss chart that fills in;
   - what the model writes after 0, 100, 200 … 1,000 steps, typed out as it's produced.
 - After the run, type a start and press **Write** to have the model you just trained continue it.
 
-You can also double-click `index.html`. That needs nothing installed, but slide 19 can then only replay the recorded rehearsal. The fonts come from Google Fonts when you're online, and fall back to system fonts offline.
+You can also double-click `index.html`. That needs nothing installed, but slide 20 can then only replay the recorded rehearsal. The fonts come from Google Fonts when you're online, and fall back to system fonts offline.
 
 | Control | What it does |
 |---|---|
@@ -51,9 +51,9 @@ On a phone, the slides scroll as one page.
 
 | File | What it is |
 |---|---|
-| `start_deck.cmd`, `serve.py` | Open the deck with live training. `serve.py` serves the deck and, when slide 19 asks, runs `tiny_gpt_gpu_3m.exe` or `tiny_gpt_3m.exe` in `live_run/` and streams its output to the slide. It only listens on this computer and only runs the demo's own programs. Each Write is checked against a short list of words that read badly in Hindi and written again if one appears |
+| `start_deck.cmd`, `serve.py` | Open the deck with live training. `serve.py` serves the deck and, when slide 20 asks, runs `tiny_gpt_gpu_3m.exe` or `tiny_gpt_3m.exe` in `live_run/` and streams its output to the slide. It only listens on this computer and only runs the demo's own programs. Each Write is checked against a short list of words that read badly in Hindi and written again if one appears |
 | `index.html` | The deck. It's built by `tools/assemble.py` from `tools/head.html`, `parts/p1.html`, `p2.html`, `p3.html` and `tools/tail.html` |
-| `parts/p*.css`, `parts/p*.js` | Each part's own styles and live widgets (`p3_live.*` is slide 19's live training) |
+| `parts/p*.css`, `parts/p*.js` | Each part's own styles and live widgets (`p3_live.*` is slide 20's live training) |
 | `styles.css`, `llm.css`, `app.js` | The engine and look, copied from the earlier decks, plus this deck's shared teaching pieces (the trip map, the pseudo-code box and the step-by-step animation player, marked BUILD:teach) |
 | `presenter-notes.pdf` | One page per slide: screenshot, what to say, what to click, facts with sources, and likely questions. Then a set-up checklist, a glossary and the sources. Rebuild it with `notes/shoot.sh`, then `python -P notes/make_notes.py`. `tools/measure.sh` checks that every slide fits the screen |
 | `tools/numbers.cpp`, `tools/line.cpp` | Pull every number out of the demo. They include `tiny_gpt.cpp` itself and use the saved model. `numbers.cpp` also replays the 1,000 steps for the curves |

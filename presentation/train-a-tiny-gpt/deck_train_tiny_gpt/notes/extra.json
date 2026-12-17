@@ -1,9 +1,9 @@
 {
   "SETUP": [
     "Build the demo once, the day before: in demo_cpp run  cmd /c build.cmd  then  .\\tiny_gpt.exe check  (it should end with “All parts agree”).",
-    "Open the deck with deck_train_tiny_gpt\\start_deck.cmd (double-click). It starts a small server on this computer only and opens the deck in the browser. Keep its window open. Double-clicking index.html also works, but then slide 19 can only replay the rehearsal.",
-    "Press F11 for full screen, zoom 100%. Go to slide 19 once: its status line must say Ready, and Train on should show the graphics chip's name.",
-    "Rehearse the live run once (Start training on slide 19: the 3M model, a few minutes). It repeats exactly (same seeds), so demo_cpp/expected_output_3m.txt is what the audience will see. Then close and reopen start_deck.cmd, so the talk starts without a trained model.",
+    "Open the deck with deck_train_tiny_gpt\\start_deck.cmd (double-click). It starts a small server on this computer only and opens the deck in the browser. Keep its window open. Double-clicking index.html also works, but then slide 20 can only replay the rehearsal.",
+    "Press F11 for full screen, zoom 100%. Go to slide 20 once: its status line must say Ready, and Train on should show the graphics chip's name.",
+    "Rehearse the live run once (Start training on slide 20: the 3M model, a few minutes). It repeats exactly (same seeds), so demo_cpp/expected_output_3m.txt is what the audience will see. Then close and reopen start_deck.cmd, so the talk starts without a trained model.",
     "Plug the laptop in and close heavy programs: training uses every processor core.",
     "Be online if you can: the fonts come from Google Fonts (the deck falls back to system fonts offline).",
     "Click through the interactive slides once so you know where the buttons are."
@@ -11,7 +11,7 @@
   "QA": [
     [
       "Why characters and not whole words?",
-      "Characters are the simplest tokens: 90 of them cover the whole Trane text. Real models use word pieces (SlingerGPT 1 nano has 16,384), which is slide 20."
+      "Characters are the simplest tokens: 90 of them cover the whole Trane text. Real models use word pieces (SlingerGPT 1 nano has 16,384), which is slide 21."
     ],
     [
       "Why C++ and not Python with PyTorch?",
@@ -19,7 +19,7 @@
     ],
     [
       "Can it answer questions?",
-      "No. It only continues text in the style of the Trane text. Answering needs chat tuning after this training, which slide 20 mentions."
+      "No. It only continues text in the style of the Trane text. Answering needs chat tuning after this training, which slide 21 mentions."
     ],
     [
       "Why does it make up words?",
@@ -27,7 +27,7 @@
     ],
     [
       "Does it just copy the text?",
-      "Mostly no: its sentences are new combinations, and on HVAC articles it never saw its loss (1.59) is only a little worse than on the text it learns from (1.54) (slide 17). It does know the Trane articles well: they appear 12 times in the learning part, on purpose, so names like Trane Technologies come out spelled right."
+      "Mostly no: its sentences are new combinations, and on HVAC articles it never saw its loss (1.59) is only a little worse than on the text it learns from (1.54) (slide 18). It does know the Trane articles well: they appear 12 times in the learning part, on purpose, so names like Trane Technologies come out spelled right."
     ],
     [
       "Why start from random numbers?",
@@ -35,7 +35,7 @@
     ],
     [
       "Could it run on a graphics card?",
-      "Yes. The live run on slide 19 uses this laptop's graphics chip by default: the 3M model takes 155 s there against 423 s on the processor, with the same result. The 1M model of the other slides was trained on the processor, so anyone can run it."
+      "Yes. The live run on slide 20 uses this laptop's graphics chip by default: the 3M model takes 155 s there against 423 s on the processor, with the same result. The 1M model of the other slides was trained on the processor, so anyone can run it."
     ]
   ],
   "GLOSSARY": [
@@ -57,7 +57,7 @@
     ],
     [
       "Weight",
-      "One of the model's 1,022,938 adjustable numbers; also called a parameter (slide 3)."
+      "One of the model's 1,022,938 adjustable numbers. Every weight starts small and random; training changes it a little at every step (slides 3 and 6)."
     ],
     [
       "Forward pass",
@@ -65,11 +65,11 @@
     ],
     [
       "Loss",
-      "How surprised the model is by the real next character: −ln(the probability it gave it) (slides 3 and 13)."
+      "How surprised the model is by the real next character: −ln(the probability it gave it) (slides 3 and 14)."
     ],
     [
       "Backward pass",
-      "Working back from the loss to find each weight's gradient (slides 3 and 15)."
+      "Working back from the loss to find each weight's gradient (slides 3 and 16)."
     ],
     [
       "Token",
@@ -88,104 +88,116 @@
       "The first 90% of the text / the last 10%, kept aside to test (slide 4)."
     ],
     [
+      "Score",
+      "A plain number for one possible next character: the higher, the likelier (slides 5 and 13)."
+    ],
+    [
       "Layer",
-      "One round of attention then feed-forward, adding to every character's running numbers; there are 5 (slide 5)."
+      "One round of look back then think; there are 5, each with its own weights (slides 5 and 12)."
     ],
     [
-      "Running numbers",
-      "Each character's list of 128 numbers that every layer reads and adds to (slide 5)."
+      "Place",
+      "Where a character sits in a snippet, counted 0 to 63 (slide 6)."
     ],
     [
-      "Letters table",
-      "90 rows of 128 weights: the starting numbers for each token (slide 6)."
+      "Start numbers",
+      "The letters-table row for the character plus the positions-table row for its place: 128 numbers (slide 6)."
     ],
     [
-      "Positions table",
-      "64 rows of 128 weights: numbers added for each place in the snippet (slide 6)."
+      "Letters table / positions table",
+      "90 rows of 128 weights, one per character / 64 rows of 128 weights, one per place (slide 6)."
+    ],
+    [
+      "The e's numbers",
+      "The list of 128 numbers the followed “e” carries through the model: its start numbers, added to by every look back and think (slides 5 and 6)."
+    ],
+    [
+      "Input / output",
+      "The numbers going into one calculation / the number coming out of it (slide 8)."
     ],
     [
       "Weighted sum",
-      "Multiply each input by its own weight, add them up, add a bias (slide 7)."
+      "Output = bias + each input times its own weight, all added up (slide 8)."
     ],
     [
       "Bias",
-      "One extra weight added at the end of a weighted sum (slide 7)."
-    ],
-    [
-      "Multiply-add",
-      "One multiplication plus one addition: the unit of work (slide 7)."
-    ],
-    [
-      "LayerNorm",
-      "Shift and scale 128 numbers to average 0 and spread 1, then a learned scale and shift (slide 8)."
+      "One extra weight added at the end of a weighted sum (slide 8)."
     ],
     [
       "Average / spread",
-      "The mean / how far numbers typically sit from it (slide 8)."
+      "The numbers added up ÷ how many there are / how far they typically sit from their average: the square root of their average squared distance from it (slide 7)."
     ],
     [
-      "Score",
-      "A plain number for one choice, bigger = likelier, any size, even below 0 (slide 9)."
+      "Tidy-up (LayerNorm)",
+      "Before every weighted-sum step, each of the 128 numbers: minus their average, ÷ their spread, then × w + b, 2 learned weights per number (slide 7)."
     ],
     [
-      "Softmax",
-      "Turns scores into probabilities or shares that add up to 100%: e^score ÷ the total of all e^score (slide 9)."
-    ],
-    [
-      "Attention",
-      "Each character looks back at earlier characters and takes a share of their content (slide 10)."
+      "Look back (attention)",
+      "The step where a character takes what it needs from the characters before it (slides 9 and 10)."
     ],
     [
       "Question / label / content",
-      "Query / key / value: the question a character asks, the label each earlier character offers, the content it hands over (slide 10)."
+      "Three lists of 32 numbers each character makes with weighted sums: what it looks for / what it offers to be matched / what it hands over (slide 9)."
     ],
     [
-      "Share",
-      "How much of an earlier character's content is taken; shares add up to 100% (slide 10)."
-    ],
-    [
-      "Head",
-      "One of 4 attentions side by side in a layer, each with its own 32 numbers (slide 10)."
+      "Match score",
+      "Question times label, number by number, added up and divided by 5.66: how well an earlier character fits (slide 9)."
     ],
     [
       "No peeking",
-      "A character may only look at itself and earlier characters, never later ones (slide 10)."
+      "A character may only look at itself and earlier characters, never later ones (slide 9)."
     ],
     [
-      "Feed-forward",
-      "For each character on its own: 128 numbers → 512 → GELU → 128 (slide 11)."
+      "Softmax",
+      "Turns scores into shares or probabilities that add up to 100%: raise e (2.718) to each score, divide by the total (slide 10)."
     ],
     [
-      "GELU",
-      "A smooth switch: big positive numbers pass, negative ones are mostly turned off (slide 11)."
+      "Share / mix",
+      "How much of an earlier character's content is taken / all the taken contents added up (slide 10)."
+    ],
+    [
+      "Head",
+      "One of 4 look-backs side by side in a layer, each with its own weights (slide 10)."
     ],
     [
       "Add back",
-      "What attention and feed-forward find is added to the running numbers, never put in their place (slide 11)."
+      "What a step found is added to the e's numbers, never put in their place (slides 10 and 11)."
+    ],
+    [
+      "Think (feed-forward)",
+      "For each character on its own: 512 weighted sums, the switch, 128 weighted sums, added back (slide 11)."
+    ],
+    [
+      "Switch (GELU)",
+      "Lets big positive numbers through and turns negative ones mostly off (slide 11)."
+    ],
+    [
+      "Multiply-add",
+      "One multiplication plus one addition, the step inside every weighted sum; the unit of work (slide 18)."
     ],
     [
       "Gradient",
-      "For one weight: how much the loss changes if the weight grows a tiny bit; the sign gives the direction (slide 14)."
+      "For one weight: how much the loss changes if the weight grows a tiny bit; the sign gives the direction (slide 15)."
     ],
     [
       "Learning rate",
-      "How big each nudge is; it peaks at 0.001 (slide 16)."
+      "How big each nudge is; it peaks at 0.001 (slide 17)."
     ],
     [
       "AdamW",
-      "The nudging rule: each weight steps by its average gradient ÷ how jumpy that gradient is, plus a small pull toward zero (slide 16)."
+      "The nudging rule: each weight steps by its average gradient ÷ how jumpy that gradient is, plus a small pull toward zero (slide 17)."
     ],
     [
       "Gradient clipping",
-      "If all gradients together are bigger than 1.0, shrink them all to size 1.0 (slide 16)."
+      "If all gradients together are bigger than 1.0, shrink them all to size 1.0 (slide 17)."
     ],
     [
       "Temperature",
-      "Divide the scores by it before softmax: below 1 safer, above 1 bolder (slide 18)."
+      "Divide the scores by it before softmax: below 1 safer, above 1 bolder (slide 19)."
     ],
     [
       "Seed",
-      "The number that starts the random picks; the same seed gives the same run (slide 19)."
+      "The number that starts the random picks; the same seed gives the same run (slide 20)."
     ]
   ],
   "SOURCES": [

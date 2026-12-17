@@ -1,204 +1,451 @@
 [
-  {
-    "id": "top",
-    "title": "Welcome",
-    "time": "0:45",
-    "screen": "Dark title slide: the title, a two-sentence promise, the six parts as links, and a live card in which the trained model reads the text's opening line (“Trane Technologies plc is an American company domiciled in Irelan…”) one character at a time, showing its top 5 guesses for each next character.",
-    "say": [
-      "Today we train a language model from nothing. It is a GPT, the same kind of model as the ones behind ChatGPT, only tiny: the slides take apart a version with 1,022,938 adjustable numbers, instead of billions. It learns from public text about Trane and the heating and cooling world it works in: 33 Wikipedia articles, about 816,000 characters.",
-      "Everything is one C++ file on this laptop. At the end, on slide 19, we press Start and watch a version 3 times bigger learn live.",
-      "Point at the card: this is the finished model reading the first line of the text, “Trane Technologies plc is an American company…”. The bars are its top 5 guesses for the next character; green is the one the text really has. Notice how often green is the top bar. Every number in this talk comes from this model and its real run, or from the bigger one we train live."
-    ],
-    "click": [
-      "The six agenda items jump to the first slide of each part (handy in questions).",
-      "Pause stops the reading card; it restarts from “T” each time you come back to this slide."
-    ],
-    "facts": [
-      ["1,022,938 weights.", "demo_cpp/expected_output.txt line 2; tools/numbers.json weights.total"],
-      ["The text: 816,082 characters from 33 English Wikipedia articles (CC BY-SA 4.0); every sentence naming another company was removed.", "tools/numbers.json book.characters; data/hvac/SOURCES.md"],
-      ["The card's probabilities: the trained model (step 1,000) at each of the 64 places of the opening line.", "tools/line.json step1000.places"],
-      ["After “Trane Technologie” it gives “s” 89.9%.", "tools/line.json step1000.places[16]"],
-      ["The recorded run took 131 s for 1,000 steps.", "demo_cpp/expected_output.txt, time column"]
-    ],
-    "next": "“So what does a language model actually do? One thing: it guesses the next character.”",
-    "questions": [
-      ["Is this as clever as ChatGPT?", "No. It has about a million numbers and learned from 29 Wikipedia articles (4 more are kept aside for testing); it writes lines that sound like writing about Trane and HVAC, mostly nonsense. But the recipe is the same one, which slide 20 shows."],
-      ["Where does the text come from?", "33 English Wikipedia articles, free to reuse (CC BY-SA 4.0): the Trane articles (Trane Technologies, Trane, James and Reuben Trane, Thermo King, and the Trane paragraphs of a few others) and HVAC articles such as air conditioning, heat pump, chiller and refrigerant. Sentences naming other companies were taken out, so the text is about Trane and HVAC in general. The list is in data/hvac/SOURCES.md."],
-      ["What does GPT stand for?", "Generative pre-trained transformer: it generates text, is trained before use, and uses the transformer design we walk through from slide 5."]
-    ]
-  },
-  {
-    "id": "guess",
-    "title": "What a language model does",
-    "time": "1:15",
-    "screen": "Headline “A language model guesses the next character”, three definitions, a box drawing (17 characters in → the model → 90 probabilities out), a row of clickable characters, an idea box (step 0: “s” 1.0%; step 1,000: “s” 89.9%), and a bar chart of the trained model's top 10 guesses after “Trane Technologie”, with “s” in green at 89.9%.",
-    "say": [
-      "Three words for the whole talk. A character is one letter, digit, space, punctuation mark or line break. The model is one big calculation: text in, and out comes a probability for every possible next character: how likely it is, from 0% to 100%. The text uses 90 different characters, so 90 probabilities, adding up to 100%.",
-      "Our running example, which we follow all the way: “Trane Technologie”. The trained model gives “s” 89.9%. Next come “t” at 1.8% and a space at 1.5%. That is all a language model does: one guess at the next character.",
-      "Try it: click the space after “Trane” (character 6). After “Trane ” the real next character, “T”, gets only 2.0%: the model cannot know which word comes next. Then click the “g” (character 15): it hesitates between “i” 56% and “y” 32%, Technologies or Technology. Click the last “e” to come back.",
-      "The idea box is the whole of training in one sentence: show it real text and adjust it so the real next character gets a higher probability. Untrained, “s” gets 1.0%, a blind guess. After training, 89.9%."
-    ],
-    "click": [
-      "Try it: click the space (character 6), then the “g” (character 15), then the last “e” (character 17) to return to the example."
-    ],
-    "facts": [
-      ["Top 10 after the example: s 89.9%, t 1.8%, space 1.5%, n 1.5%, d 1.3%, comma 0.6%, i 0.4%, r 0.3%, e 0.3%, a 0.3%; the other 80 share 2.1%.", "tools/numbers.json models.step1000.top10"],
-      ["Untrained model: “s” 1.0%, rank 51 of 90 (blind guessing 1/90 = 1.1%).", "tools/numbers.json models.step0.p_answer, rank_answer"],
-      ["After “Trane ”: “T” 2.0%, top guess “a” 11%.", "tools/line.json step1000.places[5]"],
-      ["After “Trane Technolog”: “i” 56.0%, “y” 32.0%.", "tools/line.json step1000.places[14]"]
-    ],
-    "next": "“How does a pile of random numbers get to 89.9%? By guessing, measuring and nudging, a thousand times.”",
-    "questions": [
-      ["Does it always pick the top guess?", "Not when it writes: it picks at random, weighted by the probabilities. Slide 18 shows how the temperature changes that."],
-      ["Why characters and not words?", "Characters are the simplest choice: 90 of them cover the whole text. Big models use word pieces; slide 20."],
-      ["Is 89.9% not suspiciously easy?", "In the text it learns from, “Technologie” comes 48 times and is always followed by “s” (counted in data/hvac/trane_hvac.txt, first 90%), so this place is easy. Other places are much harder: see the space after “Trane”."]
-    ]
-  },
-  {
-    "id": "loop",
-    "title": "How it learns",
-    "time": "1:30",
-    "screen": "Four cards in a circle (1 Guess: the forward pass, 2 Measure: the loss, 3 Blame: the backward pass, 4 Nudge: every weight) with a highlight going round and a counter in the middle that runs from step 1 to step 1,000 with each step's loss. Beside it: 1,000 steps; 4.50 → 1.54; 131 s. Below: the whole of training as six lines of pseudo code.",
-    "say": [
-      "Two words first. A weight is one of the model's 1,022,938 adjustable numbers; they start random. A step is one lap of four moves, and training is just that lap, repeated 1,000 times.",
-      "Go round the circle. 1, guess: the forward pass runs the model and guesses the next character at 2,048 places. 2, measure: the loss is one number for how surprised it was by the real next characters; 0 means not surprised at all. 3, blame: the backward pass works back from the loss and finds, for every weight, which way to turn it and how hard. That is its gradient. 4, nudge: move every weight a tiny step that way. Then go round again.",
-      "Watch the counter: each lap is one step, and the loss falls from 4.56 at step 1; the counter ends at 1.46, the loss of that one last step, and averaged over the last 50 steps it is 1.54, the number on the right. 4.50 is what blind guessing among 90 characters scores.",
-      "The pseudo code at the bottom is the whole of training: repeat 1,000 times, cut 32 snippets, guess, measure, blame, nudge. The rest of the talk opens these lines one by one."
-    ],
-    "click": [
-      "Nothing needed; the circle runs on its own. The green “slide” links jump to each move (Back returns here)."
-    ],
-    "facts": [
-      ["1,000 steps; loss 3.64 averaged over the first 50 steps, 1.54 for the last 50; on the text it never saw 1.59 at the end.", "demo_cpp/expected_output.txt loss table"],
-      ["Blind guessing = ln 90 = 4.50.", "demo_cpp/expected_output.txt line 4"],
-      ["Single-step losses in the hub: step 1 4.559, step 500 1.824, step 1,000 1.456.", "tools/numbers.json train_loss_per_step"],
-      ["131 s for 1,000 steps in the recorded run.", "demo_cpp/expected_output.txt, time column"],
-      ["The real loop: forward, backward, clip_gradients, adamw.", "demo_cpp/tiny_gpt.cpp:539-542"]
-    ],
-    "next": "“Before the model can guess anything, the text has to become numbers.”",
-    "questions": [
-      ["Why does step 1 have a loss above 4.50?", "Random weights do not guess perfectly evenly, so some right answers get less than 1/90. It drops below 4.50 within a few steps."],
-      ["Why is the loss on the text it never saw a little higher, 1.59 against 1.54?", "The test part is different HVAC articles (evaporative coolers, dehumidifiers and others) that it never trained on, while the learning part repeats the Trane articles 12 times. The gap is small. Slide 17 shows the two curves."],
-      ["Is this how ChatGPT was trained?", "The same four moves, at a vastly bigger scale, plus chat tuning afterwards (slide 20)."]
-    ]
-  },
-  {
-    "id": "tokens",
-    "title": "Tokens and snippets",
-    "time": "2:00",
-    "screen": "A step-by-step animation: the 17 characters of the example appear in two rows (“Trane ” and “Technologie”); each is looked up in the 90-character vocabulary and gets its token; an answer row appears (the same tokens one place later, the last one “s” 79 in green); a grid of 32 snippets × 64 places; the text split 90 / 10 to scale. Right: the idea, six lines of pseudo code, and a text box that turns anything typed into tokens.",
-    "say": [
-      "The model cannot read; it only does sums. So every different character gets a number, its token. The vocabulary is the list of the 90 different characters with their tokens.",
-      "Let the animation run. Step 1: our 17 characters. Step 2: each is looked up in the vocabulary; “T” is 52, a space is 1, “e” is 65.",
-      "Step 3, the important trick: at every place the question is “what comes next?”, and the answer is simply the next token. The answer row is the token row moved one place left. After “e”, 65, comes “s”, 79. Nobody has to label anything: the text is its own answer key.",
-      "Step 4: a snippet is 64 characters in a row, so 64 questions at once. Each step cuts 32 snippets from random spots: 2,048 guesses per step.",
-      "Step 5: snippets come only from the first 90% of the text, the text it learns from. The last 10% is the text it never saw, kept aside to test it fairly. To be open about it: the learning part holds the Trane articles 12 times, so the model sees Trane more often, and every sentence that named another company was taken out; the test part is 4 other HVAC articles and never repeats them.",
-      "Try it: the box already holds “Trane HVAC: 3 chillers @ 20 tons”. Every character is one token, and the @ is red: the text never uses it, so there is no token for it. Ask the audience for a word."
-    ],
-    "click": [
-      "The player starts on its own; Next step or a step's title replays one step.",
-      "Try it: click in the text box and type, for example a name or a number. Curly quotes, é, \\, _ and @ are not in the text and turn red."
-    ],
-    "facts": [
-      ["90 different characters, all plain ASCII; tokens 0-89.", "tools/numbers.json book.different, vocab"],
-      ["Example tokens: T=52 r=78 a=61 n=74 e=65 space=1 c=63 h=68 o=75 l=72 g=67 i=69; answer “s” = 79.", "tools/numbers.json example.ids, example.answer_id"],
-      ["Snippet = 64 places (CONTEXT); 32 snippets per step (ROWS); 2,048 guesses per step.", "demo_cpp/tiny_gpt.cpp:30-31"],
-      ["Answer = next character: target = book[start + t + 1].", "demo_cpp/tiny_gpt.cpp:488-494"],
-      ["Split: 734,473 learned from, 81,609 never seen, of 816,082.", "tools/numbers.json book"],
-      ["The Trane articles appear 12 times in the learning part (“Trane” 685 times in the text); sentences naming other companies were removed; the test part is 4 other HVAC articles, never trained on.", "data/hvac/SOURCES.md; data/hvac/trane_hvac.txt (counted)"],
-      ["Vocabulary built in read_book.", "demo_cpp/tiny_gpt.cpp:44-58"]
-    ],
-    "next": "“So 2,048 questions go in. What happens inside the model to each one? Every character takes the same trip.”",
-    "questions": [
-      ["What happens to a character the model has no token for?", "When it writes, it simply skips it (tiny_gpt.cpp line 564). In training it never comes up: the vocabulary is built from the text itself."],
-      ["Why keep 10% aside?", "To check it learns patterns rather than memorising. If the loss on the text it never saw stayed high while the other fell, it would be memorising. Slide 17 shows the two stay close."],
-      ["Why repeat the Trane articles 12 times?", "To give them more weight, so Trane words turn up in what the model writes. The test part never repeats them, so the test stays fair; it is one reason the test loss ends a little higher."],
-      ["Does the model see the answer while guessing?", "No: each place may only look at itself and earlier characters (slide 10)."],
-      ["Do big models use one token per character?", "No, they use word pieces: common words are one token, rare words split into pieces (slide 20)."]
-    ]
-  },
-  {
-    "id": "model",
-    "title": "The whole model",
-    "time": "2:00",
-    "screen": "The whole model as 14 numbered boxes in three columns: In (token, two table rows, running numbers), a dashed Layer box repeated 5 times (LayerNorm, attention, add back, LayerNorm, feed-forward, add back), and Out (last LayerNorm, 90 weighted sums, 90 scores, softmax, 90 probabilities). A green pulse runs through them; the layer counter goes 1 of 5 … 5 of 5. On the right, a bar of all 1,022,938 weights drawn to scale, with the matching part outlined as the pulse passes.",
-    "say": [
-      "This is the whole model on one page, and the map for the rest of the talk. Follow the green pulse; it carries “e”, the last character of our example.",
-      "Two new words. Every character carries a list of 128 running numbers. A layer is one round of attention, then feed-forward, each adding what it found back onto those running numbers. There are 5 layers.",
-      "In: “e” is token 65. It looks up row 65 of the letters table and row 16 of the positions table and adds them: its first 128 running numbers. Then 5 layers: steady the size (LayerNorm), look back at earlier characters (attention), add that back; steady again, think on its own (feed-forward), add that back. Out: a last LayerNorm, 90 weighted sums give 90 scores, and softmax turns them into probabilities: “s” 89.9%.",
-      "The bar on the right is drawn to scale: 97% of the weights are in the 5 layers, 198,272 each. Add everything up: 1,022,938.",
-      "From now on, every slide takes one stop of this trip. The small map at the top of each slide shows where we are, and its stops are links."
-    ],
-    "click": [
-      "Pause (on the weights card) stops the pulse if you want to point at one box.",
-      "Each green “slide” link jumps to that box's slide; Back returns here."
-    ],
-    "facts": [
-      ["Weights: letters table 11,520; positions 8,192; 5 layers 991,360 (5 × 198,272, 96.9%); last LayerNorm 256; output 11,610; total 1,022,938.", "tools/numbers.json weights"],
-      ["One layer: norm 256, q,k,v 49,536, o 16,512, norm 256, ff1 66,048, ff2 65,664.", "tools/numbers.json weights.layer_parts"],
-      ["Width 128, 5 layers, 4 heads, feed-forward 512, 64 places.", "demo_cpp/tiny_gpt.cpp:25-30"],
-      ["“e” = token 65, place 16; result “s” 89.9%.", "tools/numbers.json example.ids, models.step1000"],
-      ["The order of the moves.", "demo_cpp/tiny_gpt.cpp forward(), from line 327"]
-    ],
-    "next": "“Stop 1, at the top: how does a character become its first 128 numbers?”",
-    "questions": [
-      ["Why add back instead of replacing the numbers?", "Each layer only adds a correction, so nothing learned earlier is lost, and the blame can flow straight back through the additions during training (slides 11 and 15)."],
-      ["Why are almost all weights in the layers?", "Each layer has four grids of weights (q,k,v; o; feed-forward 1 and 2) of 128 × 128 or more; the tables and output are only 90 or 64 rows."],
-      ["Is this the same design as GPT-2?", "Yes, at a tiny size: GPT-2 small has 12 layers of width 768 and 124 million weights."]
-    ]
-  },
-  {
-    "id": "tables",
-    "title": "Two table rows",
-    "time": "1:30",
-    "screen": "Trip map with “Two table rows” lit. A step-by-step animation: drawings of the letters table (90 rows) and positions table (64 rows); row 65 lights and its first 8 numbers appear; row 16 lights and its first 8 appear; the two columns are added line by line; the sum column turns green: the running numbers of “e”. Right: the idea, four lines of pseudo code, and a Step 0 / Step 1,000 switch.",
-    "say": [
-      "Stop 1 on the map. A table here is just a grid of weights with one row of 128 per item. The letters table has a row for each token: what the character is. The positions table has a row for each place in the snippet: where it is.",
-      "Watch: “e” is token 65, so it takes row 65 of the letters table. It sits at place 16, counting from 0, so it also takes row 16 of the positions table. Then the two rows are added, first number with first number, and so on for all 128: the fifth, for example, is 0.0531 plus 0.0038, which gives 0.0569.",
-      "That green column is where the running numbers of “e” start. No calculation yet, only two lookups and an addition.",
-      "Try it: switch to Step 0. Before training, the same rows are small random numbers. After 1,000 steps they have been nudged into numbers that mean something to the model; both tables are learned like every other weight."
-    ],
-    "click": [
-      "The player starts on its own; Replay runs it again.",
-      "Try it: Step 0 · untrained / Step 1,000 · trained changes the numbers in the animation."
-    ],
-    "facts": [
-      ["Trained, first 8: letters row 65 −0.0068 −0.0183 −0.0198 −0.0447 0.0531 −0.0066 0.0395 −0.0161; positions row 16 −0.0034 0.0133 0.0148 0.0227 0.0038 −0.0407 −0.0009 0.0399; sum −0.0102 −0.0050 −0.0050 −0.0220 0.0569 −0.0474 0.0386 0.0238 (stored sums; adding the rounded rows can differ in the last digit).", "tools/numbers.json models.step1000.embed"],
-      ["Untrained rows: tools/numbers.json models.step0.embed (spread 0.02, seed 1234).", "demo_cpp/tiny_gpt.cpp:104-107"],
-      ["The code that adds the two rows.", "demo_cpp/tiny_gpt.cpp:329-333"],
-      ["Letters table 90 × 128 = 11,520 weights; positions table 64 × 128 = 8,192.", "tools/numbers.json weights"]
-    ],
-    "next": "“From here on, nearly every stop is built from one simple tool: the weighted sum.”",
-    "questions": [
-      ["Why does position matter?", "Attention on its own does not know the order of the characters it looks at; the positions table tells the model where each one is."],
-      ["What do the 128 numbers mean?", "Nothing a person chose: training finds whatever values make good guesses. Single numbers usually have no simple meaning on their own."]
-    ]
-  },
-  {
-    "id": "sum",
-    "title": "The weighted sum",
-    "time": "1:45",
-    "screen": "Trip map with Attention, Feed-forward and 90 scores lit (“weighted sums inside”). A step-by-step animation of the trained model's score for “s”: 8 of the 128 inputs and weights, their products, a running total with a bar from 0 to 8, “… 120 more pairs” = 7.3904, + bias 0.03805, = 7.4284. Right: the idea, four lines of pseudo code, and “96% of all the multiply-adds are weighted sums”.",
-    "say": [
-      "One tool before the next stops, because almost every stop is built from it. A weighted sum multiplies each input by its own weight, adds it all up, then adds one more weight, the bias. One multiply plus one add is a multiply-add.",
-      "Our example: the score for “s”. The inputs are the 128 running numbers of “e” after the last LayerNorm; the weights are the 128 that belong to “s”. Watch the products: a weight near 0 means the input hardly counts; minus times minus gives plus, so −2.6697 × −0.0890 adds 0.2376.",
-      "The bar is the running total. After 8 pairs it is only 0.45; all 128 together bring it to 7.3904. Add the bias, 0.03805, and the score for “s” is 7.4284, the highest of the 90 scores. Softmax, on slide 9, turns it into 89.9%.",
-      "And this is nearly all the work: 96% of all the multiply-adds in the model are weighted sums like this one, in attention, feed-forward and the output. Training only ever changes the weights."
-    ],
-    "click": [
-      "The player starts on its own; Next step or a step's title replays one step."
-    ],
-    "facts": [
-      ["Score for “s” = 7.42843; bias 0.03805; first 8 inputs 0.2718 −0.9297 0.2945 1.0406 1.2505 −0.1339 −2.6697 −0.3952; weights −0.0268 −0.0947 0.0015 0.0772 0.0669 0.1107 −0.0890 0.0417.", "tools/numbers.json models.step1000.score_answer"],
-      ["Products and running totals of the first 8 pairs are computed from those stored 4-digit numbers (rounded); 128 products without the bias = 7.42843 − 0.03805 = 7.39038.", "tools/numbers.json models.step1000.score_answer"],
-      ["Multiply-adds per character, forward: 1,036,160; in weighted sums 994,560 (96%), the rest (41,600) attention matching and mixing.", "tools/numbers.json work.forward_multiply_adds_per_char; by part from the code's sizes"],
-      ["linear_forward.", "demo_cpp/tiny_gpt.cpp:120-130"]
-    ],
-    "next": "“Before each of those sums, the model keeps its numbers at a steady size. That is stop 2, LayerNorm.”",
-    "questions": [
-      ["Why is 7.4284 not a probability?", "Scores can be any size, even below 0. Softmax turns the 90 scores into probabilities that add up to 100% (slide 9): 7.4284 becomes 89.9%."],
-      ["What is the bias for?", "It lets a sum lean one way even when all the inputs are zero. It is learned like every other weight: the bias for “s” went from 0 at the start to 0.03805."],
-      ["Is this what graphics cards are good at?", "Yes: thousands of multiply-adds at once. Here the laptop processor's cores share them out."]
-    ]
-  }
+ {
+  "id": "top",
+  "title": "Welcome",
+  "time": "0:45",
+  "screen": "Dark title slide: the title, a two-sentence promise, the six parts as links, and a live card in which the trained model reads the text's opening line (“Trane Technologies plc is an American company domiciled in Irelan…”) one character at a time, showing its top 5 guesses for each next character.",
+  "say": [
+   "Today we train a language model from nothing. It is a GPT, the same kind of model as the ones behind ChatGPT, only tiny: the slides take apart a version with 1,022,938 adjustable numbers, instead of billions. It learns from public text about Trane and the heating and cooling world it works in: 33 Wikipedia articles, about 816,000 characters.",
+   "Everything is one C++ file on this laptop. At the end, on slide 20, we press Start and watch a version 3 times bigger learn live.",
+   "Point at the card: this is the finished model reading the first line of the text, “Trane Technologies plc is an American company…”. The bars are its top 5 guesses for the next character; green is the one the text really has. Notice how often green is the top bar. Every number in this talk comes from this model and its real run, or from the bigger one we train live."
+  ],
+  "click": [
+   "The six agenda items jump to the first slide of each part (handy in questions).",
+   "Pause stops the reading card; it restarts from “T” each time you come back to this slide."
+  ],
+  "facts": [
+   [
+    "1,022,938 weights.",
+    "demo_cpp/expected_output.txt line 2; tools/numbers.json weights.total"
+   ],
+   [
+    "The text: 816,082 characters from 33 English Wikipedia articles (CC BY-SA 4.0); every sentence naming another company was removed.",
+    "tools/numbers.json book.characters; data/hvac/SOURCES.md"
+   ],
+   [
+    "The card's probabilities: the trained model (step 1,000) at each of the 64 places of the opening line.",
+    "tools/line.json step1000.places"
+   ],
+   [
+    "After “Trane Technologie” it gives “s” 89.9%.",
+    "tools/line.json step1000.places[16]"
+   ],
+   [
+    "The recorded run took 131 s for 1,000 steps.",
+    "demo_cpp/expected_output.txt, time column"
+   ]
+  ],
+  "next": "“So what does a language model actually do? One thing: it guesses the next character.”",
+  "questions": [
+   [
+    "Is this as clever as ChatGPT?",
+    "No. It has about a million numbers and learned from 29 Wikipedia articles (4 more are kept aside for testing); it writes lines that sound like writing about Trane and HVAC, mostly nonsense. But the recipe is the same one, which slide 21 shows."
+   ],
+   [
+    "Where does the text come from?",
+    "33 English Wikipedia articles, free to reuse (CC BY-SA 4.0): the Trane articles (Trane Technologies, Trane, James and Reuben Trane, Thermo King, and the Trane paragraphs of a few others) and HVAC articles such as air conditioning, heat pump, chiller and refrigerant. Sentences naming other companies were taken out, so the text is about Trane and HVAC in general. The list is in data/hvac/SOURCES.md."
+   ],
+   [
+    "What does GPT stand for?",
+    "Generative pre-trained transformer: it generates text, is trained before use, and uses the transformer design we walk through from slide 5."
+   ]
+  ]
+ },
+ {
+  "id": "guess",
+  "title": "What a language model does",
+  "time": "1:15",
+  "screen": "Headline “A language model guesses the next character”, three definitions, a box drawing (17 characters in → the model → 90 probabilities out), a row of clickable characters, an idea box (step 0: “s” 1.0%; step 1,000: “s” 89.9%), and a bar chart of the trained model's top 10 guesses after “Trane Technologie”, with “s” in green at 89.9%.",
+  "say": [
+   "Three words for the whole talk. A character is one letter, digit, space, punctuation mark or line break. The model is one big calculation: text in, and out comes a probability for every possible next character: how likely it is, from 0% to 100%. The text uses 90 different characters, so 90 probabilities, adding up to 100%.",
+   "Our running example, which we follow all the way: “Trane Technologie”. The trained model gives “s” 89.9%. Next come “t” at 1.8% and a space at 1.5%. That is all a language model does: one guess at the next character.",
+   "Try it: click the space after “Trane” (character 6). After “Trane ” the real next character, “T”, gets only 2.0%: the model cannot know which word comes next. Then click the “g” (character 15): it hesitates between “i” 56% and “y” 32%, Technologies or Technology. Click the last “e” to come back.",
+   "The idea box is the whole of training in one sentence: show it real text and adjust it so the real next character gets a higher probability. Untrained, “s” gets 1.0%, a blind guess. After training, 89.9%."
+  ],
+  "click": [
+   "Try it: click the space (character 6), then the “g” (character 15), then the last “e” (character 17) to return to the example."
+  ],
+  "facts": [
+   [
+    "Top 10 after the example: s 89.9%, t 1.8%, space 1.5%, n 1.5%, d 1.3%, comma 0.6%, i 0.4%, r 0.3%, e 0.3%, a 0.3%; the other 80 share 2.1%.",
+    "tools/numbers.json models.step1000.top10"
+   ],
+   [
+    "Untrained model: “s” 1.0%, rank 51 of 90 (blind guessing 1/90 = 1.1%).",
+    "tools/numbers.json models.step0.p_answer, rank_answer"
+   ],
+   [
+    "After “Trane ”: “T” 2.0%, top guess “a” 11%.",
+    "tools/line.json step1000.places[5]"
+   ],
+   [
+    "After “Trane Technolog”: “i” 56.0%, “y” 32.0%.",
+    "tools/line.json step1000.places[14]"
+   ]
+  ],
+  "next": "“How does a pile of random numbers get to 89.9%? By guessing, measuring and nudging, a thousand times.”",
+  "questions": [
+   [
+    "Does it always pick the top guess?",
+    "Not when it writes: it picks at random, weighted by the probabilities. Slide 19 shows how the temperature changes that."
+   ],
+   [
+    "Why characters and not words?",
+    "Characters are the simplest choice: 90 of them cover the whole text. Big models use word pieces; slide 21."
+   ],
+   [
+    "Is 89.9% not suspiciously easy?",
+    "In the text it learns from, “Technologie” comes 48 times and is always followed by “s” (counted in data/hvac/trane_hvac.txt, first 90%), so this place is easy. Other places are much harder: see the space after “Trane”."
+   ]
+  ]
+ },
+ {
+  "id": "loop",
+  "title": "How it learns",
+  "time": "1:30",
+  "screen": "Four cards in a circle (1 Guess: the forward pass, 2 Measure: the loss, 3 Blame: the backward pass, 4 Nudge: every weight) with a highlight going round and a counter in the middle that runs from step 1 to step 1,000 with each step's loss. Beside it: 1,000 steps; 4.50 → 1.54; 131 s. Below: the whole of training as six lines of pseudo code.",
+  "say": [
+   "Two words first. A weight is one of the model's 1,022,938 adjustable numbers; they start random. A step is one lap of four moves, and training is just that lap, repeated 1,000 times.",
+   "Go round the circle. 1, guess: the forward pass runs the model and guesses the next character at 2,048 places. 2, measure: the loss is one number for how surprised it was by the real next characters; 0 means not surprised at all. 3, blame: the backward pass works back from the loss and finds, for every weight, which way to turn it and how hard. That is its gradient. 4, nudge: move every weight a tiny step that way. Then go round again.",
+   "Watch the counter: each lap is one step, and the loss falls from 4.56 at step 1; the counter ends at 1.46, the loss of that one last step, and averaged over the last 50 steps it is 1.54, the number on the right. 4.50 is what blind guessing among 90 characters scores.",
+   "The pseudo code at the bottom is the whole of training: repeat 1,000 times, cut 32 snippets, guess, measure, blame, nudge. The rest of the talk opens these lines one by one."
+  ],
+  "click": [
+   "Nothing needed; the circle runs on its own. The green “slide” links jump to each move (Back returns here)."
+  ],
+  "facts": [
+   [
+    "1,000 steps; loss 3.64 averaged over the first 50 steps, 1.54 for the last 50; on the text it never saw 1.59 at the end.",
+    "demo_cpp/expected_output.txt loss table"
+   ],
+   [
+    "Blind guessing = ln 90 = 4.50.",
+    "demo_cpp/expected_output.txt line 4"
+   ],
+   [
+    "Single-step losses in the hub: step 1 4.559, step 500 1.824, step 1,000 1.456.",
+    "tools/numbers.json train_loss_per_step"
+   ],
+   [
+    "131 s for 1,000 steps in the recorded run.",
+    "demo_cpp/expected_output.txt, time column"
+   ],
+   [
+    "The real loop: forward, backward, clip_gradients, adamw.",
+    "demo_cpp/tiny_gpt.cpp:539-542"
+   ]
+  ],
+  "next": "“Before the model can guess anything, the text has to become numbers.”",
+  "questions": [
+   [
+    "Why does step 1 have a loss above 4.50?",
+    "Random weights do not guess perfectly evenly, so some right answers get less than 1/90. It drops below 4.50 within a few steps."
+   ],
+   [
+    "Why is the loss on the text it never saw a little higher, 1.59 against 1.54?",
+    "The test part is different HVAC articles (evaporative coolers, dehumidifiers and others) that it never trained on, while the learning part repeats the Trane articles 12 times. The gap is small. Slide 18 shows the two curves."
+   ],
+   [
+    "Is this how ChatGPT was trained?",
+    "The same four moves, at a vastly bigger scale, plus chat tuning afterwards (slide 21)."
+   ]
+  ]
+ },
+ {
+  "id": "tokens",
+  "title": "Tokens and snippets",
+  "time": "2:00",
+  "screen": "A step-by-step animation: the 17 characters of the example appear in two rows (“Trane ” and “Technologie”); each is looked up in the 90-character vocabulary and gets its token; an answer row appears (the same tokens one place later, the last one “s” 79 in green); a grid of 32 snippets × 64 places; the text split 90 / 10 to scale. Right: the idea, six lines of pseudo code, and a text box that turns anything typed into tokens.",
+  "say": [
+   "The model cannot read; it only does sums. So every different character gets a number, its token. The vocabulary is the list of the 90 different characters with their tokens.",
+   "Let the animation run. Step 1: our 17 characters. Step 2: each is looked up in the vocabulary; “T” is 52, a space is 1, “e” is 65.",
+   "Step 3, the important trick: at every place the question is “what comes next?”, and the answer is simply the next token. The answer row is the token row moved one place left. After “e”, 65, comes “s”, 79. Nobody has to label anything: the text is its own answer key.",
+   "Step 4: a snippet is 64 characters in a row, so 64 questions at once. Each step cuts 32 snippets from random spots: 2,048 guesses per step.",
+   "Step 5: snippets come only from the first 90% of the text, the text it learns from. The last 10% is the text it never saw, kept aside to test it fairly. To be open about it: the learning part holds the Trane articles 12 times, so the model sees Trane more often, and every sentence that named another company was taken out; the test part is 4 other HVAC articles and never repeats them.",
+   "Try it: the box already holds “Trane HVAC: 3 chillers @ 20 tons”. Every character is one token, and the @ is red: the text never uses it, so there is no token for it. Ask the audience for a word."
+  ],
+  "click": [
+   "The player starts on its own; Next step or a step's title replays one step.",
+   "Try it: click in the text box and type, for example a name or a number. Curly quotes, é, \\, _ and @ are not in the text and turn red."
+  ],
+  "facts": [
+   [
+    "90 different characters, all plain ASCII; tokens 0-89.",
+    "tools/numbers.json book.different, vocab"
+   ],
+   [
+    "Example tokens: T=52 r=78 a=61 n=74 e=65 space=1 c=63 h=68 o=75 l=72 g=67 i=69; answer “s” = 79.",
+    "tools/numbers.json example.ids, example.answer_id"
+   ],
+   [
+    "Snippet = 64 places (CONTEXT); 32 snippets per step (ROWS); 2,048 guesses per step.",
+    "demo_cpp/tiny_gpt.cpp:30-31"
+   ],
+   [
+    "Answer = next character: target = book[start + t + 1].",
+    "demo_cpp/tiny_gpt.cpp:488-494"
+   ],
+   [
+    "Split: 734,473 learned from, 81,609 never seen, of 816,082.",
+    "tools/numbers.json book"
+   ],
+   [
+    "The Trane articles appear 12 times in the learning part (“Trane” 685 times in the text); sentences naming other companies were removed; the test part is 4 other HVAC articles, never trained on.",
+    "data/hvac/SOURCES.md; data/hvac/trane_hvac.txt (counted)"
+   ],
+   [
+    "Vocabulary built in read_book.",
+    "demo_cpp/tiny_gpt.cpp:44-58"
+   ]
+  ],
+  "next": "“So 2,048 questions go in. What happens inside the model to each one? Every character takes the same trip.”",
+  "questions": [
+   [
+    "What happens to a character the model has no token for?",
+    "When it writes, it simply skips it (tiny_gpt.cpp line 564). In training it never comes up: the vocabulary is built from the text itself."
+   ],
+   [
+    "Why keep 10% aside?",
+    "To check it learns patterns rather than memorising. If the loss on the text it never saw stayed high while the other fell, it would be memorising. Slide 18 shows the two stay close."
+   ],
+   [
+    "Why repeat the Trane articles 12 times?",
+    "To give them more weight, so Trane words turn up in what the model writes. The test part never repeats them, so the test stays fair; it is one reason the test loss ends a little higher."
+   ],
+   [
+    "Does the model see the answer while guessing?",
+    "No: each place may only look at itself and earlier characters (slide 11)."
+   ],
+   [
+    "Do big models use one token per character?",
+    "No, they use word pieces: common words are one token, rare words split into pieces (slide 21)."
+   ]
+  ]
+ },
+ {
+  "id": "model",
+  "title": "The plan",
+  "time": "2:00",
+  "screen": "Headline “The plan: follow the last “e” until it says “s””, then three boxes: What we have, Why this step, What comes out. Below, the route as a row of boxes: In (“e”, token 65, place 16) → Stage 1 Start numbers → a dashed “× 5 layers” box holding Stage 2 Look back → Stage 3 Think → Stage 4 Score → Out (“s” 89.9% trained, 1.0% untrained); each box shows how many weights it holds and links to its slide. A line says look back and think add back what they find, and that the weighted sum runs inside every stage. At the bottom, an animation with the same colours as slide 12: one bar per stage (11 stages) for the chance of “s” if the model stopped there, grey while another character is on top, green once “s” is on top (from layer 3); the untrained model is a dashed line at about 1%. Under the bars: the trained top guess and the untrained chance of “s” at every stage.",
+  "say": [
+   "What we have: the 17 tokens of “Trane Technologie” from the last slide. The right next character is “s”. Whether the model gets it right depends only on its 1,022,938 weights, its adjustable numbers.",
+   "Why this slide: before any detail, here is the whole route once. Every character takes it, but we follow just one, the last “e”, because the guess for what comes after it is made from its numbers. I call them the e's numbers: a list of 128 numbers it carries all the way through.",
+   "The route: stage 1 gives the e its start numbers from two tables. Then a layer, which is one look back and one think: in the look back the e takes what it needs from the characters before it; in the think it works on what it gathered, on its own. Each adds what it found to the e's numbers; nothing is replaced. There are 5 layers in a row. Stage 4, the score: one score for each of the 90 possible next characters, turned into probabilities. Each box says how many weights it holds; the layers hold almost all of them.",
+   "The chart answers “where does the answer come from”. After each stage we score the e's numbers early, as if the model stopped there. Trained, “s” starts at 1.9% with “a” on top; the bars are grey while another character leads. In layer 3 “s” becomes the top guess for the first time and the bars turn green; after 5 layers it is at 89.9%. Slide 12 goes through it stage by stage. Untrained, with the random weights training starts from, the dashed line stays at about 1% at every stage: the same calculation, but the weights carry nothing yet.",
+   "What comes out: 90 scores, and “s” should win. The next slides walk this route stage by stage; the small map at the top of each slide shows where we are. First stage: start numbers."
+  ],
+  "click": [
+   "The animation plays once by itself (5 steps: goal, start numbers, layer 3 “s” on top, 89.9%, untrained flat); Replay, Next step or a step in the list replays a part.",
+   "Each “slide N” link jumps to that stage's slide; Back returns here."
+  ],
+  "facts": [
+   [
+    "Chance of “s” after each stage, trained: 1.9%, 7.3%, 16.8%, 13.0%, 12.6%, 20.9%, 67.9%, 62.8%, 79.5%, 80.4%, 89.9%; top guess a, m, n, d, d, then s.",
+    "tools/story.json step1000.stages"
+   ],
+   [
+    "Untrained (seed 1234 starting weights): 1.0%, 1.2%, 1.1%, 1.1%, 1.0%, 0.8%, 1.0%, 0.9%, 1.1%, 1.1%, 1.0%.",
+    "tools/story.json step0.stages"
+   ],
+   [
+    "Weights: start numbers 19,712 (11,520 + 8,192); per layer look back 66,304 (256 + 49,536 + 16,512), think 131,968 (256 + 66,048 + 65,664); score 11,866 (256 + 11,610); total 1,022,938.",
+    "tools/numbers.json weights"
+   ],
+   [
+    "Width 128, 5 layers, 4 heads, feed-forward 512, 64 places.",
+    "demo_cpp/tiny_gpt.cpp:25-30"
+   ],
+   [
+    "“e” = token 65, place 16; result “s” 89.9% trained, 1.0% untrained.",
+    "tools/numbers.json example.ids, models.step1000 / step0"
+   ]
+  ],
+  "next": "“Stage 1: how do token 65 and place 16 become 128 numbers?”",
+  "questions": [
+   [
+    "What does “if the model stopped here” mean exactly?",
+    "After a stage we take the e's numbers as they are and run only the score stage on them (the last tidy-up and the 90 weighted sums). It shows what the e's numbers already “say” at that point. Researchers call it a logit lens."
+   ],
+   [
+    "Why add back instead of replacing the numbers?",
+    "Each step only adds a correction, so nothing found earlier is lost, and during training the blame flows straight back through the additions."
+   ],
+   [
+    "Why does “s” dip in layer 2?",
+    "Slide 12 shows it stage by stage: the layers do not each improve the guess on their own; layer 2's work only pays off with layer 3. Training only judges the end result."
+   ],
+   [
+    "Is this the same design as GPT-2?",
+    "Yes, at a tiny size: GPT-2 small has 12 layers of width 768 and 124 million weights."
+   ]
+  ]
+ },
+ {
+  "id": "tables",
+  "title": "Start numbers",
+  "time": "1:45",
+  "screen": "Trip map with “Start numbers” lit. Headline “Start numbers: two table rows, added” and the three boxes. Left: an animation: the letters table (90 rows) with row 65 marked, the positions table (64 rows) with row 16 marked, and the first 8 numbers of each row (5 digits) added into a green “start” column. Right: where the numbers come from (table, weight), pseudo code, and an untrained/trained card with a step 0 / step 1,000 switch and a small table (5th start number 0.03164 vs 0.05689; chance of “s” if it stopped here 1.0% vs 1.9%). The switch also changes the numbers and the step captions.",
+  "say": [
+   "What we have: 17 tokens. Our “e” is token 65 and sits at place 16: places count 0 to 63 along a snippet. So far it is just two whole numbers, 65 and 16.",
+   "Why this step: 65 is only a name; you cannot calculate anything useful from it. And the same letter at another place must not look the same: “Trane Technologie” has an “e” at places 4, 7 and 16. So each character needs a list of numbers that says what it is and where it is.",
+   "What it does: two tables. A table is a grid with a row of 128 numbers per item. The letters table has a row per token; token 65 takes row 65. The positions table has a row per place; place 16 takes row 16. The e at place 7 takes the same letters row but row 7 of the positions table, so it starts with different numbers. Add the two rows number by number: first with first, all 128. Trained, the fifth: 0.05311 + 0.00378 = 0.05689.",
+   "Where the numbers come from: every number in both tables is a weight, one of the 1,022,938. At step 0 they are small random numbers; training changes each a little at every step. Untrained, the fifth start number is 0.03136 + 0.00028 = 0.03164, and if we scored these start numbers right away, “s” would get 1.0% with “f” on top. Trained, 0.05689, and “s” 1.9% with “a” on top: a small start, but no longer random.",
+   "What comes out: 128 start numbers per character; for our “e” these are the e's numbers that every later step reads and adds to. Next: what a step does with them."
+  ],
+  "click": [
+   "The animation plays once; “Next step” or the step list replays a part.",
+   "The switch Step 0 · untrained / Step 1,000 · trained changes the numbers and the captions in the animation; Replay walks whichever is picked."
+  ],
+  "facts": [
+   [
+    "Trained, first 8: letters row 65 −0.00685 −0.01834 −0.01979 −0.04470 0.05311 −0.00664 0.03949 −0.01606; positions row 16 −0.00338 0.01330 0.01480 0.02273 0.00378 −0.04075 −0.00088 0.03991; the start column is these added on screen (the stored sums differ by at most 0.00001).",
+    "tools/story.json step1000.start"
+   ],
+   [
+    "Untrained fifth: 0.03136 + 0.00028 = 0.03164.",
+    "tools/story.json step0.start"
+   ],
+   [
+    "Chance of “s” from the start numbers alone: untrained 1.0% (top “f”), trained 1.9% (top “a”).",
+    "tools/story.json step0/step1000 stages[0]"
+   ],
+   [
+    "Letters table 90 × 128 = 11,520 weights; positions 64 × 128 = 8,192. Both start random with spread 0.02, like every weight except the biases (start at 0) and the tidy-up scales (start at 1).",
+    "tools/numbers.json weights; demo_cpp/tiny_gpt.cpp make_weights, lines 106-113"
+   ],
+   [
+    "The lookup and add.",
+    "demo_cpp/tiny_gpt.cpp:333"
+   ]
+  ],
+  "next": "“These 128 numbers are tiny. Before any calculation uses them, they are resized: the tidy-up.”",
+  "questions": [
+   [
+    "Why add the two rows rather than put them side by side?",
+    "Adding keeps the list at 128 numbers, and training learns rows that still work after adding. GPT-2 does the same."
+   ],
+   [
+    "Does anyone choose what the 128 numbers mean?",
+    "No. They start random and training adjusts them; no single number has a meaning given by hand."
+   ],
+   [
+    "What happens beyond place 63?",
+    "The model never sees more than 64 characters at once, so the positions table has only 64 rows."
+   ]
+  ]
+ },
+ {
+  "id": "tidy",
+  "title": "The tidy-up",
+  "time": "2:00",
+  "screen": "Trip map with Look back, Think and Score lit and the note “a tidy-up before each”. Headline “The tidy-up: start numbers become inputs” and the three boxes. Left: a number line from −3 to 3 with one dot for each of the e's 128 start numbers (the 5th in green, labelled), a calculation line under it, and a table following the first 8 numbers: start → − average → ÷ spread → × w + b = input, with row 5 worked under it. Right: the words (average, spread, learned weights), pseudo code, and a card “Before and after training” with a switch and a small table (average and spread, the 5th number's w and b, the 5th input). The switch changes the numbers and the captions.",
+  "say": [
+   "What we have: the e's 128 start numbers from the last slide. They are tiny: all between −0.09 and 0.13.",
+   "Why this step: next come weighted sums, and they should always get numbers of the same size, however small the numbers start and however much later steps add to them. So before every weighted-sum step the list of 128 is resized: around 0, with a typical size of about 1. This is the tidy-up. It runs before every look back, every think and the score: 11 times for each character.",
+   "It does not turn 128 numbers into one. Each start number becomes its own input: 128 in, 128 out. All 128 are only used for two numbers: their average and their spread.",
+   "Step 1: the dots are the 128 start numbers on a line from −3 to 3: a tight bunch around 0. Step 2, the average: add up all 128, 0.13159, divide by 128: 0.00103. Step 3: subtract it from every number; now their average is exactly 0. The average was tiny, so the dots barely move.",
+   "Step 4, the spread: how far they typically sit from 0 now. Square each one, average the 128 squares, 0.00179, take the square root. The program adds 0.00001 first so it can never divide by 0: the square root of 0.00180 is 0.04243. Step 5: divide every number by it. Now they typically sit 1 from 0, and the bunch opens up from −2.1 to 3.0. The 5th: 0.05586 ÷ 0.04243 = 1.3165.",
+   "Step 6: every one of the 128 numbers has its own two learned weights, × w + b. They start at × 1 + 0 and training sets them; here w is between 0.97 and 1.13 and b between −0.05 and 0.06, so they only adjust a little. The 5th: 1.3165 × 0.98846 + 0.00706 = 1.3084. These 128 numbers are the inputs of the next slide.",
+   "Before and after training: click Step 0, then Replay. The untrained start numbers are random and tiny too, between −0.06 and 0.07: average 0.00071, spread 0.02740, and every w and b is still × 1 + 0, so the 5th input is 1.129."
+  ],
+  "click": [
+   "The animation plays once; “Next step” or the step list replays a part.",
+   "The switch “Step 0 · untrained / Step 1,000 · trained” swaps the dots, the table, the calculation line and the captions; Replay walks whichever is picked."
+  ],
+  "facts": [
+   [
+    "Trained: 128 start numbers between −0.08887 and 0.12719; total 0.13159, average 0.00103; average of the squares 0.00179; spread √(0.00179 + 0.00001) = 0.04243; after ÷ spread from −2.119 to 2.973; inputs from −2.276 to 3.032.",
+    "tools/story.json step1000.weighted_sum.start_numbers and tidied_inputs (all 128), recomputed"
+   ],
+   [
+    "Untrained: between −0.06048 and 0.06918; total 0.09028, average 0.00071; 0.000741; spread 0.02740; w = 1, b = 0; inputs from −2.233 to 2.499.",
+    "tools/story.json step0.weighted_sum"
+   ],
+   [
+    "The 5th: (0.05689 − 0.00103) ÷ 0.04243 = 1.3165; × 0.98846 + 0.00706 = 1.3084. The learned w of the 128 run from 0.9737 to 1.1270, b from −0.0452 to 0.0552.",
+    "demo_cpp/tiny_gpt.bin layer 1 ln1_w, ln1_b; every input recomputed within 0.00015"
+   ],
+   [
+    "The tidy-up in code: mean, variance ÷ 128, + 1e-5, square root, then × w + b.",
+    "demo_cpp/tiny_gpt.cpp layernorm_forward, lines 161-174 (eps at 169)"
+   ],
+   [
+    "11 tidy-ups per character (2 per layer × 5 + 1 before the score), 256 weights each: 2,816.",
+    "tiny_gpt.cpp Layer and Weights structs"
+   ]
+  ],
+  "next": "“Now the inputs go into the one calculation every step uses: the weighted sum.”",
+  "questions": [
+   [
+    "Does the tidy-up turn 128 numbers into one?",
+    "No. 128 start numbers go in and 128 inputs come out, one for each. All 128 are only used to work out the average and the spread, two numbers every one of them then uses."
+   ],
+   [
+    "Why make the numbers bigger here?",
+    "The start numbers are tiny, so here the tidy-up makes them bigger. Deeper in, after many look backs and thinks have added to them, the numbers have grown, and the same tidy-up shrinks them. Either way the weighted sums always see the same size."
+   ],
+   [
+    "Why the + 0.00001?",
+    "Only so the program can never divide by 0 if all 128 numbers were equal. Here it changes the spread from 0.04231 to 0.04243."
+   ],
+   [
+    "Why have w and b if we just resized everything?",
+    "They let training make some of the 128 numbers bigger, smaller or shifted again where that helps the guess. Here they stayed close to × 1 + 0."
+   ]
+  ]
+ },
+ {
+  "id": "sum",
+  "title": "The weighted sum",
+  "time": "2:00",
+  "screen": "Trip map with Look back, Think and Score lit and the note “weighted sums inside all three”. Headline “The weighted sum: how a step makes a number” and the three boxes. Left: an animation table: 8 of the e's start numbers (5 digits) → their inputs from the tidy-up × their weights = products, a running total, “… 120 more pairs” −1.8646, + bias −0.1328, = output −1.9974. Right: the words (input, output, weight, bias, and that all 129 are the model's own), pseudo code, and a card “The same 128 weights, before and after training” with a switch and a small table (largest in size −0.060 vs 0.145, bias 0 vs −0.1328, output −0.129 vs −1.997). The switch changes the numbers and the captions.",
+  "say": [
+   "What we have: the e's 128 inputs from the tidy-up on the last slide. Nothing has used them yet.",
+   "Why this step: look back, think and score all make new numbers out of a list of numbers, and they always do it the same way: the weighted sum. So we learn it once, on the very first number the e makes in layer 1.",
+   "What it does: the table starts from the inputs of the last slide, each next to the start number it came from; the fifth, 0.05689, became 1.3084. These tidied numbers are the inputs: an input is a number going into one calculation. Each input has its own weight, which says how much it counts: big, a lot; near 0, hardly; below 0, against. Multiply each input by its weight, add all 128 products up, then add one more weight, the bias. The result is the output: here −1.997.",
+   "Where do these weights come from? They are 129 of the 1,022,938, the model's own. At step 0 they were small random numbers, the largest in size −0.060, and the bias 0; the same calculation then gives −0.129, a small number that means nothing. Training nudged them 1,000 times: the largest is now 0.145, and the output is −1.997. Nobody chose any of them by hand. Click Step 0 to show it: the numbers and the captions switch.",
+   "What comes out: one number, the first of the 32 numbers of the e's question in layer 1, which is what the e looks for in earlier characters (slide 9 shows it rounded, −2.00). 31 other rows of weights make the other 31 the same way, and a step makes hundreds of these at once: the question, the label and the content of the next slide."
+  ],
+  "click": [
+   "The animation plays once; “Next step” or the step list replays a part.",
+   "The switch “Step 0 · untrained / Step 1,000 · trained” swaps the numbers and the captions in the animation; Replay walks whichever is picked."
+  ],
+  "facts": [
+   [
+    "Trained: first 8 inputs −0.2749 −0.1711 −0.1633 −0.5495 1.3084 −1.1215 0.8818 0.5604; weights 0.03399 0.08254 −0.06910 0.00077 −0.05173 0.05372 0.01245 0.02634; all 128 products −1.8646; bias −0.1328; output −1.99739.",
+    "tools/story.json step1000.weighted_sum; tools/numbers.json models.step1000.layernorm"
+   ],
+   [
+    "Untrained: fifth pair 1.1292 × −0.00928 = −0.0105; 8 pairs −0.0212; bias 0; output −0.12899.",
+    "tools/story.json step0.weighted_sum"
+   ],
+   [
+    "Largest weight in size of the 128: untrained −0.060, trained 0.145.",
+    "tools/story.json weighted_sum.weights"
+   ],
+   [
+    "It is output 32 of layer 1's question/label/content layer: head 2's first question number.",
+    "tools/story.cpp line 50"
+   ],
+   [
+    "Weighted sums are 994,560 of the 1,036,160 multiply-adds per character (96%).",
+    "tools/numbers.json work"
+   ],
+   [
+    "The weighted sum in code.",
+    "demo_cpp/tiny_gpt.cpp linear_forward, lines 120-130"
+   ]
+  ],
+  "next": "“Every character now makes a question, a label and a content this way. What are they for?”",
+  "questions": [
+   [
+    "Why is there a bias?",
+    "It lets the output move up or down even when every input is 0. It is just one more weight, learned like the rest."
+   ],
+   [
+    "Is this a neuron?",
+    "A weighted sum is what is usually called one artificial neuron (before any switch is applied). The model is mostly very many of them."
+   ]
+  ]
+ }
 ]
